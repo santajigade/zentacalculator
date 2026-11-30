@@ -5,7 +5,7 @@ category: electronics
 intro: "Two resistors in series split a voltage in proportion to their values, giving a smaller output at their junction. This voltage divider calculator finds that output voltage, the divider current and the power wasted, as set out in the [voltage divider rule explained](https://www.instrumentationblog.in/voltage-divider-rule-explained/), which follows from [Kirchhoff's voltage law](https://www.instrumentationblog.in/kirchhoffs-voltage-law-kvl-explained/).\n\nElectronics designers and students use it to scale sensor and battery voltages for ADC inputs, set regulator feedback and bias transistors."
 keywords: [voltage divider calculator, resistor divider, voltage divider formula, vout r2/(r1+r2), potential divider, resistor ratio calculator]
 published: 2026-10-27
-updated: 2026-11-23
+updated: 2026-11-30
 variables:
   - { id: Vin, label: Input voltage, family: voltage, unit: V, default: 12, min: 0 }
   - { id: R1, label: R1 (top), family: resistance, unit: kohm, default: 10, min: 0 }
@@ -28,6 +28,10 @@ faq:
     a: A 62 kΩ / 10 kΩ divider gives 24 × 10 ÷ 72 = 3.33 V. Add a small capacitor across R2 to filter noise.
   - q: "What is the output impedance of a voltage divider?"
     a: "It is R1 and R2 in parallel, R1 × R2 ÷ (R1 + R2). For 10 kΩ and 4.7 kΩ that is 3.20 kΩ, and any load sees the divider as a 3.837 V source behind that resistance."
+  - q: "How do I pick standard E24 resistor values for a divider?"
+    a: "Fix the bottom resistor at a round value, calculate R1 = R2 × (Vin ÷ Vout − 1), then choose the nearest E24 value on the side that keeps the output below the input limit. For 30 V to 3.0 V with 10 kΩ the ideal 90 kΩ becomes 91 kΩ, giving 2.970 V."
+  - q: "Does a resistor divider work on AC and fast signals?"
+    a: "Yes for low frequencies, but stray capacitance across each resistor upsets the ratio as frequency rises. Oscilloscope 10x probes solve this with a compensated divider where R1 × C1 = R2 × C2: a 9 MΩ tip resistor into a 1 MΩ, 100 pF input needs about 11.1 pF across the tip."
 related: [electronics/resistor-color-code, electronics/snr, electronics/current-divider, physics/ohms-law, physics/resistors-series-parallel, electronics/adc-resolution]
 ---
 
@@ -95,6 +99,17 @@ With 1% resistors the worst case is R1 low and R2 high, or the reverse. The defa
 ## In practice
 
 When feeding a microcontroller ADC, the sampling capacitor charges through the source resistance on every conversion; many datasheets ask for 10 kΩ or less, which the 3.20 kΩ default meets. Scaling both resistors up ten times to 100 kΩ and 47 kΩ cuts the current to 82 µA, but then a 10 to 100 nF capacitor from the output to ground is needed to hold the voltage during sampling. Check a built divider by measuring V<sub>out</sub> with the load connected, not with the meter alone.
+
+## Second example: a 0 to 30 V monitor for a 3.3 V ADC
+
+A 12 bit microcontroller ADC with a 3.3 V reference should see about 3.0 V at a 30 V input, leaving headroom for a supply that overshoots. With R2 = 10 kΩ, the ideal top resistor is 10 × (30 ÷ 3.0 − 1) = 90 kΩ, which is not an E24 value:
+
+| R1 (E24) | Output at 30 V | Input that reaches 3.3 V | Comment |
+|---|---|---|---|
+| 82 kΩ | 3.261 V | 30.36 V | Too little headroom |
+| 91 kΩ | 2.970 V | 33.33 V | Chosen |
+
+With 91 kΩ the scale factor is 10.10, so one ADC count equals 3.3 ÷ 4,096 × 10.10 = **8.14 mV** at the input. The divider draws 297 µA at 30 V and its source resistance is 9.01 kΩ, inside the 10 kΩ limit most ADCs ask for. In firmware, multiply the reading by the measured ratio of the fitted resistors rather than the nominal one, since 1% parts can shift it by up to about 2%.
 
 ## Common mistakes
 

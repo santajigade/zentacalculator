@@ -5,7 +5,7 @@ category: electronics
 intro: "An analog-to-digital converter turns a voltage into a number, and its bit depth sets the smallest change it can see. This ADC resolution calculator gives the levels, step size, output code and ideal SNR; see [analog-to-digital conversion explained](https://www.instrumentationblog.in/analog-to-digital-conversion-explained/).\n\nEmbedded engineers, PLC programmers and instrument technicians use it to choose converters, scale raw counts and judge [analog signal resolution in PLCs](https://www.instrumentationblog.in/analog-signal-resolution-in-plc/)."
 keywords: [adc resolution calculator, lsb calculator, adc step size, bits to voltage resolution, analog to digital converter, adc counts, plc analog resolution]
 published: 2026-10-27
-updated: 2026-11-23
+updated: 2026-11-30
 variables:
   - { id: n, label: ADC resolution, suffix: bits, default: 12, min: 1, max: 32 }
   - { id: Vr, label: Full-scale (reference) voltage, family: voltage, unit: V, default: 3.3, min: 0 }
@@ -32,6 +32,8 @@ faq:
     a: "ENOB = (SINAD − 1.76) ÷ 6.02, using the measured signal to noise and distortion ratio in dB. A 12-bit ADC measuring 66 dB has an ENOB of about 10.67 bits."
   - q: "What is ADC quantisation noise?"
     a: "The rounding error of each conversion, spread evenly over one LSB, has an RMS value of LSB ÷ √12. For a 12-bit, 3.3 V converter that is 0.2326 mV."
+  - q: "How many ADC bits do I need for a given resolution?"
+    a: "Use n = log₂(span ÷ required resolution ÷ fraction of range used), rounded up, then add 2 to 3 bits for noise. Seeing 0.01 bar on a 10 bar, 4 to 20 mA transmitter that uses 80% of a 0 to 5 V input needs 1,250 levels, so 11 bits minimum and 12 to 14 bits in practice."
 related: [electronics/buck-converter, engineering/4-20ma-scaling, electronics/snr, electronics/voltage-divider, electronics/op-amp-gain]
 ---
 
@@ -88,6 +90,22 @@ Code 2,048 covers every input from 1.65000 V up to 1.65081 V, so the reading car
 ## What one count means for a sensor
 
 A temperature sensor with a 10 mV/°C output on this converter resolves 0.8057 mV ÷ 10 mV = **0.0806 °C per count** and spans 0 to 330 °C at full scale. If the process only runs 0 to 100 °C, two thirds of the codes go unused; an amplifier gain of about 3 restores the resolution.
+
+## Reading a 4 to 20 mA transmitter
+
+A 0 to 10 bar pressure transmitter read across a 250 Ω resistor gives 1 V at 4 mA and 5 V at 20 mA. On a 0 to 5 V converter the bottom fifth of the range is never used, so only 80% of the codes carry the measurement:
+
+| ADC | LSB | Counts across 4 to 20 mA | Pressure per count |
+|---|---|---|---|
+| 10 bit | 4.883 mV | 819 | 12.2 mbar |
+| 12 bit | 1.221 mV | 3,277 | 3.05 mbar |
+| 16 bit | 0.07629 mV | 52,429 | 0.191 mbar |
+
+On a 12 bit input one count is 3.05 mbar, fine for a tank or line pressure. A leak test that has to see 1 mbar changes needs the 16 bit input.
+
+## How many bits do you need?
+
+Work backwards from the smallest change you must see: n = log₂(span ÷ resolution ÷ fraction of range used), rounded up. For 0.01 bar on the 10 bar transmitter above, 10 ÷ 0.01 ÷ 0.8 = 1,250 levels, so **11 bits** is the minimum; for 1 mbar it is 12,500 levels and **14 bits**. Then add two or three bits for noise and ENOB loss, which is why 16 bit analog cards are the norm for precise process work.
 
 ## Oversampling for extra bits
 

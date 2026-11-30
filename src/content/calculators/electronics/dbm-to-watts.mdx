@@ -5,7 +5,7 @@ category: electronics
 intro: "dBm expresses power in decibels relative to 1 milliwatt, so RF and optical levels spanning many orders of magnitude become small numbers you can add and subtract. This dBm to watts converter works both ways and shows the voltage in a 50 Ω system; see [decibels in electronics: dB and dBm](https://www.instrumentationblog.in/decibel-in-electronics-db-dbm/).\n\nRF engineers, radio amateurs and fibre technicians use it to read power meters, check transmitter ratings and build link budgets."
 keywords: [dbm to watts, watts to dbm, dbm to mw, dbm calculator, dbm converter, dbw to dbm, rf power conversion]
 published: 2026-10-28
-updated: 2026-11-22
+updated: 2026-11-30
 variables:
   - { id: dbm, label: Power in dBm, suffix: dBm, default: 20, decimals: 2 }
   - { id: P, label: Power, family: power, unit: mW, min: 0 }
@@ -28,6 +28,8 @@ faq:
     a: "Double the milliwatts, which adds 3.01 dB. Two 20 dBm signals of 100 mW each total 200 mW, which is 23.01 dBm."
   - q: "How do I convert dBm to volts in a 75 Ω system?"
     a: "Use V = √(P × 75) with P in watts. At 20 dBm (0.1 W) that gives 2.739 V RMS, compared with 2.236 V in a 50 Ω system."
+  - q: "How do I convert dBm to dBµV?"
+    a: "In a 50 Ω system add 106.99 dB: 0 dBm is 107.0 dBµV and −60 dBm is 47.0 dBµV. In 75 Ω, 0 dBm is 48.75 dBmV. The offset only holds for the impedance it was derived for."
 related: [physics/decibel, electronics/snr, physics/wavelength-frequency, conversion/power-converter]
 ---
 
@@ -105,6 +107,33 @@ Every 3 dB doubles the power and every 10 dB multiplies it by ten, so most conve
 ## How RF power is measured
 
 A thermal or diode power sensor on an RF power meter reads average power directly in dBm and is the reference for transmitter checks. A spectrum analyser shows the level of each signal on screen, usually in dBm with a 50 Ω input. High power transmitters are measured through a calibrated attenuator or directional coupler, and its value is added back: a meter reading 6 dBm through a 30 dB attenuator means the source delivers 36 dBm, about 4 W.
+
+## Thermal noise floor in dBm
+
+Every receiver sees thermal noise of kTB, which at 290 K is −173.98 dBm in each hertz of bandwidth. Adding 10 log₁₀(B) gives the floor for a real channel:
+
+| Bandwidth | Noise floor at 290 K |
+|---|---|
+| 1 Hz | −174.0 dBm |
+| 10 kHz (narrowband FM) | −134.0 dBm |
+| 200 kHz (FM broadcast) | −121.0 dBm |
+| 1 MHz | −114.0 dBm |
+| 20 MHz (Wi-Fi channel) | −101.0 dBm |
+| 100 MHz | −94.0 dBm |
+
+A receiver with a 6 dB noise figure on a 20 MHz channel therefore has a floor of −95.0 dBm, and if the demodulator needs 10 dB of signal to noise, the sensitivity is about −85.0 dBm. This is why sensitivity figures always depend on the channel width and data rate quoted with them.
+
+## dBm, dBµV and dBmV
+
+EMC receivers report levels in dBµV and cable TV meters in dBmV, both voltage units. For a sine wave in a matched load, dBµV = dBm + 106.99 in 50 Ω and dBmV = dBm + 48.75 in 75 Ω:
+
+| Power | 50 Ω level | 75 Ω level |
+|---|---|---|
+| −100 dBm | 7.0 dBµV | −51.2 dBmV |
+| −60 dBm | 47.0 dBµV | −11.2 dBmV |
+| −30 dBm | 77.0 dBµV | 18.8 dBmV |
+| 0 dBm | 107.0 dBµV | 48.8 dBmV |
+| 20 dBm | 127.0 dBµV | 68.8 dBmV |
 
 ## Common mistakes
 

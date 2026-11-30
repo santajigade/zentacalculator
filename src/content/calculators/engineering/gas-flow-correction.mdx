@@ -5,7 +5,7 @@ category: engineering
 intro: "Gas volume changes with pressure and temperature, so the same mass of gas can occupy very different volumes. This gas flow correction calculator converts actual flow at line conditions to normal or standard flow, as explained in [actual flow vs standard flow vs normal flow](https://www.instrumentationblog.in/actual-flow-standard-flow-normal-flow/).\n\nInstrument, process and utility engineers use it to compare meter readings, compressor ratings and gas consumption on one basis, and to set up pressure and temperature compensation in flow computers."
 keywords: [actual to normal flow, nm3/h to am3/h, gas flow correction, standard cubic meters, pressure temperature compensation, scfm to acfm, gas volume correction]
 published: 2026-10-27
-updated: 2026-11-16
+updated: 2026-11-30
 variables:
   - { id: Qa, label: Actual flow (at line conditions), family: flow, unit: m3h, imperialUnit: cfm, default: 100, min: 0 }
   - { id: Pg, label: Line pressure (gauge), family: pressure, unit: bar, imperialUnit: psi, default: 5, min: -1 }
@@ -35,6 +35,8 @@ faq:
     a: "Both are at 1.01325 bar(a), so only the temperature differs. Multiply Nm³/h (0 °C) by 288.15 ÷ 273.15 = 1.0549 to get Sm³/h at 15 °C, or by 293.15 ÷ 273.15 = 1.0732 for 20 °C."
   - q: "How does altitude affect gas flow correction?"
     a: "The local atmosphere falls with altitude, about 0.899 bar(a) at 1,000 m. Adding 1.01325 bar to a gauge reading there overstates the absolute pressure and the normal flow; at 5 bar(g) the error is about 1.9%."
+  - q: "How do I convert SCFM to Nm³/h?"
+    a: "One standard cubic foot per minute at 60 °F and 14.696 psia equals 1.6990 m³/h at those conditions. Correcting to 0 °C and 1.01325 bar(a) gives 1.6075 Nm³/h per SCFM, so 500 SCFM is about 804 Nm³/h."
 related: [engineering/4-20ma-scaling, statistics/empirical-rule, physics/ideal-gas-law, chemistry/combined-gas-law, engineering/mass-flow-rate, conversion/flow-rate-converter]
 ---
 
@@ -110,6 +112,24 @@ At high altitude, enter the gauge pressure plus the local atmosphere minus 1.013
 ## How compensation is done in practice
 
 A flow computer or DCS block takes the meter's actual flow, a pressure transmitter (preferably absolute) and a temperature sensor, and calculates normal flow every scan with the formula above, often with a Z factor from AGA 8 or a fixed value for air. Pressure and temperature should be measured close to the meter: pressure at the meter body and temperature a few diameters downstream, so the sensor does not disturb the flow profile.
+
+## Second example: sizing a meter from a normal flow figure
+
+A burner needs **1,000 Nm³/h** of natural gas supplied at **3 bar(g)** and **15 °C**. Meters are sized on actual flow, so work the correction backwards:
+
+- Factor = (4.01325 ÷ 1.01325) × (273.15 ÷ 288.15) = **3.7546**
+- Actual flow = 1,000 ÷ 3.7546 = **266.3 m³/h** at line conditions
+
+Gas velocity in schedule 40 pipe at that actual flow:
+
+| Line size | Inside diameter | Velocity |
+|---|---|---|
+| DN 50 | 52.5 mm | 34.2 m/s |
+| DN 80 | 77.9 mm | 15.5 m/s |
+| DN 100 | 102.3 mm | 9.0 m/s |
+| DN 150 | 154.1 mm | 4.0 m/s |
+
+DN 100 keeps the velocity near 9 m/s, a common design limit for distribution lines that holds down noise and pressure loss. A turbine or ultrasonic meter is then chosen so that 266 m³/h sits in the upper half of its range, leaving the minimum flow of the burner turndown above the meter's lowest rated flow.
 
 ## Common mistakes
 

@@ -5,7 +5,7 @@ category: electrical
 intro: "An earth electrode is only as good as its resistance to the soil around it, because that resistance sets the fault current and the touch voltage. This earthing resistance calculator applies the Dwight formula to soil resistivity, rod length and diameter; see this [earthing resistance calculation](https://www.instrumentationblog.in/earthing-resistance-calculation/).\n\nElectrical contractors and plant engineers use it to plan earth pits, estimate how many rods a site needs and check designs for [TN, TT and IT earthing systems](https://www.instrumentationblog.in/tn-tt-it-earthing-systems/)."
 keywords: [earthing resistance calculator, earth rod resistance, earth pit resistance, soil resistivity, earth electrode calculation, grounding resistance, pipe earthing]
 published: 2026-10-27
-updated: 2026-11-22
+updated: 2026-11-30
 variables:
   - { id: rho, label: Soil resistivity, suffix: Ω·m, default: 100, min: 0 }
   - { id: L, label: Rod length (buried), family: length, unit: m, imperialUnit: ft, default: 3, min: 0 }
@@ -26,6 +26,8 @@ faq:
     a: "Use ρ = 2πaR, where a is the probe spacing in metres and R the meter reading. A reading of 5.3 Ω at 3 m spacing gives about 100 Ω·m."
   - q: "How long must an earth rod be to reach 10 ohms?"
     a: "It depends mainly on soil resistivity. In 100 Ω·m soil a 16 mm rod needs to be about 12.3 m long to reach 10 Ω, compared with 33.5 Ω for a 3 m rod."
+  - q: "What earth resistance does a TT installation with a 30 mA RCD need?"
+    a: "IEC 60364 requires R × IΔn ≤ 50 V, which allows up to 1,667 Ω with a 30 mA RCD. Electricians usually aim for under 200 Ω, because higher readings can change a lot with the seasons."
 related: [electrical/earth-conductor-size, physics/ohms-law, electrical/transformer-short-circuit, electrical/cable-voltage-drop]
 ---
 
@@ -97,6 +99,23 @@ Going from 16 mm to 40 mm pipe saves only a few ohms; the thicker rod is chosen 
 ## Measuring soil resistivity first
 
 A Wenner four-pin survey drives four probes in a line at equal spacing a and passes current between the outer pair. Soil resistivity is ρ = 2πaR. With a = 3 m and a meter reading of 5.3 Ω, ρ = 2π × 3 × 5.3 = **100 Ω·m**. The probe spacing roughly equals the depth sampled, so repeat at 1.5, 3 and 6 m to see whether a deeper rod will reach better ground.
+
+## Rod length needed for a target resistance
+
+Solving the Dwight formula for length gives the depth a single 16 mm rod must reach. Anything beyond about 60 m is marked not practical, because that target needs a grid or many rods instead:
+
+| Soil resistivity | 10 Ω | 5 Ω | 1 Ω |
+|---|---|---|---|
+| 30 Ω·m | 3.0 m | 6.8 m | 42.8 m |
+| 50 Ω·m | 5.5 m | 12.3 m | not practical |
+| 100 Ω·m | 12.3 m | 27.1 m | not practical |
+| 300 Ω·m | 42.8 m | not practical | not practical |
+
+Resistance falls only slightly faster than 1 ÷ L, so halving the target roughly doubles the depth. A 1 Ω substation target is reached with a mesh of buried conductors and many rods, never with one electrode.
+
+## Second example: a domestic TT installation
+
+A house supplied without a supplier earth uses a 1.2 m rod driven into moist clay of 30 Ω·m. The Dwight formula gives **21.5 Ω**. Under the IEC 60364 rule R<sub>A</sub> × I<sub>Δn</sub> ≤ 50 V, a 30 mA RCD tolerates up to 1,667 Ω, so the rod passes with a wide margin, while a fuse alone could never clear a fault through it. Readings above about 200 Ω are usually treated as unstable in practice, because drying or frost can multiply them.
 
 ## Common mistakes
 

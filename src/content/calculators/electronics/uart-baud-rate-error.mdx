@@ -5,7 +5,7 @@ category: electronics
 intro: "A UART makes its bit clock by dividing the system clock by a whole number, so the real baud rate is rarely exactly the one you asked for. This UART baud rate error calculator finds the nearest divisor, the actual rate and the percentage error.\n\nEmbedded firmware engineers use it when choosing crystals and register settings, and when debugging garbled serial data, following [UART frame format and baud rate](https://www.instrumentationblog.in/uart-communication-frame-baud-rate/)."
 keywords: [uart baud rate error calculator, baud rate calculator, ubrr calculator, uart divisor calculator, baud rate error percentage, serial baud rate clock, avr baud rate]
 published: 2026-11-05
-updated: 2026-11-22
+updated: 2026-11-30
 variables:
   - { id: f, label: Peripheral clock frequency, family: frequency, unit: MHz, default: 16, min: 0 }
   - { id: b, label: Desired baud rate, suffix: bit/s, default: 115200, min: 1 }
@@ -35,6 +35,8 @@ faq:
     a: "Not always. It halves the divisor step, which can help (+2.12% instead of -3.55% at 16 MHz and 115,200 baud), but the receiver tolerance falls from about 4.6% to 3.9% because each sample covers a larger part of the bit."
   - q: "How can I measure the actual baud rate of a device?"
     a: "Send 0x55 and measure one bit width with a scope or logic analyser, then take baud = 1 ÷ bit time. At 115,200 baud a bit lasts 8.68 µs; a 16 MHz AVR in normal mode produces 9.00 µs."
+  - q: "How many bytes per second does 115,200 baud carry?"
+    a: "With 8-N-1 framing each byte takes 10 bit times, so 115,200 baud carries at most 11,520 bytes per second. A 1,024 byte block needs 88.9 ms, and parity or two stop bits reduce the rate by a further 9%."
 related: [electronics/adc-resolution, electronics/pwm-duty-cycle, electronics/crystal-load-capacitance, electronics/555-timer]
 ---
 
@@ -99,6 +101,35 @@ The receiver syncs on the falling edge of the start bit and then samples each bi
 ## Measuring the real baud rate
 
 Put an oscilloscope or logic analyser on the TX line and send the character 0x55 ('U'), which produces alternating bits. Measure the width of one bit: at 115,200 baud it should be 8.68 µs, while the default 16 MHz setting gives 9.00 µs. Measuring across all ten bits of the frame averages out trigger jitter and gives a more precise result.
+
+## Throughput and timing at common baud rates
+
+An 8-N-1 frame carries 8 data bits in 10 bit times (start, 8 data, stop), so only 80% of the baud rate is payload:
+
+| Baud rate | Bit time | Character time | Bytes per second |
+|---|---|---|---|
+| 9,600 | 104.17 µs | 1041.7 µs | 960 |
+| 19,200 | 52.08 µs | 520.8 µs | 1,920 |
+| 57,600 | 17.36 µs | 173.6 µs | 5,760 |
+| 115,200 | 8.68 µs | 86.8 µs | 11,520 |
+| 460,800 | 2.17 µs | 21.7 µs | 46,080 |
+| 921,600 | 1.09 µs | 10.9 µs | 92,160 |
+
+Sending a 1,024 byte block at 115,200 baud therefore takes 88.9 ms even with no gaps between characters. Adding parity or a second stop bit makes the frame 11 bits and cuts throughput by another 9%.
+
+## High baud rates need a whole-number divisor
+
+Above about 230,400 baud the divisor becomes small, so each step changes the rate a lot. With 16× oversampling:
+
+| Baud rate | 16 MHz clock | 48 MHz clock |
+|---|---|---|
+| 250,000 | N = 4, +0.00% | N = 12, +0.00% |
+| 500,000 | N = 2, +0.00% | N = 6, +0.00% |
+| 921,600 | N = 1, +8.51% | N = 3, +8.51% |
+| 1,000,000 | N = 1, +0.00% | N = 3, +0.00% |
+| 2,000,000 | N = 1, -50.00% | N = 2, -25.00% |
+
+Rates such as 250,000, 500,000 and 1,000,000 suit binary clocks, which is why DMX512 uses 250,000 baud. For 921,600 baud a fractional divider or a crystal that is a multiple of 1.8432 MHz is the practical answer.
 
 ## Common mistakes
 

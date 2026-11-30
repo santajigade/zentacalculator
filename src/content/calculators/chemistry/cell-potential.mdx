@@ -1,11 +1,11 @@
 ---
-title: Cell Potential Calculator (E°cell, ΔG° and K)
-description: Calculate the standard cell potential E°cell from cathode and anode reduction potentials, plus the standard Gibbs energy ΔG° = −nFE° and equilibrium constant K.
+title: "Cell Potential Calculator: E°cell, ΔG° and Equilibrium Constant K"
+description: "Cell potential calculator: find E°cell from cathode and anode reduction potentials, with ΔG° = −nFE° and the equilibrium constant K, plus a table."
 category: chemistry
-intro: "The standard cell potential of a galvanic cell is the reduction potential of the cathode minus that of the anode; a positive value means the reaction is spontaneous. This cell potential calculator gives E°cell, the standard Gibbs energy change ΔG° = −nFE° and the equilibrium constant K, with a table of standard reduction potentials."
+intro: "This cell potential calculator finds the standard voltage of a galvanic cell as the cathode reduction potential minus the anode reduction potential. It also returns the standard Gibbs energy change and the equilibrium constant K.\n\nChemistry students use it to check electrochemistry homework, and lab and corrosion engineers use it to judge whether a metal pair or redox reaction will run on its own and how far it goes."
 keywords: [cell potential calculator, standard cell potential calculator, e cell calculator, ecell = ecathode - eanode, delta g = -nfe, galvanic cell voltage, standard reduction potential table]
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-11-30
 variables:
   - { id: Ec, label: Standard reduction potential of cathode E°, family: voltage, unit: V, default: 0.34 }
   - { id: Ea, label: Standard reduction potential of anode E°, family: voltage, unit: V, default: -0.76 }
@@ -29,6 +29,10 @@ faq:
     a: ln K = nFE°/(RT). At 25 °C this is log₁₀ K = nE°/0.05916 V. The Daniell cell (1.10 V, n = 2) has K ≈ 10³⁷.
   - q: What about non-standard concentrations?
     a: Use the Nernst equation, E = E° − (RT/nF) ln Q, to correct the cell potential for actual concentrations and temperature.
+  - q: "Do I multiply the reduction potential when I balance the half-reactions?"
+    a: "No. Electrode potentials do not depend on how many moles react, so they are never multiplied. For 2Al + 3Cu²⁺ the cell potential is still 2.00 V; only ΔG° = nFE° and log K grow with n = 6."
+  - q: "How do I convert a reading against Ag/AgCl to the hydrogen scale?"
+    a: "Add the reference electrode potential. A saturated Ag/AgCl electrode sits at about +0.197 V versus the standard hydrogen electrode, so a reading of +0.143 V against Ag/AgCl is +0.34 V on the hydrogen scale."
 related: [chemistry/nernst-equation, chemistry/gibbs-free-energy, chemistry/faraday-electrolysis, chemistry/equilibrium-constant]
 ---
 
@@ -49,6 +53,57 @@ Cu²⁺/Cu cathode (+0.34 V) and Zn²⁺/Zn anode (−0.76 V), n = 2, 25 °C:
 - E°<sub>cell</sub> = 0.34 − (−0.76) = **1.10 V**
 - ΔG° = −2 × 96,485 × 1.10 = **-212.3 kJ/mol**
 - log₁₀ K = **37.19**, so K ≈ **1.54 × 10<sup>37</sup>**
+
+## Second example: aluminium and copper (n = 6)
+
+Balancing 2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu moves 6 electrons. The potentials are **not** multiplied by the coefficients:
+
+- E°<sub>cell</sub> = 0.34 − (−1.66) = **2.00 V**
+- ΔG° = −6 × 96,485 × 2.00 ÷ 1000 = **−1,157.8 kJ/mol** (per mole of the reaction as written)
+- log₁₀ K = 6 × 2.00 ÷ 0.05916 = **202.8**
+
+The voltage is set by the two half-reactions alone, while n scales ΔG° and log K. Doubling every coefficient would double ΔG° and log K but leave E° at 2.00 V.
+
+## Real concentrations: Nernst correction for the Daniell cell
+
+Standard values assume 1 M ions. At 25 °C the Daniell cell voltage is E = 1.10 − (29.58 mV) × log₁₀([Zn²⁺]/[Cu²⁺]):
+
+| [Zn²⁺] | [Cu²⁺] | Q | E |
+|---|---|---|---|
+| 0.001 M | 1 M | 0.001 | 1.189 V |
+| 0.1 M | 1 M | 0.1 | 1.130 V |
+| 1 M | 1 M | 1 | 1.100 V |
+| 1 M | 0.1 M | 10 | 1.070 V |
+| 1 M | 0.01 M | 100 | 1.041 V |
+| 1 M | 0.0001 M | 10000 | 0.982 V |
+
+Even a 10,000 to 1 swing in concentration only moves the voltage by about 0.12 V, down to 0.982 V. The [Nernst equation calculator](/chemistry/nernst-equation/) handles any concentrations and temperature.
+
+## Temperature and the equilibrium constant
+
+With E° held at 1.10 V, log K = nFE° ÷ (2.303 RT) falls as the cell warms:
+
+| Temperature | 2.303 RT/F | log₁₀ K (n = 2) |
+|---|---|---|
+| 0 °C | 54.20 mV | 40.59 |
+| 25 °C | 59.16 mV | 37.19 |
+| 50 °C | 64.12 mV | 34.31 |
+| 75 °C | 69.08 mV | 31.85 |
+| 100 °C | 74.04 mV | 29.71 |
+
+Real E° values also drift slightly with temperature, so use tabulated values for the actual temperature when precision matters.
+
+## Measuring a cell potential in practice
+
+A cell potential is read with a high-impedance voltmeter so that almost no current flows; drawing current causes polarisation and the reading falls. The two half-cells are joined by a salt bridge or porous frit to close the circuit without mixing the solutions. Laboratories rarely use the hydrogen electrode itself: a silver/silver chloride reference reads 0.197 V and a saturated calomel electrode 0.241 V on the hydrogen scale, so a copper electrode at +0.34 V reads about 0.143 V against Ag/AgCl. Add the reference potential back before using the table.
+
+## Common mistakes
+
+- **Swapping cathode and anode.** Put the higher reduction potential as the cathode; a negative result means the reaction runs the other way.
+- **Flipping the sign of the anode value.** Enter both as reduction potentials and let E°cathode − E°anode do the subtraction.
+- **Multiplying E° by stoichiometric coefficients.** Potentials are intensive; only ΔG° and log K scale with n.
+- **Using the wrong n.** Count electrons in the balanced overall reaction, which is 6 for aluminium and copper, not 2 or 3.
+- **Treating E° as the voltage under load.** Concentration, temperature, internal resistance and overpotential all lower the working voltage.
 
 ## Standard reduction potentials at 25 °C
 

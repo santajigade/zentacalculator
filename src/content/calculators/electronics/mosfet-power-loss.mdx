@@ -5,7 +5,7 @@ category: electronics
 intro: "A MOSFET used as a switch loses power through its on-resistance while conducting and again during every turn-on and turn-off. This MOSFET power dissipation calculator estimates both losses and the junction temperature; see [what a MOSFET is](https://www.instrumentationblog.in/what-is-a-mosfet-working-principle/).\n\nPower electronics designers use it to choose a device, set the switching frequency and decide on heat sinking, and to check [MOSFET gate driver ICs](https://www.instrumentationblog.in/mosfet-gate-driver-ics-explained/) switch fast enough."
 keywords: [mosfet power dissipation calculator, mosfet conduction loss, mosfet switching loss, rds on power loss, mosfet junction temperature, mosfet heat calculation]
 published: 2026-10-28
-updated: 2026-11-23
+updated: 2026-11-30
 variables:
   - { id: I, label: Drain current (RMS), family: current, unit: A, default: 10, min: 0 }
   - { id: Rds, label: Rds(on) at operating temperature, family: resistance, unit: mohm, default: 20, min: 0, help: 'Rds(on) rises about 1.5–1.8 × from 25 °C to 125 °C — use the hot value.' }
@@ -36,6 +36,8 @@ faq:
     a: "Yes. Each carries half the current, so with 20 mΩ devices sharing 10 A each dissipates 0.5 W and the pair 1.0 W, half of the single device 2.0 W. Gate drive loss doubles because there are two gates."
   - q: "What heat sink do I need to keep the junction at 100 °C?"
     a: "Divide the temperature rise by the loss: (100 − 40) ÷ 2.6 W = 23.08 °C/W in total. After a 1.0 °C/W junction to case and 0.5 °C/W pad, the sink must be 21.58 °C/W or better."
+  - q: "Does a lower supply voltage reduce MOSFET switching loss?"
+    a: "Yes, in proportion. Switching loss is ½ × V × I × t × f, so halving the bus from 24 V to 12 V with the same 10 A, 100 ns and 50 kHz cuts it from 0.60 W to 0.30 W. Conduction loss does not change, because it depends only on current and R<sub>DS(on)</sub>."
 related: [electronics/heat-sink, electronics/buck-converter, electronics/pwm-duty-cycle, electronics/transistor-base-resistor]
 ---
 
@@ -91,6 +93,19 @@ Same 10 A, 20 mΩ, 24 V and 100 ns, with no heat sink (40 °C/W):
 | 500 kHz | 2.00 W | 6.00 W | 8.00 W | 360 °C |
 
 Conduction dominates up to about 167 kHz, where switching loss equals it. Above that, a faster gate driver is worth more than a lower R<sub>DS(on)</sub>.
+
+## Choosing between two MOSFETs
+
+A lower R<sub>DS(on)</sub> part is usually a bigger die with more gate charge, so it switches more slowly from the same driver. Compare the default device with a larger one at 10 A, 24 V and 40 °C/W:
+
+| Device | Frequency | Conduction | Switching | Total | T<sub>j</sub> |
+|---|---|---|---|---|---|
+| A: 20 mΩ, 100 ns | 50 kHz | 2.00 W | 0.60 W | 2.60 W | 144 °C |
+| A: 20 mΩ, 100 ns | 200 kHz | 2.00 W | 2.40 W | 4.40 W | 216 °C |
+| B: 8 mΩ, 180 ns | 50 kHz | 0.80 W | 1.08 W | 1.88 W | 115 °C |
+| B: 8 mΩ, 180 ns | 200 kHz | 0.80 W | 4.32 W | 5.12 W | 245 °C |
+
+At 50 kHz the 8 mΩ part runs 0.72 W cooler, but at 200 kHz it loses 0.72 W more than the default device. The two break even where the extra switching loss equals the conduction saving: (2.00 − 0.80) W ÷ (½ × 24 × 10 × 80 ns) = **125 kHz**. Below that the lower R<sub>DS(on)</sub> wins; above it the faster device does. Run both parts through the calculator at your real frequency before choosing on R<sub>DS(on)</sub> alone.
 
 ## Measuring the real loss
 

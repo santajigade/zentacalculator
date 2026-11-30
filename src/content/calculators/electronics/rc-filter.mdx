@@ -5,7 +5,7 @@ category: electronics
 intro: "A resistor and capacitor make the simplest filter in electronics, removing noise from sensor signals or blocking DC from audio. This RC filter cutoff frequency calculator solves for whichever value you leave blank; read about [RC low-pass and high-pass filters](https://www.instrumentationblog.in/rc-low-pass-high-pass-filter/).\n\nInstrument technicians and circuit designers use it to smooth transmitter signals, set ADC anti-aliasing and decide when a sharper [Sallen-Key active filter](https://www.instrumentationblog.in/active-filter-sallen-and-key/) is needed."
 keywords: [rc filter calculator, cutoff frequency calculator, rc low pass filter, rc high pass filter, 1/2πrc, -3db frequency, corner frequency]
 published: 2026-10-27
-updated: 2026-11-23
+updated: 2026-11-30
 variables:
   - { id: R, label: Resistance, family: resistance, unit: kohm, default: 10, min: 0 }
   - { id: C, label: Capacitance, family: capacitance, unit: nF, default: 100, min: 0 }
@@ -30,6 +30,10 @@ faq:
     a: Choose a cutoff well above the signal bandwidth but below the noise frequency — for slow process signals, a few hertz is common.
   - q: "What is the phase shift of an RC low-pass filter?"
     a: "The output lags by arctan(f ÷ f<sub>c</sub>): 45° at the cutoff, approaching 90° far above it. For the defaults at 1 kHz the lag is 81.0°. A high-pass filter leads by the complementary angle."
+  - q: "How do I choose standard R and C values for a target cutoff?"
+    a: "Choose a stable capacitor value first, then calculate R = 1 ÷ (2π × f<sub>c</sub> × C) and round to the nearest stock resistor. For 1 kHz with 10 nF the exact value is 15,915 Ω; a 16 kΩ E24 resistor gives 994.7 Hz, an error of 0.5%."
+  - q: "Is a single RC filter enough to stop ADC aliasing?"
+    a: "Usually not on its own. A 1 kHz RC ahead of a 10 kHz sampler attenuates only 14.2 dB at the 5 kHz Nyquist frequency, far less than the 74 dB dynamic range of a 12 bit ADC. Oversample and filter digitally, or use a second or higher order active filter."
 related: [electronics/capacitor-energy, physics/rc-time-constant, electronics/reactance, physics/decibel, electronics/op-amp-gain]
 ---
 
@@ -102,6 +106,23 @@ Five time constants, 5 ms here, is the usual rule for "settled".
 ## Filtering mains hum on a slow signal
 
 A 4 to 20 mA loop signal read across 250 Ω often carries 50 Hz pickup. Putting the cutoff at 5 Hz with a 10 µF film or tantalum capacitor needs R = 1 ÷ (2π × 5 × 10 µF) = **3,183 Ω**, and attenuates 50 Hz by 20.0 dB. The default 159 Hz filter would barely touch it, so the cutoff must sit well below the interference, not near it.
+
+## Designing with standard part values
+
+Pick the capacitor first, because capacitors come in fewer values than resistors, then solve for R. For a 1 kHz anti-aliasing filter ahead of an ADC sampling at 10 kHz with a 10 nF C0G capacitor, R = 1 ÷ (2π × 1,000 × 10 nF) = 15,915 Ω. Rounding to a stock resistor:
+
+| Choice | R | Cutoff | Error |
+|---|---|---|---|
+| Exact | 15,915 Ω | 1000.0 Hz | 0.0% |
+| E24: 16 kΩ | 16,000 Ω | 994.7 Hz | −0.5% |
+| E12: 15 kΩ | 15,000 Ω | 1061.0 Hz | +6.1% |
+| E12: 18 kΩ | 18,000 Ω | 884.2 Hz | −11.6% |
+
+The 16 kΩ E24 value is within 0.5%. With 5% tolerance on both parts, the cutoff can still land anywhere from 902 Hz to 1102 Hz, so the rounding error is the smaller of the two problems.
+
+## Is one RC enough for anti-aliasing?
+
+At the 5 kHz Nyquist frequency this filter attenuates by only −14.2 dB, and an interferer at 9.9 kHz, which aliases to 100 Hz, is cut by just −20.0 dB. A 12 bit converter has an ideal SNR of 74 dB, so a single pole leaves strong out of band signals far above the noise floor. Either sample much faster than the signal bandwidth and filter digitally, or use a higher order active filter such as a Sallen-Key stage.
 
 ## Common mistakes
 

@@ -5,7 +5,7 @@ category: electronics
 intro: "The four-resistor op-amp subtractor amplifies the difference between two voltages while rejecting the voltage they share. This differential amplifier calculator gives the output, differential gain and common-mode gain for any resistor values; see [differential amplifier basics and CMRR](https://www.instrumentationblog.in/differential-amplifier-explained-basics-and-cmrr/).\n\nCircuit designers and instrumentation technicians use it to size current shunt amplifiers, level shifters and bridge interfaces, and to see how resistor mismatch lets common-mode voltage leak into the output."
 keywords: [differential amplifier calculator, op amp differential amplifier formula, subtractor circuit calculator, difference amplifier gain, common mode gain, cmrr resistor mismatch, op amp subtractor]
 published: 2026-11-06
-updated: 2026-11-23
+updated: 2026-11-30
 variables:
   - { id: V1, label: Voltage at inverting side V₁, family: voltage, unit: V, default: 1 }
   - { id: V2, label: Voltage at non-inverting side V₂, family: voltage, unit: V, default: 1.2 }
@@ -33,6 +33,8 @@ faq:
     a: "The non-inverting input sits at V₂ × R₄ ÷ (R₃ + R₄), and feedback holds the inverting input at the same voltage. With the default values that is 1.091 V, which must stay inside the op-amp input range."
   - q: "Can a differential amplifier measure across a shunt above its supply voltage?"
     a: "Yes, if R₄ ÷ (R₃ + R₄) divides the input down enough. Using R₂/R₁ = R₄/R₃ below 1 attenuates the common-mode voltage at the inputs, at the cost of a lower differential gain that a later stage can restore."
+  - q: "What resistor values should I use for a gain of 10 differential amplifier?"
+    a: "The ratio sets the gain, so 1 kΩ and 10 kΩ, 10 kΩ and 100 kΩ or 100 kΩ and 1 MΩ all give 10. The 10 kΩ and 100 kΩ pair is a common compromise: it loads the sources lightly while keeping resistor noise and offset current error small."
 related: [electronics/instrumentation-amplifier-gain, electronics/op-amp-gain, electronics/summing-amplifier, electronics/wheatstone-bridge]
 ---
 
@@ -96,6 +98,22 @@ Now put the same 0.2 V difference on top of a 12 V rail (V₁ = 12 V, V₂ = 12.
 ## Checking the op-amp input range
 
 With the default values the non-inverting input sits at 1.2 × 100/110 = **1.091 V**, and the inverting input follows it. On a 12 V rail the inputs sit near 11.09 V, so the op-amp needs a supply above that or a different resistor ratio. To measure CMRR on the bench, tie both inputs together, drive them with a known voltage, and divide the output change by the input change.
+
+## Choosing the resistor scale
+
+The same gain of 10 can be built from 1 kΩ and 10 kΩ or from 100 kΩ and 1 MΩ. The ratio fixes the gain; the scale decides loading, noise and offset. The table uses the default inputs, an op-amp input offset current of 10 nA and 25 °C.
+
+| R₁ / R₂ | Load on V₁ | Load on V₂ | Feedback current | Noise of R₁ | Offset from 10 nA × R₂ |
+|---|---|---|---|---|---|
+| 1 kΩ / 10 kΩ | 1 kΩ | 11 kΩ | 90.91 µA | 4.1 nV/√Hz | 0.10 mV |
+| 10 kΩ / 100 kΩ | 10 kΩ | 110 kΩ | 9.09 µA | 12.8 nV/√Hz | 1.00 mV |
+| 100 kΩ / 1 MΩ | 100 kΩ | 1.1 MΩ | 0.91 µA | 40.6 nV/√Hz | 10.00 mV |
+
+Low values load the sources and make the op-amp drive more current, while high values add Johnson noise and turn bias and offset currents into output error. The 10 kΩ and 100 kΩ pairing of the default circuit sits in the middle, which is why it appears in so many reference designs. Whatever scale is chosen, keep R₃ equal to R₁ and R₄ equal to R₂, because the balance between the two sides also cancels the bias current error.
+
+## A source resistance on the V₂ side
+
+A 1 kΩ source driving V₂ adds to R₃, making it 11 kΩ. The output becomes 100/111 × 11 × 1.2 − 10 = **1.8919 V**, an error of 108.1 mV, and the common-mode gain moves to -0.0901. The cure is either a source resistance far below R₃, or buffering both inputs, which is what an instrumentation amplifier does internally.
 
 ## Common mistakes
 

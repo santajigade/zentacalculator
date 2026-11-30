@@ -5,7 +5,7 @@ category: electronics
 intro: "How long a battery takes to charge depends on its capacity, the charger current, how much charge it needs and the losses that make real charging slower than Ah ÷ A. This battery charging time calculator includes state of charge and efficiency; see [industrial battery charger float and boost charging](https://www.instrumentationblog.in/industrial-battery-charger-float-boost/).\n\nInverter and solar installers, UPS technicians and boat or caravan owners use it to size chargers and plan recharge times between outages."
 keywords: [battery charging time calculator, battery charge time formula, how long to charge battery, ah charging time, lead acid charging time, lithium battery charge time]
 published: 2026-10-28
-updated: 2026-11-22
+updated: 2026-11-30
 variables:
   - { id: C, label: Battery capacity, suffix: Ah, default: 150, min: 0 }
   - { id: I, label: Charging current, family: current, unit: A, default: 15, min: 0 }
@@ -38,6 +38,8 @@ faq:
     a: "Only in the bulk stage. Above about 0.2C (30 A for a 150 Ah battery) the battery heats and gasses, and the absorption stage still takes a few hours because the current tapers whatever the charger rating."
   - q: "How do I find the starting state of charge?"
     a: "For lead-acid, rest the battery for a few hours and read the open circuit voltage: about 12.7 V is full, 12.4 V is 75%, 12.2 V is 50% and 12.0 V is 25% for a 12 V battery. For lithium use the battery monitor."
+  - q: "Does a parallel battery bank take longer to charge?"
+    a: "Yes, at the same charger current. Two 150 Ah batteries in parallel hold 300 Ah, so 15 A takes 20 h to go from 20% to 100% instead of 10 h. You need about 30 A for the same 10 h. Two batteries in series charge in the same 10 h, but at 24 V."
 related: [everyday-life/inverter-battery-backup, other/battery-life, ecology/battery-storage, ecology/ev-charging-time]
 ---
 
@@ -99,6 +101,28 @@ To get the same battery back to full in an 8 hour night, the charger must supply
 ## A lithium example
 
 A 100 Ah LiFePO4 battery taken from 10% to 90% at 20 A needs 80 Ah and takes 80 ÷ (20 × 0.95) = **4.21 h** at 0.2C. Lithium cells stay in constant current mode until about 95%, so the estimate is close to what you will see, while lead-acid needs the extra absorption time noted above.
+
+## Recharging from solar panels
+
+A solar charge controller does not deliver its rated current all day. Take the default 150 Ah tubular battery discharged to 50% overnight and a controller that gives 20 A at midday. Using 5 peak sun hours as the equivalent full current period:
+
+- Charge needed = 150 × (100% − 50%) = **75 Ah**
+- Charge stored in one day = 20 A × 5 h × 0.8 = **80 Ah**
+
+The bank just recovers in a clear day, with nothing to spare for cloudy weather or the absorption stage. A 30 A controller would store 120 Ah on the same day, enough margin to finish absorption before the sun drops.
+
+## Series and parallel banks
+
+Wiring batteries in series raises voltage but not Ah, so the charge time at a given current is unchanged. Wiring them in parallel doubles the Ah, so the same current takes twice as long. From 20% to 100% on flooded lead-acid:
+
+| Bank | Voltage | Capacity | Charger current | Time |
+|---|---|---|---|---|
+| One 12 V battery | 12 V | 150 Ah | 15 A | 10.0 h |
+| Two in series (24 V) | 24 V | 150 Ah | 15 A | 10.0 h |
+| Two in parallel (12 V) | 12 V | 300 Ah | 15 A | 20.0 h |
+| Two in parallel (12 V) | 12 V | 300 Ah | 30 A | 10.0 h |
+
+A 24 V bank needs a 24 V charger, not a bigger current; a parallel bank needs twice the current for the same time.
 
 ## Estimating the starting charge
 

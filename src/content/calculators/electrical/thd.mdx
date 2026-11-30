@@ -5,7 +5,7 @@ category: electrical
 intro: "Drives, UPSs, LED drivers and computers draw distorted current that adds harmonics to the supply. This THD calculator combines the measured harmonic magnitudes into one total harmonic distortion figure and the true RMS value; see [power harmonics explained](https://www.instrumentationblog.in/power-harmonics-explained/).\n\nPower quality engineers and maintenance teams use it to check analyser readings against IEEE 519 limits and follow a [THD calculation for power systems](https://www.instrumentationblog.in/harmonic-distortion-thd-calculation-power-systems/)."
 keywords: [thd calculator, total harmonic distortion, harmonic distortion calculation, ieee 519 limits, thd formula, voltage thd, current thd]
 published: 2026-10-27
-updated: 2026-11-22
+updated: 2026-11-30
 variables:
   - { id: h1, label: Fundamental (50/60 Hz) magnitude, default: 100, min: 0.0001 }
   - { id: h3, label: 3rd harmonic, default: 2, min: 0 }
@@ -31,6 +31,8 @@ faq:
     a: "THD divides the harmonic current by the present fundamental; TDD divides it by the maximum demand current. A feeder at half load with 40% THD has a TDD of 20%, which is the figure IEEE 519 current limits use."
   - q: "Why does the true RMS barely change at low THD?"
     a: "Harmonics add as the square root of the sum of squares, so RMS = fundamental × √(1 + THD²). At 5.7% THD the RMS is only 0.16% above the fundamental, while at 40% it is 8% higher."
+  - q: "How much current flows in the neutral when loads produce 3rd harmonics?"
+    a: "On a balanced three-phase feeder the triplen harmonic currents add arithmetically, so the neutral carries three times the 3rd harmonic phase current. With 40 A fundamental and a 60% 3rd harmonic on each phase, the phase current is 46.6 A and the neutral carries 72 A."
 related: [electrical/power-factor-correction, electrical/voltage-unbalance, physics/decibel, electrical/kva-to-kw]
 ---
 
@@ -108,6 +110,39 @@ IEEE 519 current limits use total demand distortion, which divides the harmonic 
 ## How it is measured
 
 Class A power quality analysers (IEC 61000-4-30) compute harmonics with a 10 cycle (50 Hz) or 12 cycle (60 Hz) FFT window up to the 40th or 50th order, and IEEE 519 assessments use the 95th percentile of 10 minute values over a week. Record at the point of common coupling, and log voltage and current together so you can tell whether distortion comes from your loads or from the grid.
+
+## Second example: drive current and the IEEE 519 check
+
+A 6-pulse drive with a 3% line reactor draws a 120 A fundamental with this current spectrum, read from an analyser:
+
+| Harmonic | % of fundamental | Current | Share of the squared sum |
+|---|---|---|---|
+| 5th | 32% | 38.4 A | 84.4% |
+| 7th | 11% | 13.2 A | 10.0% |
+| 11th | 6.5% | 7.8 A | 3.5% |
+| 13th | 4% | 4.8 A | 1.3% |
+| 17th | 2.5% | 3.0 A | 0.5% |
+| 19th | 2% | 2.4 A | 0.3% |
+
+- Current THD = √(sum of the squares) = **34.8%**
+- True RMS current = 120 × √(1 + 0.348²) = **127.1 A**
+- With a maximum demand current of 200 A, TDD = 34.8% × 120 ÷ 200 = **20.9%**
+
+The calculator has no 17th or 19th input, but a quick check shows why they matter less here: the 5th to 13th alone give 34.7%, so the two higher orders add only 0.1 points. Check the result against the current limits of IEEE 519-2014 for 120 V to 69 kV systems:
+
+| I<sub>SC</sub> ÷ I<sub>L</sub> at the PCC | Individual odd harmonic below the 11th | TDD |
+|---|---|---|
+| Under 20 | 4% | 5% |
+| 20 to 50 | 7% | 8% |
+| 50 to 100 | 10% | 12% |
+| 100 to 1,000 | 12% | 15% |
+| Over 1,000 | 15% | 20% |
+
+On a stiff bus with a ratio of 50 to 100 the 20.9% TDD passes, but the 5th harmonic at 19.2% of demand current exceeds the 10% individual limit, so a 5th harmonic trap or an active filter would still be needed.
+
+## Triplen harmonics in the neutral
+
+The 3rd, 9th and 15th harmonics of the three phases are in phase with each other, so they add in the neutral instead of cancelling. An LED lighting panel drawing 40 A fundamental per phase with a 3rd harmonic of 60% has a phase RMS of 46.6 A, but a neutral current of 3 × 24 = **72 A**, 154% of the phase current. This is why lighting and IT feeders often use a neutral sized at 1.5 to 2 times the phase conductor.
 
 ## Common mistakes
 

@@ -5,7 +5,7 @@ category: engineering
 intro: "Temperature sensors in thermowells, damped pressure transmitters and many analysers respond like a first-order lag, reaching 63.2% of a step change in one time constant. This sensor response time calculator converts the time constant into T50, T90 and T99 and predicts the reading at any time, as described in [temperature sensor response time](https://www.instrumentationblog.in/temperature-sensor-response-time/).\n\nInstrument and safety engineers use it to check whether a sensor is fast enough for a control loop or a trip, and how long to wait during calibration."
 keywords: [sensor response time calculator, time constant calculator, t90 response time, t63 time constant, thermocouple response time, first order lag calculator]
 published: 2026-10-29
-updated: 2026-11-15
+updated: 2026-11-30
 variables:
   - { id: tau, label: Time constant (τ = T63.2), family: seconds, unit: s, default: 8, min: 0 }
   - { id: t, label: Time after step change, family: seconds, unit: s, default: 10, min: 0 }
@@ -33,6 +33,10 @@ faq:
     a: Yes. Damping is a first-order filter with its own time constant; combined with the sensor, the total response is slower than either alone.
   - q: "How much does a temperature sensor lag behind a ramp?"
     a: "Once the ramp is established, a first-order sensor reads r × τ behind the process, where r is the ramp rate. A sensor with τ = 8 s in a process rising at 5 °C per minute reads 5 × 8 ÷ 60 = 0.67 °C low."
+  - q: "How long should I wait before reading a sensor during calibration?"
+    a: "Wait τ × ln(step ÷ allowed error). After an 80 °C step, an 8 s sensor is within 0.1 °C only after 53 s, about 6.7 time constants, so the usual 5 τ rule is not enough for tight points."
+  - q: "How much does a slow sensor delay a high-temperature trip?"
+    a: "Once the process is ramping steadily the reading lags by about one time constant. With τ = 20 s and a rise of 30 °C per minute from 350 °C, a 400 °C trip acts 20.0 s late, when the process is already at 410.0 °C."
 related: [engineering/fopdt-step-test, engineering/pt100-resistance, electronics/rl-time-constant, physics/rc-time-constant]
 ---
 
@@ -83,6 +87,30 @@ When the process changes at a steady rate r, a first-order sensor settles into l
 | 5 °C/min | 0.17 °C | 0.67 °C | 2.50 °C | 5.00 °C |
 | 10 °C/min | 0.33 °C | 1.33 °C | 5.00 °C | 10.00 °C |
 | 20 °C/min | 0.67 °C | 2.67 °C | 10.00 °C | 20.00 °C |
+
+## Second example: delay in a high-temperature trip
+
+A reactor normally runs at 350 °C and has a trip at 400 °C. In a runaway the temperature climbs at 30 °C per minute (0.5 °C/s), and the thermocouple in its well has τ = 20 s. For a ramp that starts from steady state the reading is r × (t − τ(1 − e<sup>−t/τ</sup>)) above the start value:
+
+- The process itself reaches 400 °C after (400 − 350) ÷ 0.5 = **100 s**
+- Solving the reading for 400 °C gives **120.0 s**, so the trip is **20.0 s** late
+- By then the process is at **410.0 °C**, 10.0 °C past the setpoint
+
+The delay approaches τ once the ramp is established, so a slow well directly adds its time constant to the safety function response. Lowering the setpoint by r × τ, or fitting a faster sensor, recovers the margin.
+
+## How long to wait during calibration
+
+Time for the reading to settle within a given error after an 80 °C step, t = τ × ln(step ÷ error):
+
+| Settled within | τ = 8 s | τ = 30 s | Time constants |
+|---|---|---|---|
+| 1 °C | 35.1 s | 131.5 s | 4.38 τ |
+| 0.5 °C | 40.6 s | 152.3 s | 5.08 τ |
+| 0.2 °C | 47.9 s | 179.7 s | 5.99 τ |
+| 0.1 °C | 53.5 s | 200.5 s | 6.68 τ |
+| 0.05 °C | 59.0 s | 221.3 s | 7.38 τ |
+
+The common five time constant rule leaves 0.67% of the step, which is 0.54 °C here. For a 0.1 °C calibration point the 8 s sensor needs 53 s, closer to seven time constants, and the dry block itself must also be stable.
 
 ## Common mistakes
 

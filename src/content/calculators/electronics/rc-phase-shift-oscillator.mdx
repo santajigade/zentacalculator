@@ -5,7 +5,7 @@ category: electronics
 intro: "An RC phase shift oscillator uses three RC sections to shift the signal by 180°, and an inverting amplifier supplies the other 180° and makes up the loss. This RC phase shift oscillator calculator gives the frequency and the gain resistor; it is one of the [types of transistor oscillators](https://www.instrumentationblog.in/types-of-transistor-oscillators/).\n\nElectronics students build it as a first oscillator lab, and designers use it for simple fixed audio tones, test signals and sensor excitation where a crystal would be overkill."
 keywords: [rc phase shift oscillator calculator, phase shift oscillator frequency, rc oscillator calculator, phase shift oscillator formula, op amp phase shift oscillator, rc oscillator frequency formula, gain of 29]
 published: 2026-11-05
-updated: 2026-11-22
+updated: 2026-11-30
 variables:
   - { id: R, label: Resistance per stage R, family: resistance, unit: kohm, default: 10, min: 0 }
   - { id: C, label: Capacitance per stage C, family: capacitance, unit: nF, default: 10, min: 0 }
@@ -27,6 +27,8 @@ faq:
     a: "Pick a convenient capacitor, then R = 1 ÷ (2π f C √6). For 1 kHz with 10 nF, R = 6,497 Ω; 6.8 kΩ from the E24 series gives about 956 Hz."
   - q: "What op-amp bandwidth does a phase shift oscillator need?"
     a: "Gain bandwidth of at least 29 times the oscillation frequency, and preferably ten times more. At 650 Hz that is 18,843 Hz minimum, which almost any op-amp provides."
+  - q: "Can I make an RC phase shift oscillator with adjustable frequency?"
+    a: "Yes, tune all three resistors together with a triple ganged pot. A 1 kΩ fixed resistor plus a 10 kΩ pot in each leg with 10 nF capacitors covers about 591 Hz to 6,497 Hz. Buffer the ladder so the amplifier gain does not change as the pot turns."
 related: [electronics/rc-filter, electronics/op-amp-gain, electronics/555-timer, electronics/crystal-load-capacitance]
 ---
 
@@ -82,6 +84,24 @@ For a 1 kHz tone with 10 nF capacitors, R = 1 ÷ (2π × 1000 × 10 nF × √6) 
 - The op-amp must have plenty of gain left at the operating frequency. A gain of 29 at 650 Hz needs at least 18,843 Hz of gain bandwidth, and ten times that keeps the phase error small, so a general purpose 1 MHz op-amp is fine at audio frequencies but not at 50 kHz.
 - Expect start-up to take several cycles. Set the gain about 5% to 10% above 29 and add back to back diodes in series with a resistor across R<sub>f</sub> to limit the amplitude.
 - Take the output from the op-amp output, not from the ladder, and buffer it before driving a load.
+
+## Component choices across the frequency range
+
+Start from a capacitor that keeps R between roughly 1 kΩ and 100 kΩ, compute R, then round to E24. The last column is ten times the 29 f minimum gain bandwidth, the comfortable figure for the op-amp.
+
+| Target | C per stage | Exact R | E24 R | Actual frequency | Minimum R<sub>f</sub> | Suggested GBW |
+|---|---|---|---|---|---|---|
+| 100 Hz | 100 nF | 6,497 Ω | 6.8 kΩ | 95.6 Hz | 197.2 kΩ | 28 kHz |
+| 1,000 Hz | 10 nF | 6,497 Ω | 6.8 kΩ | 955.5 Hz | 197.2 kΩ | 277 kHz |
+| 5,000 Hz | 4.7 nF | 2,765 Ω | 2.7 kΩ | 5,120.2 Hz | 78.3 kΩ | 1,485 kHz |
+| 20,000 Hz | 1 nF | 3,249 Ω | 3.3 kΩ | 19,689.3 Hz | 95.7 kΩ | 5,710 kHz |
+| 50,000 Hz | 470 pF | 2,765 Ω | 2.7 kΩ | 51,201.5 Hz | 78.3 kΩ | 14,848 kHz |
+
+Above about 20 kHz the GBW requirement climbs past what slow general purpose parts offer, and the op-amp phase lag pulls the frequency below the formula, so a phase shift oscillator is mostly an audio frequency circuit.
+
+## Making the frequency adjustable
+
+Frequency is inversely proportional to R, so a triple ganged potentiometer in the three legs tunes it. With a 1 kΩ fixed resistor plus a 10 kΩ pot per leg and 10 nF capacitors, the range runs from 590.7 Hz to 6,497.5 Hz, about 11 to 1. Because the third R is also the amplifier input resistor, the gain changes as the pot turns; buffer the ladder output with a follower and use a separate inverting stage of fixed gain 29 or more, so the amplitude stays steady across the range. Gang tracking error between the three tracks shifts the frequency and the required gain, which is why ganged versions usually need a little extra gain and firm amplitude limiting.
 
 ## Common mistakes
 

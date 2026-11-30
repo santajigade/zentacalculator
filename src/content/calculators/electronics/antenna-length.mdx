@@ -5,7 +5,7 @@ category: electronics
 intro: "A resonant antenna is cut to a fraction of a wavelength, half for a dipole and a quarter for a ground-plane whip, then shortened slightly for end effects. This antenna length calculator gives the wavelength and the practical dipole, leg and quarter-wave lengths for any frequency.\n\nRadio amateurs, IoT developers and installers of ISM band telemetry use it to cut wire antennas, set a starting length before trimming and check that a module's whip suits its band."
 keywords: [antenna length calculator, dipole antenna calculator, half wave dipole length, quarter wave antenna length, 433 mhz antenna length, 868 mhz antenna length, 468 / f formula]
 published: 2026-10-30
-updated: 2026-11-23
+updated: 2026-11-30
 variables:
   - { id: f, label: Frequency, family: frequency, unit: MHz, default: 433.92, min: 0 }
   - { id: k, label: Velocity / end-effect factor, default: 0.95, min: 0, max: 1, decimals: 3, help: 'About 0.95 for thin wire dipoles; lower for thick elements or insulated wire.' }
@@ -31,6 +31,8 @@ faq:
     a: "Multiply the present length by the measured resonant frequency divided by the target. A 32.82 cm dipole resonating at 420 MHz needs to become 31.76 cm for 433.92 MHz, removing about 0.53 cm from each leg."
   - q: "What is the feed impedance of a half-wave dipole?"
     a: "About 73 Ω at the centre in free space, falling when the dipole is close to the ground. A quarter-wave monopole over a ground plane is about half that, roughly 36 Ω."
+  - q: "How big should the ground plane be for a quarter-wave whip?"
+    a: "Each radial, or the radius of a solid plane, should be at least a quarter of a free-space wavelength. At 868 MHz that is about 8.6 cm, so a plane roughly 17 cm across."
 related: [physics/wavelength-frequency, electronics/free-space-path-loss, electronics/resonant-frequency, electronics/dbm-to-watts]
 ---
 
@@ -91,6 +93,19 @@ Trim in two or three steps rather than all at once, because the first cut also c
 | 5.0 | 0.667 | 3.5 dB | 44.4% | 2.55 dB |
 
 Below 1.5:1 only 4% of the power comes back, so chasing a perfect 1.0 is rarely worth the effort. A centre fed half-wave dipole in free space presents about 73 Ω, and a quarter-wave monopole over a good ground plane about 36 Ω; drooping ground-plane radials downward to about 45° raises the monopole toward 50 Ω.
+
+## Sizing the ground plane for a whip
+
+A quarter-wave whip only works as well as the ground under it. As a rule, each radial or the ground plane radius should be at least a quarter of a free-space wavelength, so the plane spans about half a wavelength:
+
+| Band | Whip (k = 0.95) | Minimum radial or plane radius | Minimum plane diameter |
+|---|---|---|---|
+| ISM 433 MHz | 16.41 cm | 17.27 cm | 34.5 cm |
+| LoRa 868 MHz | 8.20 cm | 8.63 cm | 17.3 cm |
+| ISM 915 MHz | 7.78 cm | 8.19 cm | 16.4 cm |
+| 2.4 GHz | 2.92 cm | 3.07 cm | 6.1 cm |
+
+For an 868 MHz LoRa node the whip is 8.20 cm and four radials of 8.63 cm complete it. On a small gateway box where a full plane will not fit, the metal lid of the enclosure or a copper pour on the PCB of that size does the same job. A plane much smaller than this raises the resonant frequency and lets the coax shield radiate, which shows up as SWR that changes when you touch the cable.
 
 ## Practical placement
 

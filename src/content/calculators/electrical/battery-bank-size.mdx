@@ -5,7 +5,7 @@ category: electrical
 intro: "Sizing a battery bank starts with the energy the load needs, then allows for inverter losses, safe depth of discharge and capacity lost with age. This battery bank size calculator gives the amp-hour capacity and the number of batteries in series. See [how to calculate battery backup time](https://www.instrumentationblog.in/calculate-battery-backup-time/) and [IEEE 485 substation battery sizing](https://www.instrumentationblog.in/substation-battery-sizing-ieee-485/).\n\nSolar installers, UPS designers and substation engineers use it to choose a bank that still covers the load at end of life."
 keywords: [battery bank size calculator, battery ah calculator, battery backup calculator, inverter battery size, solar battery bank sizing, ups battery ah calculation, how many batteries do i need]
 published: 2026-11-02
-updated: 2026-11-18
+updated: 2026-11-30
 variables:
   - { id: P, label: Load power, family: power, unit: W, default: 500, min: 0 }
   - { id: tb, label: Backup time required, family: seconds, unit: h, default: 4, min: 0 }
@@ -32,6 +32,10 @@ faq:
     a: For loads above about 1–2 kW, yes. A higher voltage halves the current for the same power, which reduces cable size and losses.
   - q: "How long will an existing battery bank last?"
     a: "Rearrange the same formula: hours = bank V × Ah × efficiency × DoD ÷ margin ÷ load W. Four 12 V, 100 Ah batteries in series at 90% efficiency and 80% DoD with a 1.25 margin run a 500 W load for about 5.5 h."
+  - q: "How do I size a solar battery bank for days of autonomy?"
+    a: "Multiply the daily energy by the number of days the bank must cover without sun, then divide by bank voltage, efficiency and depth of discharge and apply the margin. 1,200 Wh a day for 2 days on 24 V LiFePO₄ at 90% DoD with a 1.1 margin needs 122.2 Ah."
+  - q: "How much bigger must a battery bank be in a cold room?"
+    a: "Multiply the capacity by the temperature correction factor for the lowest electrolyte temperature. For lead-acid it is 1.11 at 15.6 °C and 1.30 at 4.4 °C, so a 72.3 Ah requirement becomes 80.3 Ah or 94.0 Ah."
 related: [electrical/ups-sizing, electronics/battery-charge-time, electrical/cable-voltage-drop, electrical/amps-to-watts]
 ---
 
@@ -104,6 +108,30 @@ Depth of discharge has the largest effect after the load itself. For the default
 | LiFePO₄ | 90% | 64.3 Ah |
 
 A long-life flooded bank needs 116 Ah where LiFePO₄ needs 64 Ah, which narrows the price gap between the two.
+
+## Correcting for a cold battery room
+
+Lead-acid capacity is rated at 25 °C. IEEE 485 multiplies the required capacity by a temperature correction factor for the lowest expected electrolyte temperature. For the default 500 W, 4 h load:
+
+| Lowest electrolyte temperature | Correction factor | Capacity needed |
+|---|---|---|
+| 25 °C (77 °F) | 1.000 | 72.3 Ah |
+| 21.1 °C (70 °F) | 1.040 | 75.2 Ah |
+| 15.6 °C (60 °F) | 1.110 | 80.3 Ah |
+| 10 °C (50 °F) | 1.190 | 86.1 Ah |
+| 4.4 °C (40 °F) | 1.300 | 94.0 Ah |
+
+A bank in an unheated outdoor cabinet at 4 °C needs about 22 Ah more than the same bank indoors. Apply this factor on top of the ageing margin, not instead of it.
+
+## Second example: off-grid solar with days of autonomy
+
+A remote telemetry site uses 1,200 Wh a day from a 24 V DC bus (no inverter, so efficiency 100%) and must ride through 2 cloudy days on LiFePO₄ at 90% depth of discharge with a 1.1 margin:
+
+- Energy to store = 1,200 × 2 = **2,400 Wh**
+- Capacity = 2,400 ÷ (24 × 1.0 × 0.9) × 1.1 = **122.2 Ah**, so a 24 V, 150 Ah bank
+- Average discharge current = 1,200 ÷ 24 h ÷ 24 V = 2.08 A, a rate of only 0.014 C
+
+At such a low rate the full rated capacity is available. The solar array must then refill 2,400 Wh plus the daily load after the cloudy spell, which sets the panel size rather than the battery.
 
 ## Common mistakes
 

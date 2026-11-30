@@ -5,7 +5,7 @@ category: electrical
 intro: "A synchronous generator's real power output depends on the load angle δ between its internal EMF and the bus voltage, while its field current sets the reactive power. This generator power angle calculator gives the three-phase active power, the steady-state pull-out limit and the reactive power of a round-rotor machine.\n\nPower plant and protection engineers use it to judge stability margins and to see how the [excitation system and AVR](https://www.instrumentationblog.in/generator-excitation-system-avr/) change MVAr output."
 keywords: [generator power angle calculator, power angle equation, load angle calculator, p = ev sin delta / x, synchronous generator power, steady state stability limit, torque angle calculator]
 published: 2026-11-02
-updated: 2026-11-22
+updated: 2026-11-30
 variables:
   - { id: E, label: Internal EMF E (line-to-line), family: voltage, unit: kV, default: 12, min: 0 }
   - { id: V, label: Terminal / bus voltage (line-to-line), family: voltage, unit: kV, default: 11, min: 0 }
@@ -31,6 +31,8 @@ faq:
     a: "Use δ = arcsin(P × X_s ÷ (E × V)). For 9 MW from the default machine (E = 12 kV, V = 11 kV, X_s = 10 Ω), δ is about 43°."
   - q: "What happens to the load angle when excitation is reduced?"
     a: "At constant power the angle increases because a smaller E must deliver the same E V sin δ. The pull-out limit falls at the same time, so a weakly excited machine is closer to losing synchronism."
+  - q: "What is the synchronising power coefficient?"
+    a: "It is the slope dP/dδ = P_max × cos δ, the extra power per unit of extra load angle. For the default machine at 20° it is 12.40 MW per radian, about 0.216 MW per degree, and it falls to zero at 90°."
 related: [electrical/generator-frequency, electrical/generator-size, electrical/per-unit, electrical/kva-to-kw]
 ---
 
@@ -95,6 +97,27 @@ Holding the default 4.515 MW output while the AVR changes the EMF:
 | 14 kV | 17.0° | 15.40 MW | +2.62 MVAr |
 
 Higher excitation gives a smaller load angle and a larger pull-out power, so an over-excited machine is more stable. Running under-excited to absorb MVAr pushes δ up and erodes the margin, which is why under-excitation limiters exist.
+
+## Synchronising power: how stiff the machine is
+
+The slope of the power angle curve, P<sub>s</sub> = dP/dδ = P<sub>max</sub> × cos δ, tells you how strongly the generator pulls back into step after a small disturbance. At the default 20°:
+
+- P<sub>s</sub> = 13.2 × cos 20° = **12.40 MW per radian**
+- In degrees, 12.40 × π ÷ 180 = **0.216 MW per degree**
+
+So if a load swing advances the rotor by 1°, an extra 216 kW of electrical power appears to oppose it.
+
+| δ | Synchronising power | Per degree |
+|---|---|---|
+| 10° | 13.00 MW/rad | 0.227 MW/deg |
+| 20° | 12.40 MW/rad | 0.216 MW/deg |
+| 30° | 11.43 MW/rad | 0.200 MW/deg |
+| 45° | 9.33 MW/rad | 0.163 MW/deg |
+| 60° | 6.60 MW/rad | 0.115 MW/deg |
+| 75° | 3.42 MW/rad | 0.060 MW/deg |
+| 90° | 0.00 MW/rad | 0.000 MW/deg |
+
+The restoring force fades as the angle grows and reaches zero at 90°, which is exactly why the pull-out point is unstable. Operating at 30° keeps about 87% of the stiffness available at 0°; at 60° only half is left.
 
 ## In practice
 

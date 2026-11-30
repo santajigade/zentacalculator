@@ -5,7 +5,7 @@ category: electronics
 intro: "A strain gauge is a fine foil grid whose resistance changes slightly when it is stretched or compressed, and a Wheatstone bridge turns that into a voltage. This strain gauge calculator gives the resistance change and bridge output; see the [strain gauge working principle](https://www.instrumentationblog.in/strain-gauge-working-principle/).\n\nInstrumentation and test engineers use it to choose excitation and amplifier gain for load cells, pressure transmitters and structural tests, and to check that readings make sense."
 keywords: [strain gauge calculator, gauge factor calculation, strain gauge bridge output, microstrain to mv/v, quarter bridge calculator, load cell output, delta r strain]
 published: 2026-10-28
-updated: 2026-11-22
+updated: 2026-11-30
 variables:
   - { id: R, label: Gauge resistance, family: resistance, unit: ohm, default: 350, min: 0 }
   - { id: GF, label: Gauge factor, default: 2.0, min: 0 }
@@ -38,6 +38,8 @@ faq:
     a: "R<sub>s</sub> = R ÷ (GF × ε) − R. For a 350 Ω gauge with GF 2, simulating 1,000 µε needs about 174,650 Ω across the active arm."
   - q: "How much error do lead wires add to a quarter bridge?"
     a: "With two wire connection and 0.5 Ω per lead, a 350 Ω gauge reads about 0.28% low, and a 10 K warming of the copper leads appears as roughly 56 µε of false strain. A three wire connection cancels most of this."
+  - q: "How much amplifier gain does a strain gauge bridge need?"
+    a: "Divide the ADC input range by the bridge output at maximum strain. A quarter bridge with GF 2 and 10 V excitation gives 10 mV at 2,000 µε, so a 5 V converter needs a gain of 500; on an amplifier with G = 1 + 50 kΩ ÷ R<sub>G</sub> that is a 100.2 Ω gain resistor."
 related: [electronics/wheatstone-bridge, electronics/instrumentation-amplifier-gain, physics/hookes-law, physics/pressure]
 ---
 
@@ -86,6 +88,24 @@ The exact quarter bridge output is 10 × (GFε/4) ÷ (1 + GFε/2) = 4.995 mV, so
 | Quarter (1 active) | 1 | 5.0 mV | 0.50 mV/V |
 | Half, bending (2 active) | 2 | 10.0 mV | 1.00 mV/V |
 | Full (4 active) | 4 | 20.0 mV | 2.00 mV/V |
+
+## Sizing the amplifier and converter
+
+The bridge output is far too small to feed an ADC directly. The default quarter bridge gives 5 µV per microstrain. To map 0 to 2,000 µε onto a 0 to 5 V converter input:
+
+- Bridge output at 2,000 µε = 10 × 2 × 0.002 ÷ 4 = **10 mV**
+- Gain needed = 5 V ÷ 10 mV = **500**
+- On an instrumentation amplifier with G = 1 + 50 kΩ ÷ R<sub>G</sub>, the gain resistor is 50,000 ÷ 499 = **100.2 Ω**
+
+What one converter count then represents:
+
+| ADC | LSB at 5 V | LSB referred to the bridge | Strain per count |
+|---|---|---|---|
+| 12 bit | 1.221 mV | 2.441 µV | 0.4883 µε |
+| 16 bit | 0.07629 mV | 0.1526 µV | 0.03052 µε |
+| 24 bit | 0.000298 mV | 0.000596 µV | 0.0001192 µε |
+
+A 16 bit converter already resolves far finer than the gauge can be trusted. Amplifier noise sets the real floor: 10 nV/√Hz over a 10 Hz bandwidth is about 40 nV RMS, or 0.008 µε, while thermal drift and bonding quality usually limit practical accuracy to a few microstrain. Real systems also need to read compression, so the output is offset to mid scale and the usable range per polarity is half of the figures above.
 
 ## Lead wires and temperature
 

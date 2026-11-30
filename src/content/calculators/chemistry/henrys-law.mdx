@@ -1,11 +1,11 @@
 ---
-title: Henry's Law Calculator (Gas Solubility in Water)
-description: Calculate how much gas dissolves in a liquid with Henry's law, c = k_H·p, in mmol/L and mg/L — for oxygen, nitrogen, CO₂ and other gases in water.
+title: "Henry's Law Calculator: Gas Solubility in Water (mg/L)"
+description: "Henry's law calculator for gas solubility: dissolved concentration c = kH × p in mmol/L and mg/L for oxygen, nitrogen and CO₂ in water."
 category: chemistry
-intro: "The amount of gas that dissolves in a liquid is proportional to the partial pressure of that gas above it. This Henry's law calculator turns a Henry's constant and a partial pressure into a dissolved concentration — the same relationship that sets the saturation value an [optical dissolved oxygen sensor](https://www.instrumentationblog.in/how-do-optical-dissolved-oxygen-sensors-work/) reads against."
+intro: "This Henry's law calculator turns a Henry's constant and the partial pressure of a gas into the concentration dissolved in a liquid at equilibrium, in mmol/L and mg/L. Dissolved gas is proportional to the partial pressure above it.\n\nWater treatment staff, aquaculture farmers and process engineers use it to estimate saturation levels, the same value an [optical dissolved oxygen sensor](https://www.instrumentationblog.in/how-do-optical-dissolved-oxygen-sensors-work/) reads against, and to size aeration or degassing."
 keywords: [henrys law calculator, henry's law calculator, gas solubility calculator, henry's law constant, dissolved gas concentration, oxygen solubility in water, co2 solubility]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-11-30
 variables:
   - { id: kH, label: Henry's law constant k_H, suffix: mol/(L·atm), default: 0.0013, min: 0, help: 'At 25 °C in water — O₂ 1.3e-3 · N₂ 6.1e-4 · CO₂ 3.4e-2 · Ar 1.4e-3 · H₂ 7.8e-4' }
   - { id: p, label: Partial pressure of the gas, family: pressure, unit: atm, default: 0.2095, min: 0, help: 'Partial pressure = mole fraction in the gas × total pressure (O₂ in air at sea level ≈ 0.2095 atm).' }
@@ -24,6 +24,10 @@ faq:
     a: Most gases become less soluble as water warms — k_H for oxygen falls by roughly a third from 10 °C to 30 °C. That is why warm water holds less dissolved oxygen.
   - q: Why does a soda fizz when opened?
     a: It is bottled under several atmospheres of CO₂. Opening it drops the CO₂ partial pressure to about 0.0004 atm, so the dissolved CO₂ is far above its new equilibrium and comes out as bubbles.
+  - q: "How much oxygen can water hold at 10 °C?"
+    a: "About 11.3 mg/L in fresh water at sea level when saturated with air. The van 't Hoff estimate on this page gives a similar value; cold water holds more oxygen because the Henry's constant rises as temperature falls."
+  - q: "Does altitude change dissolved oxygen saturation?"
+    a: "Yes. Saturation is proportional to the oxygen partial pressure, which falls with barometric pressure. At 25 °C, water in equilibrium with dry air holds about 6.87 mg/L at 2,000 m compared with 8.71 mg/L at sea level."
 related: [chemistry/raoults-law, chemistry/daltons-law, chemistry/ppm, chemistry/molarity]
 ---
 
@@ -61,4 +65,59 @@ Constants from standard compilations (Sander); the air column uses sea-level par
 ## Notes
 
 - Henry's law holds for dilute solutions of gases that do not react with the solvent. CO₂ partly reacts to carbonic acid, so total dissolved carbon is higher at high pH.
+- The constants above are for pure water. Seawater holds about 20% less oxygen at the same temperature because dissolved salts reduce gas solubility (the salting-out effect).
 - Partial pressures in a gas mixture follow [Dalton's law](/chemistry/daltons-law/).
+
+## Second example: CO₂ in a sealed soft drink
+
+A bottle is carbonated under 3.5 atm of CO₂ at 25 °C, k_H = 0.034 mol/(L·atm), M = 44.01 g/mol:
+
+- c = 0.034 × 3.5 = 0.119 mol/L = **119 mmol/L**
+- c = 0.119 × 44.01 = **5.24 g/L**
+
+Once opened and left in air (CO₂ at about 0.00042 atm), the equilibrium value is only 0.63 mg/L, so nearly all of that gas will eventually leave. A cold drink stays fizzy longer because k_H is higher and the gas escapes more slowly.
+
+## Oxygen saturation in fresh water by temperature
+
+Estimated with the van 't Hoff form k_H(T) = k_H(25 °C) × e<sup>1700 (1/T − 1/298.15)</sup>, and with the oxygen partial pressure reduced by water vapour at sea level:
+
+| Water temperature | k_H (mol/(L·atm)) | O₂ partial pressure | Saturated O₂ |
+|---|---|---|---|
+| 0 °C | 2.191 × 10⁻³ | 0.2082 atm | 14.60 mg/L |
+| 5 °C | 1.959 × 10⁻³ | 0.2077 atm | 13.02 mg/L |
+| 10 °C | 1.758 × 10⁻³ | 0.2070 atm | 11.65 mg/L |
+| 15 °C | 1.584 × 10⁻³ | 0.2060 atm | 10.44 mg/L |
+| 20 °C | 1.433 × 10⁻³ | 0.2047 atm | 9.38 mg/L |
+| 25 °C | 1.300 × 10⁻³ | 0.2030 atm | 8.44 mg/L |
+| 30 °C | 1.183 × 10⁻³ | 0.2008 atm | 7.60 mg/L |
+| 35 °C | 1.080 × 10⁻³ | 0.1979 atm | 6.84 mg/L |
+| 40 °C | 0.989 × 10⁻³ | 0.1943 atm | 6.15 mg/L |
+
+These estimates are within about 0.4 mg/L of the standard solubility tables used to calibrate dissolved oxygen meters. Between 0 and 30 °C, k_H falls from 2.19 × 10⁻³ to 1.18 × 10⁻³, a drop of 46%.
+
+## Oxygen saturation at altitude (25 °C, dry air)
+
+Lower barometric pressure lowers the O₂ partial pressure and the saturation value in proportion:
+
+| Altitude | Barometric pressure | Saturated O₂ |
+|---|---|---|
+| 0 m | 1.000 atm | 8.71 mg/L |
+| 500 m | 0.942 atm | 8.21 mg/L |
+| 1,000 m | 0.888 atm | 7.74 mg/L |
+| 1,500 m | 0.837 atm | 7.29 mg/L |
+| 2,000 m | 0.789 atm | 6.87 mg/L |
+| 3,000 m | 0.701 atm | 6.11 mg/L |
+
+DO meters correct for this with a barometric pressure input; a probe calibrated in air at 2,000 m but set to sea level will read high.
+
+## How dissolved gas is measured
+
+Dissolved oxygen is read with optical (luminescent) or galvanic and polarographic membrane probes, all calibrated against a saturated reference computed from exactly this relationship, temperature and pressure. Dissolved CO₂ is usually found from pH and alkalinity or with a membrane probe, and total dissolved gas pressure in fish hatcheries with a saturometer. Aeration with pure oxygen instead of air raises the ceiling about fivefold: at 1 atm of pure O₂ the saturation value is 41.6 mg/L.
+
+## Common mistakes
+
+- **Using total pressure instead of partial pressure.** Multiply by the gas's mole fraction first; oxygen is only 20.95% of dry air.
+- **Mixing up constant forms.** A volatility constant such as 769 L·atm/mol for oxygen must be inverted to 0.0013 mol/(L·atm) before use here.
+- **Using a 25 °C constant for cold water.** At 5 °C oxygen is about 50% more soluble than the 25 °C value suggests.
+- **Applying it to reactive or very soluble gases.** Ammonia, HCl and CO₂ at high pH react with water, so the total dissolved amount exceeds c = k_H × p.
+- **Ignoring salinity.** Fresh water constants overestimate dissolved gas in brine and seawater.

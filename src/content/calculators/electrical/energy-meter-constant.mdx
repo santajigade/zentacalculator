@@ -5,7 +5,7 @@ category: electrical
 intro: "Every electricity meter carries a constant, printed as imp/kWh for a pulse LED or rev/kWh for a disc, that says how many pulses make one kilowatt-hour. This energy meter constant calculator turns a pulse count over time into load power, energy and meter error.\n\nElectricians, utility testers and homeowners use it to check a disputed bill, alongside an [electrical energy consumption calculation](https://www.instrumentationblog.in/electrical-energy-consumption-calculation/)."
 keywords: [energy meter constant calculator, imp/kwh calculator, meter pulse to kw, energy meter testing, rev/kwh calculator, meter error calculation, kwh meter pulse calculation]
 published: 2026-11-02
-updated: 2026-11-18
+updated: 2026-11-30
 variables:
   - { id: C, label: Meter constant, suffix: imp/kWh, default: 3200, min: 0, help: 'For a disc meter, enter the rev/kWh value and count revolutions.' }
   - { id: n, label: Pulses (or revolutions) counted, default: 32, min: 0 }
@@ -31,6 +31,10 @@ faq:
     a: For a meter on current and voltage transformers, the constant refers to the secondary side. Multiply the result by the CT ratio × PT ratio to get the primary power.
   - q: "Why does my meter LED keep flashing with everything switched off?"
     a: "Something is still drawing power: standby loads, a water heater, an outside light or a neighbour fault. A healthy meter must not creep; IEC 62053-21 includes a no-load test in which the test output may give no more than one pulse in a set time with voltage applied and no current."
+  - q: "How do I estimate daily energy use from the pulse rate?"
+    a: "Time the interval between two flashes and convert it to power: P = 3,600 ÷ (constant × seconds). On a 1,600 imp/kWh meter flashing every 2.25 s the load is 1.00 kW, so if it stayed steady all day it would record 24 kWh. Real loads vary, so repeat the check at different times of day."
+  - q: "What is the S0 pulse output on an energy meter?"
+    a: "It is a passive opto isolated output, defined in IEC 62053-31, that closes once for each pulse at the same rate as the LED. A data logger, PLC input or home energy monitor counts it to record consumption remotely; the pulse length is typically 30 ms or more, so the counting input must be fast enough to catch it."
 related: [electrical/load-factor, electrical/amps-to-watts, electrical/kw-to-amps, electrical/power-factor-correction]
 ---
 
@@ -97,6 +101,17 @@ For a meter fed from a 200/5 A CT and an 11,000/110 V PT, the pulses measure sec
 ## What the default error means on a bill
 
 The default test shows the meter reading 0.84% high. On a household using 300 kWh a month, that is about 2.5 kWh of extra recorded energy each month. It is still inside the ±1% limit of a class 1 meter, so it would pass an accuracy test, although the single 30 s count is too short to prove it.
+
+## Second example: a three phase meter against a clamp meter
+
+A 1,000 imp/kWh three phase meter feeds a balanced heater bank. A clamp meter reads 8.0 A on each line at 415 V, and a resistive heater has a power factor of 1, so the reference load is √3 × 415 × 8.0 = **5.750 kW**. At that load the LED should flash every 3,600 ÷ (1,000 × 5.750) = **0.626 s**, so 100 pulses should take 62.6 s.
+
+The tester times 100 pulses in **63.5 s**:
+
+- Meter power = 3,600 × 100 ÷ (1,000 × 63.5) = **5.669 kW**
+- Apparent error = (5.669 − 5.750) ÷ 5.750 = **-1.41%**
+
+That looks like a fail for a class 1 meter, but a typical clamp meter is only good to about ±2% on current, so the reference is less accurate than the meter under test. The result justifies a proper test with a calibrated reference standard, not a meter replacement. A useful rule is that the reference should be at least three to five times more accurate than the meter being checked.
 
 ## Common mistakes
 

@@ -5,7 +5,7 @@ category: engineering
 intro: "Mass flow is the amount of material passing per unit time, and unlike volume it does not change with temperature or pressure. This mass flow rate calculator converts volumetric flow to mass flow and back using density, in kg/h, t/h, lb/h, m³/h and L/min.\n\nProcess, utility and billing engineers use it for energy balances, dosing and custody transfer; see the [difference between mass flow and volumetric flow](https://www.instrumentationblog.in/difference-between-mass-flow-and-volumetric-flow/) and how a [thermal mass flow meter works](https://www.instrumentationblog.in/thermal-mass-flow-meter-working/)."
 keywords: [mass flow rate, volumetric flow to mass flow, kg/h to m3/h, density, flow conversion, coriolis]
 published: 2026-10-27
-updated: 2026-11-21
+updated: 2026-11-30
 variables:
   - { id: Q, label: Volumetric flow, family: flow, unit: m3h, imperialUnit: gpm, default: 50, min: 0 }
   - { id: rho, label: Density, family: density, unit: kgm3, imperialUnit: lbft3, default: 998, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: "Multiply by the normal density, about 1.292 kg/m³ for dry air at 0 °C and 1.01325 bar(a). 500 Nm³/h is about 646 kg/h."
   - q: "How do I convert kg/h of diesel to litres per minute?"
     a: "Divide by the density to get m³/h, multiply by 1,000 for L/h and divide by 60. 2,000 kg/h at 835 kg/m³ is 2.395 m³/h, about 39.9 L/min."
+  - q: "How do I get the solids mass flow of a slurry?"
+    a: "Find the solids volume fraction from densities, (ρ_slurry − ρ_liquid) ÷ (ρ_solid − ρ_liquid), then multiply by the solid density and the volume flow. 80 m³/h at 1,350 kg/m³ of sand in water carries about 45.2 t/h of sand."
+  - q: "Can I add mass flows from lines at different temperatures?"
+    a: "Yes. Mass is conserved, so 30 m³/h of water at 20 °C (29,940 kg/h) and 20 m³/h at 90 °C (19,306 kg/h) give 49,246 kg/h combined. Adding the volumes would be wrong because the mixture density is neither of the two."
 related: [engineering/pipe-flow-velocity, engineering/heat-duty]
 ---
 
@@ -104,6 +108,16 @@ A compressor delivers **500 Nm³/h** of air. Dry air at 0 °C and 1.01325 bar(a)
 ## Liquid fuel example
 
 A burner needs **2,000 kg/h** of diesel at 835 kg/m³. Enter the mass flow and density and clear the volume: Q = 2,000 ÷ 835 = **2.395 m³/h**, or 39.9 L/min, which is the figure for choosing a gear pump or a positive displacement meter.
+
+## Slurry example: solids mass flow
+
+Mining and dredging lines measure a slurry's volume flow with a magnetic meter and its density with a nuclear or Coriolis densitometer, then work out how much solid is being moved. For 80 m³/h of sand slurry at 1,350 kg/m³, with sand at 2,650 kg/m³ in water at 998 kg/m³:
+
+- Total mass flow = 1,350 × 80 = **108.0 t/h**
+- Volume fraction of solids = (1,350 − 998) ÷ (2,650 − 998) = **0.2131**
+- Solids mass flow = 0.2131 × 2,650 × 80 = **45.17 t/h**, or 41.8% of the total by mass
+
+A 1% error in the density reading (13.5 kg/m³) shifts the solids figure by about 3.8%, because the solids are found from a small difference between two densities.
 
 ## How mass flow is measured
 

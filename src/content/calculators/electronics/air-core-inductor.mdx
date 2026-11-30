@@ -5,7 +5,7 @@ category: electronics
 intro: "A single-layer air-core coil has no magnetic core to saturate, so its inductance stays fixed with current and temperature. This air core inductor calculator applies Wheeler's formula to coil diameter, length and turns; see [how an inductor works](https://www.instrumentationblog.in/inductor-working-principle/).\n\nRadio amateurs, RF designers and audio builders use it to wind coils for tuned circuits, filters, matching networks and loudspeaker crossovers, and to work out how much wire to cut before winding."
 keywords: [air core inductor calculator, wheeler formula calculator, coil inductance calculator, single layer coil inductance, solenoid inductance, number of turns for inductance, rf coil calculator]
 published: 2026-10-30
-updated: 2026-11-23
+updated: 2026-11-30
 variables:
   - { id: D, label: Coil diameter (to wire centre), family: length, unit: mm, imperialUnit: in, default: 20, min: 0 }
   - { id: l, label: Coil length, family: length, unit: mm, imperialUnit: in, default: 30, min: 0 }
@@ -28,6 +28,8 @@ faq:
     a: "With a 30 mm winding length, Wheeler's formula gives 31.47 turns, so wind 32 turns for about 10.34 µH. The wire must be thinner than 0.94 mm to fit."
   - q: "How do I fine tune an air core coil after winding?"
     a: "Spread or compress the turns. Stretching the default 25 turn coil from 30 mm to 36 mm lowers it from 6.31 µH to 5.47 µH. Compressing the turns raises inductance."
+  - q: "What capacitor resonates the default coil on the 40 m band?"
+    a: "For 6.309 µH at 7.1 MHz the total capacitance is 1 ÷ ((2πf)² L) = 79.6 pF. Subtract a few picofarads for the coil self-capacitance and wiring when choosing the tuning capacitor."
 related: [electronics/dbm-to-watts, electronics/inductor-al-value, electronics/resonant-frequency, electronics/reactance, electronics/inductor-energy]
 ---
 
@@ -89,6 +91,33 @@ Squeezing 32 turns into 30 mm leaves a pitch of 0.94 mm, so the wire must be thi
 | 60 mm | 3.00 | 3.57 µH | yes |
 
 Stretching the default coil from 30 mm to 36 mm drops it from 6.31 µH to 5.47 µH, which is the usual way to fine tune a coil after winding.
+
+## Using the default coil in a tuned circuit
+
+The table gives the reactance of the default 6.309 µH coil and the capacitance that resonates with it at the centre of several HF bands, from X<sub>L</sub> = 2πfL and C = 1 ÷ ((2πf)² L):
+
+| Band | Frequency | Reactance | Capacitance for resonance |
+|---|---|---|---|
+| 80 m amateur band | 3.6 MHz | 142.7 Ω | 309.8 pF |
+| 40 m amateur band | 7.1 MHz | 281.5 Ω | 79.6 pF |
+| 30 m amateur band | 10.12 MHz | 401.2 Ω | 39.2 pF |
+| 20 m amateur band | 14.2 MHz | 562.9 Ω | 19.9 pF |
+| 10 m amateur band | 28.5 MHz | 1,129.8 Ω | 4.9 pF |
+
+The capacitance figure includes the coil's own self-capacitance and the strays of the layout, typically a few picofarads, so on the higher bands the tuning capacitor must be noticeably smaller than the value shown. At 28.5 MHz the required total is only a few picofarads, a sign that this coil has too many turns for that band.
+
+## How many turns fit in 30 mm
+
+Close winding leaves the turn count set by the wire size. Allowing about 5% for enamel and winding gaps on the 20 mm former:
+
+| Wire diameter | Turns in 30 mm | Inductance | Wire length |
+|---|---|---|---|
+| 0.5 mm | 57 | 32.80 µH | 3.58 m |
+| 0.71 mm | 40 | 16.15 µH | 2.51 m |
+| 1 mm | 28 | 7.91 µH | 1.76 m |
+| 1.5 mm | 19 | 3.64 µH | 1.19 m |
+
+Thicker wire lowers the resistance and raises Q at RF, but it caps the inductance a given former can reach, so choose the former size and wire together.
 
 ## Checking a wound coil
 

@@ -5,7 +5,7 @@ category: electronics
 intro: "The Sallen-Key topology builds a second-order active filter from one op-amp, two resistors and two capacitors, rolling off at 40 dB per decade. This Sallen-Key low-pass filter calculator gives the cutoff frequency, Q factor and gain at any frequency for the unity-gain version; see the [Sallen and Key active filter](https://www.instrumentationblog.in/active-filter-sallen-and-key/) explained.\n\nAnalogue designers use it for anti-aliasing and sensor smoothing, choosing parts for a target response, and comparing it with a simple [RC low-pass filter](https://www.instrumentationblog.in/rc-low-pass-high-pass-filter/)."
 keywords: [sallen key low pass filter calculator, sallen key filter calculator, second order low pass filter, active low pass filter calculator, sallen key cutoff frequency, butterworth filter op amp, sallen key q factor]
 published: 2026-11-06
-updated: 2026-11-23
+updated: 2026-11-30
 variables:
   - { id: R1, label: R₁ (input resistor), family: resistance, unit: kohm, default: 10, min: 0 }
   - { id: R2, label: R₂ (second resistor), family: resistance, unit: kohm, default: 10, min: 0 }
@@ -34,6 +34,8 @@ faq:
     a: "Exactly −90° at the natural frequency, whatever the Q. At low frequencies the phase is near 0° and well above f₀ it approaches −180°. Measuring the −90° point is a reliable way to find f₀ on the bench; with the defaults it is 1,073 Hz."
   - q: "Why is the −3 dB frequency different from f₀?"
     a: "Only a Butterworth filter (Q = 0.7071) has its −3 dB point at f₀. The defaults give Q = 0.7416, so the gain stays a little higher and falls to −3 dB at 1,123 Hz."
+  - q: "In which order should I cascade the stages of a higher-order Sallen-Key filter?"
+    a: "Put the low-Q stage first and the high-Q stage last. The Q = 1.3066 stage has gain peaking near f₀, so placing it first can clip large signals in the following stage, while placing it last also filters out less of its own noise. The overall response is the same either way for small signals."
 related: [electronics/rc-filter, electronics/resonant-frequency, electronics/op-amp-gain, electronics/reactance]
 ---
 
@@ -94,6 +96,27 @@ To move the same response to about 10 kHz, keep both capacitors and divide both 
 ## Checking a built filter
 
 Drive the input from a signal generator at about 1 V and sweep the frequency while a two-channel scope or a Bode analyser compares input and output. The cleanest marker is phase: a second-order low-pass is exactly −90° at f₀ regardless of Q, so it confirms the natural frequency even when the −3 dB point has moved. Then read the gain at f₀, which equals Q, to check the capacitor ratio. Parts with 5% tolerance can move f₀ by several percent.
+
+## Designing a fourth-order Butterworth filter
+
+When 40 dB per decade is not steep enough, cascade two unity-gain stages with the same f₀ but different Q values. A fourth-order Butterworth needs Q = 0.5412 and Q = 1.3066. For f₀ = 1 kHz with C₂ = 10 nF in both stages and equal resistors, pick C₁ = 4Q² × C₂, round it to an E12 value and then solve R for the exact frequency:
+
+| Stage | Target Q | C₁ ÷ C₂ | Ideal C₁ | E12 C₁ | Actual Q | R₁ = R₂ |
+|---|---|---|---|---|---|---|
+| Stage 1 | 0.5412 | 1.1716 | 11.72 nF | 12 nF | 0.5477 | 14.53 kΩ |
+| Stage 2 | 1.3066 | 6.8284 | 68.28 nF | 68 nF | 1.3038 | 6.10 kΩ |
+
+Run each stage through the calculator with its own parts to confirm f₀ and Q. Rounding the capacitor moves Q by a few percent, which changes the knee far less than the resistor tolerance does.
+
+| Frequency | Value | Second order Butterworth | Fourth order Butterworth |
+|---|---|---|---|
+| 0.5 f₀ | 500 Hz | -0.26 dB | -0.02 dB |
+| 1 f₀ | 1,000 Hz | -3.01 dB | -3.01 dB |
+| 2 f₀ | 2,000 Hz | -12.30 dB | -24.10 dB |
+| 4 f₀ | 4,000 Hz | -24.10 dB | -48.16 dB |
+| 10 f₀ | 10,000 Hz | -40.00 dB | -80.00 dB |
+
+The fourth-order filter gives the same −3 dB point but twice the attenuation in dB above it, at the cost of one more op-amp and four more parts.
 
 ## Common mistakes
 

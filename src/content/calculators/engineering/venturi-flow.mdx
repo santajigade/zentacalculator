@@ -5,7 +5,7 @@ category: engineering
 intro: "A Venturi tube narrows a pipe smoothly to a throat, where the fluid speeds up and its pressure drops; that differential pressure gives the flow rate. This Venturi meter flow calculator solves for flow, throat velocity or DP from the inlet and throat diameters.\n\nWater utilities, irrigation designers and instrument engineers use Venturis where low pressure loss matters. See the [Venturi tube flow meter](https://www.instrumentationblog.in/venturi-tube-flow-meter/) explained and [flow nozzle vs orifice plate vs Venturi](https://www.instrumentationblog.in/flow-nozzle-vs-orifice-plate-vs-venturi/)."
 keywords: [venturi meter calculator, venturi flow, venturi tube, differential pressure flow, throat diameter, beta ratio, venturi coefficient]
 published: 2026-10-27
-updated: 2026-11-15
+updated: 2026-11-30
 variables:
   - { id: D, label: Inlet (pipe) diameter, family: length, unit: mm, imperialUnit: in, default: 100, min: 0 }
   - { id: d, label: Throat diameter, family: length, unit: mm, imperialUnit: in, default: 60, min: 0 }
@@ -30,6 +30,10 @@ faq:
     a: Fluid speeds up in the throat, lowering its pressure (Bernoulli). The pressure difference between inlet and throat is proportional to flow squared.
   - q: "How do I size the throat of a Venturi meter?"
     a: "Choose the DP you want at maximum flow (often 200 to 500 mbar for water), then solve the flow equation for d, keeping β between about 0.4 and 0.75. In this calculator enter the flow and DP and clear the throat diameter to solve for it."
+  - q: "How much pumping energy does a Venturi save compared with an orifice plate?"
+    a: "At 68.0 m³/h in a 100 mm line with β = 0.6, an orifice loses about 324 mbar permanently against about 20 mbar for a Venturi. With a 70% efficient pump that is 875 W against 54 W, about 7,188 kWh a year."
+  - q: "Can a Venturi meter measure flow in both directions?"
+    a: "Not reliably. A classical Venturi has a short convergent cone and a long divergent cone, and its discharge coefficient is only defined for flow in the marked direction. Reverse flow still produces a DP, but the reading is uncalibrated, so use a symmetric element or a magnetic meter for bidirectional flow."
 related: [engineering/orifice-flow, engineering/dp-flow-square-root, engineering/pitot-tube-velocity, engineering/pipe-flow-velocity]
 ---
 
@@ -100,6 +104,26 @@ A smaller throat gives a larger DP for the same flow, which helps at low flows b
 - **Limits of ISO 5167-4:** classical Venturi tubes are covered for pipe sizes of about 50 to 1,200 mm, β of 0.4 to 0.75 and pipe Reynolds numbers from 2 × 10⁵ to 1 × 10⁶, where the published C<sub>d</sub> of about 0.984 to 0.995 applies.
 - **Transmitter:** a DP transmitter with square-root extraction, or a linear signal that the control system takes the square root of. Mount it below the taps on liquid service so gas bubbles vent back to the line.
 - **Straight pipe:** Venturis need less upstream straight pipe than orifice plates, but a bend or partly open valve just upstream still distorts the profile.
+
+## Pumping energy compared with an orifice plate
+
+At the default 68.0 m³/h, compare the Venturi with a sharp-edged orifice of the same β = 0.6 (C<sub>d</sub> about 0.61). The orifice needs a larger DP for the same flow, and loses most of it:
+
+- Orifice DP = 200 × (0.985 ÷ 0.61)² = **521 mbar**
+- Orifice permanent loss ≈ (1 − β<sup>1.9</sup>) × DP = **324 mbar**
+- Venturi permanent loss at about 10% of its DP = **20 mbar**
+- Pump power for the loss, Q × Δp ÷ 0.7: orifice **875 W**, Venturi **54 W**
+- Running all year: 7,661 kWh against 473 kWh, a saving of **7,188 kWh**
+
+On a small line that saving may not pay for the Venturi. On a large main the same ratio applies to flows a hundred times bigger, which is why water utilities choose Venturis.
+
+## Second example: throat for a 300 mm water main
+
+A 300 mm main must read **400 m³/h** at a DP of 250 mbar with C<sub>d</sub> = 0.985. Solving the flow equation for d by iteration:
+
+- Throat diameter = **140.7 mm**, β = **0.469**, inside the 0.4 to 0.75 range
+- Throat velocity = 7.15 m/s, inlet velocity = 1.57 m/s
+- Rounding to a machined 140 mm throat gives 396 m³/h at 250 mbar, so set the transmitter range from the throat as built, not the calculated one
 
 ## Common mistakes
 

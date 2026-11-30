@@ -5,7 +5,7 @@ category: electronics
 intro: "A copper track heats up as current flows through it, so it must be wide enough to stay within a chosen temperature rise. This PCB trace width calculator applies the IPC-2221 formula to current, temperature rise, copper weight and layer; for vias, see [PCB via current capacity](https://www.instrumentationblog.in/pcb-via-current-capacity/).\n\nPCB designers and hardware engineers use it to size power rails, motor and LED drive tracks and heater feeds before routing, so boards do not overheat or drop voltage."
 keywords: [pcb trace width calculator, ipc 2221 calculator, trace current capacity, pcb track width, copper thickness oz, trace temperature rise, pcb current carrying]
 published: 2026-10-27
-updated: 2026-11-23
+updated: 2026-11-30
 variables:
   - { id: I, label: Current, family: current, unit: A, default: 3, min: 0 }
   - { id: dT, label: Allowed temperature rise, suffix: °C, default: 10, min: 0.1 }
@@ -34,6 +34,10 @@ faq:
     a: It is conservative for most designs. The newer IPC-2152 standard uses more detailed data that accounts for planes and board thickness.
   - q: "How much voltage does a PCB trace drop?"
     a: "Multiply current by trace resistance, R = ρL ÷ (w × t). A 50 mm run of 1.37 mm wide 1 oz copper is about 18.0 mΩ, so 3 A drops about 54 mV."
+  - q: "Should I size a PCB trace for peak or RMS current?"
+    a: "For heating, size it for the RMS current, as long as pulses are short. A 6 A pulse at 25% duty is 3 A RMS and needs about 1.37 mm on an outer 1 oz layer for a 10 °C rise. Check voltage drop at the peak current."
+  - q: "Can a short trace be narrower than the calculator says?"
+    a: "A very short neck of a few millimetres runs cooler than the formula predicts because the pads and planes at each end pull heat away. The width from IPC-2221 assumes a long trace, so treat short necks as a small, local exception and keep the rest at full width."
 related: [electronics/rl-time-constant, electrical/cable-voltage-drop, physics/ohms-law, electronics/heat-sink, electronics/led-resistor]
 ---
 
@@ -102,6 +106,20 @@ A 50 mm run of that 1.37 mm, 35 µm trace is 37 squares long. Using copper resis
 | 45 °C | 0.55 mm | 0.27 mm | 1.43 mm |
 
 Allowing 20 °C instead of 10 °C shrinks the outer 1 oz trace to 0.90 mm. Add the rise to the worst case ambient inside the enclosure and keep the total well below the laminate rating, typically 130 °C for standard FR-4.
+
+## Pulsed loads: size on RMS current
+
+Heating depends on I²R averaged over time, so a trace carrying pulses should be sized on the RMS current, not the peak. For a rectangular pulse of peak I<sub>pk</sub> and duty cycle D, I<sub>rms</sub> = I<sub>pk</sub> × √D. A 6 A solenoid or motor drive pulse on an outer 1 oz layer with a 10 °C rise:
+
+| Duty cycle | RMS current | Width needed |
+|---|---|---|
+| 100% | 6.00 A | 3.56 mm |
+| 75% | 5.20 A | 2.92 mm |
+| 50% | 4.24 A | 2.20 mm |
+| 25% | 3.00 A | 1.37 mm |
+| 10% | 1.90 A | 0.73 mm |
+
+At 25% duty the trace needs 1.37 mm instead of the 3.56 mm a continuous 6 A would demand. This only holds when the pulses are short compared with the trace's thermal time constant, a few seconds for typical copper; a pulse lasting tens of seconds heats the trace as if it were continuous. Voltage drop is still set by the peak, so a narrow trace can starve a load during each pulse even when it runs cool.
 
 ## Checking a built board
 

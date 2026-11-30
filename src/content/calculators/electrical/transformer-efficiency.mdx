@@ -5,7 +5,7 @@ category: electrical
 intro: "A transformer wastes a small, fixed core (iron) loss whenever it is energised and a copper loss that grows with the square of load. This transformer efficiency calculator gives the efficiency at any load and power factor and the load at which efficiency peaks. See this [transformer efficiency calculation](https://www.instrumentationblog.in/transformer-efficiency-calculation/) guide.\n\nUtility and plant engineers use it to compare tender offers, check loading and estimate the yearly cost of losses."
 keywords: [transformer efficiency calculator, transformer losses, iron loss copper loss, maximum efficiency transformer, no load loss, load loss, all day efficiency]
 published: 2026-10-27
-updated: 2026-11-19
+updated: 2026-11-30
 variables:
   - { id: S, label: Transformer rating, suffix: kVA, default: 1000, min: 0 }
   - { id: x, label: Load (fraction of rated), family: percent, unit: '%', default: 75, min: 0 }
@@ -34,6 +34,8 @@ faq:
     a: "No-load (core) loss comes from the open circuit test at rated voltage and frequency. Full-load (copper) loss comes from the short circuit test at rated current, corrected to 75 °C. Both are on the factory test certificate."
   - q: "What is all-day efficiency?"
     a: "The ratio of energy delivered to energy input over 24 hours. It counts core loss for every hour and copper loss at each actual load, so it suits distribution transformers that run lightly loaded for much of the day."
+  - q: "How do I compare transformer offers with different losses?"
+    a: "Work out the total owning cost: price plus A times the no-load loss plus B times the load loss, using the capitalisation rates in the tender. With A = ₹4,00,000 and B = ₹1,50,000 per kW, a ₹48 lakh unit with 1.4 and 9.5 kW losses owns at ₹67.85 lakh, below a ₹50 lakh unit with 0.9 and 10.5 kW at ₹69.35 lakh."
 related: [electrical/transformer-current, electrical/transformer-turns-ratio, electrical/transformer-short-circuit, electrical/kva-to-kw]
 ---
 
@@ -105,6 +107,31 @@ The two loss figures come from routine factory tests to IEC 60076-1 or IS 2026. 
 ## Choosing a lower loss design
 
 For a lightly loaded or always energised unit, core loss matters most. An amorphous core version with 0.5 kW no-load loss would save 7,884 kWh a year, and its efficiency at the default load rises to 99.14%. Buyers compare offers by capitalising each kW of no-load and load loss at a rupee value per kW and adding it to the price.
+
+## Which loss dominates at each load
+
+For the default 1,000 kVA unit, the share of copper loss in the total changes sharply with load:
+
+| Load | Core loss | Copper loss | Total loss | Copper share |
+|---|---|---|---|---|
+| 25% | 1.40 kW | 0.59 kW | 1.99 kW | 30% |
+| 38% | 1.40 kW | 1.40 kW | 2.80 kW | 50% |
+| 50% | 1.40 kW | 2.38 kW | 3.77 kW | 63% |
+| 75% | 1.40 kW | 5.34 kW | 6.74 kW | 79% |
+| 100% | 1.40 kW | 9.50 kW | 10.90 kW | 87% |
+
+Below about 38% load the fixed core loss is the larger part, so a unit that is oversized for its duty wastes energy mainly in the core. Above it, the winding loss takes over and grows quickly.
+
+## Comparing two tender offers by owning cost
+
+Utilities rank offers by total owning cost: price + A × no-load loss + B × load loss, where A and B are the present values of one kW of each loss over the life of the unit. With example rates of A = ₹4,00,000 per kW and B = ₹1,50,000 per kW:
+
+| Offer | Price | No-load loss | Load loss | Core loss cost | Copper loss cost | Owning cost |
+|---|---|---|---|---|---|---|
+| Offer X | ₹48 lakh | 1.4 kW | 9.5 kW | ₹5.60 lakh | ₹14.25 lakh | ₹67.85 lakh |
+| Offer Y | ₹50 lakh | 0.9 kW | 10.5 kW | ₹3.60 lakh | ₹15.75 lakh | ₹69.35 lakh |
+
+Offer Y has the lower core loss, and at 75% load and PF 0.9 its efficiency is 99.00% against 99.01%, yet offer X costs ₹1.50 lakh less to own because its price and load loss are lower. A is usually two to three times B because core loss runs every hour of the year.
 
 ## Common mistakes
 

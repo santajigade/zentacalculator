@@ -5,7 +5,7 @@ category: electrical
 intro: "Three-phase line values are measured between two lines, while phase values appear across each winding or load. This line and phase voltage calculator converts between them for star and delta connections and gives the total power; see [star vs delta connection](https://www.instrumentationblog.in/star-vs-delta-connection/) explained.\n\nElectricians, motor technicians and students use it to check nameplate voltages, wire motors correctly and work out the current in each winding or load."
 keywords: [line voltage phase voltage calculator, star delta voltage, phase to line voltage, 415 to 240, wye voltage calculator, line current phase current delta, three phase voltage]
 published: 2026-10-28
-updated: 2026-11-22
+updated: 2026-11-30
 variables:
   - id: c
     label: Connection
@@ -36,6 +36,8 @@ faq:
     a: "Line current divided by √3. With 10 A in each line, each delta winding carries 5.77 A, while the voltage across it equals the 415 V line voltage."
   - q: "What is the high leg in a delta system?"
     a: "In a 240 V delta with one winding centre tapped for 120 V, the third line sits at about 208 V to neutral. It is usually marked orange and must not supply single phase 120 V loads."
+  - q: "Why does a star delta starter cut the starting current to one third?"
+    a: "In star each winding gets 1 ÷ √3 of the line voltage, so its current falls by √3, and in star the line current equals the winding current instead of being √3 times larger. The two factors multiply to 3, so a motor that would draw 187 A direct on line draws about 62 A in star."
 related: [electrical/kw-to-amps, electrical/three-phase-motor-power, electrical/star-delta-transformation, electrical/motor-starting-current]
 ---
 
@@ -97,6 +99,16 @@ With a true RMS multimeter, measure between each pair of lines (L1 L2, L2 L3, L3
 ## The 30 degree shift
 
 In star, each line voltage is the phasor difference of two phase voltages, so it is √3 times larger and leads the first of them by 30°. This shift is why a Dyn11 transformer secondary is 30° ahead of its primary, and why two transformers of different vector groups must never be paralleled.
+
+## Second example: currents in a delta motor and its star start
+
+A 15 kW motor marked Δ 415 V runs at 91% efficiency and 0.86 power factor. Its electrical input is 15 ÷ 0.91 = **16.48 kW**, so:
+
+- Line current = 16,484 ÷ (√3 × 415 × 0.86) = **26.67 A**, the value a clamp meter on the supply cable shows
+- Winding current = 26.67 ÷ √3 = **15.40 A**, which sets the size of the internal links and the overload relay in a star delta starter (fitted in the winding circuit)
+- In star during starting, each winding sees 415 ÷ √3 = 239.6 V
+
+If the motor draws about 7 times rated current direct on line (187 A), the star connection cuts the line current to one third, about **62 A**, because the winding voltage falls by √3 and the line current no longer carries the √3 multiplier of delta.
 
 ## Common mistakes
 

@@ -5,7 +5,7 @@ category: electrical
 intro: "A synchronous generator's output frequency is set by how fast its rotor turns and how many magnetic poles it has. This generator frequency calculator applies f = P × N ÷ 120 to find the frequency, or the speed for 50 Hz or 60 Hz; see [how an alternator works](https://www.instrumentationblog.in/alternator-working-principle-explained/).\n\nGenset technicians, power plant engineers and students use it to set governor speed, match a prime mover to an alternator and check readings before synchronising."
 keywords: [generator frequency calculator, alternator frequency formula, f = pn/120 calculator, generator rpm calculator, number of poles calculator, synchronous speed generator, 50 hz generator speed]
 published: 2026-11-02
-updated: 2026-11-17
+updated: 2026-11-30
 variables:
   - { id: p, label: Number of poles, default: 4, min: 2, help: 'Always an even number — poles come in north–south pairs.' }
   - { id: N, label: Rotor speed, suffix: rpm, default: 1500, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: Water turbines turn slowly (often 100–500 rpm), so the generator needs many poles to reach 50 or 60 Hz. A 48-pole machine runs at 125 rpm for 50 Hz.
   - q: "Why does generator frequency drop when load is added?"
     a: "Extra load slows the engine until the governor adds fuel. A droop governor lets it settle at a lower speed on purpose: with 4% droop a set adjusted to 50 Hz at full load runs at 52 Hz with no load."
+  - q: "How do I find the number of poles from a generator nameplate?"
+    a: "Use P = 120 × f ÷ N with the rated frequency and speed. A nameplate showing 50 Hz at 1,000 rpm gives 120 × 50 ÷ 1,000 = 6 poles, and 60 Hz at 1,200 rpm also gives 6 poles."
+  - q: "How much does frequency change for each rpm of speed?"
+    a: "By P ÷ 120 Hz. On a 4 pole machine one rpm is 0.0333 Hz, so the speed must change by 15 rpm to move the frequency by 0.5 Hz; on a 2 pole machine it takes 30 rpm."
 related: [electrical/induction-motor-slip, electrical/generator-size, electrical/generator-power-angle, physics/angular-velocity]
 ---
 
@@ -84,6 +88,24 @@ A water turbine has a best efficiency speed set by head and flow, and the genera
 ## Measuring frequency and speed on site
 
 Frequency is read from the generator control panel, a clamp meter with a Hz range or a portable power analyser. Speed is checked with an optical tachometer on a reflective mark on the shaft or from the magnetic pickup on the flywheel teeth. If a tachometer reads **1,488 rpm** on the 4 pole set, the expected frequency is 4 × 1,488 ÷ 120 = **49.6 Hz**; a panel reading of exactly 50 Hz would then point to a tachometer or meter error.
+
+## How much one rpm moves the frequency
+
+Rearranging the formula, each rpm of speed changes the frequency by P ÷ 120 Hz. A slow machine with many poles is therefore far more sensitive to small speed errors than a two pole turbo set:
+
+| Poles | Frequency change per rpm | Speed for 50 Hz | Speed change for a 0.5 Hz shift |
+|---|---|---|---|
+| 2 | 0.0167 Hz | 3,000.0 rpm | 30.00 rpm |
+| 4 | 0.0333 Hz | 1,500.0 rpm | 15.00 rpm |
+| 6 | 0.0500 Hz | 1,000.0 rpm | 10.00 rpm |
+| 12 | 0.1000 Hz | 500.0 rpm | 5.00 rpm |
+| 48 | 0.4000 Hz | 125.0 rpm | 1.25 rpm |
+
+A governor that holds a 4 pole genset within ±7.5 rpm keeps it inside ±0.25 Hz, while a 48 pole hydro unit at 125 rpm must be held within about ±0.6 rpm for the same band.
+
+## Second example: a 60 Hz alternator on a 50 Hz site
+
+An imported 4 pole set rated 500 kVA, 480 V at 1,800 rpm is slowed to 1,500 rpm to give 4 × 1,500 ÷ 120 = 50 Hz. The flux limit keeps volts per hertz constant, so the voltage regulator should be set to 480 × 50 ÷ 60 = **400 V**. The stator current limit of 601 A is unchanged, so the available output falls to √3 × 400 × 601 = **417 kVA**, before any further derating for the slower cooling fan.
 
 ## Common mistakes
 

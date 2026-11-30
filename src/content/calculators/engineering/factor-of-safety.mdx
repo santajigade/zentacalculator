@@ -5,7 +5,7 @@ category: engineering
 intro: "A factor of safety tells you how many times stronger a part is than it needs to be for the load it carries. This factor of safety calculator divides the material strength by the working stress, gives the margin of safety and finds the allowable stress for the factor you need.\n\nMechanical, structural and maintenance engineers use it to check brackets, rods, lifting points and machine parts against a design code or company standard."
 keywords: [factor of safety calculator, safety factor calculator, margin of safety calculator, allowable stress calculator, fos formula, design factor, yield strength safety factor]
 published: 2026-11-03
-updated: 2026-11-16
+updated: 2026-11-30
 variables:
   - { id: S, label: Material strength (yield or ultimate), family: pressure, unit: MPa, imperialUnit: psi, default: 250, min: 0 }
   - { id: s, label: Working (applied) stress, family: pressure, unit: MPa, imperialUnit: psi, default: 100, min: 0, help: 'You can also enter loads in the same unit for both fields — the ratio is the same.' }
@@ -30,6 +30,8 @@ faq:
     a: "No. A factor of 1 means the part reaches its strength limit under the working load, so any extra load, material variation or wear causes failure. Even aircraft, where weight is critical, use at least 1.5 on ultimate load."
   - q: "What is the difference between a safety factor and a load factor?"
     a: "A safety factor is applied once, to the strength. Load factors in limit state design multiply the loads instead (1.35 for permanent and 1.5 for variable load in Eurocode), and a separate material factor reduces the strength. For 10 kN permanent plus 20 kN variable load the combined load factor is 1.45."
+  - q: "How do I find the factor of safety for fluctuating (fatigue) loads?"
+    a: "Use a fatigue criterion such as Goodman: 1 ÷ n = alternating stress ÷ corrected endurance limit + mean stress ÷ ultimate strength. A machined 25 mm AISI 1045 shaft with 80 MPa mean and 120 MPa alternating stress has a fatigue factor of 1.51, against 2.65 on static yield."
 related: [engineering/bending-stress, physics/youngs-modulus, engineering/bolt-torque, engineering/weld-size]
 ---
 
@@ -95,6 +97,33 @@ For example, a pressure vessel steel with 485 MPa ultimate and 260 MPa yield get
 ## Partial factors in limit state design
 
 Modern structural codes split the safety factor between loads and materials. In Eurocode the design load is 1.35 × permanent + 1.5 × variable. For 10 kN permanent and 20 kN variable load, the design load is 1.35 × 10 + 1.5 × 20 = **43.5 kN**, an overall factor of **1.45** on the actual load, while steel uses a material factor of 1.0 on yield. The effective factor of safety therefore depends on the mix of loads.
+
+## Second example: a shaft under fluctuating load
+
+A static factor of safety can look comfortable while the part still fails in fatigue. A machined 25 mm shaft in cold drawn AISI 1045 (ultimate 625 MPa, yield 530 MPa) sees a mean bending stress of 80 MPa with an alternating stress of 120 MPa on top:
+
+- Static check on yield: 530 ÷ (80 + 120) = **2.65**
+- Uncorrected endurance limit: 0.5 × 625 = 312.5 MPa
+- Surface factor for a machined finish: 4.51 × 625<sup>-0.265</sup> = 0.819
+- Size factor for 25 mm: 1.24 × 25<sup>-0.107</sup> = 0.879
+- Corrected endurance limit: 312.5 × 0.819 × 0.879 = **224.9 MPa**
+- Goodman: 1 ÷ n = 120 ÷ 224.9 + 80 ÷ 625, so **n = 1.51**
+
+The fatigue factor of safety is far lower than the static one. Where loads cycle, the Goodman (or Soderberg) line, not the plain strength ratio, decides whether the design passes.
+
+## Rod size needed for a 30 kN tension load
+
+Minimum solid round diameter, d = √(4 F n ÷ (π S<sub>y</sub>)), for the rod example above:
+
+| Required FoS | Allowable, S235 | Diameter, S235 | Allowable, S355 | Diameter, S355 |
+|---|---|---|---|---|
+| 1.5 | 156.7 MPa | 15.6 mm | 236.7 MPa | 12.7 mm |
+| 2 | 117.5 MPa | 18.0 mm | 177.5 MPa | 14.7 mm |
+| 2.5 | 94.0 MPa | 20.2 mm | 142.0 MPa | 16.4 mm |
+| 3 | 78.3 MPa | 22.1 mm | 118.3 MPa | 18.0 mm |
+| 4 | 58.8 MPa | 25.5 mm | 88.8 MPa | 20.7 mm |
+
+Going from a factor of 2 to 4 raises the diameter by √2, so the rod mass doubles. Choosing a stronger grade is often cheaper than a larger section.
 
 ## Common mistakes
 

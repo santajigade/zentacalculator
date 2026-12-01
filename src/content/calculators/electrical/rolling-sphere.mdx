@@ -2,10 +2,10 @@
 title: Rolling Sphere Calculator (Lightning Protection Radius)
 description: Calculate the radius protected by a lightning rod or mast with the IEC 62305 rolling sphere method for LPL I–IV, at ground level and at the object height.
 category: electrical
-intro: "The rolling sphere method places air terminals so that an imaginary sphere rolled over the structure touches only the lightning protection system, never the parts being protected. This rolling sphere calculator gives the horizontal protection distance of a vertical lightning rod or mast at ground level and at the height of the object, for the sphere radius of each lightning protection level (LPL I–IV) in IEC 62305-3. For the background to the method, see this explanation of the [rolling sphere lightning protection](https://www.instrumentationblog.in/lightning-protection-system-rolling-sphere/) concept."
+intro: "The rolling sphere method places air terminals so that an imaginary sphere rolled over a structure touches only the lightning protection system. This rolling sphere calculator gives the protected radius of a vertical rod or mast at ground level and at the object height for LPL I to IV.\n\nElectrical and lightning protection designers use it to space masts over tanks, substations and roofs, and to check an existing layout. See this note on [rolling sphere lightning protection](https://www.instrumentationblog.in/lightning-protection-system-rolling-sphere/) for the background."
 keywords: [rolling sphere calculator, rolling sphere method lightning protection, lightning protection radius calculator, lightning rod protection area, iec 62305 rolling sphere radius, lightning mast protection zone, air terminal protection radius]
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-01
 variables:
   - id: R
     label: Lightning protection level (sphere radius)
@@ -33,6 +33,8 @@ faq:
     a: Once the rod is taller than R the sphere can touch its side, and the zone below is the same as for a rod of height R — the protected radius at ground can never exceed R. Tall structures above 60 m can also be struck on the side, so IEC 62305 requires side air terminations on their upper part.
   - q: How is the sphere radius related to lightning current?
     a: The striking distance follows the electrogeometric model R = 10 × I^0.65 (R in m, I in kA). A smaller sphere catches weaker strokes as well — the 20 m sphere of LPL I intercepts strokes down to 3 kA, which covers about 99% of flashes, while the 60 m sphere of LPL IV only guarantees interception of strokes above 16 kA (84%).
+  - q: "What mast height do I need to protect a point 20 m away?"
+    a: "Add the sphere penetration at the object height to the distance and solve for H. At LPL III a point 20 m from the mast at 6 m height needs a ground radius of 20 + 22.45 = 42.45 m, which a mast of about 30.1 m gives. Check it with the calculator by entering the radius and solving for the height."
 related: [electrical/earthing-resistance, electrical/earth-conductor-size, math/right-triangle-trig, math/circle]
 ---
 
@@ -111,3 +113,11 @@ Depth the sphere dips below the line joining two conductors at the same height, 
 - **Protection angle method:** IEC 62305-3 also allows a protection-angle method for simple structures; it gives similar results for short rods but becomes conservative for tall masts. The rolling sphere method works for any shape.
 - **Earthing:** an air termination is only effective with low-impedance down conductors and a good earth termination — check it with the [earthing resistance calculator](/electrical/earthing-resistance/) and size conductors with the [earth conductor size calculator](/electrical/earth-conductor-size/).
 - This calculator is a design aid; the final layout must be checked by a competent designer against IEC 62305, NFPA 780 or your local standard.
+
+## Common mistakes
+
+- **Reading the ground-level radius for a tall object.** The default 15 m mast protects 33.54 m at ground level but only 11.09 m at 6 m height. Using the ground figure for a 6 m skid overstates the zone by 22.4 m.
+- **Picking the sphere from habit instead of the risk assessment.** The same 15 m mast at LPL I (20 m sphere) protects 19.4 m at ground and 5.1 m at 6 m, far less than at LPL III. A hazardous-area plant usually ends up at LPL I or II.
+- **Assuming a taller mast always helps.** Above the sphere radius the protected radius stops growing, and the mast itself can be struck on its side.
+- **Forgetting the sag between rods on a roof.** Two rods 20 m apart at LPL III let the sphere drop 1.13 m between them, so short rods may leave the roof surface exposed.
+- **Treating the result as the whole design.** Down conductors, separation distance and earthing decide whether the intercepted current reaches ground safely.

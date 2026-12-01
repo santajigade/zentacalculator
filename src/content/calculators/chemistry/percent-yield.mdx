@@ -2,10 +2,10 @@
 title: Percent Yield Calculator
 description: Calculate the percent yield of a chemical reaction from the actual and theoretical yield.
 category: chemistry
-intro: "Percent yield compares the amount of product you actually made with the maximum possible. It measures how efficient a reaction or process is."
+intro: "This percent yield calculator divides the actual mass of product you collected by the theoretical yield from the balanced equation, or works backwards from an expected yield to the mass you should recover.\n\nChemistry students use it to report practical results, and process chemists use it to track how efficient each step of a synthesis is, because small losses at every step multiply into a large loss of product and cost."
 keywords: [percent yield, theoretical yield, actual yield, reaction yield, chemistry yield calculator]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-01
 variables:
   - { id: a, label: Actual yield, family: mass, unit: g, default: 8.5, min: 0 }
   - { id: t, label: Theoretical yield, family: mass, unit: g, default: 10, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: "It depends on the reaction. In teaching labs, 70–90% is often good; in industry, optimised processes may exceed 95%."
   - q: "How do I find the theoretical yield?"
     a: "Find the limiting reagent, convert it to moles, use the balanced equation’s ratio, and convert the product moles to mass."
+  - q: "What is the difference between percent yield and percent recovery?"
+    a: "Percent yield compares the product with the theoretical amount from the limiting reagent. Percent recovery compares what is left after a purification step with what went into it. Recrystallising 2.10 g of crude aspirin to 1.68 g is a 80% recovery, not a yield."
+  - q: "Should I correct the actual yield for purity?"
+    a: "Yes, whenever the purity is known. Multiply the mass by the purity fraction before dividing by the theoretical yield. 8.5 g of product that is 96% pure gives a yield of 81.6%, not 85%."
 related: [chemistry/moles, chemistry/percent-composition]
 ---
 
@@ -84,3 +88,38 @@ This is why pharmaceutical routes with many steps work hard to improve each one.
 ## Typical yields
 
 Simple one-step lab reactions often give 70–95%. Multi-step syntheses multiply losses: five steps at 80% each give an overall yield of only 33%.
+
+## Worked example: making aspirin
+
+Salicylic acid (138.12 g/mol) reacts 1 : 1 with excess acetic anhydride to give aspirin (180.16 g/mol). Starting from 2.00 g of salicylic acid:
+
+- Moles of salicylic acid = 2.00 ÷ 138.12 = 0.01448 mol
+- Theoretical yield = 0.01448 × 180.16 = **2.609 g**
+- 2.10 g of dry crude aspirin collected: % yield = 2.10 ÷ 2.609 × 100 = **80.5%**
+
+If recrystallisation then gives 1.68 g of pure crystals, that step has a recovery of 80%, and the overall yield of pure aspirin is 64.4%.
+
+## Dry to constant mass before you weigh
+
+Wet product is the most common cause of a high yield. For the default 10.0 g theoretical yield, successive weighings of the same filter cake after more time in a drying oven gave:
+
+| Weighing | Mass | Apparent yield |
+|---|---|---|
+| Weighing 1 | 9.12 g | 91.2% |
+| Weighing 2 | 8.61 g | 86.1% |
+| Weighing 3 | 8.52 g | 85.2% |
+| Weighing 4 | 8.50 g | 85.0% |
+
+Only the last two weighings agree within 0.02 g, so 8.50 g (85%) is the figure to report, not the 91.2% from the first, damp weighing.
+
+## Correcting for purity
+
+If an assay shows the product is not pure, report the yield of the pure compound. For the default 8.5 g at 96% purity, the pure mass is 8.16 g and the corrected yield is **81.6%** rather than 85%.
+
+## Common mistakes
+
+- **Basing the theoretical yield on the reagent in excess.** Only the limiting reagent sets the maximum product.
+- **Using a mass ratio instead of the mole ratio.** Convert to moles first, apply the coefficients from the balanced equation, then convert back to grams.
+- **Ignoring the coefficients**, for example taking 1 mol of product per mol of reactant in 2H₂ + O₂ → 2H₂O when oxygen is the limiting reagent.
+- **Weighing before the product is dry**, or including the filter paper or a drying agent in the mass.
+- **Calling a recrystallisation recovery a reaction yield.** Recovery compares pure product with crude product; yield compares product with the theoretical amount.

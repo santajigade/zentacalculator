@@ -2,10 +2,10 @@
 title: Uniform Distribution Calculator (Continuous, Probability)
 description: Calculate probabilities for a continuous uniform distribution between a and b — P(x₁ ≤ X ≤ x₂), the density, the mean, variance and standard deviation.
 category: statistics
-intro: "In a continuous uniform distribution every value between a minimum a and a maximum b is equally likely, so probabilities are simply lengths of intervals. This uniform distribution calculator gives the probability that X falls between two values, the probability density, and the mean, variance and standard deviation."
+intro: "This uniform distribution calculator finds the probability that a continuous uniform variable lands between two values, plus its density, mean, variance and standard deviation. Every value between the minimum a and maximum b is equally likely, so a probability is just a length ratio.\n\nStudents use it for probability homework, while metrologists and engineers use it to model tolerances, rounding and quantisation error when only the limits of a quantity are known."
 keywords: [uniform distribution calculator, continuous uniform distribution, uniform probability calculator, rectangular distribution, uniform distribution mean and variance, uniform distribution formula, probability between two values]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-01
 variables:
   - { id: a, label: Minimum a, default: 2 }
   - { id: b, label: Maximum b, default: 10 }
@@ -31,6 +31,10 @@ faq:
     a: For random number generators, rounding and quantisation error, waiting times when arrivals are spread evenly, and in measurement uncertainty — a ± tolerance with no other information is treated as rectangular, giving a standard uncertainty of half-width ÷ √3.
   - q: What about the discrete uniform distribution?
     a: For n equally likely whole-number outcomes (like a die), each has probability 1/n, the mean is (a + b) ÷ 2 and the variance is (n² − 1) ÷ 12.
+  - q: "How do I find the value at a given percentile of a uniform distribution?"
+    a: "Use x = a + q (b − a). With a = 2 and b = 10, the median is 6, the 25th percentile is 4 and the 95th percentile is 9.6."
+  - q: "Why is the uncertainty of a ±h tolerance h divided by √3?"
+    a: "A rectangular distribution of width 2h has standard deviation 2h ÷ √12, which simplifies to h ÷ √3. A thermometer specified to ±0.5 °C therefore contributes a standard uncertainty of 0.289 °C."
 related: [statistics/normal-distribution, statistics/exponential-distribution, statistics/probability, statistics/measurement-uncertainty]
 ---
 
@@ -70,3 +74,38 @@ A bus arrives at a random time uniformly between 2 and 10 minutes after you reac
 
 - Every interval of the same length inside [a, b] has the same probability.
 - The sum of many independent uniform variables tends towards a [normal distribution](/statistics/normal-distribution/).
+
+## Percentiles of the default distribution
+
+Because the cumulative probability rises in a straight line, the value at percentile q is simply x = a + q (b − a). For the bus that arrives between 2 and 10 minutes:
+
+| Percentile | Waiting time |
+|---|---|
+| 5% | 2.40 min |
+| 25% | 4.00 min |
+| 50% | 6.00 min |
+| 75% | 8.00 min |
+| 95% | 9.60 min |
+
+There is a 95% chance you wait no more than 9.6 minutes, and P(wait ≥ 5 min) = (10 − 5) ÷ 8 = 62.5%.
+
+## Uniform distributions in measurement uncertainty
+
+When a datasheet gives only a tolerance ±h and nothing about its shape, the GUM treats the error as rectangular, with every value inside the band equally likely. Its standard uncertainty is the standard deviation of that uniform distribution, (2h) ÷ √12 = h ÷ √3:
+
+| Source | Stated limit | Standard uncertainty |
+|---|---|---|
+| Resistor ±1% on 10 kΩ | ±100 Ω | 57.74 Ω |
+| Gauge block ±0.5 µm | ±0.5 µm | 0.2887 µm |
+| Thermometer ±0.5 °C | ±0.5 °C | 0.2887 °C |
+| Digital display, last digit 0.1 | ±0.05 units | 0.02887 units |
+
+Quantisation in an analog to digital converter is the same idea. A 12 bit converter on a 10 V range has a step of 2.4414 mV; the rounding error is uniform over one step, so its standard deviation is 2.4414 ÷ √12 = **0.7048 mV**. These values feed straight into the [measurement uncertainty calculator](/statistics/measurement-uncertainty/).
+
+## Common mistakes
+
+- Using x₂ − x₁ without clipping the interval to [a, b]. P(0 ≤ X ≤ 4) with a = 2 is 2 ÷ 8, not 4 ÷ 8.
+- Reading the density 0.125 as a probability. For a continuous variable P(X = 5 exactly) is zero; only intervals carry probability.
+- Dividing a tolerance half-width by √12 instead of √3. √12 applies to the full width (b − a).
+- Treating a discrete uniform case, such as a die, with the continuous variance formula; a die uses (n² − 1) ÷ 12 = 35 ÷ 12, not 25 ÷ 12.
+- Assuming a measured quantity is uniform when its readings bunch near the centre; a triangular or normal model then fits better.

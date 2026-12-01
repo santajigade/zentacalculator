@@ -2,10 +2,10 @@
 title: Belt Tension Calculator (Tight & Slack Side, V & Flat Belts)
 description: Calculate tight-side and slack-side belt tension, the tension ratio, centrifugal tension and shaft load for flat and V-belt drives from power and speed.
 category: engineering
-intro: "A belt transmits power through the difference between the tension on its tight side and its slack side, and friction around the pulley limits how large that difference can get. This belt tension calculator uses the Euler–Eytelwein (capstan) equation to work out the tension ratio, the tight-side and slack-side tensions, the centrifugal tension, the static installation tension and the load on the shaft bearings for flat and V-belt drives."
+intro: "A belt carries power through the difference between its tight-side and slack-side tension, and friction around the pulley limits that difference. This belt tension calculator uses the capstan equation to find the tension ratio, both side tensions, centrifugal tension and shaft load.\n\nMaintenance and design engineers use it when selecting V-belts or flat belts, setting installation tension and checking bearing and shaft loads on fans, pumps and compressors."
 keywords: [belt tension calculator, tight side and slack side tension, v belt tension calculation, belt tension formula, t1/t2 = e^(μθ), capstan equation, belt drive shaft load, centrifugal tension of belt]
 published: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-01
 variables:
   - { id: P, label: Power transmitted, family: power, unit: kW, imperialUnit: hp, default: 3, min: 0 }
   - { id: N, label: Speed of the smaller (driver) pulley, suffix: rpm, default: 1440, min: 0 }
@@ -48,6 +48,8 @@ faq:
     a: The tension needed to keep the belt moving around the pulleys, Tc = m × v², where m is the mass per metre and v the belt speed. It adds equally to both sides, does not help transmit power and is not felt by the bearings. It matters above about 20 m/s, which is why very fast drives need lighter belts.
   - q: How tight should a belt be?
     a: The static tension when the drive is stopped should be about (T1 + T2) ÷ 2 at full load, so the belt does not slip on start-up. Manufacturers turn this into a deflection force at the middle of the span. Too much tension overloads bearings and shortens belt life; too little causes slip, squeal and glazing.
+  - q: "How does a service factor change the belt tensions?"
+    a: "Multiply the power by the service factor before calculating. For the default drive with a factor of 1.4, the effective tension rises from 265.3 N to 371.4 N, the tight side to 438.1 N and the slack side to 66.7 N. Centrifugal tension stays at 24.3 N because it depends only on belt mass and speed."
 related: [engineering/pulley-speed, engineering/torque-power-speed, engineering/chain-length, engineering/shaft-diameter, engineering/bearing-life, physics/friction-force]
 ---
 
@@ -121,3 +123,11 @@ A larger pulley raises the belt speed and cuts every tension in proportion — o
 - **Wrap angle:** the wrap on the small pulley is about 180° − 57.3° × (D − d) ÷ C, with C the centre distance. Below about 120° add an idler or increase the centre distance.
 - **Speed:** most V-belts run best at 10–30 m/s. Below 5 m/s the tensions get large; above 30 m/s centrifugal tension eats into the capacity. Find pulley speeds and ratios with the [pulley speed calculator](/engineering/pulley-speed/) and the torque at each shaft with the [torque, power and speed calculator](/engineering/torque-power-speed/).
 - **Bearing loads:** the shaft load is close to T1 + T2 for wraps near 180°. Use it to check the shaft with the [shaft diameter calculator](/engineering/shaft-diameter/) and the bearing life with the [bearing life calculator](/engineering/bearing-life/).
+
+## Common mistakes
+
+- **Using the larger pulley.** Slip starts on the pulley with the smaller wrap, which is almost always the small driver. Enter its diameter, speed and wrap angle.
+- **Entering the mass of one belt for a multi-belt drive.** The mass field is for all belts together. With two B belts sharing 3 kW, each belt runs at T1 = 172.1 N, but the total centrifugal tension doubles to 48.6 N.
+- **Designing at the slip ratio.** The default V-belt reaches a ratio of 9.76 only at the point of slip. A flat belt with the same μ and wrap reaches just 2.10. Belt makers design at a lower effective ratio, so leave margin.
+- **Ignoring the service factor.** A fan or crusher with shock loads needs the power multiplied by 1.2 to 1.8 before the tensions are calculated.
+- **Tensioning by feel.** Thumb pressure varies from fitter to fitter. Convert the static tension into a span deflection force from the belt maker's table and measure it with a tension gauge or a sonic meter.

@@ -2,10 +2,10 @@
 title: Process Capability Calculator (Cp, Cpk, PPM)
 description: Calculate process capability indices Cp, Cpk, Cpu and Cpl from the specification limits, process mean and standard deviation, plus expected ppm defects.
 category: statistics
-intro: "Process capability compares the spread of a process with the tolerance it has to meet. This process capability calculator returns Cp (potential capability), Cpk (actual capability, allowing for an off-centre mean) and the expected parts per million outside the specification limits, assuming a normal distribution."
+intro: "This process capability calculator compares the spread of a process with its tolerance and returns Cp, Cpu, Cpl, Cpk and the expected parts per million outside the specification limits, assuming the measurements follow a normal distribution.\n\nQuality and manufacturing engineers use it in PPAP submissions, supplier audits and machine acceptance to show whether a stable process can meet a drawing tolerance, and whether centring or reducing variation will help more."
 keywords: [process capability calculator, cpk calculator, cp cpk calculator, process capability index, cpk formula, ppm defects, cpu cpl]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-01
 variables:
   - { id: USL, label: Upper specification limit (USL), default: 10.05 }
   - { id: LSL, label: Lower specification limit (LSL), default: 9.95 }
@@ -31,6 +31,10 @@ faq:
     a: Cpk uses the short-term, within-subgroup standard deviation (from a control chart, R̄/d₂); Ppk uses the overall standard deviation of all data. Ppk reflects what the customer actually receives.
   - q: Does Cpk assume a normal distribution?
     a: The ppm estimate does. Check normality with a histogram or probability plot first; skewed data (such as flatness or runout) need a transformation or a non-normal capability method.
+  - q: "How do I calculate σ for Cpk from an X-bar and R chart?"
+    a: "Divide the average subgroup range by d₂ for your subgroup size (2.326 for n = 5). An R̄ of 0.028 mm gives σ = 0.0120 mm."
+  - q: "Should I centre the process or reduce variation first?"
+    a: "Compare Cp with Cpk. In the default case Cp is 1.389 but Cpk is 1.111, so centring at 10.00 mm alone raises Cpk to 1.389. Reducing variation is needed only when Cp itself is below target."
 related: [statistics/six-sigma, statistics/normal-distribution, statistics/z-score, statistics/standard-deviation]
 ---
 
@@ -71,3 +75,30 @@ Centring the process at 10.00 mm would raise Cpk to 1.389 without reducing the v
 
 - Capability only means something for a process in statistical control.
 - Six sigma quality with a 1.5σ long-term shift corresponds to 3.4 defects per million — see the [six sigma calculator](/statistics/six-sigma/).
+
+## Effect of the mean position (σ = 0.012 mm)
+
+Keeping the default limits and standard deviation, moving the mean shows how quickly Cpk and the reject rate change:
+
+| Process mean | Cpk | Out of spec (ppm) |
+|---|---|---|
+| 10.000 mm | 1.389 | 30.9 |
+| 10.005 mm | 1.250 | 90.7 |
+| 10.010 mm | 1.111 | 429.3 |
+| 10.015 mm | 0.972 | 1,769.0 |
+| 10.020 mm | 0.833 | 6,209.7 |
+| 10.030 mm | 0.556 | 47,790.4 |
+
+Cp stays at 1.389 in every row because the spread has not changed. A further drift of 0.01 mm toward the upper limit, from 10.01 to 10.02 mm, cuts Cpk by a quarter and multiplies the reject rate about 14 times, which is why tool wear compensation matters on turned parts.
+
+## Getting σ from control chart data
+
+Cp and Cpk use the within-subgroup standard deviation. From an X̄ and R chart with subgroups of 5, divide the average range by the constant d₂ = 2.326. With R̄ = 0.028 mm, σ = 0.028 ÷ 2.326 = **0.0120 mm**, which with the default mean gives Cpk = 1.108 and 445.8 ppm. To reach Cpk 1.33 without moving the mean, σ must fall to (10.05 − 10.01) ÷ (3 × 1.33) = **0.0100 mm**.
+
+## Common mistakes
+
+- Calculating Cpk from an unstable process. Points outside control limits mean the next batch may look nothing like the data.
+- Using the overall standard deviation and calling the result Cpk; that is Ppk, and it is usually lower.
+- Quoting capability for a one-sided tolerance with Cp. With only a maximum, such as runout, report Cpu alone.
+- Measuring with a gauge whose repeatability is a large share of the tolerance. Gauge variation inflates σ and lowers Cpk; check the gauge R&R first.
+- Trusting the ppm figure for skewed data. A flatness or roundness characteristic bounded at zero is not normal.

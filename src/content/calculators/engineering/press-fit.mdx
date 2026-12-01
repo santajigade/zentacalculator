@@ -2,10 +2,10 @@
 title: Press Fit Calculator (Interference Fit Pressure & Force)
 description: Calculate interference fit contact pressure, hub and shaft hoop stresses, press-in force and torque capacity from the interference and diameters.
 category: engineering
-intro: "An interference (press or shrink) fit holds a hub on a shaft by making the shaft slightly larger than the bore, so the parts squeeze each other. This press fit calculator uses Lamé's thick-cylinder equations to find the contact pressure from the diametral interference, the hoop stresses in the hub and shaft, the axial force needed to press the parts together and the torque the joint can carry before it slips."
+intro: "An interference fit holds a hub on a shaft by making the shaft slightly larger than the bore, so the two parts squeeze each other. This press fit calculator applies Lame's thick-cylinder equations to find the contact pressure, hoop stresses, press-in force and slip torque.\n\nMachine designers and maintenance engineers use it to choose a fit for gears, couplings, pulleys and bearing sleeves, and to size the press or heating needed for assembly."
 keywords: [press fit calculator, interference fit calculator, interference fit pressure, shrink fit calculator, press fit force calculation, lame equation interference fit, hub hoop stress, press fit torque capacity]
 published: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-01
 variables:
   - { id: d, label: Nominal interface diameter, family: length, unit: mm, imperialUnit: in, default: 50, min: 0 }
   - { id: dl, label: Diametral interference (shaft − bore), family: length, unit: um, default: 40, min: 0, help: 'Shaft diameter minus bore diameter. For a fit like H7/s6 use the mean or the maximum interference from the ISO 286 tolerance tables.' }
@@ -37,6 +37,8 @@ faq:
     a: T = F × d ÷ 2 = π μ p d² L ÷ 2. The example carries about 1,770 N·m before it slips. Shrink fits usually have more torque capacity than press fits of the same interference because the surfaces are not smoothed by pressing.
   - q: How hot should a hub be heated for a shrink fit?
     a: "Enough to expand the bore by the interference plus an assembly clearance of about 0.001 × d: ΔT = (δ + clearance) ÷ (α × d). For steel (α ≈ 11.5 × 10⁻⁶ /K), a 50 mm bore with 40 µm interference needs about 157 K above the shaft temperature. Bearings are usually limited to about 120 °C."
+  - q: "Does a hollow shaft reduce the press fit pressure?"
+    a: "Yes. The shaft is less stiff, so it compresses more and the hub expands less. For the default joint with a 25 mm bore in the 50 mm shaft, the pressure drops from 60.0 MPa to 48.0 MPa and the torque capacity from 1,767 N·m to 1,414 N·m. Increase the interference to recover the grip."
 related: [engineering/shaft-diameter, engineering/thermal-expansion, engineering/bearing-life, engineering/bolt-torque, engineering/factor-of-safety, physics/youngs-modulus]
 ---
 
@@ -115,3 +117,11 @@ Temperature rise ΔT = (δ + clearance) ÷ (α d), with α = 11.5 × 10⁻⁶ /K
 - **Surface finish:** pressing smooths the surface peaks, so some of the measured interference is lost — roughly 0.8 × (Rz shaft + Rz bore) for ground surfaces. Allow for this on small, fine fits.
 - **Temperature and speed:** different expansion coefficients (an aluminium hub on a steel shaft) change the interference with temperature, and at high speed centrifugal growth of the hub reduces the pressure. Check the expansion with the [thermal expansion calculator](/engineering/thermal-expansion/).
 - **Tolerances:** use the minimum interference from the tolerance tables for the torque check and the maximum interference for the stress check and press force.
+
+## Common mistakes
+
+- **Entering the radial interference.** The equation uses the diametral value, shaft diameter minus bore. Entering 20 µm for a 40 µm fit gives 30.0 MPa instead of 60.0 MPa and halves the torque.
+- **Treating a hollow shaft as solid.** A 25 mm bore in the default 50 mm shaft lowers the pressure to 48.0 MPa and the slip torque to 1,414 N·m.
+- **Using steel modulus for an aluminium hub.** With E = 70 GPa and ν = 0.33 for the hub, the same 40 µm gives only 25.0 MPa.
+- **Checking torque at the maximum interference.** Torque must be safe at the minimum interference from the tolerance band, while stress and press force are checked at the maximum.
+- **Pressing dry and fast.** Without lubricant and a steady press rate the surfaces can gall and seize part way in. Use an assembly paste and a slow, continuous stroke.

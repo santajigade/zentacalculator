@@ -2,10 +2,10 @@
 title: Charles's Law Calculator (V₁/T₁ = V₂/T₂)
 description: Calculate the new volume or temperature of a gas at constant pressure with Charles's law V₁/T₁ = V₂/T₂, with °C and °F converted to kelvin for you.
 category: chemistry
-intro: "At constant pressure, the volume of a fixed amount of gas is directly proportional to its absolute temperature, so heating a gas makes it expand and cooling it makes it shrink. This Charles's law calculator solves V₁/T₁ = V₂/T₂ for whichever volume or temperature you leave blank, converts Celsius and Fahrenheit to kelvin automatically and shows the change in volume."
+intro: "Heating a gas at constant pressure makes it expand in direct proportion to its absolute temperature, and cooling it makes it contract. This Charles's law calculator solves V₁/T₁ = V₂/T₂ for the missing volume or temperature, converts °C and °F to kelvin for you and shows the change in volume.\n\nStudents use it for gas law homework, while engineers use it to size tank vents, predict balloon lift and correct gas volumes measured at different temperatures."
 keywords: [charles law calculator, charles's law calculator, v1/t1 = v2/t2 calculator, gas volume and temperature, constant pressure gas law, volume temperature relationship, charles law formula]
 published: 2026-10-27
-updated: 2026-11-11
+updated: 2026-12-01
 variables:
   - { id: V1, label: Initial volume, family: volume, unit: L, imperialUnit: ft3, default: 2, min: 0 }
   - { id: T1, label: Initial temperature, family: temperature, unit: C, imperialUnit: F, default: 20, min: 0 }
@@ -24,6 +24,10 @@ faq:
     a: A hot-air balloon rises because the heated air inside expands and becomes less dense; a party balloon shrinks when taken out into the cold; and bread rises in the oven as gas bubbles in the dough expand.
   - q: Does Charles's law work for real gases?
     a: Very well for gases such as air, nitrogen and helium at ordinary pressures and temperatures well above their boiling points. It breaks down near condensation and at high pressures, where the van der Waals or other real-gas equations are needed.
+  - q: "Can I use Charles's law with Fahrenheit temperatures?"
+    a: "Yes, after converting to an absolute scale. In Rankine, °R = °F + 459.67, so 2 ft³ warmed from 68 °F (527.67 °R) to 176 °F (635.67 °R) becomes 2 × 635.67 ÷ 527.67 = 2.409 ft³, the same ratio as the 20 °C to 80 °C example in kelvin. The calculator does this conversion for you."
+  - q: "How much lift does heating air give a hot-air balloon?"
+    a: "Each cubic metre of air at 100 °C weighs about 0.946 kg against 1.225 kg outside at 15 °C, so it lifts roughly 0.28 kg. A 2,800 m³ envelope therefore gives about 781 kg of gross lift, before subtracting the balloon, basket and fuel."
 related: [chemistry/gay-lussacs-law, chemistry/boyles-law, chemistry/combined-gas-law, physics/ideal-gas-law]
 ---
 
@@ -71,6 +75,31 @@ Extend the straight volume–temperature line backwards and it reaches zero volu
 - **Gay-Lussac's law** (constant volume): P₁ ÷ T₁ = P₂ ÷ T₂. A sealed can at 1 atm and 20 °C reaches about 1.27 atm at 100 °C — see the [Gay-Lussac's law calculator](/chemistry/gay-lussacs-law/).
 - **Boyle's law** (constant temperature): P₁V₁ = P₂V₂ — see the [Boyle's law calculator](/chemistry/boyles-law/).
 - All of them are special cases of the [ideal gas law](/physics/ideal-gas-law/) PV = nRT.
+
+## Where Charles's law is used in practice
+
+**Hot-air balloons.** The envelope is open at the bottom, so the air inside stays at outside pressure and its density falls as it is heated. Density scales as 1/T at constant pressure, so air at 100 °C weighs 1.225 × 288.15 ÷ 373.15 = **0.946 kg/m³** against 1.225 kg/m³ outside at 15 °C. For a 2,800 m³ envelope the gross lift is:
+
+| Air inside | Absolute temperature | Inside density | Gross lift |
+|---|---|---|---|
+| 60 °C | 333.15 K | 1.060 kg/m³ | 463 kg |
+| 80 °C | 353.15 K | 1.000 kg/m³ | 631 kg |
+| 100 °C | 373.15 K | 0.946 kg/m³ | 781 kg |
+| 120 °C | 393.15 K | 0.898 kg/m³ | 916 kg |
+
+Gross lift has to carry the envelope, basket, burner, fuel and people, which is why pilots run the air near 100 °C and why balloons lift less on hot days.
+
+**Storage tank breathing.** A fixed-roof tank with 50 m³ of vapour space that warms from 15 °C at night to 45 °C in the sun expels 50 × 318.15 ÷ 288.15 − 50 = **5.21 m³** of vapour through its vent, and draws the same volume of air back in as it cools. Vent and flame arrester sizing starts from this thermal breathing volume.
+
+**Gas thermometers and lab demonstrations.** A gas held at constant pressure in a capillary or syringe works as a thermometer, and plotting volume against Celsius temperature and extrapolating to zero volume is the classic classroom estimate of absolute zero.
+
+## Common mistakes
+
+- **Dividing Celsius temperatures.** Warming 2 L from 20 °C to 80 °C does not give 2 × 80 ÷ 20 = 8 L; with kelvin the answer is 2.409 L.
+- **Applying it to a closed rigid vessel.** If the volume cannot change, the pressure rises instead; that is Gay-Lussac's law, not Charles's law.
+- **Ignoring a pressure change at the same time.** A balloon rising into thinner air expands because of both temperature and pressure, which needs the combined gas law.
+- **Using it near condensation.** Steam, refrigerants or propane close to their boiling point shrink far more than V ∝ T predicts as they start to liquefy.
+- **Forgetting that the amount of gas must stay fixed.** A leaking container or a reaction that makes or consumes gas changes n, and the simple ratio no longer applies.
 
 ## Practical notes
 

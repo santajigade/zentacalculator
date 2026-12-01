@@ -2,10 +2,10 @@
 title: Integrated Rate Law Calculator (Zero, First & Second Order)
 description: Calculate reactant concentration after a time for zero, first and second order reactions, with half-life, conversion, rate and time to reach a target.
 category: chemistry
-intro: "The integrated rate law tells you how the concentration of a reactant falls with time, and its form depends on the reaction order: linear for zero order, exponential for first order and hyperbolic for second order. This integrated rate law calculator gives the remaining concentration, the fraction converted, the half-life and the rate at any time for all three orders, and can solve for the time, rate constant or starting concentration instead."
+intro: "The integrated rate law describes how a reactant's concentration falls with time: linearly for zero order, exponentially for first order and hyperbolically for second order. This integrated rate law calculator gives the remaining concentration, conversion, half-life and rate at any time, or solves for the time, rate constant or starting concentration.\n\nChemistry students use it to check kinetics problems, and process and lab chemists use it to size batch times, plan sampling and estimate how long a reaction must run to reach a target conversion."
 keywords: [integrated rate law calculator, rate law calculator, first order reaction calculator, second order reaction calculator, zero order reaction, reaction half life calculator, concentration after time]
 published: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-01
 variables:
   - id: n
     label: Reaction order
@@ -37,6 +37,10 @@ faq:
     a: Enter the target concentration in the [A] field and press × on the time — the calculator solves the rate law for t. For first order, t = ln([A]₀ ÷ [A]) ÷ k; for second order t = (1/[A] − 1/[A]₀) ÷ k.
   - q: What are the units of the rate constant?
     a: They depend on the order so that the rate always comes out in mol L⁻¹ s⁻¹ — mol L⁻¹ s⁻¹ for zero order, s⁻¹ for first order and L mol⁻¹ s⁻¹ for second order. In general the units are (mol/L)^(1−n) s⁻¹.
+  - q: "How long does a first order reaction take to reach 99% completion?"
+    a: "t = ln(100) ÷ k = 4.605 ÷ k, which is 6.64 half-lives. With k = 0.001 s⁻¹ that is 4,605 s, or 76.8 minutes, regardless of the starting concentration."
+  - q: "Can a reaction order be a fraction?"
+    a: "Yes. Orders are found by experiment and need not match the coefficients in the equation. Chain reactions and many catalytic reactions show orders such as 0.5 or 1.5; this calculator covers only the zero, first and second order cases."
 related: [chemistry/half-life, chemistry/arrhenius-equation, chemistry/activation-energy, chemistry/equilibrium-constant]
 ---
 
@@ -92,6 +96,43 @@ All three start at 1 mol/L with a first half-life of 10 minutes:
 | 40 min | 0.000 M | 0.062 M | 0.200 M |
 
 A zero-order reaction runs at a constant rate and stops abruptly when the reactant is used up; a second-order reaction slows down most as the concentration falls.
+
+## Time to reach a target conversion
+
+For the default first-order reaction (k = 0.001 s⁻¹, [A]₀ = 0.5 mol/L) the time to a given conversion is t = ln(1 ÷ (1 − X)) ÷ k, whatever the starting concentration:
+
+| Conversion | [A] left | Time | In minutes | Half-lives |
+|---|---|---|---|---|
+| 50% | 0.25 mol/L | 693 s | 11.6 min | 1.00 |
+| 75% | 0.125 mol/L | 1,386 s | 23.1 min | 2.00 |
+| 90% | 0.05 mol/L | 2,303 s | 38.4 min | 3.32 |
+| 95% | 0.025 mol/L | 2,996 s | 49.9 min | 4.32 |
+| 99% | 0.005 mol/L | 4,605 s | 76.8 min | 6.64 |
+| 99.9% | 0.0005 mol/L | 6,908 s | 115.1 min | 9.97 |
+
+Going from 90% to 99% takes as long as going from 0 to 90%. This is why batch reactors are rarely run to full completion: the last few percent cost as much time as the first nine tenths.
+
+## Finding the order from measured data
+
+In the lab the rate constant is not given; you measure [A] at intervals (by titration, UV absorbance, conductivity or gas chromatography) and test which plot is straight. Sampling the default reaction every 5 minutes:
+
+| Time | [A] (mol/L) | ln[A] | 1/[A] (L/mol) |
+|---|---|---|---|
+| 0 min | 0.5000 | −0.6931 | 2.000 |
+| 5 min | 0.3704 | −0.9931 | 2.700 |
+| 10 min | 0.2744 | −1.2931 | 3.644 |
+| 15 min | 0.2033 | −1.5931 | 4.919 |
+| 20 min | 0.1506 | −1.8931 | 6.640 |
+
+The ln[A] column falls by exactly the same 0.3 every 5 minutes, so the reaction is first order, and the slope is −0.0010 s⁻¹, giving k = 0.001 s⁻¹. The 1/[A] column is not straight: its slope rises from 2.33 × 10⁻³ to 5.74 × 10⁻³ L mol⁻¹ s⁻¹ between the first and last interval. Use at least five points spread over two or more half-lives, because over a short stretch all three plots look nearly straight.
+
+## Common mistakes
+
+- **Entering k per minute.** The field expects seconds. A first-order k of 0.06 min⁻¹ entered as 0.06 gives [A] = 0.00000 mol/L after 10 min instead of the correct 0.27441 mol/L. Divide per-minute constants by 60 and per-hour constants by 3,600.
+- **Using the wrong order for the units of k.** If k is quoted in L mol⁻¹ s⁻¹ the reaction is second order; choosing first order with that number gives a meaningless answer.
+- **Treating a second-order A + B reaction with unequal starting amounts** as 2A → products. The simple 1/[A] form only applies when [A]₀ = [B]₀; otherwise use the mixed second-order expression or a large excess of B (pseudo-first-order).
+- **Assuming the half-life is constant for every order.** Only first order has a fixed half-life. A zero-order reaction is finished after two "half-lives", and a second-order one takes 1, 2, 4, 8 times as long for each successive halving.
+- **Forgetting temperature.** A rate constant measured at 25 °C does not hold at 60 °C; correct it first.
 
 ## Practical notes
 

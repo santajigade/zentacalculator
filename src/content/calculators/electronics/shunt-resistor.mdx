@@ -5,7 +5,7 @@ category: electronics
 intro: "A current shunt is a precise low-value resistor whose small voltage drop is proportional to the current through it. This shunt resistor calculator finds the resistance from the full-scale current and millivolt rating, plus the drop and power at any current; see [shunt resistors in instrumentation](https://www.instrumentationblog.in/shunt-resistors-in-instrumentation/).\n\nElectricians, battery system designers and panel builders use it to match shunts to meters, or choose an isolated [Hall-effect current sensor](https://www.instrumentationblog.in/hall-effect-current-sensor-acs712/) instead."
 keywords: [shunt resistor calculator, current shunt calculator, 75mv shunt calculator, shunt resistance formula, current sense resistor, ammeter shunt, shunt power dissipation]
 published: 2026-10-30
-updated: 2026-11-23
+updated: 2026-12-01
 variables:
   - { id: If, label: Full-scale (rated) current, family: current, unit: A, default: 50, min: 0 }
   - { id: Vf, label: Full-scale voltage drop, family: voltage, unit: mV, default: 75, min: 0, help: 'Standard ratings: 50, 60, 75 and 100 mV.' }
@@ -32,6 +32,8 @@ faq:
     a: "Only if the meter can be rescaled. A meter set for 50 A at 50 mV reads every 1 mV as 1 A, so on a 50 A / 75 mV shunt carrying 30 A it shows 45 A. Set the meter input to 75 mV or use a matching shunt."
   - q: "How small a current can a 50 A shunt measure?"
     a: "It depends on the amplifier and ADC. With a gain of 20 and a 12-bit, 3.3 V ADC one count is about 27 mA, but offset and thermal EMF usually limit useful accuracy to a few hundred milliamps."
+  - q: "Should a battery monitor shunt go on the negative or positive side?"
+    a: "Most battery monitors use a low-side shunt in the negative lead, with every load and charger negative connected to the far side of the shunt. Anything wired straight to the battery negative bypasses the shunt and is never counted, which makes the state-of-charge reading drift."
 related: [electronics/led-resistor, electronics/mosfet-power-loss, electronics/zener-resistor, physics/ohms-law, electrical/wire-resistance, electronics/heat-sink, electronics/adc-resolution]
 ---
 
@@ -43,7 +45,7 @@ Enter the shunt's **rated current** and **full-scale millivolt drop** (from the 
 
 <p class="formula">R = V<sub>FS</sub> ÷ I<sub>FS</sub> &nbsp;·&nbsp; V = I × R &nbsp;·&nbsp; P = I² × R</p>
 
-## Example
+## Worked example
 
 A 50 A / 75 mV DC shunt carrying 30 A:
 
@@ -63,6 +65,18 @@ A 50 A / 75 mV DC shunt carrying 30 A:
 | 200 A | 0.375 mΩ | 15 W | 0.25 mΩ | 10 W |
 | 500 A | 0.15 mΩ | 37.5 W | 0.1 mΩ | 25 W |
 | 1000 A | 0.075 mΩ | 75 W | 0.05 mΩ | 50 W |
+
+## Burden on the circuit being measured
+
+A shunt sits in series with the load, so its drop is lost from the supply and its heat is lost from the energy budget. At the default 30 A the 1.5 mΩ shunt drops 45 mV and wastes 1.35 W whatever the system voltage, which matters most on low-voltage battery systems:
+
+| System | Shunt drop | Share of supply | Shunt loss | Share of load power |
+|---|---|---|---|---|
+| 12 V | 45 mV | 0.375% | 1.35 W | 0.375% |
+| 24 V | 45 mV | 0.188% | 1.35 W | 0.188% |
+| 48 V | 45 mV | 0.094% | 1.35 W | 0.094% |
+
+At full scale on a 12 V bank the loss is still only 0.625% of the load power. That is why 50 mV and 75 mV shunts are preferred over higher-drop types for battery monitors: the voltage left for the load barely changes, and the shunt needs no fan.
 
 ## Notes
 

@@ -2,10 +2,10 @@
 title: Enthalpy of Reaction Calculator (ΔH from Heats of Formation)
 description: Calculate the enthalpy change of a reaction (ΔH°rxn) from standard enthalpies of formation using Hess's law, with heat released per mole and per gram.
 category: chemistry
-intro: "The heat released or absorbed by a chemical reaction can be worked out without doing the experiment: by Hess's law, the enthalpy change equals the total enthalpy of formation of the products minus that of the reactants. This enthalpy of reaction calculator takes up to two reactants and two products with their coefficients and standard enthalpies of formation, and gives ΔH°rxn, whether the reaction is exothermic or endothermic, and the heat for a chosen amount of reactant per mole and per gram."
+intro: "By Hess's law, the heat of a reaction equals the total enthalpy of formation of the products minus that of the reactants. This enthalpy of reaction calculator takes up to two reactants and two products with their coefficients and ΔHf° values and gives ΔH°rxn, whether it is exothermic or endothermic, and the heat per mole and per gram.\n\nStudents use it for thermochemistry problems, and engineers use it for fuel heating values, reactor heat balances and estimating the cooling or heating a process needs."
 keywords: [enthalpy of reaction calculator, delta h calculator, heat of reaction calculator, enthalpy change calculator, hess's law calculator, standard enthalpy of formation calculator, enthalpy of combustion calculator]
 published: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-01
 variables:
   - { id: nr1, label: Coefficient of reactant 1, default: 1, min: 0 }
   - { id: Hr1, label: ΔHf° of reactant 1, suffix: kJ/mol, default: -74.8 }
@@ -37,6 +37,8 @@ faq:
     a: The enthalpy change of a reaction is the same whatever route the reaction takes, because enthalpy is a state function. You can therefore add or subtract known reaction equations — and their ΔH values — to get the ΔH of a reaction that is hard to measure. Using enthalpies of formation is the most common application.
   - q: Why is the ΔHf° of oxygen zero?
     a: The standard enthalpy of formation of an element in its most stable form at 1 bar and 25 °C is defined as zero — this applies to O₂(g), H₂(g), N₂(g), graphite and solid metals. Ozone and diamond are not the most stable forms, so their values are not zero.
+  - q: "What is the difference between the higher and lower heating value of a fuel?"
+    a: "The higher heating value assumes the water formed is condensed to liquid; the lower value leaves it as vapour. For methane they are −890.3 and −802.3 kJ/mol, or 55.5 and 50.0 MJ/kg."
 related: [chemistry/bomb-calorimeter, chemistry/gibbs-free-energy, chemistry/specific-heat, chemistry/limiting-reagent]
 ---
 
@@ -102,6 +104,35 @@ Calculated from the formation enthalpies below (kJ for the equation as written, 
 | Aluminium oxide — Al₂O₃(s) | −1675.7 |
 
 Values from standard thermochemical tables (NIST, CRC Handbook), rounded to 0.1 kJ/mol; different tables can differ by a few tenths.
+
+## Heat for a real quantity
+
+The default methane reaction releases 890.3 kJ per mole, so burning 1 kg of methane (1000 ÷ 16.04 = 62.34 mol) releases −55.5 MJ, with the water condensed.
+
+In a water heater the water leaves as vapour, so the useful figure is the lower value. Heating 100 L of water by 60 °C needs 100 × 4.186 × 60 = 25,116 kJ, which at the lower heating value of methane means at least **502 g** of gas before any burner losses. Enter the vapour value −241.8 kJ/mol for product 2 to get the lower value directly.
+
+## Higher and lower heating values
+
+| Fuel | ΔH, liquid water | ΔH, water vapour | HHV | LHV | LHV ÷ HHV |
+|---|---|---|---|---|---|
+| Methane | −890.3 kJ/mol | −802.3 kJ/mol | 55.5 MJ/kg | 50.0 MJ/kg | 90.1% |
+| Propane | −2,219.9 kJ/mol | −2,043.9 kJ/mol | 50.3 MJ/kg | 46.3 MJ/kg | 92.1% |
+| Ethanol | −1,366.8 kJ/mol | −1,234.8 kJ/mol | 29.7 MJ/kg | 26.8 MJ/kg | 90.3% |
+| Hydrogen | −285.8 kJ/mol | −241.8 kJ/mol | 141.8 MJ/kg | 119.9 MJ/kg | 84.6% |
+
+Per mole of fuel, calculated from the formation enthalpies on this page. Hydrogen has the largest gap because water is its only product.
+
+## Where these numbers are used
+
+Boiler and furnace efficiency calculations need the fuel heating value; European practice quotes efficiency on the lower value and North American practice on the higher one, so the same boiler can be listed at 90% or 81%. Reactor designers use ΔH°rxn to size cooling jackets: the heat removal duty is ΔH times the molar reaction rate. Safety studies use it to estimate the adiabatic temperature rise if cooling fails.
+
+## Common mistakes
+
+- **Unbalanced equation.** Coefficients must come from the balanced equation; leaving out the 2 on water changes the methane result from −890.3 to −604.5 kJ.
+- **Wrong sign convention.** Products minus reactants, never the other way round; swapping them turns an exothermic reaction endothermic.
+- **Mixing up water states.** Liquid and vapour differ by 44 kJ/mol, which is the whole HHV to LHV gap.
+- **Forgetting the coefficient when scaling.** For 2 H₂ + O₂ → 2 H₂O, −571.6 kJ is for 2 mol of hydrogen; per mole it is −285.8 kJ.
+- **Giving elements a non-zero value.** O₂, N₂ and H₂ in their standard states are 0, but O₃, atomic H and diamond are not.
 
 ## Practical notes
 

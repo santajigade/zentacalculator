@@ -2,10 +2,10 @@
 title: Dalton's Law Calculator (Partial Pressure & Mole Fraction)
 description: Calculate the partial pressure of a gas in a mixture from its mole fraction or percentage and the total pressure — for air, diving gases and gas analysis.
 category: chemistry
-intro: "In a mixture of gases each gas exerts its own partial pressure, as if it filled the container alone, and the partial pressures add up to the total pressure. This Dalton's law calculator gives the mole fraction and partial pressure of a gas from its moles or volume percentage and the total pressure, along with the combined partial pressure of the other gases — used in diving, anaesthesia, combustion and gas analysis."
+intro: "Dalton's law says that each gas in a mixture exerts its own partial pressure, and the partial pressures add up to the total. This Dalton's law calculator gives the mole fraction and partial pressure of one gas from its moles or volume percent and the total pressure, plus the pressure of all the other gases.\n\nDivers use it to check oxygen limits, anaesthetists and respiratory therapists to set gas mixtures, and engineers and lab staff to turn analyser readings into the partial pressures that drive solubility and reaction."
 keywords: [daltons law calculator, partial pressure calculator, mole fraction calculator, dalton's law of partial pressures, oxygen partial pressure calculator, gas mixture pressure, ppo2 calculator]
 published: 2026-10-27
-updated: 2026-11-12
+updated: 2026-12-01
 variables:
   - { id: nA, label: Moles (or %) of gas A, default: 21, min: 0 }
   - { id: nT, label: Total moles (or 100%), default: 100, min: 0.0001 }
@@ -26,6 +26,10 @@ faq:
     a: Oxygen becomes toxic to the nervous system at partial pressures above about 1.4–1.6 atm. Every 10 m of seawater adds about 1 atm, so air reaches 1.4 atm of oxygen at about 57 m, and oxygen-enriched nitrox mixes reach it at shallower depths — their maximum operating depth.
   - q: Can I use percentages instead of moles?
     a: Yes. For ideal gases the volume percentage equals the mole percentage, so enter the percentage and 100 as the total. Mass percentages must first be converted to moles using the molar masses.
+  - q: "How do you find the partial pressure of a gas collected over water?"
+    a: "Subtract the water vapour pressure at the water temperature from the barometric pressure. At 25 °C and 101.325 kPa the dry gas is at 101.325 − 3.17 = 98.16 kPa."
+  - q: "How do I convert a mass percentage to a mole fraction for a gas mixture?"
+    a: "Divide the mass of each gas by its molar mass to get moles, then divide each by the total moles. For 20 g O₂ and 80 g He the oxygen mole fraction is 0.0589, far below the 20% mass fraction."
 related: [physics/ideal-gas-law, chemistry/combined-gas-law, chemistry/henrys-law, chemistry/gas-density]
 ---
 
@@ -96,6 +100,43 @@ International Standard Atmosphere:
 | 5,000 m | 54.0 kPa | 11.3 kPa | 53% |
 | 6,000 m | 47.2 kPa | 9.9 kPa | 47% |
 | 8,848 m | 31.4 kPa | 6.6 kPa | 31% |
+
+## Gas collected over water
+
+Hydrogen collected over water at 25 °C with a barometer reading of 101.325 kPa is mixed with water vapour at 3.17 kPa. Enter 101.325 kPa as the total pressure and solve for the dry gas:
+
+- Partial pressure of hydrogen = 101.325 − 3.17 = **98.16 kPa**
+- Mole fraction of hydrogen in the collected gas = 98.16 ÷ 101.325 = **0.9687**, so 3.1% of the gas is water vapour
+
+Use the dry partial pressure, not the barometer reading, in the ideal gas law to find the moles of hydrogen produced.
+
+## Mixtures given by mass
+
+Percentages by mass must be turned into moles first. A heliox blend of 20 g O₂ and 80 g He looks like 20% oxygen, but:
+
+- n(O₂) = 20 ÷ 31.998 = 0.6250 mol; n(He) = 80 ÷ 4.0026 = 19.987 mol
+- Mole fraction of oxygen = 0.0303, only **3.03%** by volume
+- At 100 m (11 atm absolute) the oxygen partial pressure is 0.0303 × 11 = **0.334 atm**
+
+Because helium is so light, a mass basis would overstate the oxygen eight times over.
+
+## A fuel gas mixture at 5 bar
+
+| Component | Volume % | Mole fraction | Partial pressure |
+|---|---|---|---|
+| Methane | 60% | 0.60 | 3.00 bar |
+| Ethane | 25% | 0.25 | 1.25 bar |
+| Propane | 15% | 0.15 | 0.75 bar |
+
+The three partial pressures add back to 5.00 bar. Partial pressure, not the total, decides when propane starts to condense in a cold line.
+
+## Common mistakes
+
+- **Using gauge pressure.** Dalton's law needs absolute pressure. A cylinder at 4 bar(g) is at about 5 bar absolute, so a 21% oxygen fraction gives 1.05 bar of oxygen, not 0.84 bar.
+- **Treating mass percent as mole percent**, as the heliox example shows.
+- **Ignoring water vapour** in humid or wet gas. Breathing gas in the lungs is saturated at 37 °C (6.3 kPa), which lowers the oxygen partial pressure below the dry-air value.
+- **Applying it to gases that react.** Nitric oxide and oxygen, or ammonia and hydrogen chloride, combine on mixing, so the partial pressures before mixing do not add up afterwards.
+- **Forgetting that the fraction stays the same with altitude.** Air at 3,000 m is still 20.95% oxygen; only the total pressure falls, giving about 14.7 kPa of oxygen instead of 21.2 kPa.
 
 ## Practical notes
 

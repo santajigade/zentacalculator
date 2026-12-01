@@ -2,10 +2,10 @@
 title: Gas Density Calculator (from Pressure, Temperature & Molar Mass)
 description: Calculate the density of any gas from absolute pressure, temperature and molar mass with ρ = PM/ZRT, plus specific gravity, specific volume and molar volume.
 category: chemistry
-intro: "The density of a gas changes with pressure and temperature, so it has to be calculated at the actual operating conditions for flow measurement, compressor and vessel sizing or buoyancy checks. This gas density calculator uses the ideal gas law with an optional compressibility factor Z to give the density from the absolute pressure, temperature and molar mass, along with the specific gravity relative to air, the specific volume, the molar volume and the density at normal conditions — the values needed for [pressure and temperature compensation](https://www.instrumentationblog.in/temperature-and-pressure-compensation/) of gas flow meters."
+intro: "Gas density changes with pressure and temperature, so it has to be worked out at the actual operating conditions. This gas density calculator uses the ideal gas law with an optional compressibility factor Z to give the density from absolute pressure, temperature and molar mass, plus specific gravity, specific volume and molar volume.\n\nInstrument, process and HVAC engineers use it for compressor and vessel sizing, buoyancy checks and the [pressure and temperature compensation](https://www.instrumentationblog.in/temperature-and-pressure-compensation/) of gas flow meters."
 keywords: [gas density calculator, density of gas formula, ideal gas density calculator, gas density at pressure and temperature, air density calculator, specific gravity of gas, compressibility factor density, rho pm rt]
 published: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-01
 variables:
   - { id: P, label: Absolute pressure, family: pressure, unit: kPa, imperialUnit: psi, default: 101.325, min: 0, help: 'Absolute = gauge + atmospheric (101.325 kPa at sea level).' }
   - { id: T, label: Gas temperature, family: temperature, unit: C, imperialUnit: F, default: 20, min: 0 }
@@ -31,6 +31,10 @@ faq:
     a: It is the gas density divided by the density of air at the same pressure and temperature, which for ideal gases equals M ÷ 28.96. Gases with a specific gravity below 1, such as methane (0.55) and hydrogen (0.07), rise in air; propane (1.52) and CO₂ (1.52) collect in low places.
   - q: When do I need the compressibility factor Z?
     a: Near room temperature and up to a few bar, air, nitrogen, oxygen and methane have Z within about 1% of 1, so the ideal gas law is fine. At high pressure (natural gas pipelines, gas cylinders) or near condensation (CO₂, propane, steam), Z can be well below 1 — use a value from an equation of state, AGA-8 or a Z chart.
+  - q: "How do I correct a gas flow meter reading for density?"
+    a: "For a differential pressure meter, the actual volume flow is the indicated flow × √(design density ÷ actual density), and the mass flow is the indicated mass flow × √(actual density ÷ design density). Compressed air designed for 7 bar(g) and 20 °C but running at 5 bar(g) and 40 °C gives factors of 1.1931 and 0.8381."
+  - q: "Why is air less dense at high altitude?"
+    a: "Atmospheric pressure falls with height faster than temperature does, and density is proportional to absolute pressure over absolute temperature. In the standard atmosphere air density drops from 1.2250 kg/m³ at sea level to 1.0065 kg/m³ at 2,000 m."
 related: [physics/ideal-gas-law, engineering/gas-flow-correction, physics/density, chemistry/combined-gas-law]
 ---
 
@@ -89,6 +93,42 @@ Dry air, ideal gas, atmospheric pressure 1.01325 bar:
 | 8 bar(g) | 9.013 bar(a) | 11.495 | 10.711 | 10.027 | 9.425 |
 | 10 bar(g) | 11.013 bar(a) | 14.046 | 13.088 | 12.252 | 11.516 |
 | 16 bar(g) | 17.013 bar(a) | 21.698 | 20.218 | 18.926 | 17.790 |
+
+## Correcting a flow meter for density
+
+A differential pressure flow meter on compressed air was sized for 7 bar(g) and 20 °C but runs at 5 bar(g) and 40 °C. With atmospheric pressure at 101.325 kPa:
+
+- Design density = 801.325 × 28.9647 ÷ (8.314462618 × 293.15) = **9.523 kg/m³**
+- Actual density = 601.325 × 28.9647 ÷ (8.314462618 × 313.15) = **6.689 kg/m³**
+- Actual volume flow = indicated × √(9.523 ÷ 6.689) = indicated × **1.1931**
+- Actual mass flow = indicated × √(6.689 ÷ 9.523) = indicated × **0.8381**
+
+Left uncorrected, the meter would report about 19% more mass flow than is really passing, which is why flow computers read pressure and temperature continuously.
+
+## Real gas example with Z
+
+Natural gas with M = 17.4 g/mol at 50 bar(g) (5.101 MPa absolute) and 15 °C has an ideal density of **37.05 kg/m³**. With a compressibility factor of 0.89, a typical value for a lean natural gas at these conditions, the real density is 37.05 ÷ 0.89 = **41.63 kg/m³**, 12% higher. Custody transfer metering uses Z from AGA-8 or ISO 12213 for this reason.
+
+## Air density with altitude (standard atmosphere)
+
+| Altitude | Pressure | Temperature | Air density | Share of sea level |
+|---|---|---|---|---|
+| 0 m | 101.33 kPa | 15.00 °C | 1.2250 kg/m³ | 100.0% |
+| 500 m | 95.46 kPa | 11.75 °C | 1.1673 kg/m³ | 95.3% |
+| 1,000 m | 89.87 kPa | 8.50 °C | 1.1116 kg/m³ | 90.7% |
+| 1,500 m | 84.56 kPa | 5.25 °C | 1.0581 kg/m³ | 86.4% |
+| 2,000 m | 79.50 kPa | 2.00 °C | 1.0065 kg/m³ | 82.2% |
+| 3,000 m | 70.11 kPa | −4.50 °C | 0.9091 kg/m³ | 74.2% |
+
+Fans, engines and burners move a fixed volume, so at 2,000 m they handle about 18% less mass of air than at sea level.
+
+## Common mistakes
+
+- **Plugging in gauge pressure.** 6 bar(g) is 7.013 bar absolute; using 6 bar understates density by about 14%.
+- **Using an air molar mass for a different gas.** Nitrogen purge, biogas and flue gas each need their own M; for mixtures, weight each component by mole fraction.
+- **Assuming Z = 1 at pipeline pressure.** Above roughly 10 bar the ideal gas law can be several percent off for natural gas and much worse for CO₂.
+- **Mixing standard and actual volumes.** A flow in Nm³/h already refers to 0 °C and 1 atm; multiplying it by the density at operating conditions double counts the correction.
+- **Ignoring water vapour in wet gas.** Saturated biogas or humid air is lighter than the dry gas the molar mass describes.
 
 ## Practical notes
 

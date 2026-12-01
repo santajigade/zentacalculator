@@ -2,10 +2,10 @@
 title: Arrhenius Equation Calculator
 description: Calculate the reaction rate constant from activation energy, temperature and pre-exponential factor.
 category: chemistry
-intro: "Reactions speed up as temperature rises, often doubling for every 10 °C. The Arrhenius equation links the rate constant to temperature and activation energy."
+intro: "This Arrhenius equation calculator finds the rate constant k of a reaction from the pre-exponential factor A, the activation energy Ea and the temperature, using k = A × e^(−Ea/RT). The chart shows how steeply k climbs as the temperature rises.\n\nChemistry students use it for kinetics problems, and formulation, food and pharmaceutical scientists use it to plan accelerated ageing tests and to judge how much a few degrees of heating or cooling will change a process."
 keywords: [arrhenius equation, activation energy, rate constant, reaction rate temperature, kinetics]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-01
 variables:
   - { id: A, label: Pre-exponential factor (A), default: 10000000000, min: 0 }
   - { id: Ea, label: Activation energy, suffix: kJ/mol, default: 50, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: "They depend on the reaction order. The calculator gives k in the same units as A."
   - q: "Why does a small temperature rise speed reactions so much?"
     a: "Because the fraction of molecules with energy above Ea grows exponentially with temperature."
+  - q: "What is the Q10 temperature coefficient?"
+    a: "Q10 is the factor by which a rate increases for a 10 °C rise, k(T + 10) ÷ k(T). For the default A = 1 × 10¹⁰ s⁻¹ and Ea = 50 kJ/mol, k rises from 17.4 s⁻¹ at 25 °C to 33.5 s⁻¹ at 35 °C, so Q10 = 1.92. Q10 is not constant: it falls slowly as the temperature rises."
+  - q: "Why do accelerated ageing tests need the activation energy?"
+    a: "Because the conversion from test time to shelf life is exponential in Ea. Between 25 °C and 40 °C the acceleration factor is 2.2 for 40 kJ/mol but 6.9 for 100 kJ/mol, so a guessed Ea can overstate or understate shelf life several times over."
 related: [chemistry/half-life, chemistry/gibbs-free-energy]
 ---
 
@@ -86,3 +90,37 @@ A catalyst lowers the activation energy. Cutting Ea from 50 to 40 kJ/mol at 25 �
 - Food spoils more slowly in a fridge.
 - Industrial reactors are heated to speed up production.
 - Catalysts work by lowering Ea, raising k without extra heat.
+
+## Finding Ea and A from measured rate constants
+
+In the laboratory you rarely know A or Ea in advance. You measure k at several temperatures, plot ln k against 1/T and fit a straight line. A first-order hydrolysis gave these results:
+
+| Temperature | T | 1000/T (K⁻¹) | Measured k | ln k |
+|---|---|---|---|---|
+| 20 °C | 293.15 K | 3.4112 | 0.00118 s⁻¹ | -6.742 |
+| 30 °C | 303.15 K | 3.2987 | 0.00262 s⁻¹ | -5.945 |
+| 40 °C | 313.15 K | 3.1934 | 0.00551 s⁻¹ | -5.201 |
+| 50 °C | 323.15 K | 3.0945 | 0.01100 s⁻¹ | -4.510 |
+
+A least-squares fit gives a slope of −7,051 K, so Ea = −slope × R = **58.6 kJ/mol**, and an intercept of 17.31, so A = e^17.31 = **3.30 × 10<sup>7</sup> s⁻¹**. Enter those two values in the calculator and it reproduces each measured k to within a few percent. Use at least four temperatures spread over 20 °C or more, because the slope is very sensitive to scatter when the 1/T values are close together.
+
+## Accelerated shelf-life testing
+
+Stability studies store a product hot and convert the result to room temperature with the acceleration factor AF = exp[Ea/R × (1/T<sub>use</sub> − 1/T<sub>test</sub>)]. Relative to storage at 25 °C:
+
+| Activation energy | Test at 40 °C | Test at 50 °C | Test at 60 °C |
+|---|---|---|---|
+| 40 kJ/mol | 2.2× | 3.5× | 5.4× |
+| 60 kJ/mol | 3.2× | 6.5× | 12.7× |
+| 80 kJ/mol | 4.7× | 12.1× | 29.7× |
+| 100 kJ/mol | 6.9× | 22.7× | 69.3× |
+
+With Ea = 80 kJ/mol, three months at 40 °C stands for about **14 months** at 25 °C. The same three months mean only 6 months if the true Ea is 40 kJ/mol, which is why the activation energy of the degradation reaction should be measured rather than assumed.
+
+## Common mistakes
+
+- **Entering the temperature in Celsius in a hand calculation.** The equation needs kelvin. Using 25 instead of 298.15 K for the default case gives k ≈ 10<sup>-95</sup>, a meaningless number many orders of magnitude too small.
+- **Mixing kJ and J.** Ea is usually quoted in kJ/mol while R is in J/(mol·K). Forgetting the factor of 1000 makes every reaction look almost temperature independent.
+- **Using log₁₀ in the two-temperature form.** The equation uses the natural log; with log₁₀ you must multiply by 2.303, or Ea comes out 2.3 times too small.
+- **Extrapolating far beyond the data.** A fit from 20 to 50 °C says nothing reliable about 150 °C, where a different mechanism, a phase change or (for enzymes) denaturation may take over.
+- **Applying the doubling rule to every reaction.** At room temperature a 10 °C rise multiplies k by 1.69 for Ea = 40 kJ/mol but by 3.70 for 100 kJ/mol.

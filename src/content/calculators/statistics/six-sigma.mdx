@@ -2,10 +2,10 @@
 title: Six Sigma Calculator (DPMO, Yield & Sigma Level)
 description: Calculate defects per million opportunities (DPMO), process yield and the six sigma level from defects, units and opportunities per unit, with the 1.5σ shift.
 category: statistics
-intro: "Six Sigma measures quality by counting defects per million opportunities and converting that rate into a sigma level, where 6σ means just 3.4 defects per million. This six sigma calculator works out DPU, DPMO, yield and the sigma level from your defect count, using the standard 1.5σ long-term shift."
+intro: "This six sigma calculator turns a defect count into defects per unit, defects per million opportunities (DPMO), yield and a process sigma level, using the standard 1.5σ long-term shift. A 6σ process produces only 3.4 defects per million opportunities.\n\nQuality engineers, Black Belts and production supervisors use it to report where a line stands today, compare processes measured in different ways and show the gain after an improvement project."
 keywords: [six sigma calculator, dpmo calculator, sigma level calculator, defects per million opportunities, process sigma calculator, dpmo to sigma, yield to sigma]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-01
 variables:
   - { id: Dn, label: Number of defects, default: 27, min: 0 }
   - { id: U, label: Number of units inspected, default: 1500, min: 0 }
@@ -28,6 +28,10 @@ faq:
     a: A pure 6σ distance to the limit gives about 0.001 ppm, but Six Sigma assumes the mean shifts 1.5σ in the long run, leaving 4.5σ to the nearest limit — and 4.5σ corresponds to 3.4 ppm.
   - q: What is an opportunity?
     a: A distinct chance for a defect that the customer cares about and that you check — for example each solder joint on a board. Define opportunities consistently, because counting more of them lowers DPMO.
+  - q: "What is rolled throughput yield?"
+    a: "The probability that a unit passes every process step first time, found by multiplying the first pass yields. Four steps at 99.5%, 98.2%, 99.0% and 97.5% give an RTY of 94.31%, even though no single step is below 97.5%."
+  - q: "How many units must I inspect to claim a high sigma level?"
+    a: "Enough to expect several defects at the claimed rate. At 3.4 DPMO with 5 opportunities per unit, one defect is expected every 58,824 units, so a claim of 6σ needs inspection data in the hundreds of thousands of units or a capability study on measured data instead."
 related: [statistics/process-capability, statistics/normal-distribution, statistics/z-score, statistics/probability]
 ---
 
@@ -70,3 +74,42 @@ Enter the **number of defects** found, the **number of units** inspected and the
 
 - Without the 1.5σ shift (short-term sigma), subtract 1.5 from the sigma levels above.
 - For a measured characteristic with specification limits, use the [process capability calculator](/statistics/process-capability/) — Cpk × 3 is the short-term sigma level.
+
+## How the opportunity count changes the answer
+
+The same 27 defects in 1,500 units give very different sigma levels depending on how many opportunities you declare per unit:
+
+| Opportunities per unit | Total opportunities | DPMO | Sigma level |
+|---|---|---|---|
+| 1 | 1,500 | 18,000.0 | 3.60σ |
+| 2 | 3,000 | 9,000.0 | 3.87σ |
+| 5 | 7,500 | 3,600.0 | 4.19σ |
+| 10 | 15,000 | 1,800.0 | 4.41σ |
+| 20 | 30,000 | 900.0 | 4.62σ |
+
+Counting every unit as one opportunity gives 3.60σ; declaring 20 opportunities pushes the same results to 4.62σ. Nothing about the product changed. Fix the opportunity list in writing (for example "each of 5 critical dimensions") before the first measurement, and keep it fixed when you compare before and after.
+
+## Rolled throughput yield across several steps
+
+A line is only as good as the product of its step yields. Rolled throughput yield (RTY) is the chance a unit passes every step first time without rework:
+
+| Step | First pass yield | Cumulative RTY |
+|---|---|---|
+| Cutting | 99.5% | 99.50% |
+| Welding | 98.2% | 97.71% |
+| Painting | 99.0% | 96.73% |
+| Assembly | 97.5% | 94.31% |
+
+Each step looks respectable on its own, yet only 94.31% of units pass all four untouched, so about 57 of every 1,000 units need rework or scrap somewhere. Attack the lowest yield step first, here assembly.
+
+## Collecting the data
+
+Count defects from inspection records, not from customer complaints alone, and include defects that were reworked. Use a sample large enough to see defects at the level you claim: a true 6σ process with 5 opportunities per unit produces one defect in about 58,824 units, so a few hundred clean units prove very little.
+
+## Common mistakes
+
+- Counting defective units instead of defects. A unit with three defects counts three times in DPMO but once in a defective rate.
+- Adding easy opportunities nobody checks, which inflates the denominator and the sigma level.
+- Mixing short-term and long-term sigma. A sigma level quoted with the 1.5σ shift is not the same number as Cpk × 3.
+- Reporting a sigma level from a sample with zero defects. Zero found does not mean 3.4 DPMO; it means the sample was too small to tell.
+- Comparing sigma levels of processes whose opportunities were defined differently.

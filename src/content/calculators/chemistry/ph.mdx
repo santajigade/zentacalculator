@@ -2,10 +2,10 @@
 title: pH Calculator
 description: Convert between pH, pOH, hydrogen ion and hydroxide ion concentration — with acidic or basic classification.
 category: chemistry
-intro: "pH measures how acidic or alkaline a solution is, on a scale where each unit is a tenfold change in hydrogen ion concentration. Learn [what a pH sensor is and how it works](https://www.instrumentationblog.in/what-is-ph-sensor-how-does-it-work/), and how to check its health with [pH sensor troubleshooting](https://www.instrumentationblog.in/ph-sensor-troubleshooting/)."
+intro: "pH expresses how acidic or alkaline a solution is, where each unit is a tenfold change in hydrogen ion concentration. This pH calculator converts between pH, [H⁺], pOH and [OH⁻] at 25 °C and labels the result acidic, neutral or basic.\n\nStudents, water treatment operators and laboratory technicians use it to check calculations and meter readings. Learn [what a pH sensor is and how it works](https://www.instrumentationblog.in/what-is-ph-sensor-how-does-it-work/) and how to diagnose one with [pH sensor troubleshooting](https://www.instrumentationblog.in/ph-sensor-troubleshooting/)."
 keywords: [ph calculator, poh, hydrogen ion concentration, h+, acidic, basic, ph scale]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-01
 variables:
   - { id: pH, label: pH, default: 4.5 }
   - { id: H, label: 'Hydrogen ion concentration [H⁺]', suffix: mol/L, min: 0 }
@@ -33,6 +33,8 @@ faq:
     a: "pH 7 at 25 °C, where hydrogen and hydroxide ions are equal."
   - q: "How much more acidic is pH 3 than pH 5?"
     a: "100 times, because each pH unit is a tenfold difference."
+  - q: "How many millivolts per pH does a pH electrode give?"
+    a: "About 59.16 mV per pH unit at 25 °C, with 0 mV at pH 7 and positive values for acids. The slope rises by about 0.2 mV/pH for every 1 °C, reaching 64.12 mV/pH at 50 °C."
 related: [chemistry/molality, chemistry/henderson-hasselbalch, chemistry/molarity]
 ---
 
@@ -91,6 +93,28 @@ The value 14 for pH + pOH applies at 25 °C. At higher temperatures, water ionis
 | Calibrated pH meter | ±0.01–0.05 pH |
 
 Calibrate pH meters with at least two buffers (often pH 4 and 7, or 7 and 10) bracketing your sample.
+
+## How a pH electrode turns voltage into pH
+
+A glass electrode produces a voltage that follows the Nernst equation: 2.303 RT ÷ F millivolts per pH unit, centred on 0 mV at pH 7. At 25 °C the ideal slope is **59.16 mV/pH**, so the default pH 4.5 sample reads about **+148 mV**. The slope grows with temperature, which is why meters need temperature compensation:
+
+| Temperature | Ideal slope | Signal at pH 4.5 |
+|---|---|---|
+| 0 °C | 54.20 mV/pH | 135 mV |
+| 25 °C | 59.16 mV/pH | 148 mV |
+| 50 °C | 64.12 mV/pH | 160 mV |
+| 75 °C | 69.08 mV/pH | 173 mV |
+| 100 °C | 74.04 mV/pH | 185 mV |
+
+A meter that assumes the 25 °C slope while the sample is at 50 °C misreads pH 4.5 by about 0.21 pH. Calibration also checks the slope: a healthy electrode gives 95 to 102% of the ideal value, and one below about 90% is due for cleaning or replacement.
+
+## Common mistakes
+
+- **Averaging pH values.** Mixing equal volumes of pH 3 and pH 5 strong acid does not give pH 4; the [H⁺] values average to give pH 3.30.
+- **Expecting dilution to pass pH 7.** Diluting a strong acid tenfold raises pH by one unit (pH 2 becomes 3), but no amount of water makes an acid basic.
+- **Assuming pH + pOH = 14 at every temperature.** It holds at 25 °C only; hot neutral water is below pH 7.
+- **Using strong-acid maths for weak acids.** 0.1 M acetic acid is pH 2.87, not pH 1.
+- **Letting the electrode dry out.** A dry glass bulb responds slowly and drifts; store it in KCl storage solution, not in pure water.
 
 ## pH of everyday substances
 

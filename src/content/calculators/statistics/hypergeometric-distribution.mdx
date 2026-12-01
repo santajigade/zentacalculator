@@ -2,10 +2,10 @@
 title: Hypergeometric Distribution Calculator (Without Replacement)
 description: Calculate the hypergeometric probability of exactly k successes in n draws without replacement — for cards, lotteries and lot sampling — with the mean.
 category: statistics
-intro: "When you draw items without putting them back — cards from a deck, parts from a production lot — each draw changes the odds for the next one, and the binomial distribution no longer fits. This hypergeometric distribution calculator gives the probability of exactly k successes in n draws, the chance of at least one, and the expected number of successes."
+intro: "This hypergeometric distribution calculator gives the probability of exactly k successes in n draws taken without replacement, the chance of at least one success and the expected count. Each draw changes the odds for the next, which is why the binomial model no longer fits.\n\nCard players, lottery analysts and quality inspectors use it, the last group to judge how likely a lot sample is to catch defective parts before shipping."
 keywords: [hypergeometric distribution calculator, hypergeometric probability calculator, sampling without replacement, card probability calculator, lot acceptance sampling, hypergeometric formula, probability of at least one]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-01
 variables:
   - { id: N, label: Population size (N), default: 52, min: 1 }
   - { id: K, label: Successes in the population (K), default: 4, min: 0 }
@@ -29,6 +29,10 @@ faq:
     a: C(4,1) × C(48,4) ÷ C(52,5) = 778,320 ÷ 2,598,960 ≈ 29.95%.
   - q: How is it used in quality control?
     a: In acceptance sampling, a lot of N parts contains K defectives and you inspect n. P(X = 0) is the chance the sample shows no defects, so 1 − P(X = 0) is the chance of catching at least one.
+  - q: "How large a sample do I need to detect a defective in a lot?"
+    a: "Increase n until 1 − C(N − K, n) ÷ C(N, n) reaches the confidence you want. For a lot of 500 with 10 defectives, 129 parts give at least a 95% chance of finding one or more."
+  - q: "What is the probability of accepting a lot with a c = 1 sampling plan?"
+    a: "Add P(X = 0) and P(X = 1). Inspecting 50 parts from a lot of 500 containing 10 defectives, the lot is accepted 73.7% of the time."
 related: [statistics/binomial-probability, statistics/combinations, statistics/probability, statistics/geometric-distribution]
 ---
 
@@ -66,3 +70,33 @@ The chance of exactly one ace in a 5-card hand (N = 52 cards, K = 4 aces, n = 5,
 
 - k cannot exceed K or n, and n − k cannot exceed N − K; such combinations have zero probability.
 - The counts use combinations — see the [combinations calculator](/statistics/combinations/).
+
+## Worked example: inspecting a production lot
+
+A lot of 500 parts contains 10 defectives (2%). How likely is a random sample to contain at least one of them? With N = 500, K = 10 and k = 0, the calculator gives P(X = 0); the chance of catching a defect is 1 − P(X = 0):
+
+| Sample size n | P(no defective found) | P(at least one) | Binomial estimate |
+|---|---|---|---|
+| 10 | 81.56% | 18.44% | 18.29% |
+| 20 | 66.23% | 33.77% | 33.24% |
+| 50 | 34.52% | 65.48% | 63.58% |
+| 80 | 17.19% | 82.81% | 80.14% |
+| 125 | 5.46% | 94.54% | 92.00% |
+
+A sample of 50 finds at least one defective only 65.5% of the time, and you need **129 parts** to reach 95%. The binomial column, which assumes replacement, always understates detection slightly because each good part removed raises the share of defectives left.
+
+## When the population is small
+
+The gap from the binomial grows as the sample becomes a large share of the population. Drawing 10 of 20 items with 4 defectives, the hypergeometric chance of seeing none is 4.33%, while the binomial with p = 0.2 gives 10.74%, about 2.5 times too high.
+
+## Using it for an acceptance plan
+
+A plan "inspect 50, accept the lot if at most 1 is defective" is evaluated by summing P(X = 0) and P(X = 1). For the lot above that probability of acceptance is **73.7%**, so a 2% defective lot would usually pass. Repeating the sum for several values of K draws the plan's operating characteristic curve.
+
+## Common mistakes
+
+- Using the binomial for small lots or large samples. Above about 5% of the population sampled, the binomial misstates the risk.
+- Swapping K and n. K is the number of successes in the whole population; n is how many you draw.
+- Asking for k larger than K or n, or n − k larger than N − K; such outcomes are impossible and return zero.
+- Adding P(X = k) for "at least k" without including every higher k up to min(n, K).
+- Sampling the top layer of a box. The formula assumes every set of n items is equally likely to be chosen.

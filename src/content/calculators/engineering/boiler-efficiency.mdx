@@ -2,10 +2,10 @@
 title: Boiler Efficiency Calculator (Direct Method)
 description: Calculate boiler efficiency by the direct method from steam flow, steam and feedwater enthalpy, fuel flow and GCV, with the evaporation ratio and heat output.
 category: engineering
-intro: "The direct method (input–output method) measures boiler efficiency as the useful heat carried away by the steam divided by the heat released by the fuel. This boiler efficiency calculator uses the steam flow, the steam enthalpy, the feedwater temperature, the fuel consumption and its gross calorific value to give the efficiency, the heat output in kW, the fuel heat input and the evaporation ratio — and solves backwards for the fuel a boiler will need at a given efficiency."
+intro: "The direct method measures boiler efficiency as the useful heat carried away by the steam divided by the heat released by the fuel. This boiler efficiency calculator uses steam flow, steam enthalpy, feedwater temperature, fuel flow and GCV to give the efficiency and evaporation ratio.\n\nBoiler operators, energy auditors and utility managers use it for daily performance checks, efficiency tests and to estimate the fuel a boiler will burn at a given load."
 keywords: [boiler efficiency calculator, boiler efficiency direct method, boiler efficiency formula, evaporation ratio calculator, boiler fuel consumption calculation, steam boiler efficiency calculation, input output method boiler efficiency]
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-01
 variables:
   - { id: ms, label: Steam generation rate, family: massflow, unit: kgh, imperialUnit: lbh, default: 10000, min: 0 }
   - { id: hs, label: Enthalpy of the steam, suffix: kJ/kg, default: 2781, min: 0, help: 'From steam tables at the boiler outlet pressure (and temperature if superheated). Saturated steam at 10 bar g is about 2,781 kJ/kg.' }
@@ -32,6 +32,8 @@ faq:
     a: On a GCV basis, well-run gas-fired boilers reach about 80–85% (over 90% when condensing), oil-fired 80–85%, and coal and biomass boilers 70–80%. Efficiencies quoted on the net (NCV) basis are higher by roughly 5% for oil and 10% for natural gas, so always check which basis is used.
   - q: What is the evaporation ratio of a boiler?
     a: The evaporation ratio is the kilograms of steam generated per kilogram of fuel burnt. It is a quick daily check of performance — around 13–14 for furnace oil and 4–6 for Indian coal — but it depends on the steam pressure and feedwater temperature, so compare it only at similar operating conditions.
+  - q: "How much fuel does a 1% efficiency gain save?"
+    a: "For the default boiler, raising efficiency from 81.13% to 82.13% cuts oil use from 700 to 691.5 kg/h, a saving of 8.5 kg/h. Over 8,000 operating hours a year that is about 68 tonnes of furnace oil."
 related: [engineering/heat-duty, chemistry/excess-air, engineering/pipe-heat-loss, engineering/tank-heater-sizing, engineering/mass-flow-rate]
 ---
 
@@ -114,3 +116,11 @@ For superheated steam use the enthalpy at the actual outlet temperature:
 - **Wet steam:** if the steam has a dryness fraction x below 1, use h = h<sub>f</sub> + x h<sub>fg</sub>; ignoring carry-over overstates the efficiency.
 - **GCV or NCV:** Indian (BEE) practice and most boiler tests use the gross value; European boiler ratings often use the net value and can exceed 100% for condensing boilers.
 - For the heat needed by a process stream, use the [heat duty calculator](/engineering/heat-duty/); for distribution losses after the boiler, use the [pipe heat loss calculator](/engineering/pipe-heat-loss/).
+
+## Common mistakes
+
+- **Mixing kcal and kJ.** Entering furnace oil as 10,200 (kcal/kg) in the kJ/kg field gives an impossible 340%. Multiply kcal/kg by 4.1868 first.
+- **Reading steam tables at gauge pressure as absolute.** Saturated steam at 10 bar absolute is about 2,777.1 kJ/kg, not 2,781. The error is small here (81.00% instead of 81.13%), but it grows at low pressures and with superheat.
+- **Testing over too short a period.** A day-tank level drop of a few centimetres over 15 minutes can carry a 5% error. Run at steady load for at least an hour.
+- **Metering wet steam.** Orifice and vortex meters read high on wet steam, which inflates the output. Check the dryness fraction or meter the feedwater instead.
+- **Comparing GCV and NCV figures.** A brochure efficiency on the net basis looks several points better than a site test on the gross basis.

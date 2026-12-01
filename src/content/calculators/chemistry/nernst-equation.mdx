@@ -2,10 +2,10 @@
 title: Nernst Equation Calculator (Cell & Electrode Potential)
 description: Calculate cell or electrode potential under non-standard conditions with the Nernst equation, plus the Nernst slope, Gibbs energy and equilibrium constant.
 category: chemistry
-intro: "The Nernst equation gives the voltage of an electrode or electrochemical cell when the concentrations are not standard, and it explains how a [pH sensor works](https://www.instrumentationblog.in/what-is-ph-sensor-how-does-it-work/) — and why its slope matters when [troubleshooting pH sensors](https://www.instrumentationblog.in/ph-sensor-troubleshooting/). This Nernst equation calculator returns the cell potential from E°, the electrons transferred, the temperature and the reaction quotient, together with the Nernst slope per decade, the Gibbs free energy and the equilibrium constant."
+intro: "The Nernst equation gives the voltage of an electrode or electrochemical cell when concentrations are not standard. This Nernst equation calculator returns the cell potential from E°, the electrons transferred, the temperature and the reaction quotient, with the Nernst slope, Gibbs energy and equilibrium constant.\n\nChemistry students use it for cell problems, and analysts use it to understand how a [pH sensor works](https://www.instrumentationblog.in/what-is-ph-sensor-how-does-it-work/) and why its slope matters when [troubleshooting pH sensors](https://www.instrumentationblog.in/ph-sensor-troubleshooting/)."
 keywords: [nernst equation calculator, nernst potential calculator, cell potential calculator, electrode potential calculator, reaction quotient, nernst slope, emf calculator]
 published: 2026-10-27
-updated: 2026-11-10
+updated: 2026-12-01
 variables:
   - { id: E0, label: Standard potential (E°), suffix: V, default: 1.1 }
   - { id: n, label: Electrons transferred (n), default: 2, min: 1 }
@@ -33,6 +33,10 @@ faq:
     a: The cell potential falls to zero and Q equals the equilibrium constant K, so E° = (RT ÷ nF) ln K and ΔG° = −nFE° = −RT ln K. A large positive E° means a very large K — the reaction goes essentially to completion.
   - q: How is the Nernst equation used in pH meters?
     a: A glass pH electrode behaves as a hydrogen-ion electrode with n = 1, so its potential changes by about 59.16 mV per pH unit at 25 °C. The slope rises with temperature (61.5 mV at 37 °C), which is why pH meters have temperature compensation, and a calibrated slope well below about 95% of theoretical indicates an ageing electrode.
+  - q: "How do I work out a pH electrode's slope from a calibration?"
+    a: "Divide the change in millivolts by the change in pH between two buffers. Readings of -3.0 mV at pH 7 and +165.0 mV at pH 4 give 56.0 mV per pH, which is 94.7% of the theoretical 59.16 mV at 25 °C. Most labs clean or replace the electrode below about 95%."
+  - q: "What is a concentration cell?"
+    a: "Two identical electrodes in solutions of the same ion at different concentrations, so E° is zero and all the voltage comes from the Nernst term. Copper electrodes in 1 mol/L and 0.001 mol/L Cu²⁺ at 25 °C give E = (RT ÷ 2F) ln(1000) = 88.7 mV."
 related: [chemistry/cell-potential, chemistry/gibbs-free-energy, chemistry/ph, chemistry/equilibrium-constant]
 ---
 
@@ -86,6 +90,37 @@ Zn | Zn²⁺ (0.01 mol/L) ∥ Cu²⁺ (1 mol/L) | Cu, with E° = 1.1 V and n = 2
 ## Membrane potentials
 
 In physiology the Nernst equation gives the equilibrium potential of an ion across a cell membrane, E = (RT ÷ zF) ln(c_out ÷ c_in). For potassium, about 140 mmol/L inside and 5 mmol/L outside at 37 °C, E<sub>K</sub> = **−89.1 mV**.
+
+## Checking a pH electrode slope
+
+The Nernst slope is how a pH meter judges electrode health. A two-point calibration at 25 °C reads **-3.0 mV** in pH 7 buffer and **+165.0 mV** in pH 4 buffer:
+
+- Measured slope = (165.0 − (-3.0)) ÷ (7 − 4) = **56.0 mV per pH**
+- Theoretical slope at 25 °C (n = 1) = **59.16 mV per pH**
+- Slope efficiency = 56.0 ÷ 59.16 = **94.7%**, slightly below the 95% that most labs use as the replacement limit
+- A sample reading +80.0 mV then has pH = 7 + (-3.0 − 80.0) ÷ 56.0 = **5.52**
+
+The offset of -3.0 mV at pH 7 is within the usual ±30 mV, so the low slope, not the offset, is the warning sign: a coated or ageing glass membrane, or a buffer that has absorbed CO₂.
+
+## Ideal pH electrode output at two temperatures
+
+| pH | Output at 25 °C | Output at 50 °C |
+|---|---|---|
+| 2 | +295.8 mV | +320.6 mV |
+| 4 | +177.5 mV | +192.4 mV |
+| 7 | +0.0 mV | +0.0 mV |
+| 10 | −177.5 mV | −192.4 mV |
+| 12 | −295.8 mV | −320.6 mV |
+
+The output is zero at pH 7 at every temperature (the isopotential point of an ideal electrode), and the slope grows with absolute temperature. A meter that kept the 25 °C slope while measuring at 50 °C would read a pH 4 sample about 0.25 pH units off, which is why automatic temperature compensation uses the Nernst equation directly.
+
+## Common mistakes
+
+- **Using °C in RT/nF.** The temperature must be in kelvin; 25 instead of 298.15 makes the correction about 12 times too small.
+- **Taking n from the half-reaction instead of the balanced cell.** For the Daniell cell both half-reactions transfer 2 electrons; mixing a 1-electron and a 2-electron half-reaction without balancing gives the wrong n.
+- **Writing Q upside down.** Q is products over reactants for the cell reaction as written. Inverting it flips the sign of the correction.
+- **Including solids and pure liquids in Q.** Zinc and copper metal, and water in dilute solution, count as 1.
+- **Expecting concentrations to work at high ionic strength.** In seawater or concentrated acid, activities differ markedly from molarity, so the calculated potential can be off by tens of millivolts.
 
 ## Practical notes
 

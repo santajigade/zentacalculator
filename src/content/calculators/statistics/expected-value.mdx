@@ -2,10 +2,10 @@
 title: Expected Value Calculator (Mean, Variance of Outcomes)
 description: Calculate the expected value E(X) of a discrete random variable from up to four outcomes and their probabilities, with the variance and standard deviation.
 category: statistics
-intro: "The expected value is the long-run average result of a random event — each outcome weighted by its probability. This expected value calculator takes up to four outcomes and their probabilities and returns E(X), the variance and the standard deviation, and checks that the probabilities add up to 100%."
+intro: "The expected value is the long-run average result of a random event, with each outcome weighted by its probability. This expected value calculator takes up to four outcomes and their probabilities and returns E(X), the variance and the standard deviation, and checks that the probabilities add up to 100%.\n\nStudents use it for probability homework, and analysts, gamblers and managers use it to compare bets, insurance, warranties and projects on their average payoff and their risk."
 keywords: [expected value calculator, expected value formula, e(x) calculator, mean of discrete random variable, probability distribution calculator, expected value of a game, variance of random variable]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-01
 variables:
   - { id: x1, label: Outcome 1 value, default: 100 }
   - { id: p1, label: Outcome 1 probability, family: percent, unit: '%', default: 5, min: 0, max: 1 }
@@ -33,6 +33,10 @@ faq:
     a: (1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 3.5. The expected value need not be a possible outcome — it is the average over many rolls.
   - q: How is expected value used in decisions?
     a: A bet or project with a positive expected value gains on average over many repetitions. Insurance, lotteries and casino games have a negative expected value for the buyer; risk (the standard deviation) matters too when the stake is large.
+  - q: "Should I include the cost of a ticket in the outcomes?"
+    a: "Yes, if you want the net expected gain. Enter each outcome as the amount won minus the stake, and the losing outcome as minus the stake. A ticket costing 10 that pays 100 has outcomes +90 and −10."
+  - q: "How does the spread change if I play many times?"
+    a: "The expected total grows in proportion to the number of plays, but its standard deviation grows only with the square root. For the default game, 100 plays give an expected total of 500 with a standard deviation of 237.7."
 related: [statistics/probability, statistics/binomial-probability, math/weighted-average, statistics/standard-deviation]
 ---
 
@@ -44,7 +48,7 @@ Enter up to four **outcome values** (gains as positive numbers, losses as negati
 
 <p class="formula">E(X) = Σ xᵢ pᵢ &nbsp;·&nbsp; Var(X) = Σ xᵢ² pᵢ − E(X)² &nbsp;·&nbsp; σ = √Var(X)</p>
 
-## Example
+## Worked example
 
 A game pays +100 with probability 5%, +20 with 15% and 0 with 50%, and costs −10 with probability 30%:
 
@@ -60,7 +64,46 @@ A game pays +100 with probability 5%, +20 with 15% and 0 with 50%, and costs −
 
 On average the game pays 5 per play, but the large standard deviation shows individual results vary widely.
 
-## Notes
+## Practical notes
 
 - For a fair die the expected value is 3.5.
 - Expected value is a [weighted average](/math/weighted-average/) with probabilities as the weights.
+
+## Repeating the game many times
+
+The expected value is a long-run average, and the spread of the total grows more slowly than the total. For n independent plays the total has mean n × E and standard deviation √n × σ:
+
+| Plays | Expected total | Standard deviation | Rough 95% range |
+|---|---|---|---|
+| 1 | 5 | 23.8 | −43 to 53 |
+| 10 | 50 | 75.2 | −100 to 200 |
+| 100 | 500 | 237.7 | 25 to 975 |
+| 1,000 | 5,000 | 751.7 | 3,497 to 6,503 |
+
+After one play the result is almost a coin toss between a loss and a gain; after 1,000 plays a total below zero is very unlikely. This is how a casino with a small edge earns steadily while individual players win or lose.
+
+## Expected value of common games
+
+| Game or bet (stake 1) | E(X) per play |
+|---|---|
+| Fair six-sided die (score) | 3.5 |
+| Sum of two dice | 7 |
+| Fair coin, win 1 or lose 1 | 0 |
+| Roulette, single number, European (pays 35 to 1) | −0.0270 |
+| Roulette, single number, American (pays 35 to 1) | −0.0526 |
+
+A European wheel returns 97.3% of stakes and an American one 94.7%, because the extra green 00 pocket adds a losing outcome.
+
+## Using it for a decision
+
+An extended warranty costs 60 and covers a 400 repair that has a 10% chance of being needed. Without the warranty the expected repair cost is 0.10 × 400 = **40**, less than the 60 price, so on average the warranty loses 20. It can still be worth buying if a 400 bill would be hard to pay at once: expected value measures the average, and the standard deviation measures how much a single outcome can hurt.
+
+Businesses use the same arithmetic for project choices (probability of each sales scenario times its profit), quality costs (defect rate times the cost per failure) and insurance pricing, where the premium is the expected claim plus costs and margin.
+
+## Common mistakes
+
+- **Probabilities that do not total 100%.** Check the last output; if it shows 95%, an outcome is missing and E(X) is wrong.
+- **Mixing gross payouts and net gains.** If a ticket costs 10 and pays 100, the win outcome is +90 and the loss is −10. Either subtract the stake from every outcome or subtract it once from E(X), never both.
+- **Reading E(X) as the most likely result.** In the default game the most likely result is 0 (50%), and 5 is not a possible outcome at all.
+- **Ignoring the spread.** Two bets with the same E(X) can carry very different risk; compare the standard deviations too.
+- **Using it for events that are not independent repeats.** A one-off decision only gets the average if the bet can be spread over many similar cases.

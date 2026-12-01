@@ -2,10 +2,10 @@
 title: Odds to Probability Converter
 description: Convert betting or statistical odds to probability and back — fractional odds, decimal odds and percentage chance.
 category: statistics
-intro: "Odds and probability express the same chance in different ways. Betting and medical studies often use odds, while everyday statements use probability. This free odds to probability converter converts instantly in both directions and includes a quick reference table."
+intro: "This odds to probability converter turns odds in favour, written as for:against, into a percentage chance and bookmaker decimal odds, and works the other way when you enter a probability. Odds of 1:4 mean one success for every four failures, a 20% chance.\n\nBettors use it to compare a price with their own estimate, and students and researchers use it to read odds and odds ratios reported in medical and social studies."
 keywords: [odds to probability, probability to odds, odds converter, implied probability, decimal odds, odds ratio]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-01
 variables:
   - { id: w, label: "Odds in favour — \"for\" part (e.g. 1 in 1:4)", default: 1, min: 0 }
   - { id: l, label: "Odds — \"against\" part (e.g. 4 in 1:4)", default: 4, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: "Odds of 3 to 1 against mean 1 win for every 3 losses — a 25% probability."
   - q: "How do I convert probability to odds?"
     a: "Odds in favour = p ÷ (1 − p). A 20% probability is 0.25, or 1 to 4."
+  - q: "How do I remove the bookmaker margin to get fair odds?"
+    a: "Convert each price to an implied probability (1 ÷ decimal odds), add them, and divide each by the total. For prices of 2.10, 3.40 and 3.60 the implied probabilities sum to 104.81%, and the home win falls from 47.62% to a fair 45.43%."
+  - q: "What odds correspond to a 40% probability?"
+    a: "Odds in favour are p ÷ (1 − p) = 0.4 ÷ 0.6 = 0.667, which is 2:3 in favour or 3/2 against, and the decimal odds are 2.50."
 related: [statistics/probability, statistics/relative-risk]
 ---
 
@@ -35,6 +39,16 @@ Enter the odds as two numbers — **for** and **against** (1:4 means 1 for, 4 ag
 ## Odds to probability formulas
 
 <p class="formula">p = a ÷ (a + b)   decimal odds = 1 ÷ p</p>
+
+## Worked example
+
+The default odds of 1:4 in favour mean one success for every four failures, five outcomes in all:
+
+- Probability = 1 ÷ (1 + 4) = **20%**
+- Decimal odds = 1 ÷ 0.20 = **5.00**, so a winning 100 stake returns 500 including the stake
+- The same chance written as fractional odds against is 4/1
+
+If you believe the true chance is 22% rather than 20%, the expected value of a 100 stake at 5.00 is 0.22 × 400 − 0.78 × 100 = **+10**, a small positive edge.
 
 ## Examples
 
@@ -82,3 +96,24 @@ In studies, odds compare people with and without an outcome, and the **odds rati
 ## Odds against
 
 Fractional betting odds such as "4/1" usually mean 4 **against** 1 for — a 20% implied chance.
+
+## Removing the bookmaker's margin
+
+To find fair probabilities, divide each implied probability by their total. A football match priced 2.10, 3.40 and 3.60:
+
+| Outcome | Decimal odds | Implied | Fair | Fair odds |
+|---|---|---|---|---|
+| Home win | 2.10 | 47.62% | 45.43% | 2.20 |
+| Draw | 3.40 | 29.41% | 28.06% | 3.56 |
+| Away win | 3.60 | 27.78% | 26.50% | 3.77 |
+
+The implied probabilities add to 104.81%, a margin of 4.81%. Proportional scaling is the simplest method; it spreads the margin evenly, while bookmakers often load more of it on the longer prices.
+
+## Common mistakes
+
+- Reading odds against as odds in favour. 4/1 against is a 20% chance; 4:1 in favour is 80%.
+- Treating odds as a probability. Odds of 1:4 are 0.25, but the probability is 0.20; the two only converge for rare events.
+- Comparing a decimal price with your own probability without removing the margin first.
+- Quoting an odds ratio from a study as if it were a relative risk. When the outcome is common, an odds ratio of 2 can mean a much smaller increase in risk.
+- Converting negative American odds with the positive formula; −150 is 60%, not 40%.
+

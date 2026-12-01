@@ -1,11 +1,11 @@
 ---
 title: GCV to NCV Calculator (Gross to Net Calorific Value)
-description: Convert gross calorific value (GCV, HHV) to net calorific value (NCV, LHV) from the hydrogen and moisture content of a fuel, in MJ/kg, kcal/kg and BTU/lb.
+description: "Convert gross calorific value (GCV, HHV) to net calorific value (NCV, LHV) from fuel hydrogen and moisture, in MJ/kg, kcal/kg and BTU/lb."
 category: chemistry
-intro: "The gross calorific value of a fuel counts the heat released when the water formed in combustion condenses; the net value assumes that water leaves as vapour. This GCV to NCV calculator subtracts the latent heat of the water formed from the fuel's hydrogen and the moisture it already contains, so you can quote boiler efficiencies, fuel prices and emission factors on either basis."
+intro: "The gross calorific value of a fuel counts the heat recovered when the water formed in combustion condenses; the net value assumes that water leaves the stack as vapour. This GCV to NCV calculator subtracts the latent heat of that water, worked out from the fuel's hydrogen and moisture.\n\nEnergy auditors, boiler engineers and fuel buyers use it to compare efficiencies, fuel prices and emission factors quoted on different bases."
 keywords: [gcv to ncv calculator, gross to net calorific value, hhv to lhv calculator, higher heating value to lower heating value, net calorific value formula, ncv from gcv, calorific value conversion kcal/kg]
 published: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-01
 variables:
   - { id: G, label: Gross calorific value (GCV / HHV), suffix: MJ/kg, default: 45.6, min: 0, help: '1 MJ/kg = 238.85 kcal/kg = 429.92 BTU/lb. Enter a kcal/kg figure divided by 238.85.' }
   - { id: H, label: Hydrogen in the fuel (mass), family: percent, unit: '%', default: 13.5, min: 0, max: 1 }
@@ -32,6 +32,10 @@ faq:
     a: Indian (BEE) and US (ASME PTC 4) practice quote boiler efficiency on GCV; European practice and EN standards usually use NCV, which gives a figure several points higher for the same boiler. Condensing boilers can exceed 100% on an NCV basis because they recover some of the latent heat. Always state the basis.
   - q: Why does wet fuel have a much lower NCV?
     a: Moisture adds no heat but must be evaporated, and it also dilutes the dry fuel. Wood with 20 MJ/kg GCV when dry falls to about 8.1 MJ/kg NCV at 50% moisture, which is why biomass is usually priced on a net, as-received basis.
+  - q: "How do I convert a boiler efficiency from GCV to NCV basis?"
+    a: "Multiply by GCV ÷ NCV, because the useful heat is the same on both bases. A diesel boiler at 85.0% on GCV (45.6 MJ/kg) is 90.9% on NCV (42.65 MJ/kg). Divide by the same ratio to go from NCV back to GCV."
+  - q: "At what moisture does wet wood give no net heat?"
+    a: "With 20 MJ/kg GCV and 6% hydrogen when dry, the NCV falls to zero at about 88% moisture on an as-received basis: all the heat released goes into evaporating water. In practice wood above about 55 to 60% moisture will not sustain a flame without support fuel."
 related: [engineering/boiler-efficiency, chemistry/combustion-air, chemistry/bomb-calorimeter, chemistry/enthalpy-of-reaction, conversion/energy-converter, chemistry/excess-air]
 ---
 
@@ -86,9 +90,34 @@ Wood with 20.0 MJ/kg GCV and 6% hydrogen when oven-dry, on an as-received (wet) 
 | 50% | 10.00 | 8.12 | 81.2% | 1,940 |
 | 60% | 8.00 | 6.01 | 75.1% | 1,436 |
 
+## Converting a boiler efficiency between GCV and NCV
+
+The heat output of a boiler is the same whichever basis you use, so an efficiency moves in inverse proportion to the calorific value it is divided by: η<sub>NCV</sub> = η<sub>GCV</sub> × GCV ÷ NCV. For a diesel boiler measured at 85.0% on GCV, η<sub>NCV</sub> = 85.0 × 45.6 ÷ 42.654 = **90.9%**. The same 85% boiler looks very different on other fuels:
+
+| Fuel | GCV (MJ/kg) | NCV (MJ/kg) | Efficiency on GCV | Same boiler on NCV |
+|---|---|---|---|---|
+| Natural gas (methane) | 55.5 | 50.02 | 85.0% | 94.3% |
+| Diesel | 45.6 | 42.65 | 85.0% | 90.9% |
+| Indian coal (as fired) | 16.7 | 15.94 | 85.0% | 89.0% |
+| Wood, 30% moisture | 14.0 | 12.35 | 85.0% | 96.3% |
+
+Gas and wet biomass show the biggest jump because they form the most water per MJ. When two suppliers quote efficiencies, convert both to one basis before comparing.
+
+## Correcting the GCV to the moisture you actually burn
+
+Laboratories often report coal on an air-dried basis, with only a few percent of moisture, while the coal reaching the mill carries more. The dry part scales by (1 − M<sub>ar</sub>) ÷ (1 − M<sub>ad</sub>). Coal with a GCV of 18.0 MJ/kg at 4% air-dried moisture, fired at 12% total moisture, has an as-received GCV of 18.0 × 0.88 ÷ 0.96 = **16.50 MJ/kg**. Enter that figure with 12% moisture and the as-received hydrogen; entering the air-dried GCV with the as-received moisture overstates the NCV.
+
 ## Practical notes
 
 - **Same basis for everything:** GCV, hydrogen and moisture must all be as received, as fired, air dried or dry — mixing bases is the most common error. Hydrogen reported "including the hydrogen in moisture" must be corrected first.
 - **Standards:** ISO 1928 and ASTM D5865 give more detailed net-value corrections (constant pressure versus constant volume, oxygen and nitrogen terms) that change the result by well under 1%; the simple formula is what most energy audits use.
 - **Gaseous fuels:** for gases quoted in MJ/Nm³ convert to MJ/kg with the gas density first, or use the published NCV directly (natural gas is typically about 90% of its GCV).
 - Calorific values are measured in a bomb calorimeter — see the [bomb calorimeter calculator](/chemistry/bomb-calorimeter/) — and used in the [boiler efficiency calculator](/engineering/boiler-efficiency/).
+
+## Common mistakes
+
+- **Entering percentages as whole numbers in a spreadsheet.** The formula takes mass fractions: 13.5% hydrogen is 0.135, and using 13.5 makes the NCV hugely negative.
+- **Counting the moisture twice.** Some fuel analyses report hydrogen including the hydrogen bound in moisture. Subtract 0.1119 × M from it before using this formula, or the latent heat of the moisture is charged twice.
+- **Using 2.257 MJ/kg instead of 2.442 MJ/kg.** 2.257 MJ/kg is the latent heat at 100 °C. Calorific values are referred to 25 °C, where the figure is 2.442 MJ/kg.
+- **Comparing kcal/kg on different bases.** A coal priced at 4,000 kcal/kg GCV air dried is not the same coal as 4,000 kcal/kg NCV as received; convert both before comparing price per useful kcal.
+- **Applying the mass formula to MJ/Nm³ figures.** Gas values per normal cubic metre must be converted to MJ/kg with the gas density first.

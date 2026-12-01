@@ -2,10 +2,10 @@
 title: Raoult's Law Calculator (Vapour Pressure of a Mixture)
 description: Calculate the partial and total vapour pressure of an ideal binary liquid mixture with Raoult's law, P = x_A·P°_A + x_B·P°_B, and the vapour composition.
 category: chemistry
-intro: "In an ideal liquid mixture each component contributes a vapour pressure in proportion to its mole fraction. This Raoult's law calculator gives the partial pressures, the total vapour pressure and the mole fraction of each component in the vapour — the basis of distillation and of vapour-pressure lowering by a dissolved solute."
+intro: "Raoult's law says each component of an ideal liquid mixture contributes vapour pressure in proportion to its mole fraction. This Raoult's law calculator returns both partial pressures, the total vapour pressure and the vapour composition from the liquid mole fraction and the pure-component vapour pressures.\n\nChemistry students, distillation engineers and formulators use it to estimate bubble points, predict how much richer the vapour is, and size the vapour pressure lowering caused by a dissolved solute."
 keywords: [raoults law calculator, raoult's law calculator, vapour pressure of mixture, vapor pressure calculator, partial pressure raoults law, vapour pressure lowering, ideal solution]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-01
 variables:
   - { id: xA, label: Mole fraction of A in the liquid (x_A), default: 0.4, min: 0, max: 1, help: 'Mole fraction of B is 1 − x_A.' }
   - { id: PA0, label: Vapour pressure of pure A (P°_A), family: pressure, unit: kPa, default: 101, min: 0 }
@@ -28,6 +28,8 @@ faq:
     a: The component with the higher pure vapour pressure contributes more partial pressure per mole, so y_A = x_A P°_A ÷ P is larger than x_A. Distillation exploits this difference.
   - q: When does Raoult's law not apply?
     a: For non-ideal mixtures with strong attraction or repulsion between unlike molecules (ethanol–water, acetone–chloroform). These show positive or negative deviations and can form azeotropes. Dilute dissolved gases follow Henry's law instead.
+  - q: "What is relative volatility in Raoult's law?"
+    a: "It is the ratio of the pure-component vapour pressures, α = P°A ÷ P°B, for an ideal mixture. Benzene and toluene at 80 °C give α = 2.60. The larger α is, the fewer distillation stages are needed."
 related: [chemistry/henrys-law, chemistry/daltons-law, chemistry/boiling-point-elevation, chemistry/freezing-point-depression]
 ---
 
@@ -39,7 +41,7 @@ Enter the **mole fraction of component A** in the liquid and the **vapour pressu
 
 <p class="formula">P_A = x_A P°_A &nbsp;·&nbsp; P_B = (1 − x_A) P°_B &nbsp;·&nbsp; P = P_A + P_B &nbsp;·&nbsp; y_A = P_A ÷ P</p>
 
-## Example
+## Worked example
 
 A benzene (A) – toluene (B) liquid with x_A = 0.4 at 80 °C, where P°_benzene = 101 kPa and P°_toluene = 38.8 kPa:
 
@@ -80,3 +82,34 @@ Calculated with the Antoine equation (log₁₀P[mmHg] = A − B ÷ (C + T[°C])
 
 - Benzene–toluene is close to ideal; most real mixtures deviate somewhat.
 - In the vapour, the partial pressures add up by [Dalton's law](/chemistry/daltons-law/).
+
+## Relative volatility
+
+The ratio of the pure vapour pressures, α = P°<sub>A</sub> ÷ P°<sub>B</sub>, sets how easy the separation is. For benzene and toluene at 80 °C, α = 101 ÷ 38.8 = **2.60**. The vapour composition follows directly from it: y<sub>A</sub> = α x<sub>A</sub> ÷ (1 + (α − 1) x<sub>A</sub>), which gives the same 0.6344 at x<sub>A</sub> = 0.4. Mixtures with α below about 1.1 need very tall columns; below 1.05 distillation is rarely economic.
+
+## Bubble points at atmospheric pressure
+
+In a real still the pressure is fixed and the temperature finds itself. Solving x<sub>A</sub>P°<sub>A</sub>(T) + x<sub>B</sub>P°<sub>B</sub>(T) = 101.325 kPa with the Antoine constants above gives the boiling temperature of each liquid and the first vapour it produces:
+
+| x benzene (liquid) | Bubble point | y benzene (first vapour) |
+|---|---|---|
+| 0.0 | 110.6 °C | 0.000 |
+| 0.2 | 102.1 °C | 0.376 |
+| 0.4 | 95.1 °C | 0.622 |
+| 0.6 | 89.3 °C | 0.791 |
+| 0.8 | 84.4 °C | 0.911 |
+| 1.0 | 80.1 °C | 1.000 |
+
+The default 40% benzene liquid starts boiling at **95.1 °C** and its first vapour is 62% benzene. Repeating that step on each tray is what a distillation column does.
+
+## Vapour pressure lowering by a solute
+
+Set P°<sub>B</sub> to 0 for a non-volatile solute. Dissolving 1 mol of sucrose in 1 kg of water (55.51 mol) gives x<sub>water</sub> = 0.9823. With pure water at 3.169 kPa (25 °C), the solution's vapour pressure is 3.1129 kPa, a drop of only **56 Pa**. The same mole-fraction effect raises the boiling point and lowers the freezing point.
+
+## Common mistakes
+
+- **Entering mass fractions.** Raoult's law needs mole fractions; 40% benzene by mass is not x = 0.4, because toluene's molar mass is higher.
+- **Using vapour pressures at the wrong temperature.** Both P° values must be at the mixture temperature; they roughly double every 20 °C.
+- **Reading y<sub>A</sub> as the liquid composition.** y<sub>A</sub> is the vapour in equilibrium with the liquid, always richer in the more volatile component.
+- **Applying it to ethanol and water.** Strongly non-ideal pairs need activity coefficients, and the ideal model misses the azeotrope at about 89 mol% ethanol.
+- **Counting ions as one particle.** For a dissolved salt, NaCl gives two moles of particles per mole, so the solvent mole fraction falls further.

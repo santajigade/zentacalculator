@@ -2,10 +2,10 @@
 title: Graham's Law Calculator (Rate of Effusion & Molar Mass)
 description: Calculate how many times faster one gas effuses or diffuses than another with Graham's law, or find an unknown molar mass from a measured rate ratio.
 category: chemistry
-intro: "Lighter gases escape through small holes and spread out faster than heavier ones: Graham's law says the rate is inversely proportional to the square root of the molar mass. This Graham's law calculator gives the rate ratio and time ratio of two gases, and works backwards to find an unknown molar mass from a measured effusion rate."
+intro: "This Graham's law calculator compares two gases and gives how many times faster the lighter one effuses or diffuses, and how much less time it takes, from rate₁ ÷ rate₂ = √(M₂ ÷ M₁). It also works backwards to an unknown molar mass.\n\nChemistry students use it for gas law problems, and engineers and technicians use the same relation to understand leak testing with helium, gas separation and why light gases escape from seals and balloons first."
 keywords: [grahams law calculator, graham's law of effusion calculator, rate of effusion calculator, diffusion rate, molar mass from effusion, effusion rate ratio, gas diffusion]
 published: 2026-10-27
-updated: 2026-11-08
+updated: 2026-12-01
 variables:
   - { id: M1, label: Molar mass of gas 1, suffix: g/mol, default: 2.016, min: 0.0001 }
   - { id: M2, label: Molar mass of gas 2, suffix: g/mol, default: 32.00, min: 0.0001 }
@@ -23,6 +23,8 @@ faq:
     a: Measure the rate ratio of the unknown gas against a known gas, enter the ratio and the known molar mass, and solve for the unknown molar mass — M_unknown = M_known ÷ (rate ratio)².
   - q: Why do helium balloons deflate faster than air-filled ones?
     a: Helium atoms are light (4 g/mol) and small, so they escape through the balloon wall much faster than the nitrogen and oxygen in air (about 29 g/mol on average).
+  - q: "Does temperature change the rate of effusion?"
+    a: "Yes. The rate is proportional to √(T ÷ M), so heating a gas from 25 °C to 100 °C makes it effuse 1.119 times faster. Graham's law compares two gases at the same temperature, so the temperature cancels out of the ratio."
 related: [chemistry/daltons-law, physics/ideal-gas-law, chemistry/moles, chemistry/combined-gas-law]
 ---
 
@@ -75,3 +77,35 @@ An unknown gas effuses 0.672 times as fast as oxygen:
 - **Ammonia and HCl tube** — cotton wool soaked in ammonia (17.03 g/mol) and hydrochloric acid (HCl, 36.46 g/mol) at opposite ends of a tube form a white ring of ammonium chloride nearer the HCl end, because ammonia diffuses about 1.46 times faster.
 - **Uranium enrichment** — gaseous diffusion plants separated ²³⁵UF₆ (349.03 g/mol) from ²³⁸UF₆ (352.02 g/mol). The ideal separation factor per stage is only 1.0043, so thousands of stages were needed.
 - **Leak testing** — helium is used as a tracer gas because it passes through tiny leaks far faster than air and is easy to detect.
+
+## Measuring a molar mass by timed effusion
+
+The rate ratio is hard to measure directly, but the time for the same volume of gas to escape through a pinhole is easy to time. Time is inversely proportional to rate, so M<sub>x</sub> = M<sub>ref</sub> × (t<sub>x</sub> ÷ t<sub>ref</sub>)². If a fixed volume of oxygen escapes in 38.4 s and the same volume of an unknown gas takes 52.0 s at the same temperature and pressure:
+
+- Time ratio = 52.0 ÷ 38.4 = 1.3542
+- M<sub>x</sub> = 32.00 × 1.3542² = **58.7 g/mol**, which points to carbon dioxide (44.01 g/mol) within the timing error
+
+In the calculator, set gas 2 to 32.00, enter the time ratio and solve for the molar mass of gas 1.
+
+## Mean molecular speeds at 25 °C
+
+Graham's law comes from the mean speed of the molecules, v = √(8RT ÷ πM):
+
+| Gas | Molar mass (g/mol) | Mean speed |
+|---|---|---|
+| Hydrogen (H₂) | 2.016 | 1,770 m/s |
+| Helium (He) | 4.003 | 1,256 m/s |
+| Nitrogen (N₂) | 28.01 | 475 m/s |
+| Oxygen (O₂) | 32.0 | 444 m/s |
+| Carbon dioxide (CO₂) | 44.01 | 379 m/s |
+| Sulphur hexafluoride (SF₆) | 146.06 | 208 m/s |
+
+The ratio of any two speeds in this table equals the rate ratio from the calculator.
+
+## Common mistakes
+
+- **Putting the molar masses the wrong way round.** The lighter gas is faster, so the larger molar mass goes on top inside the square root when you want the rate of the lighter gas.
+- **Forgetting the square root.** Hydrogen effuses 3.98 times faster than oxygen, not 15.9 times.
+- **Using atomic instead of molecular mass.** Oxygen gas is O₂ at 32.00 g/mol; using 16.00 gives a hydrogen to oxygen ratio of 2.82 instead of 3.98.
+- **Comparing gases at different temperatures.** The law assumes both gases are at the same temperature and pressure.
+- **Squaring the rate ratio the wrong way when solving for M.** A gas that effuses slower than the reference must come out heavier than it.

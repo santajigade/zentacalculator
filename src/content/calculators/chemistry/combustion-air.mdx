@@ -2,10 +2,10 @@
 title: Combustion Air Calculator (Stoichiometric Air from Fuel Analysis)
 description: Calculate the theoretical (stoichiometric) air needed to burn a fuel from its C, H, O and S content, plus actual air with excess air in kg and Nm³.
 category: chemistry
-intro: "Every kilogram of fuel needs a fixed amount of oxygen to burn completely, set by how much carbon, hydrogen and sulphur it contains. This combustion air calculator works out the theoretical (stoichiometric) oxygen and air from the fuel's ultimate analysis, then adds your excess air to give the actual air–fuel ratio, the air volume in Nm³ per kg and the air flow a burner or boiler fan must supply."
+intro: "Every kilogram of fuel needs a fixed mass of oxygen to burn completely, set by its carbon, hydrogen and sulphur content. This combustion air calculator works out the stoichiometric oxygen and air from the ultimate analysis, then adds excess air to give the actual air to fuel ratio and air flow.\n\nBoiler, furnace and burner engineers use it to size forced draft fans, set burner air and check combustion test results."
 keywords: [combustion air calculator, stoichiometric air calculation, theoretical air required for combustion, air fuel ratio from ultimate analysis, combustion air requirement, excess air combustion calculation, air required to burn fuel]
 published: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-01
 variables:
   - { id: C, label: Carbon in the fuel (mass), family: percent, unit: '%', default: 85.9, min: 0, max: 1 }
   - { id: H, label: Hydrogen in the fuel (mass), family: percent, unit: '%', default: 12, min: 0, max: 1 }
@@ -35,6 +35,10 @@ faq:
     a: About 17.2 kg/kg for natural gas, 15.7 for propane, 14.5 for diesel, 14 for heavy fuel oil, 8–9 for good bituminous coal and about 6 for dry wood. Real burners run 5–50% above these to make sure every fuel particle meets enough oxygen.
   - q: How do I convert air mass to volume?
     a: Divide by the density of air at normal conditions, 1.2922 kg/Nm³ at 0 °C and 1.01325 bar. 14 kg of air is about 10.8 Nm³. For fan sizing, convert normal m³ to actual m³ at the fan inlet temperature and pressure.
+  - q: "How much flue gas does 1 kg of fuel produce?"
+    a: "Roughly the actual air plus the fuel burnt. Heavy fuel oil at 15% excess air needs 16.10 kg of air per kg and produces about 17.09 kg of flue gas per kg, of which 3.15 kg is CO₂ and 1.07 kg is water vapour."
+  - q: "How do I convert combustion air from Nm³/h to actual m³/h?"
+    a: "Multiply by (T + 273.15) ÷ 273.15 and by 1.01325 ÷ p, with T in °C and p in bar absolute. 1,246 Nm³/h of air drawn at 40 °C and 1.01325 bar is about 1,428 m³/h at the fan inlet."
 related: [chemistry/excess-air, engineering/boiler-efficiency, chemistry/gcv-to-ncv, chemistry/percent-composition, chemistry/limiting-reagent, engineering/gas-flow-correction]
 ---
 
@@ -90,9 +94,36 @@ For the heavy fuel oil in the example at 100 kg/h:
 | 50% | 1.50 | 20.99 | 16.25 | 2,099 kg/h |
 | 100% | 2.00 | 27.99 | 21.66 | 2,799 kg/h |
 
+## Flue gas produced
+
+All the air and fuel (except ash and moisture handling) leaves as flue gas, so the gas mass is the actual air plus the burnt fuel. For the heavy fuel oil example at 15% excess air and 100 kg/h:
+
+| Product | kg per kg fuel | kg/h | Mass share |
+|---|---|---|---|
+| CO₂ | 3.147 | 315 | 18.4% |
+| H₂O | 1.072 | 107 | 6.3% |
+| SO₂ | 0.010 | 1 | 0.1% |
+| N₂ and argon | 12.371 | 1,237 | 72.4% |
+| Excess O₂ | 0.486 | 49 | 2.8% |
+| **Total** | **17.09** | **1,709** | 100% |
+
+CO₂ is 3.664 × C, water is 8.936 × H, SO₂ is 1.998 × S, the nitrogen and argon are 76.86% of the air mass, and the excess oxygen is what the air brought minus what the fuel used. On a dry volume basis that excess oxygen is about **2.9% O₂**, which is the figure a flue gas analyser should read at 15% excess air on this fuel. Induced draft fans and stacks are sized on this gas flow, not on the air flow.
+
+## From normal cubic metres to fan inlet flow
+
+Fans move actual volume. The example needs 1,246 Nm³/h at 0 °C; if the fan draws air at 40 °C and atmospheric pressure, the inlet flow is 1,246 × 313.15 ÷ 273.15 = **1,428 m³/h**. Add the margin your design code requires (often 10 to 20% on flow) and correct further for altitude, where lower pressure raises the actual volume again.
+
 ## Practical notes
 
 - **Basis matters:** the ultimate analysis must be on the same basis (as fired, air dried or dry) as the fuel flow. Coal analyses are often reported dry; correct them for the moisture you actually burn.
 - **Gaseous fuels:** for natural gas you can enter the mass composition of the gas (methane is 74.9% C and 25.1% H), or work in volume: 1 Nm³ of methane needs 2 Nm³ of O₂, that is 9.52 Nm³ of air.
 - **Humid air:** the formula is for dry air. Humid air carries a little less oxygen per kg, so fans move about 1–2% more mass on a hot, humid day.
 - **Too little or too much air:** below stoichiometric the fuel burns incompletely and forms CO and soot; every 10% of unnecessary excess air costs roughly 0.5–1% of boiler efficiency in extra stack loss. Check overall efficiency with the [boiler efficiency calculator](/engineering/boiler-efficiency/).
+
+## Common mistakes
+
+- **Mixing dry and as-fired analyses.** A dry coal analysis applied to wet coal flow overstates the air by the moisture fraction; convert the analysis to the as-fired basis first.
+- **Forgetting the oxygen already in the fuel.** Oven-dry wood is about 43% oxygen by mass; ignoring it raises the theoretical oxygen from 1.38 to 1.81 kg per kg, overstating the air by about 31%.
+- **Using 21% instead of 23.14%.** Oxygen is 20.95% of air by volume but 23.14% by mass. Dividing a mass of oxygen by 0.21 overstates the air by about 10%.
+- **Sizing the fan in Nm³/h.** A fan at 40 °C moves about 15% more actual volume than the normal flow suggests.
+- **Treating excess air as a percentage of the actual air.** Excess air is measured against the stoichiometric air: 15% excess means 1.15 × A<sub>0</sub>, not A<sub>0</sub> ÷ 0.85.

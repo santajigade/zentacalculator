@@ -5,7 +5,7 @@ category: math
 intro: "The unit circle has radius 1 and its centre at the origin; at angle θ its point is (cos θ, sin θ), which defines the trig functions for every angle. This unit circle calculator gives that point, all six trig functions, the reference angle and the quadrant for any angle.\n\nStudents use it to check homework and learn exact values, and engineers use it to resolve vectors, phasors and rotating parts into components."
 keywords: [unit circle calculator, unit circle, sin cos tan of any angle, reference angle calculator, unit circle values, trig functions calculator, coterminal angle, quadrant of an angle]
 published: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-01
 variables:
   - { id: th, label: Angle θ, family: angle, unit: deg, default: 150, help: 'Any angle, positive (counterclockwise) or negative (clockwise), in degrees, radians, gradians or turns.' }
   - { id: cs, label: cos θ (x coordinate), decimals: 6 }
@@ -38,6 +38,8 @@ faq:
     a: "At 90° the point is (0, 1), so tan θ = y ÷ x divides by zero. The calculator shows a very large number because 90° in radians cannot be stored exactly. Secant is undefined at 90° and 270°, while cosecant and cotangent are undefined at 0° and 180°."
   - q: What is a coterminal angle?
     a: "Angles that end at the same point on the circle, differing by whole turns of 360° (2π rad). 510°, 150° and −210° are coterminal. The calculator reduces any angle to its coterminal value between 0° and 360°."
+  - q: "How do I find sin or cos of an angle larger than 360°?"
+    a: "Subtract whole turns of 360° until the angle is between 0° and 360°, then use its reference angle and quadrant. 1000° reduces to 280° in quadrant 4, so sin 1000° = −sin 80° = −0.9848 and cos 1000° = cos 80° = 0.1736."
 related: [math/inverse-trig, math/right-triangle-trig, math/angle-converter, math/arc-length, math/vector, math/circle]
 ---
 
@@ -63,6 +65,21 @@ For **θ = 150°**:
 - tan 150° = 0.5000 ÷ (−0.8660) = **−0.577350** (−√3/3)
 - csc = **2.000000**, sec = **−1.154701**, cot = **−1.732051**
 - Check: −0.866025² + 0.500000² = 1.000000
+
+## Negative and large angles
+
+Any angle can be brought back to one turn by adding or subtracting 360° until it lies between 0° and 360°. For **1000°**: 1000 − 2 × 360 = **280°**, which is in quadrant 4 with a reference angle of 360° − 280° = **80°**. In quadrant 4 sine is negative and cosine positive, so sin 1000° = −sin 80° = **−0.984808** and cos 1000° = cos 80° = **0.173648**.
+
+| Angle | Coterminal (0° to 360°) | Quadrant | Reference angle | sin θ | cos θ |
+|---|---|---|---|---|---|
+| −210° | 150° | 2 | 30° | 0.5000 | −0.8660 |
+| 510° | 150° | 2 | 30° | 0.5000 | −0.8660 |
+| −45° | 315° | 4 | 45° | −0.7071 | 0.7071 |
+| 1000° | 280° | 4 | 80° | −0.9848 | 0.1736 |
+| 765° | 45° | 1 | 45° | 0.7071 | 0.7071 |
+| −1110° | 330° | 4 | 30° | −0.5000 | 0.8660 |
+
+The same works in radians with 2π in place of 360°. An angle of 4 rad is 229.18°, in quadrant 3, with a reference angle of 49.18° (4 − π = 0.8584 rad).
 
 ## Unit circle exact values
 

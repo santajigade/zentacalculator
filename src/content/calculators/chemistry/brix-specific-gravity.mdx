@@ -2,10 +2,10 @@
 title: Brix to Specific Gravity Calculator (°Bx, °Bé, °Tw)
 description: Convert degrees Brix to specific gravity and density and back, with Baumé, Twaddell and sugar content in g/L, for juices, wort, syrups and sugar solutions.
 category: chemistry
-intro: "Degrees Brix is the sugar content of a solution as percent sucrose by mass, and it is linked to the solution's density, which is why refractometers and hydrometers read in °Bx. This Brix to specific gravity calculator converts °Bx to specific gravity, density, degrees Baumé and degrees Twaddell, and gives the sugar content in grams per litre — or works backwards from a measured [specific gravity](https://www.instrumentationblog.in/what-is-specific-gravity/) or a density reading from an inline [Coriolis density meter](https://www.instrumentationblog.in/coriolis-density-measurement/)."
+intro: "Degrees Brix is the sugar content of a solution as percent sucrose by mass, and it is tied to the solution's density. This Brix to specific gravity calculator converts °Bx to specific gravity, density, degrees Baumé and Twaddell and sugar in g/L, or works backwards from a measured [specific gravity](https://www.instrumentationblog.in/what-is-specific-gravity/).\n\nWinemakers, brewers, juice and sugar plants use it to compare refractometer, hydrometer and inline [Coriolis density meter](https://www.instrumentationblog.in/coriolis-density-measurement/) readings on one scale."
 keywords: [brix to specific gravity calculator, specific gravity to brix, brix to density, brix calculator, baume to specific gravity, degrees brix conversion, twaddell to specific gravity]
 published: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-01
 variables:
   - { id: Bx, label: Degrees Brix, suffix: °Bx, default: 12, min: 0, max: 85, decimals: 2 }
   - { id: SG, label: Specific gravity (20/20 °C), min: 0, decimals: 5 }
@@ -29,6 +29,10 @@ faq:
     a: Enter the specific gravity and press × on the Brix field — the calculator solves the same equation backwards. For example, SG 1.040 is about 10.0 °Bx and SG 1.080 about 19.3 °Bx.
   - q: Does Brix measure sugar in fruit juice exactly?
     a: Only for pure sucrose solutions. In juices, wine must and syrups the other dissolved solids — acids, minerals and other sugars — also raise the density and refractive index, so °Bx is an estimate of total soluble solids rather than an exact sugar content.
+  - q: "How much water do I add to a concentrate to reach a target Brix?"
+    a: "Use a mass balance: final mass = concentrate mass × concentrate Brix ÷ target Brix, and the water is the difference. Bringing 100 kg of 65 °Bx concentrate to 11.5 °Bx needs 465.2 kg of water for 565.2 kg of product."
+  - q: "Is Brix measured by mass or by volume?"
+    a: "By mass. 12 °Bx is 12 g of sucrose in 100 g of solution. Because the solution is denser than water, that equals 125.6 g of sugar per litre, which is what the sugar content output shows."
 related: [engineering/api-gravity, physics/density, chemistry/mass-percent, chemistry/dilution]
 ---
 
@@ -81,6 +85,39 @@ A juice reads **12 °Bx** on a refractometer:
 | Beer wort (original gravity) | 10–18 °Bx |
 | Cola soft drink | 10–11 °Bx |
 | Honey | 79–83 °Bx |
+
+## Worked example: diluting a concentrate
+
+A juice plant reconstitutes **100 kg of 65 °Bx orange concentrate** to single strength at 11.5 °Bx. Sugar is conserved, so mass balance gives:
+
+- Final mass = 100 × 65 ÷ 11.5 = **565.2 kg**
+- Water to add = 565.2 − 100 = **465.2 kg**
+- At 11.5 °Bx the SG is 1.0463, so the batch fills 541 L
+
+The calculation is done in mass, not volume, because Brix is percent by mass and a litre of concentrate weighs far more than a litre of juice.
+
+| Target | Final mass | Water added | Final volume | SG of product |
+|---|---|---|---|---|
+| 10 °Bx | 650.0 kg | 550.0 kg | 626 L | 1.0400 |
+| 11.5 °Bx | 565.2 kg | 465.2 kg | 541 L | 1.0463 |
+| 12 °Bx | 541.7 kg | 441.7 kg | 518 L | 1.0484 |
+| 13 °Bx | 500.0 kg | 400.0 kg | 476 L | 1.0526 |
+
+Each 0.5 °Bx on the target changes the water by about 20 kg per 100 kg of concentrate, so the final Brix is trimmed with a refractometer before filling.
+
+## How Brix is measured
+
+- **Handheld and benchtop refractometers** read the refractive index of a few drops and are the quickest check in vineyards and on production lines. Digital units compensate for temperature automatically.
+- **Brix hydrometers** float in a sample and read density directly; they need a deeper sample and a thermometer.
+- **Inline density meters and process refractometers** give a continuous reading for blending control in evaporators, syrup rooms and beverage filling.
+
+## Common mistakes
+
+- **Treating Brix as grams per 100 mL.** 12 °Bx means 12 g of sugar per 100 g of solution, which is 125.6 g/L, not 120 g/L.
+- **Ignoring sample temperature.** An uncompensated refractometer used at 28 °C can read around 0.5 °Bx low, which matters for harvest and blending decisions.
+- **Reading a refractometer in fermenting wort or wine without correction.** Alcohol shifts the refractive index, so the raw value overstates the remaining sugar.
+- **Diluting by volume.** Mixing litres of concentrate with litres of water using Brix values gives the wrong strength; balance the masses.
+- **Using the light-liquid Baumé scale.** Sugar solutions are heavier than water, so they use the 145 scale, not 140 ÷ (130 + °Bé).
 
 ## Practical notes
 

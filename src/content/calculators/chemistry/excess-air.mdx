@@ -2,10 +2,10 @@
 title: Excess Air Calculator (Flue Gas O₂ to Excess Air)
 description: Calculate excess combustion air and the air ratio (lambda) from the oxygen in dry flue gas, estimate CO₂ and the actual air flow for natural gas, oil or coal.
 category: chemistry
-intro: "Burners need some air beyond the stoichiometric amount to burn fuel completely, but every extra kilogram of air heats up and leaves through the stack. This excess air calculator converts the oxygen measured in dry flue gas — usually by a [zirconia oxygen analyzer](https://www.instrumentationblog.in/zirconia-oxygen-analyzer-working-principle/) in the flue — into percent excess air and the air ratio λ, and estimates the CO₂ in the flue gas and the combustion air flow for the fuel you burn."
+intro: "Burners need some air beyond the stoichiometric amount to burn fuel completely, but every extra kilogram of air is heated and lost up the stack. This excess air calculator converts the oxygen in dry flue gas into percent excess air and the air ratio λ, and estimates the flue gas CO₂ and combustion air flow.\n\nBoiler operators, combustion engineers and energy auditors use it to set burner trim, often from a [zirconia oxygen analyzer](https://www.instrumentationblog.in/zirconia-oxygen-analyzer-working-principle/), and to judge how much fuel the extra air wastes."
 keywords: [excess air calculator, flue gas o2 to excess air, excess air formula, combustion air calculation, lambda air ratio calculator, excess oxygen to excess air, combustion efficiency excess air]
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-01
 variables:
   - { id: O2, label: Oxygen in dry flue gas, family: percent, unit: '%', default: 3, min: 0, max: 0.2089, help: 'By volume, dry basis (as read by an extractive analyser or a portable combustion analyser).' }
   - id: CO2max
@@ -40,6 +40,10 @@ faq:
     a: CO₂ = CO₂max × (20.9 − O₂) ÷ 20.9, where CO₂max is the CO₂ the fuel produces with exactly stoichiometric air (about 11.7% for natural gas, 15.4% for light oil, 18.5% for bituminous coal). The relation holds for complete combustion on a dry basis.
   - q: Why is the formula only approximate?
     a: It assumes complete combustion on a dry basis and that the extra air simply dilutes the flue gas. The exact excess air depends a little on the fuel's hydrogen, carbon and nitrogen content, and any CO in the flue gas or air leaking into the duct ahead of the analyser makes the reading unrepresentative. For most boilers and furnaces the simple formula is within a few percent of excess air.
+  - q: "How do I convert a wet O₂ reading to a dry basis?"
+    a: "Divide by one minus the water vapour fraction of the flue gas: O₂ dry = O₂ wet ÷ (1 − H₂O). With 17% water vapour, typical of natural gas firing, a wet reading of 2.5% becomes 3.01% dry, or about 16.8% excess air."
+  - q: "How much fuel does excess air waste?"
+    a: "It depends on the stack temperature. For a 100 kg/h natural gas boiler with a 180 °C stack, the air above stoichiometric at 3% O₂ carries away about 12.5 kW, or 0.95% of the fuel input; at 8% O₂ the loss rises to 46.2 kW (3.53%)."
 related: [engineering/boiler-efficiency, chemistry/enthalpy-of-reaction, chemistry/bomb-calorimeter, chemistry/gas-density, engineering/mass-flow-rate]
 ---
 
@@ -94,6 +98,36 @@ At 3% O₂ in the dry flue gas:
 | Wood (dry) | 20.3% | 6 | 17.4% | 7.01 |
 
 Values are typical; the exact figures depend on the fuel analysis.
+
+## What the excess air costs
+
+Excess air carries heat out of the stack without doing any work. For the default boiler (100 kg/h of natural gas, stoichiometric air 1,720 kg/h) with a stack at 180 °C, combustion air at 25 °C, c<sub>p</sub> of air 1.005 kJ/(kg·K) and a lower heating value of 47.1 MJ/kg, the fuel input is 100 × 47.1 ÷ 3.6 = **1,308 kW**. At 3% O₂:
+
+- Extra air = 1,720 × 0.1676 = **288 kg/h**
+- Heat carried away by it = 288 × 1.005 × (180 − 25) ÷ 3,600 = **12.5 kW**, about 0.95% of the fuel input
+
+| O₂ (dry) | Excess air | Actual air | Air above stoichiometric | Extra stack loss | Share of fuel input |
+|---|---|---|---|---|---|
+| 1% | 5.0% | 1,806 kg/h | 86 kg/h | 3.7 kW | 0.29% |
+| 2% | 10.6% | 1,902 kg/h | 182 kg/h | 7.9 kW | 0.60% |
+| 3% | 16.8% | 2,008 kg/h | 288 kg/h | 12.5 kW | 0.95% |
+| 4% | 23.7% | 2,127 kg/h | 407 kg/h | 17.6 kW | 1.35% |
+| 6% | 40.3% | 2,413 kg/h | 693 kg/h | 30.0 kW | 2.29% |
+| 8% | 62.0% | 2,787 kg/h | 1,067 kg/h | 46.2 kW | 3.53% |
+
+Going from 8% to 2% O₂ on this boiler saves about 38 kW. The saving grows with stack temperature, so it is largest on boilers without an economiser.
+
+## Wet and dry oxygen readings
+
+A portable analyser cools the sample and removes water, so it reads on a dry basis. An in-situ zirconia probe measures the hot, wet gas. If the flue gas holds 17% water vapour by volume, a wet reading of 2.5% O₂ corresponds to 2.5 ÷ (1 − 0.17) = **3.01% dry**. Enter the dry value here, or the excess air will be understated.
+
+## Common mistakes
+
+- **Entering a wet O₂ reading as dry.** On gas-fired plant this understates excess air by roughly a sixth.
+- **Sampling downstream of an air leak.** Leaking inspection doors or expansion joints add air after the burner, so the analyser reports excess air the burner never had.
+- **Cutting air without watching CO.** Below the optimum, unburnt CO rises steeply and wastes more fuel than the air saved; trim on O₂ and check CO together.
+- **Using one O₂ setpoint at every firing rate.** Burners usually need more excess air at low fire, so the trim curve should vary with load.
+- **Mixing up excess air and excess oxygen.** 3% O₂ is about 16.8% excess air, not 3%.
 
 ## Practical notes
 

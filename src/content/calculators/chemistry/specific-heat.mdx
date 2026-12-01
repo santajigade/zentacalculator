@@ -2,10 +2,10 @@
 title: Specific Heat Calculator (q = mcΔT)
 description: Calculate heat energy needed to change a substance's temperature — or the temperature change from added heat.
 category: chemistry
-intro: "Specific heat is the energy needed to raise 1 kg of a substance by 1 °C. Water's high specific heat is why it is used for heating, cooling and storing thermal energy."
+intro: "Specific heat is the energy needed to raise one gram of a substance by one kelvin, and q = m c ΔT turns it into a heat load. This specific heat calculator gives the energy for a mass and temperature change, or the temperature change from a known amount of heat.\n\nStudents use it for calorimetry problems, while cooks, HVAC designers and process engineers use it to size heaters, estimate warm-up times and compare how quickly materials heat up."
 keywords: [specific heat capacity, q = mc delta t, heat energy, calorimetry, joules, temperature change]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-01
 variables:
   - { id: m, label: Mass, family: mass, unit: g, default: 500, min: 0 }
   - id: c
@@ -35,6 +35,8 @@ faq:
     a: "Hydrogen bonds between water molecules absorb energy, so more heat is needed to raise the temperature."
   - q: "What is the difference between specific heat and heat capacity?"
     a: "Specific heat is per gram (or kg). Heat capacity is for a whole object: mass × specific heat."
+  - q: "How do I find the specific heat of an unknown metal?"
+    a: "Heat a weighed sample in boiling water, drop it into a known mass of cool water and record the final temperature. Then c = m_water × 4.186 × ΔT_water ÷ (m_metal × ΔT_metal). A 100 g sample from 99 °C raising 200 g of water from 21 to 24.5 °C gives about 0.39 J/g·K."
 related: [engineering/heat-duty, conversion/energy-converter]
 ---
 
@@ -96,3 +98,32 @@ Time = energy ÷ power. Heating 1.5 L of water from 20 °C to 100 °C needs 502 
 ## Why water's high specific heat matters
 
 Water absorbs a lot of heat with only a small temperature rise — which is why it is used in cooling systems, central heating and why coastal climates are milder.
+
+## Energy to heat 1 kg by 50 K
+
+The same heat input produces very different temperature rises. Raising 1 kg of each option in the calculator by 50 K:
+
+| Substance | c | Energy | Energy | Rise for the water energy |
+|---|---|---|---|---|
+| Water | 4.186 J/g·K | 209.3 kJ | 0.0581 kWh | 50 K |
+| Ice | 2.09 J/g·K | 104.5 kJ | 0.0290 kWh | 100 K |
+| Olive oil | 1.97 J/g·K | 98.5 kJ | 0.0274 kWh | 106 K |
+| Air | 1.005 J/g·K | 50.2 kJ | 0.0140 kWh | 208 K |
+| Aluminium | 0.897 J/g·K | 44.9 kJ | 0.0125 kWh | 233 K |
+| Glass | 0.84 J/g·K | 42.0 kJ | 0.0117 kWh | 249 K |
+| Iron / steel | 0.45 J/g·K | 22.5 kJ | 0.0063 kWh | 465 K |
+| Copper | 0.385 J/g·K | 19.2 kJ | 0.0053 kWh | 544 K |
+
+The last column shows how far the same 209.3 kJ that warms 1 kg of water by 50 K would heat 1 kg of each other material. Copper would climb by over 500 K, which is why metal pans heat quickly and water baths hold temperature.
+
+## Measuring specific heat in practice
+
+The method of mixtures is the classroom route. A 100 g metal sample at 99 °C dropped into 200 g of water at 21 °C settles at 24.5 °C. Heat gained by the water equals heat lost by the metal, so c = 200 × 4.186 × 3.5 ÷ (100 × 74.5) = **0.393 J/g·K**, close to aluminium's 0.897. Laboratories use differential scanning calorimetry, which compares the heat flow into a few milligrams of sample with an empty reference pan while both are ramped at a fixed rate.
+
+## Common mistakes
+
+- **Mixing grams and kilograms.** With c in J/g·K the mass must be in grams; 0.5 entered for 500 g gives an answer 1,000 times too small.
+- **Using the wrong phase.** Ice (2.09) and steam (2.01) have about half the specific heat of liquid water.
+- **Forgetting the container.** A 1.2 kg aluminium pot heated by 160 K absorbs 172 kJ on top of the food in it.
+- **Crossing a phase change.** Heating ice from −10 °C to water at 20 °C needs the 334 J/g of melting, which q = m c ΔT does not include.
+- **Ignoring losses.** Real heating times are longer than energy ÷ power because the vessel loses heat to the air throughout.

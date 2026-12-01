@@ -2,10 +2,10 @@
 title: Molality Calculator (mol/kg) with Freezing Point Drop
 description: Calculate molality in mol/kg from the mass of solute, its molar mass and the mass of solvent, with mass percent and freezing and boiling point change in water.
 category: chemistry
-intro: "Molality is the number of moles of solute per kilogram of solvent, so unlike molarity it does not change when the solution warms up or cools down. This molality calculator works out the moles of solute and the molality from the masses you weigh out, gives the mass percent of the solution, and estimates the freezing point depression and boiling point elevation for a water solution."
+intro: "Molality is the moles of solute per kilogram of solvent, so unlike molarity it does not change as a solution warms or cools. This molality calculator works out the moles and molality from the masses you weigh, gives the mass percent, and estimates the freezing point drop and boiling point rise of a water solution.\n\nStudents use it for colligative property problems, and lab and process chemists use it to prepare standards by weight and to predict how far a brine or coolant will lower the freezing point."
 keywords: [molality calculator, how to calculate molality, mol/kg calculator, molal concentration, molality formula, molality to freezing point, molality vs molarity]
 published: 2026-10-27
-updated: 2026-11-11
+updated: 2026-12-01
 variables:
   - { id: ms, label: Mass of solute, family: mass, unit: g, default: 11.69, min: 0 }
   - { id: M, label: Molar mass of solute, suffix: g/mol, default: 58.44, min: 0, help: 'NaCl 58.44, glucose 180.16, sucrose 342.30, urea 60.06 g/mol.' }
@@ -31,6 +31,10 @@ faq:
     a: Colligative properties depend on the ratio of solute particles to solvent molecules, which molality expresses directly and independently of temperature. ΔT_f = i K_f b and ΔT_b = i K_b b, with K_f = 1.86 and K_b = 0.512 K·kg/mol for water.
   - q: How do you convert molarity to molality?
     a: b = c ÷ (ρ − c M ÷ 1000), with c in mol/L, the solution density ρ in kg/L and M in g/mol. The bracket is the mass of solvent in one litre of solution.
+  - q: "How much solute do I need for a given molality?"
+    a: "Multiply the molality by the kilograms of solvent and by the molar mass. For 0.25 mol/kg glucose in 0.25 kg of water: 0.25 × 0.25 × 180.16 = 11.26 g."
+  - q: "What is the molality of saturated salt water?"
+    a: "Saturated sodium chloride brine is about 26% NaCl by mass at room temperature, which is 260 ÷ 58.44 ÷ 0.74 = 6.01 mol/kg."
 related: [chemistry/molarity, chemistry/freezing-point-depression, chemistry/boiling-point-elevation, chemistry/mass-percent]
 ---
 
@@ -85,6 +89,39 @@ On a mass basis, salts and small molecules lower the freezing point far more tha
 | Changes with temperature? | No | Yes — the volume changes |
 | Measured by | Weighing only | Weighing and a volumetric flask |
 | Used for | Colligative properties, physical chemistry | Titrations and everyday lab work |
+
+## Making a solution of a target molality
+
+Molal solutions are made on a balance alone, which is why they are preferred for accurate physical chemistry work. To make 0.25 mol/kg glucose in 250 g of water:
+
+- Moles needed = 0.25 mol/kg × 0.250 kg = 0.0625 mol
+- Mass of glucose = 0.0625 × 180.16 = **11.26 g**
+
+Weigh the water into a beaker (not a volumetric flask), add the solute and stir. Unlike a molar solution, there is no need to make up to a mark, so temperature during preparation does not matter.
+
+## Sodium chloride: mass percent to molality
+
+Per kilogram of solution, b = w × 1000 ÷ (M × (1 − w)):
+
+| NaCl mass % | NaCl per kg of solution | Water | Molality | Ideal freezing drop |
+|---|---|---|---|---|
+| 1% | 10 g | 0.99 kg | 0.173 mol/kg | 0.64 °C |
+| 2% | 20 g | 0.98 kg | 0.349 mol/kg | 1.30 °C |
+| 5% | 50 g | 0.95 kg | 0.901 mol/kg | 3.35 °C |
+| 10% | 100 g | 0.90 kg | 1.901 mol/kg | 7.07 °C |
+| 15% | 150 g | 0.85 kg | 3.020 mol/kg | 11.23 °C |
+| 20% | 200 g | 0.80 kg | 4.278 mol/kg | 15.91 °C |
+| 26% | 260 g | 0.74 kg | 6.012 mol/kg | 22.37 °C |
+
+A saturated brine (about 26% at room temperature) is 6.01 mol/kg. The ideal freezing drop in the last rows is too large because the dilute formula fails; real brine bottoms out at about −21 °C.
+
+## Common mistakes
+
+- **Dividing by the mass of solution.** For the default example, 0.2000 mol ÷ 0.51169 kg gives 0.3909 mol/kg instead of 0.4001 mol/kg. Only the solvent counts.
+- **Entering the solvent in grams in a kg field.** 500 entered as kilograms gives a molality 1,000 times too small. Use the unit selector.
+- **Using a hydrate's anhydrous molar mass.** CaCl₂·2H₂O is 147.01 g/mol, not 110.98, and its water of crystallisation adds to the solvent mass.
+- **Assuming i is exact.** The ideal factor of 2 for NaCl overstates the freezing drop by 5 to 10% in real solutions.
+- **Using K_f of water for another solvent.** Each solvent has its own constant; see the table above.
 
 ## Practical notes
 

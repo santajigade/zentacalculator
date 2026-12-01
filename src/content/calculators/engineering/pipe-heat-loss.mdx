@@ -2,10 +2,10 @@
 title: Pipe Heat Loss Calculator (Insulated & Bare Pipe)
 description: Calculate heat loss per metre from an insulated or bare pipe, the insulation surface temperature, the total loss for a pipe run and the yearly energy wasted.
 category: engineering
-intro: "Hot pipes for steam, hot water, thermal oil and process fluids lose heat continuously to the surrounding air, and insulation is the cheapest way to cut that loss. This pipe heat loss calculator works out the loss per metre through cylindrical insulation and the outer air film, the insulation surface temperature, the total loss for the pipe run, the yearly energy and how much the insulation saves compared with a bare pipe — the same calculation explained in this guide to [calculating heat loss in piping](https://www.instrumentationblog.in/calculate-heat-loss-in-piping/)."
+intro: "Hot pipes carrying steam, hot water or thermal oil lose heat to the air all the time, and insulation is the cheapest way to cut that loss. This pipe heat loss calculator gives the loss per metre, the surface temperature and the yearly energy for an insulated or bare pipe.\n\nEnergy auditors, utility engineers and insulation contractors use it to justify insulation, check touch temperatures and size heat tracing. This guide to [calculating heat loss in piping](https://www.instrumentationblog.in/calculate-heat-loss-in-piping/) walks through the same method."
 keywords: [pipe heat loss calculator, insulated pipe heat loss, heat loss from pipe per meter, pipe insulation heat loss calculation, bare pipe heat loss, steam pipe heat loss, insulation surface temperature calculator]
 published: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-01
 variables:
   - { id: D1, label: Pipe outside diameter, family: length, unit: mm, imperialUnit: in, default: 114.3, min: 0 }
   - { id: t, label: Insulation thickness, family: length, unit: mm, imperialUnit: in, default: 50, min: 0.000001 }
@@ -43,6 +43,8 @@ faq:
     a: The insulation resistance grows with the logarithm of the diameter ratio, and the outer surface gets larger as the insulation gets thicker. Each extra 25 mm therefore saves less than the one before — which is why economic insulation thickness is found by balancing insulation cost against the value of the heat saved.
   - q: What surface temperature should pipe insulation have?
     a: Personnel protection limits are commonly set around 50–60 °C for surfaces people can touch, depending on the standard and the jacket material. Use the surface temperature from this calculator to check the insulation thickness, remembering that a shiny aluminium jacket runs hotter than a painted one because it radiates less.
+  - q: "Does wind change the heat loss from an insulated pipe?"
+    a: "Only a little, because the insulation provides most of the resistance. For the default DN100 line, raising h from 10 to 25 W/m²·K increases the loss from 54.82 to 56.96 W/m, while the surface temperature falls from 28.1 to 23.4 °C. Wind matters much more for a bare pipe, where the film is the only resistance."
 related: [physics/heat-conduction, engineering/convection-heat-transfer, physics/stefan-boltzmann-law, engineering/heat-duty]
 ---
 
@@ -113,3 +115,11 @@ DN100 pipe, same conditions; each cell gives the loss per metre and the surface 
 - **Small tubes and cables:** below the critical radius r = k ÷ h (a few millimetres for typical values) adding insulation can increase the heat loss — this never applies to normal process pipes.
 - The heat lost by a steam line turns into condensate; divide the loss in kW by the latent heat (about 2,100 kJ/kg at low pressure) to estimate the condensate load for steam traps. For [heat tracing](ib:heat-tracing-in-piping-systems), the tracer must supply at least this loss at the minimum ambient temperature.
 - For flat walls and layers, use the [heat conduction calculator](/physics/heat-conduction/); for the surface film alone, use the [convection heat transfer calculator](/engineering/convection-heat-transfer/).
+
+## Common mistakes
+
+- **Using the nominal size as the diameter.** A DN100 pipe is 114.3 mm outside, not 100 mm. Using 100 mm gives 49.8 W/m instead of 54.82 W/m.
+- **Taking k at room temperature.** Conductivity rises with the mean insulation temperature. If the mineral wool is really 0.060 W/m·K at its mean temperature, the default line loses 71.6 W/m, not 54.8 W/m.
+- **Using an indoor surface coefficient outdoors.** With h = 25 W/m²·K in wind the loss rises only slightly to 57.0 W/m, but the surface drops to 23.4 °C, so an indoor h overstates the touch temperature on outdoor lines.
+- **Leaving fittings out of the total.** A bare valve or flange pair can lose as much as several metres of bare pipe, so add equivalent lengths for them.
+- **Assuming insulation stays dry.** Wet or crushed insulation can lose several times the calculated heat. Inspect the cladding and repair it before trusting the figure.

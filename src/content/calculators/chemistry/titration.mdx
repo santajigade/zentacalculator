@@ -2,10 +2,10 @@
 title: Titration Calculator
 description: Calculate the unknown concentration of an acid or base from titration volumes and the mole ratio.
 category: chemistry
-intro: "Titration finds the unknown concentration of a solution by reacting it with a measured volume of a solution of known strength. It is a cornerstone of analytical chemistry and quality control."
+intro: "This titration calculator works out the unknown concentration of an acid, base or other analyte from the titrant concentration, the burette volume used at the endpoint, the mole ratio in the balanced equation and the volume of sample pipetted.\n\nStudents use it to check practical results, and quality control laboratories use it for routine assays such as acidity, alkalinity, chloride and vitamin C, where a fast, error free calculation matters on every replicate."
 keywords: [titration calculator, acid base titration, unknown concentration, equivalence point, mavb, neutralisation]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-01
 variables:
   - { id: Ct, label: Titrant concentration, suffix: mol/L, default: 0.1, min: 0 }
   - { id: Vt, label: Titrant volume used, family: volume, unit: mL, default: 23.4, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: "C_analyte = C_titrant × V_titrant × ratio ÷ V_analyte, where ratio is moles of analyte per mole of titrant."
   - q: "What is the difference between endpoint and equivalence point?"
     a: "The equivalence point is where reactants are exactly balanced. The endpoint is where the indicator changes colour — ideally very close to it."
+  - q: "Why must sodium hydroxide be standardised before a titration?"
+    a: "Solid NaOH absorbs moisture and CO₂, so its true concentration is always a little lower than the weighed value. Titrating it against dried potassium hydrogen phthalate gives the real concentration, for example 0.5105 g of KHP needing 24.85 mL means 0.1006 mol/L."
+  - q: "How precise is a titration result?"
+    a: "With a 50 mL burette read to ±0.05 mL at each end, a 23.4 mL titre carries about ±0.43% reading error. Pipette, volumetric flask and endpoint errors add a little more, so a good manual titration repeats to about 0.2 to 0.5%."
 related: [chemistry/molarity, chemistry/ph]
 ---
 
@@ -82,3 +86,34 @@ For substances that react slowly or are insoluble (such as calcium carbonate in 
 | Strong acid – strong base | Phenolphthalein or methyl orange |
 | Weak acid – strong base | Phenolphthalein |
 | Strong acid – weak base | Methyl orange |
+
+## Standardising the titrant first
+
+Sodium hydroxide absorbs water and carbon dioxide, so a solution made up to "0.1 M" by weighing pellets is never exactly 0.1 M. It is standardised against a primary standard such as potassium hydrogen phthalate (KHP, 204.22 g/mol, reacts 1 : 1). If 0.5105 g of dried KHP needs 24.85 mL of NaOH:
+
+- Moles KHP = 0.5105 ÷ 204.22 = 2.4998 mmol
+- C<sub>NaOH</sub> = 2.4998 mmol ÷ 24.85 mL = **0.1006 mol/L**
+
+Enter that measured value as the titrant concentration. Using the nominal 0.1 instead would put every later result 0.6% out.
+
+## How precise is the result?
+
+A burette is read to ±0.05 mL at both the start and the end, so the worst-case reading error on the titre is ±0.10 mL. Its effect shrinks as the titre grows (0.1 M titrant into a 25 mL aliquot):
+
+| Titre | Reading error on the result | Error in C<sub>a</sub> |
+|---|---|---|
+| 5.00 mL | ±2.00% | ±4.0 × 10⁻⁴ mol/L |
+| 10.00 mL | ±1.00% | ±4.0 × 10⁻⁴ mol/L |
+| 20.00 mL | ±0.50% | ±4.0 × 10⁻⁴ mol/L |
+| 25.00 mL | ±0.40% | ±4.0 × 10⁻⁴ mol/L |
+| 40.00 mL | ±0.25% | ±4.0 × 10⁻⁴ mol/L |
+
+For the default 23.4 mL titre the reading error is ±0.43%, or about ±4.0 × 10⁻⁴ mol/L on 0.0936 mol/L. Aim for titres of 20 to 40 mL in a 50 mL burette by choosing the aliquot size or the titrant strength.
+
+## Common mistakes
+
+- **Inverting the mole ratio.** The ratio is moles of analyte per mole of titrant. For sulfuric acid titrated with NaOH it is 0.5; entering 2 gives 0.1872 mol/L instead of 0.0468 mol/L, four times too high.
+- **Averaging the rough titre.** The first, fast run overshoots the endpoint; only concordant accurate titres belong in the average.
+- **An air bubble in the burette tip.** If it escapes during the run, the bubble volume is recorded as titrant delivered.
+- **Leaving the funnel in the burette** while reading it, so drops from the funnel change the level after the start reading.
+- **Using an indicator that changes colour away from the equivalence pH**, such as methyl orange for a weak acid and strong base titration, which ends the run too early.

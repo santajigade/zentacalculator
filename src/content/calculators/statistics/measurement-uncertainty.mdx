@@ -2,10 +2,10 @@
 title: Measurement Uncertainty Calculator (RSS Combined & Expanded)
 description: Combine standard uncertainties by root-sum-square into a combined standard uncertainty and an expanded uncertainty U = k·uc, as in the GUM method.
 category: statistics
-intro: "A measurement result is only complete with its uncertainty, built from several independent contributions such as the reference standard, repeatability and resolution. This measurement uncertainty calculator combines up to five standard uncertainties by root-sum-square and applies a coverage factor, the method used in [measurement uncertainty for calibration](https://www.instrumentationblog.in/measurement-uncertainty-in-calibration/) and when checking the [test uncertainty ratio](https://www.instrumentationblog.in/test-uncertainty-ratio-tur-calibration/)."
+intro: "Every measurement result needs a stated uncertainty, built from contributions such as the reference standard, repeatability, resolution and temperature. This measurement uncertainty calculator combines up to five standard uncertainties by root-sum-square and multiplies by a coverage factor to give the expanded uncertainty.\n\nCalibration technicians and metrologists use it for uncertainty budgets, as in [measurement uncertainty for calibration](https://www.instrumentationblog.in/measurement-uncertainty-in-calibration/), and to check the [test uncertainty ratio](https://www.instrumentationblog.in/test-uncertainty-ratio-tur-calibration/)."
 keywords: [measurement uncertainty calculator, uncertainty calculator, combined standard uncertainty, expanded uncertainty calculator, root sum square uncertainty, uncertainty budget, gum uncertainty]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-02
 variables:
   - { id: u1, label: Standard uncertainty u₁, default: 0.05, min: 0, help: 'All contributions in the same unit as the measurement, already converted to standard uncertainties (1σ).' }
   - { id: u2, label: Standard uncertainty u₂, default: 0.03, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: Treat a ± a limit with equal probability across it as a rectangular distribution and divide the half-width by √3. A digital display of resolution r has half-width r/2, so u = r ÷ (2√3).
   - q: Why not just add the uncertainties?
     a: Independent errors rarely all reach their maximum in the same direction at once. Simple addition gives a worst case that overstates the uncertainty; root-sum-square gives a statistically realistic combination.
+  - q: "What is the difference between Type A and Type B uncertainty?"
+    a: "Type A is evaluated statistically from repeated readings you took, usually as the standard deviation of the mean. Type B is evaluated from other information such as calibration certificates, manufacturer specifications or display resolution. Once both are converted to standard uncertainties they are combined the same way."
+  - q: "Is my uncertainty small enough for the instrument being calibrated?"
+    a: "Compare the tolerance with the expanded uncertainty. A ±0.5 bar gauge checked with the default budget gives a ratio of 3.67:1. Many quality systems ask for 4:1, which here would need U of 0.125 bar or less, for example by halving the reference standard term."
 related: [engineering/calibration-error, engineering/instrument-accuracy, statistics/standard-error, statistics/uniform-distribution]
 ---
 
@@ -68,3 +72,32 @@ The reference standard dominates the budget, so a better standard would reduce t
 
 - If contributions are correlated, or the result depends on inputs through a formula, apply sensitivity coefficients cᵢ and use u_c² = Σ(cᵢ uᵢ)² plus covariance terms.
 - Compare the expanded uncertainty with the instrument's tolerance — see the [calibration error calculator](/engineering/calibration-error/).
+
+## Which contribution to improve first
+
+Because the contributions add as squares, the largest one controls the result. Halving each default term in turn gives:
+
+| Change | u<sub>c</sub> (bar) | U, k = 2 (bar) | Reduction in u<sub>c</sub> |
+|---|---|---|---|
+| Reference standard halved | 0.05252 | 0.10504 | 22.8% |
+| Repeatability halved | 0.06292 | 0.12583 | 7.6% |
+| Resolution halved | 0.06331 | 0.12662 | 7.0% |
+| Temperature effect halved | 0.06583 | 0.13166 | 3.3% |
+
+Halving the reference standard cuts the uncertainty far more than halving the temperature effect, so money is better spent on the standard than on a tighter lab temperature.
+
+## How an uncertainty budget is built
+
+1. **List the sources.** Reference standard, repeatability, resolution of the unit under test, temperature, hysteresis, drift of the standard since its last calibration.
+2. **Type A terms** come from statistics on your own repeated readings: the repeatability here is the standard deviation of the mean, s ÷ √n. Five readings with s = 0.0671 bar give 0.0671 ÷ √5 = 0.0300 bar.
+3. **Type B terms** come from certificates, specifications and resolution, converted with the divisors in the table above.
+4. **Combine and expand.** u<sub>c</sub> = 0.06807 bar, U = 0.13614 bar at k = 2, or 0.20421 bar at k = 3.
+5. **Compare with the tolerance.** For a gauge with a ±0.5 bar tolerance the ratio is 0.5 ÷ 0.1361 = 3.67, short of the common 4:1 target.
+
+## Common mistakes
+
+- **Adding the terms linearly.** 0.05 + 0.03 + 0.02887 + 0.02 = 0.12887 bar, which overstates u<sub>c</sub> by 89%. Linear addition is only right for fully correlated terms.
+- **Entering expanded values as standard ones.** A certificate quoting ±0.10 bar at k = 2 contributes 0.05 bar, not 0.10. Entering 0.10 would raise U to 0.2203 bar.
+- **Using the full resolution as the half-width.** For a display of 0.1 bar the half-width is 0.05 bar, so u = 0.05 ÷ √3 = 0.02887 bar, not 0.1 ÷ √3.
+- **Mixing units.** A temperature effect worked out in % of reading or in kPa must be converted to bar before it is entered.
+- **Forgetting drift of the standard.** The certificate value applies on its calibration date. Add a term for drift since then, estimated from the history of earlier certificates.

@@ -1,11 +1,11 @@
 ---
 title: Ultrasonic Level Calculator (Time of Flight and Temperature)
-description: Calculate the distance and liquid level measured by an ultrasonic level transmitter from echo time and air temperature — with the speed-of-sound correction.
+description: "Calculate the distance and liquid level from an ultrasonic level transmitter echo time and air temperature, with speed of sound correction and mA output."
 category: engineering
 intro: "An ultrasonic level transmitter sends a sound pulse down to the liquid surface and times the echo, and the speed of sound in air changes by about 0.6 m/s per °C. This ultrasonic level calculator converts echo time and air temperature into distance and level, as explained in [ultrasonic level transmitter working](https://www.instrumentationblog.in/ultrasonic-level-transmitter-working/).\n\nInstrument technicians use it to check a transmitter's reading against a manual dip, set the empty distance and span, and see how much a temperature error shifts the level."
 keywords: [ultrasonic level calculator, time of flight level calculation, ultrasonic level transmitter, speed of sound temperature, echo time to distance, ultrasonic distance calculator]
 published: 2026-10-28
-updated: 2026-11-15
+updated: 2026-12-02
 variables:
   - { id: t, label: Echo time (round trip), family: seconds, unit: ms, default: 20, min: 0 }
   - { id: T, label: Air temperature, suffix: °C, default: 30 }
@@ -22,14 +22,16 @@ faq:
     a: Distance = speed of sound × echo time ÷ 2, because the pulse travels down and back. Level = empty distance − measured distance.
   - q: How much does temperature affect the reading?
     a: The speed of sound changes by about 0.17% per °C. Without compensation, a 20 °C error causes about 3.5% distance error.
-  - q: What is the blanking distance?
-    a: A zone just below the sensor where echoes cannot be measured while the transducer is still ringing — typically 0.25–0.5 m.
+  - q: "What is the blanking distance?"
+    a: "A zone just below the sensor face where echoes cannot be measured while the transducer is still ringing after the pulse, typically 0.25 to 0.5 m. The maximum level must stay below it."
   - q: When is ultrasonic a poor choice?
     a: With heavy vapour, foam, dust, high pressure or vacuum, or strong turbulence. Radar is usually better in those cases.
   - q: "How do I set the 4 to 20 mA range of an ultrasonic level transmitter?"
     a: "Enter the empty distance from the sensor face to the 0% point, which gives 4 mA, and the span up to the 100% point, which gives 20 mA. The 100% point must be at least the blanking distance below the sensor face, or the top of the range cannot be measured."
   - q: "Does the gas above the liquid affect an ultrasonic level reading?"
     a: "Yes. The speed of sound depends on the gas as well as the temperature. In carbon dioxide it is about 267 m/s at 20 °C against 343 m/s in air, so a transmitter set up for air would read the distance about 22% too short. Radar is not affected by the gas composition."
+  - q: "How do I convert the ultrasonic level into a 4 to 20 mA signal?"
+    a: "Divide the level by the span and scale it over 16 mA: I = 4 + 16 × level ÷ span. For the default reading of 2.51 m on a 6 m span, I = 4 + 16 × 2.51 ÷ 6 = 10.69 mA, or 41.8% of range."
 related: [engineering/vertical-tank-volume, engineering/hydrostatic-pressure, physics/speed-distance-time, physics/doppler-effect]
 ---
 
@@ -87,6 +89,23 @@ Round-trip echo time t = 2d ÷ c:
 | 15 m | 90.55 ms | 87.41 ms | 84.57 ms |
 
 A transmitter that measures to 15 m must wait about 90 ms for each echo, which is why long-range units update more slowly and average several pulses.
+
+## Level, percent and mA for the default tank
+
+With the default 6 m empty distance, a span of 0 to 6 m and air at 30 °C (349.0 m/s), each echo time maps to these readings. The first row is the empty tank and the last row is a level about 0.5 m below the sensor face, the edge of a typical blanking distance.
+
+| Echo time | Distance | Level | Percent of span | 4 to 20 mA output |
+|---|---|---|---|---|
+| 34.38 ms | 6.000 m | 0.000 m | 0.0% | 4.00 mA |
+| 30 ms | 5.235 m | 0.765 m | 12.7% | 6.04 mA |
+| 25 ms | 4.363 m | 1.637 m | 27.3% | 8.37 mA |
+| 20 ms | 3.490 m | 2.510 m | 41.8% | 10.69 mA |
+| 15 ms | 2.618 m | 3.382 m | 56.4% | 13.02 mA |
+| 10 ms | 1.745 m | 4.255 m | 70.9% | 15.35 mA |
+| 5 ms | 0.873 m | 5.127 m | 85.5% | 17.67 mA |
+| 2.87 ms | 0.501 m | 5.499 m | 91.7% | 18.66 mA |
+
+For the default 20 ms echo the level is 2.51 m, which is 41.8% of span and **10.69 mA** on the output. Use this when checking the transmitter loop against the DCS reading.
 
 ## Setting up the transmitter in practice
 

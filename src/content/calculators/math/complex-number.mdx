@@ -2,10 +2,10 @@
 title: Complex Number Calculator (Polar ↔ Rectangular Form)
 description: Convert a complex number between rectangular form a + bi and polar form r∠θ — get the magnitude (modulus) and angle (argument), or the real and imaginary parts.
 category: math
-intro: "A complex number can be written in rectangular form a + bi or in polar form r∠θ, where r is the magnitude and θ the angle from the real axis. This complex number calculator converts either way — the same conversion used for phasors when working with [impedance and reactance in AC circuits](https://www.instrumentationblog.in/impedance-reactance-ac-circuits/)."
+intro: "A complex number a + bi can also be written in polar form r∠θ, where r is its distance from the origin and θ its angle from the real axis. This complex number calculator converts between rectangular and polar form in either direction, with the angle in degrees or radians.\n\nElectrical engineers use it to handle phasors for [impedance and reactance in AC circuits](https://www.instrumentationblog.in/impedance-reactance-ac-circuits/), and students use it to check modulus and argument work."
 keywords: [complex number calculator, polar to rectangular calculator, rectangular to polar calculator, complex number to polar form, modulus and argument calculator, phasor conversion, magnitude and angle]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-02
 variables:
   - { id: re, label: Real part (a), default: 3 }
   - { id: im, label: Imaginary part (b), default: 4 }
@@ -26,6 +26,10 @@ faq:
     a: arctan(b/a) cannot tell 1 + i from −1 − i, because both give b/a = 1. atan2 uses the signs of both parts and returns the angle in the correct quadrant, from −180° to +180°.
   - q: Where are polar complex numbers used?
     a: In AC circuit analysis, voltages, currents and impedances are phasors — a magnitude and a phase angle. Multiplying and dividing is easiest in polar form (multiply magnitudes, add angles), adding is easiest in rectangular form.
+  - q: "How do I multiply or divide complex numbers in polar form?"
+    a: "Multiply the magnitudes and add the angles; to divide, divide the magnitudes and subtract the angles. For example 5∠53.13° × 2.2361∠63.43° = 11.1803∠116.57°, which is −5 + 10i in rectangular form."
+  - q: "What is the complex conjugate used for?"
+    a: "The conjugate of a + bi is a − bi, and a number times its conjugate is the real value a² + b². Multiplying top and bottom of a fraction by the conjugate of the denominator clears the i from it: (3 + 4i) ÷ (1 + 2i) = (3 + 4i)(1 − 2i) ÷ 5 = 2.2 − 0.4i. In AC power, S = V × I* uses the conjugate of the current."
 related: [math/pythagorean-theorem, math/right-triangle-trig, math/vector, electrical/kva-to-kw]
 ---
 
@@ -67,3 +71,36 @@ z = 3 + 4i:
 
 - An angle and that angle ± 360° describe the same complex number.
 - In electrical work, an impedance Z = R + jX has magnitude |Z| = √(R² + X²) and phase angle θ = atan(X/R); cos θ is the power factor — see the [kVA to kW calculator](/electrical/kva-to-kw/).
+
+## Phasors in an AC circuit
+
+A coil with resistance 30 Ω and inductive reactance 40 Ω has impedance Z = 30 + j40 Ω. Converting it to polar form gives |Z| = **50 Ω** at **53.13°**. On a 230 V supply:
+
+- Current = 230 ÷ 50 = **4.6 A**, lagging the voltage by 53.13°
+- Power factor = cos 53.13° = 0.60
+- Real power = I²R = 635 W and reactive power = I²X = 846 var
+
+Engineers write j instead of i because i already stands for current.
+
+## Multiplying and dividing
+
+Multiplication is easiest in polar form: multiply the magnitudes and add the angles. (3 + 4i)(1 + 2i) = 5∠53.13° × 2.2361∠63.43° = **11.1803∠116.57°**, which converts back to −5 + 10i. Division divides the magnitudes and subtracts the angles, giving (3 + 4i) ÷ (1 + 2i) = 2.2 − 0.4i.
+
+## Why the quadrant matters
+
+| z | r | arctan(b ÷ a) | atan2(b, a) |
+|---|---|---|---|
+| 3 + 4i | 5 | 53.13° | 53.13° |
+| −3 + 4i | 5 | −53.13° | 126.87° |
+| −3 − 4i | 5 | 53.13° | −126.87° |
+| 3 − 4i | 5 | −53.13° | −53.13° |
+
+All four numbers have the same magnitude, but plain arctan returns only two different angles, so two of its answers point the wrong way. The calculator uses atan2.
+
+## Common mistakes
+
+- **Using arctan(b ÷ a) in the second and third quadrants.** For −3 − 4i it gives 53.13° instead of −126.87°, a phasor pointing the opposite way.
+- **Leaving the calculator in radian mode.** 5 × cos(53.13) in radians is −4.809, not 3.
+- **Adding polar numbers by adding magnitudes.** 5∠53.13° plus 5∠−53.13° is 6 + 0i, magnitude 6, not 10. Convert to rectangular form to add or subtract.
+- **Forgetting that i² = −1.** In (3 + 4i)(1 + 2i) the 8i² term becomes −8, which is why the real part is −5.
+- **Dropping the sign of the conjugate.** The conjugate of a + bi is a − bi; using it with the wrong sign when dividing leaves an imaginary term in the denominator.

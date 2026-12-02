@@ -2,10 +2,10 @@
 title: Factorial Calculator (n!)
 description: Calculate the factorial of a number (n!) exactly up to 170, with the number of digits and a table of factorials.
 category: math
-intro: "The factorial n! is the product of all whole numbers from 1 to n. It counts the number of ways to arrange things and appears throughout probability and combinatorics."
+intro: "A factorial multiplies every whole number from 1 up to n, so 5! = 5 × 4 × 3 × 2 × 1 = 120. This factorial calculator returns n! for any n from 0 to 170, the number of digits, and the gamma function value for decimal inputs.\n\nStudents and teachers use it for permutation and combination problems, and engineers and data analysts use it when working with probability distributions, series expansions and scheduling counts."
 keywords: [factorial calculator, n factorial, factorial of a number, 10 factorial, 52 factorial, permutations factorial, gamma function]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - { id: n, label: Number (n), default: 10, min: 0, max: 170 }
   - { id: f, label: n!, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: 171! is larger than the biggest number standard double-precision arithmetic can store (about 1.8 × 10³⁰⁸).
   - q: Can I take the factorial of a decimal?
     a: The gamma function extends factorials to non-integers, with n! = Γ(n + 1). The calculator returns Γ(n + 1) for decimal inputs.
+  - q: "How many trailing zeros does n! have?"
+    a: "Count the factors of 5 with Legendre's formula: floor(n ÷ 5) + floor(n ÷ 25) + floor(n ÷ 125) and so on. Each 5 pairs with one of the more plentiful 2s to make a 10. So 10! ends in 2 zeros, 100! ends in 24 and 170! ends in 41."
+  - q: "What is a double factorial?"
+    a: "n!! multiplies n by every second whole number below it down to 1 or 2. So 7!! = 7 × 5 × 3 × 1 = 105 and 8!! = 8 × 6 × 4 × 2 = 384. It appears in integrals of powers of sine and cosine and in some physics formulas; it is not the factorial of a factorial."
 related: [statistics/permutations, statistics/combinations, math/exponent, statistics/binomial-probability]
 ---
 
@@ -87,3 +91,36 @@ At n = 10 it gives 3,598,696, within 0.83% of the true 3,628,800, and it gets mo
 - **Combinations**: n! ÷ (r!(n − r)!). See the [combinations calculator](/statistics/combinations/).
 - **Probability**: binomial and Poisson distributions.
 - **Series**: Taylor series for eˣ, sin x and cos x.
+
+## Worked example
+
+With the default n = 10:
+
+- 10! = 10 × 9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = **3,628,800**
+- Number of digits = floor(log₁₀ 3,628,800) + 1 = floor(6.5598) + 1 = **7**
+- Trailing zeros = floor(10 ÷ 5) = 2, which matches the two zeros at the end of 3,628,800
+
+## Where factorials show up in practice
+
+A planner sequencing 8 jobs on a single machine has 8! = 40,320 possible orders, which is why scheduling software uses rules or heuristics instead of trying every order. In a combination formula the factorials should be cancelled before multiplying: 100! ÷ 98! is just 100 × 99 = 9,900, even though 100! alone has 158 digits. Statistical software works with the logarithm of the factorial (the log-gamma function) for the same reason, so it can handle n far above 170 without overflowing.
+
+## Digits, trailing zeros and Stirling accuracy
+
+| n | Digits in n! | Trailing zeros | Stirling error |
+|---|---|---|---|
+| 5 | 3 | 1 | 1.6507% |
+| 10 | 7 | 2 | 0.8296% |
+| 20 | 19 | 4 | 0.4158% |
+| 50 | 65 | 12 | 0.1665% |
+| 100 | 158 | 24 | 0.0833% |
+| 170 | 307 | 41 | 0.0490% |
+
+Trailing zeros come from Legendre's formula, the sum of floor(n ÷ 5ᵏ). The Stirling error is how far √(2πn)(n ÷ e)ⁿ falls below the true value; it shrinks roughly as 1 ÷ (12n).
+
+## Common mistakes
+
+- **Taking 0! as 0.** 0! is 1. With 0! = 0, the number of ways to choose all n items, n! ÷ (n! × 0!), would be undefined instead of 1.
+- **Confusing n! with nⁿ.** 10! is 3,628,800, while 10¹⁰ is 10,000,000,000, about 2,756 times larger. nⁿ counts sequences where repeats are allowed.
+- **Writing (2n)! as 2 × n!.** 6! is 720, while 2 × 3! is only 12.
+- **Dividing two huge factorials directly.** 200! ÷ 198! overflows a normal calculator although the answer is just 200 × 199 = 39,800. Cancel the common terms first.
+- **Reading n!! as (n!)!.** The double factorial multiplies every second number: 7!! = 7 × 5 × 3 × 1 = 105.

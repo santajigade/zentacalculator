@@ -2,10 +2,10 @@
 title: Empirical Rule Calculator (68–95–99.7)
 description: Find the ranges containing 68%, 95% and 99.7% of values in a normal distribution from the mean and standard deviation.
 category: statistics
-intro: "For data with a normal distribution, about 68% of values lie within one standard deviation of the mean, 95% within two and 99.7% within three. This free empirical Rule calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The empirical rule says that in a bell-shaped distribution about 68% of values fall within one standard deviation of the mean, 95% within two and 99.7% within three. This empirical rule calculator turns a mean and standard deviation into those three ranges.\n\nStudents, teachers, quality engineers and analysts use it to sanity-check data, set rough control limits and judge quickly whether a reading is unusual."
 keywords: [empirical rule, 68 95 99.7 rule, three sigma rule, normal distribution ranges, standard deviation]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - { id: mu, label: Mean (μ), default: 170 }
   - { id: s, label: Standard deviation (σ), default: 8, min: 0 }
@@ -33,6 +33,10 @@ faq:
     a: "In a normal distribution, about 68% of values are within 1 standard deviation of the mean, 95% within 2 and 99.7% within 3."
   - q: "Does the empirical rule work for all data?"
     a: "No, only for data that are approximately normally distributed. For other data, Chebyshev’s inequality gives guaranteed minimums."
+  - q: "What percentage of values lie above two standard deviations?"
+    a: "About 2.28% for normal data. The 4.55% outside ±2σ is shared equally between the two tails, so roughly 1 value in 44 is above μ + 2σ. With the default heights that means about 2.3% of adults are taller than 186 cm."
+  - q: "Can I use the empirical rule to estimate a percentile?"
+    a: "Yes, roughly. μ is the 50th percentile, μ + σ about the 84th and μ + 2σ about the 97.7th. So a height of 178 cm is near the 84th percentile and 186 cm near the 97.7th. For any other value use the z-score and the normal distribution."
 related: [statistics/normal-distribution, statistics/z-score, statistics/standard-deviation]
 ---
 
@@ -88,3 +92,39 @@ Before applying the rule, look at a histogram. Data that are skewed, have long t
 ## Exact values
 
 The precise percentages are 68.27%, 95.45% and 99.73%. For other ranges, use the [normal distribution calculator](/statistics/normal-distribution/).
+
+## Ranges for other multiples of σ
+
+The 68, 95 and 99.7 figures are rounded. For the default mean of 170 cm and SD of 8 cm, the exact normal shares for other common multiples are:
+
+| Range | Heights (cm) | Inside | Outside (both tails) |
+|---|---|---|---|
+| ±0.5σ | 166.0 to 174.0 | 38.29% | 61.71% |
+| ±1σ | 162.0 to 178.0 | 68.27% | 31.73% |
+| ±1.282σ | 159.7 to 180.3 | 80.02% | 19.98% |
+| ±1.5σ | 158.0 to 182.0 | 86.64% | 13.36% |
+| ±1.645σ | 156.8 to 183.2 | 90.00% | 10.00% |
+| ±1.96σ | 154.3 to 185.7 | 95.00% | 5.00% |
+| ±2σ | 154.0 to 186.0 | 95.45% | 4.55% |
+| ±2.576σ | 149.4 to 190.6 | 99.00% | 1.00% |
+| ±3σ | 146.0 to 194.0 | 99.73% | 0.27% |
+
+1.645σ and 1.96σ are the two-sided 90% and 95% points; 2.576σ gives 99%.
+
+## Reading one tail
+
+Because the curve is symmetric, the share outside a range splits equally between the tails. Above μ + 1σ (178 cm) lie about 15.9% of people, and above μ + 2σ (186 cm) about 2.28%, so 186 cm sits near the 97.7th percentile. Combining half-ranges works too: between 162 cm (μ − σ) and 186 cm (μ + 2σ) lie 81.86% of values.
+
+## How it is used in practice
+
+- **Control charts.** Shewhart limits at μ ± 3σ flag a point outside them; for a stable process this happens only about 3 times in 1,000.
+- **Instrument checks.** If a transmitter's repeated readings have σ = 0.1% of span, a single reading 0.4% away from the mean is a 4σ event and points to a fault rather than noise.
+- **Exam and test scores.** Teachers use the rule to see roughly how many students will fall in each grade band before marking on a curve.
+
+## Common mistakes
+
+- **Applying it to skewed data.** Incomes, waiting times and particle sizes are right-skewed, so the 68% band is off-centre and the tails are unequal. Check a histogram first.
+- **Using the 95% band for one tail.** "2σ above the mean" leaves 2.28% above, not 5%; the 5% is split across both tails.
+- **Mixing up σ and the standard error.** The rule describes individual values with σ. A range for the mean uses σ ÷ √n and is much narrower.
+- **Treating 3σ as impossible.** Out of 10,000 normal values, about 27 lie beyond ±3σ. A single extreme value is unusual, not proof of an error.
+- **Quoting the rule as a guarantee.** For unknown shapes only Chebyshev's bound holds: at least 75% within 2σ, compared with 95% for normal data.

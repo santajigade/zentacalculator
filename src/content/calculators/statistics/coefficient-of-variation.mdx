@@ -2,10 +2,10 @@
 title: Coefficient of Variation Calculator
 description: Calculate the coefficient of variation (relative standard deviation) of a data set to compare variability.
 category: statistics
-intro: "The coefficient of variation compares the spread of data with its mean. It lets you compare variability between data sets with different units or scales."
+intro: "The coefficient of variation, also called relative standard deviation, is the sample standard deviation divided by the mean and shown as a percentage. This coefficient of variation calculator takes a list of values and returns the CV, standard deviation and mean.\n\nLaboratory analysts use it to state assay precision, instrument and quality engineers to judge repeatability, and investors to compare risk per unit of return across funds of different sizes."
 keywords: [coefficient of variation, cv, relative standard deviation, rsd, variability, precision]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 dataset:
   label: Your data
   default: '98.2, 101.5, 99.8, 100.4, 100.9, 99.1'
@@ -28,6 +28,10 @@ faq:
     a: "It means less relative variability, which is usually better for precision, quality and consistency."
   - q: "Can CV be more than 100%?"
     a: "Yes, when the standard deviation is larger than the mean, which happens with skewed data or means near zero."
+  - q: "How do I calculate the coefficient of variation in Excel?"
+    a: "Use =STDEV.S(range)/AVERAGE(range) and format the cell as a percentage. STDEV.S is the sample standard deviation, which matches this calculator. STDEV.P gives the population version, which is slightly smaller."
+  - q: "What is the CV of the mean?"
+    a: "The standard error divided by the mean, which equals the CV divided by √n. For the six default readings the CV is 1.21%, so the CV of their average is 1.21% ÷ √6 = 0.49%."
 related: [statistics/standard-deviation, statistics/standard-error]
 ---
 
@@ -79,3 +83,29 @@ The calculator uses the **sample** standard deviation (n − 1). For a complete 
 ## Comparing different scales
 
 A bolt varying by ±0.1 mm on 10 mm (CV 1%) is relatively less consistent than a beam varying by ±5 mm on 6 m (CV 0.08%), even though 5 mm is a bigger number.
+
+## How the default figures change
+
+The same six readings give different CVs depending on how they are treated. Each row below is computed from the default data:
+
+| Case | Mean | Standard deviation | CV |
+|---|---|---|---|
+| All six readings, sample (n − 1) | 99.983 | 1.209 | 1.21% |
+| All six readings, population (n) | 99.983 | 1.104 | 1.10% |
+| First three readings only | 99.833 | 1.650 | 1.65% |
+| 101.5 mistyped as 110.5 | 101.483 | 4.519 | 4.45% |
+| CV of the mean of six (s ÷ √n) | 99.983 | 0.494 | 0.49% |
+
+The population formula gives a slightly smaller CV, three readings say little about precision, and a single typing error raises the CV about 4 times. The last row is the precision of the average itself, which is what matters when the mean of the six is reported.
+
+## Using CV for repeatability checks
+
+To check the repeatability of a balance, a pH meter or a pressure transmitter, apply the same input several times under the same conditions and enter the readings. Keep the operator, method and conditions fixed, otherwise the CV mixes repeatability with reproducibility. Report the CV together with the number of readings and the level at which they were taken, because the CV of most instruments rises near the bottom of their range where the mean is small.
+
+## Common mistakes
+
+- **Using an interval scale.** Readings of 20, 22 and 24 °C give a CV of 9.09%, but the same temperatures in kelvin give 0.68%. Only a scale with a true zero gives a meaningful CV.
+- **Mixing sample and population formulas.** For the default data the two give 1.209% and 1.104%. Use n − 1 for repeat measurements, which are always a sample.
+- **Leaving an obvious data entry error in the list.** One mistyped reading turned a 1.21% CV into 4.45%. Look at the values before trusting the result.
+- **Pooling runs with different means.** Combining a set near 10 with a set near 100 makes the standard deviation reflect the gap between the sets, not their precision. Work out a CV for each level separately.
+- **Quoting a CV from two or three readings.** The CV of a tiny sample is itself very uncertain, so use at least five to ten replicates for a precision statement.

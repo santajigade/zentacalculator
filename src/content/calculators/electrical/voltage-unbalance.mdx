@@ -5,7 +5,7 @@ category: electrical
 intro: "When the three line voltages of a supply are not equal, motors draw unbalanced currents and run hotter. This voltage unbalance calculator applies the NEMA MG 1 method: the largest deviation from the average, divided by the average.\n\nElectricians, maintenance engineers and energy auditors use it to check a motor supply before blaming the motor. This guide to [voltage unbalance calculation for motors](https://www.instrumentationblog.in/voltage-unbalance-calculation-motors/) explains the derating it leads to."
 keywords: [voltage unbalance calculator, phase unbalance, nema voltage unbalance, motor derating unbalance, three phase voltage imbalance, percent unbalance]
 published: 2026-10-27
-updated: 2026-11-15
+updated: 2026-12-02
 variables:
   - { id: Va, label: Voltage L1–L2, family: voltage, unit: V, default: 412, min: 0 }
   - { id: Vb, label: Voltage L2–L3, family: voltage, unit: V, default: 405, min: 0 }
@@ -32,6 +32,8 @@ faq:
     a: "Line-to-line. The NEMA MG 1 definition and the derating curve are based on line voltages. Line-to-neutral readings can be affected by neutral shift and zero-sequence voltage that a three-wire motor never sees."
   - q: "Does voltage unbalance affect VFDs?"
     a: "Yes. A six-pulse drive rectifier draws most of its current through the highest phase, so 2% to 3% voltage unbalance can make the input currents very uneven, raise DC bus ripple and trip the drive on input phase loss. Line reactors reduce the effect."
+  - q: "Why does the IEC method give a higher unbalance than NEMA?"
+    a: "IEC 61000 divides the negative sequence voltage by the positive sequence voltage, while NEMA MG 1 uses the largest deviation from the average. For 412, 405 and 418 V the NEMA result is 1.62% and the IEC result is 1.82%. The difference is small at low unbalance but matters when a limit is close."
 related: [electrical/kw-to-amps, electrical/three-phase-motor-power, electrical/induction-motor-slip, electrical/thd, electrical/cable-voltage-drop]
 ---
 
@@ -63,7 +65,7 @@ A 30 kW motor terminal box reads 412 V (L1 to L2), 405 V (L2 to L3) and 418 V (L
 
 | Voltage unbalance | Derating factor |
 |---|---|
-| 0–1% | 1.00 |
+| 0 to 1% | 1.00 |
 | 2% | 0.95 |
 | 3% | 0.88 |
 | 4% | 0.82 |
@@ -73,7 +75,7 @@ Do not operate motors above 5% unbalance.
 
 ## Current unbalance
 
-A small voltage unbalance causes a much larger current unbalance — typically 6 to 10 times larger. A 2% voltage unbalance can produce 15–20% current unbalance, which may trip motor protection relays set for phase unbalance.
+A small voltage unbalance causes a much larger current unbalance, typically 6 to 10 times larger. A 2% voltage unbalance can produce 15% to 20% current unbalance, which may trip motor protection relays set for phase unbalance.
 
 ## Other definitions
 
@@ -94,6 +96,21 @@ The temperature figure is the increase in winding temperature rise (2 × unbalan
 | 3.5% | 24.5% | 21% to 35% | yes |
 | 4% | 32.0% | 24% to 40% | yes |
 | 5% | 50.0% | 30% to 50% | yes |
+
+## NEMA and IEC results for typical readings
+
+The NEMA column uses this calculator's formula. The IEC column is the negative to positive sequence ratio found from the same three line voltage magnitudes, and the temperature column is 2 × (NEMA %)².
+
+| Supply condition | L1-L2 / L2-L3 / L3-L1 | Average | NEMA unbalance | IEC unbalance | Extra temperature rise |
+|---|---|---|---|---|---|
+| Balanced supply | 415 / 415 / 415 V | 415.0 V | 0.00% | 0.00% | 0.0% |
+| Good supply | 415 / 412 / 410 V | 412.3 V | 0.65% | 0.71% | 0.8% |
+| Default example | 412 / 405 / 418 V | 411.7 V | 1.62% | 1.82% | 5.2% |
+| Uneven single-phase loads | 420 / 400 / 410 V | 410.0 V | 2.44% | 2.82% | 11.9% |
+| One phase low (loose joint) | 415 / 414 / 395 V | 408.0 V | 3.19% | 3.17% | 20.3% |
+| Weak feeder, heavy unbalance | 430 / 395 / 405 V | 410.0 V | 4.88% | 5.13% | 47.6% |
+
+The IEC figure is usually a little higher than NEMA for the same readings, though not always (see the low phase row), so state which method a limit refers to. A single low phase, typical of a loose or burnt joint, gives 3.19%, already past the 2% at which most motors need derating.
 
 ## How to measure voltage unbalance
 

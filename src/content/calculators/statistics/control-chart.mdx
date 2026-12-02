@@ -2,10 +2,10 @@
 title: Control Chart Calculator (X-bar & R Chart Limits)
 description: Calculate X-bar and R control chart limits — UCL, centre line and LCL — from the grand mean, average range and subgroup size, with A2, D3 and D4 constants.
 category: statistics
-intro: "An X-bar and R chart tracks the average and the range of small subgroups taken from a process, and flags points outside limits set three standard errors from the centre line. This control chart calculator takes the grand mean, the average range and the subgroup size, looks up the A₂, D₃, D₄ and d₂ constants and gives the upper and lower control limits for both charts, plus the estimated process standard deviation."
+intro: "An X-bar and R chart tracks the average and the range of small subgroups taken from a process and flags points outside limits three standard errors from the centre line. This control chart calculator turns the grand mean, average range and subgroup size into the A₂, D₃, D₄ and d₂ constants and the limits for both charts.\n\nQuality engineers, line supervisors and Six Sigma teams use it to set up statistical process control, separate normal variation from special causes and estimate process sigma for capability studies."
 keywords: [control chart calculator, x bar r chart calculator, ucl lcl calculator, control limits calculator, x bar chart limits, range chart limits, a2 d3 d4 constants, spc calculator]
 published: 2026-11-09
-updated: 2026-11-09
+updated: 2026-12-02
 variables:
   - { id: X, label: Grand mean X̿ (average of subgroup means), default: 50 }
   - { id: Rb, label: Average range R̄, default: 2, min: 0 }
@@ -50,6 +50,10 @@ faq:
     a: They come from the distribution of the range of n normal values. d₂ is the mean of that range in standard-deviation units, so σ ≈ R̄ ÷ d₂, and A₂ = 3 ÷ (d₂√n) puts the X-bar limits at ±3 standard errors.
   - q: Are control limits the same as specification limits?
     a: No. Control limits come from the process data and show what the process actually does; specification limits come from the customer or design. Use the process capability calculator to compare the two.
+  - q: "How many subgroups do I need before the control limits can be trusted?"
+    a: "Collect 20 to 25 subgroups for trial limits, roughly 100 individual readings with subgroups of 4 or 5. Remove subgroups with a found and corrected special cause, recalculate, and treat the result as the working limits until the process changes."
+  - q: "What are zones A, B and C on a control chart?"
+    a: "They are bands one standard error wide on each side of the centre line. For the default data, zone C runs from 49.615 to 50.385 g, zone B out to 49.231 and 50.769 g, and zone A out to the control limits. Run rules such as 2 of 3 points in zone A use them to catch small shifts early."
 related: [statistics/process-capability, statistics/six-sigma, statistics/standard-deviation, statistics/normal-distribution]
 ---
 
@@ -106,3 +110,32 @@ A filling line is sampled in subgroups of 5 bottles. Over 25 subgroups the grand
 - Common out-of-control signals besides a point outside the limits: 7–8 points in a row on one side of the centre line, 6 points steadily rising or falling, and 2 of 3 points beyond 2σ (Western Electric rules).
 - Remove points with a known, corrected special cause and recalculate the limits; do not remove points just because they are outside.
 - For subgroups larger than about 10, use an X-bar and S chart; for single readings, use an individuals (I-MR) chart.
+
+## Setting up the chart on the shop floor
+
+1. Pick one measurable characteristic, a capable gauge and a fixed subgroup size, usually 4 or 5 consecutive parts.
+2. Take a subgroup at regular intervals, for example every hour. For readings of 49.2, 50.6, 50.1, 49.8, 51.0 g the subgroup mean is **50.14 g** and the range is 51.0 − 49.2 = **1.8 g**.
+3. After 20 to 25 subgroups, average the means to get X̿ and the ranges to get R̄, and enter them here.
+4. Draw the centre lines and limits, plot every new subgroup as it is taken, and react to signals rather than to individual readings.
+
+A shift of one process sigma (0.8598 g here) moves each subgroup mean of 5 by √5 = 2.236 standard errors, so the X-bar chart catches it on about 1 in 4.5 subgroups on average. With no shift, a point falls outside the 3σ limits only 0.27% of the time.
+
+## Zone limits for the run rules
+
+The Western Electric rules divide the X-bar chart into zones one standard error wide. With σ of the mean = A₂R̄ ÷ 3 = 0.3847 g:
+
+| Line | Lower | Upper |
+|---|---|---|
+| Control limit (3σ) | 48.846 | 51.154 |
+| Zone A / B boundary (2σ) | 49.231 | 50.769 |
+| Zone B / C boundary (1σ) | 49.615 | 50.385 |
+
+Two out of three consecutive points beyond 50.769 g (or below 49.231 g) is a signal even though no point crossed the control limit.
+
+## Common mistakes
+
+- **Using specification limits as control limits.** A tolerance of 50 ± 2 g says nothing about how the process behaves; the limits above come from the data.
+- **Mixing subgroup sizes.** The constants depend on n. A subgroup of 4 among subgroups of 5 needs its own limits, or should be dropped.
+- **Calculating limits from too little data.** Fewer than about 20 subgroups gives an R̄ that moves noticeably as new data arrives, so the limits wander.
+- **Recalculating after every adjustment.** Limits should change only after a deliberate, verified process change, not to make an awkward point disappear.
+- **Confusing σ̂ with the standard error.** σ̂ = R̄ ÷ d₂ = 0.8598 g describes individual parts. The X-bar limits use σ̂ ÷ √n. Capability must use σ̂, which puts the natural spread of individual parts at ±3σ̂, a total of 5.159 g.

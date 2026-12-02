@@ -2,10 +2,10 @@
 title: Fraction to Decimal Converter
 description: Convert any fraction to a decimal and percentage — or a decimal back to a fraction value — instantly.
 category: math
-intro: "Every fraction can be written as a decimal by dividing the numerator by the denominator. Some decimals end, while others repeat forever. This free fraction to decimal converter converts instantly in both directions and includes a quick reference table."
+intro: "Any fraction becomes a decimal when the numerator is divided by the denominator. Some decimals stop, such as 3/8 = 0.375, while others repeat forever. This fraction to decimal calculator converts a fraction to a decimal and a percentage, and works backwards to find a missing numerator.\n\nStudents use it to check homework, and machinists, carpenters and cooks use it to turn inch fractions, recipe quantities and shares into decimals and percentages."
 keywords: [fraction to decimal, decimal to fraction, fraction to percent, convert fractions, numerator, denominator]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - { id: a, label: Numerator (top), default: 3 }
   - { id: b, label: Denominator (bottom), default: 8 }
@@ -25,6 +25,10 @@ faq:
     a: 0.625, or 62.5%.
   - q: What is 1/3 as a percentage?
     a: 33.33…%, usually rounded to 33.3%.
+  - q: "How many digits repeat in 1/7?"
+    a: "Six. 1/7 = 0.142857142857…, and the block 142857 repeats forever. 7 is a prime for which the block reaches the maximum length of 7 − 1 = 6 digits."
+  - q: "How do I convert 0.1666… to a fraction?"
+    a: "Let x = 0.1666…. Then 100x = 16.666… and 10x = 1.666…. Subtracting gives 90x = 15, so x = 15/90 = 1/6."
 related: [math/angle-converter, math/percentage, math/ratio]
 ---
 
@@ -89,3 +93,42 @@ A simplified fraction gives a terminating decimal only if its denominator has no
 ## Inch fractions
 
 Imperial drawings use fractions of an inch: 3/8″ = 0.375″ = 9.525 mm. Halves, quarters, eighths and sixteenths always give exact (terminating) decimals because their denominators are powers of 2.
+
+## Worked example
+
+Convert the default 3/8 by long division. 8 does not go into 3, so write 0. and bring down zeros:
+
+- 30 ÷ 8 = 3 remainder 6
+- 60 ÷ 8 = 7 remainder 4
+- 40 ÷ 8 = 5 remainder 0, so the division stops
+
+3/8 = **0.375**, and multiplying by 100 gives **37.5%**. On a drawing, a 3/8 inch hole is 0.375 × 25.4 = **9.525 mm**. The division stopped because 8 = 2³ has no prime factor other than 2.
+
+## How long is the repeating block?
+
+For a unit fraction 1/n, the remainders in long division can take at most n − 1 values, so the repeating block is never longer than n − 1 digits. The table, computed by long division, shows the digits before the repeat and the length of the repeating block (in brackets).
+
+| Fraction | Decimal | Digits before repeat | Repeating block length |
+|---|---|---|---|
+| 1/3 | 0.(3) | 0 | 1 |
+| 1/6 | 0.1(6) | 1 | 1 |
+| 1/7 | 0.(142857) | 0 | 6 |
+| 1/9 | 0.(1) | 0 | 1 |
+| 1/11 | 0.(09) | 0 | 2 |
+| 1/12 | 0.08(3) | 2 | 1 |
+| 1/13 | 0.(076923) | 0 | 6 |
+| 1/17 | 0.(0588235294117647) | 0 | 16 |
+
+Factors of 2 and 5 in the denominator add the digits before the repeat, which is why 1/6 and 1/12 start with non-repeating digits.
+
+## Converting a decimal with a non-repeating start
+
+For 0.1666…, only the 6 repeats. Multiply by 10 to move the non-repeating digit left of the point and by 100 to shift one full block: 100x = 16.666… and 10x = 1.666…. Subtracting gives 90x = 15, so x = 15/90 = **1/6**.
+
+## Common mistakes
+
+- **Dividing the wrong way.** 8 ÷ 3 = 2.667, not the 0.375 that 3/8 should give. The numerator (top) is always divided by the denominator (bottom).
+- **Converting a rounded repeating decimal back.** 0.33 is 33/100, not 1/3. Rounding 1/3 to two places already loses 1% of its value, which matters when the decimal is multiplied by a large quantity.
+- **Typing a mixed number as written.** 2 3/4 is not 2.3/4. Convert it to an improper fraction first (11/4) or add 0.75 to 2.
+- **Confusing the decimal with the percentage.** 3/8 is 0.375, which is 37.5%, not 0.375%.
+- **Leaving the fraction unsimplified before judging it.** 6/30 looks as if it should repeat because of the 3 in 30, but it simplifies to 1/5 = 0.2 exactly.

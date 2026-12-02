@@ -2,10 +2,10 @@
 title: Pyramid Volume Calculator (Volume, Slant Height & Surface Area)
 description: Calculate the volume, slant heights, edge length, lateral area and total surface area of a right rectangular or square pyramid from its base and height.
 category: math
-intro: "A pyramid holds exactly one third of the volume of a prism with the same base and height. This pyramid volume calculator handles right rectangular and square pyramids, giving the volume together with the slant heights, lateral edge length, lateral area and total surface area."
+intro: "A pyramid holds exactly one third of the volume of a prism with the same base and height. This pyramid volume calculator works for right rectangular and square pyramids and also gives the slant heights, lateral edge, lateral area and total surface area.\n\nStudents use it for solid geometry, and builders, quarry staff and engineers use it for hip roofs, hopper bottoms, spire cladding and the volume of material in square stockpiles."
 keywords: [pyramid volume calculator, volume of a pyramid, square pyramid calculator, pyramid surface area calculator, slant height of pyramid, rectangular pyramid volume, pyramid formula]
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-02
 variables:
   - { id: l, label: Base length, family: length, unit: m, imperialUnit: ft, default: 6, min: 0 }
   - { id: w, label: Base width, family: length, unit: m, imperialUnit: ft, default: 6, min: 0 }
@@ -32,6 +32,10 @@ faq:
     a: Total area = a² + 2a·s, where s = √(h² + (a/2)²) is the slant height. The four triangular faces each have area a·s/2.
   - q: Does the formula work for any base shape?
     a: The volume V = Bh/3 works for any base — triangular, hexagonal or circular (a cone) — as long as h is the perpendicular height. The slant and surface formulas here are for rectangular bases.
+  - q: "How do I find the height of a pyramid from its slant height?"
+    a: "For a square pyramid with side a, h = √(s² − (a/2)²). A slant height of 5 m on a 6 m base gives h = √(25 − 9) = 4 m."
+  - q: "How much bigger is a square pyramid than a cone of the same width and height?"
+    a: "The cone holds π/4 of the pyramid, about 78.5%. For a 6 m width and 4 m height the pyramid holds 48 m³ and the cone 37.70 m³."
 related: [math/frustum-volume, math/cone, math/box-volume, math/pythagorean-theorem]
 ---
 
@@ -66,3 +70,33 @@ A square pyramid with a 6 m × 6 m base and 4 m height:
 | 230.3 m | 146.6 m | 2,591,794.665 m³ | 138,901.494 m² |
 
 The last row uses the Great Pyramid of Giza's approximate original dimensions (230.3 m base, 146.6 m height).
+
+## Face and edge angles
+
+The default 6 m × 6 m × 4 m pyramid has faces sloping at atan(4 ÷ 3) = **53.13°** to the base, and its corner edges rise at atan(4 ÷ 4.243) = **43.31°**. The face angle is the pitch a roofer works with; the edge angle is the hip rafter slope.
+
+## Square piles at different slopes
+
+A loose material heaped on a square 6 m base comes to a point at a height set by its slope. The table shows the height h = 3 × tan(angle) and the volume l × w × h ÷ 3 for common slopes. Dry sand rests at about 30° to 35° and crushed stone at about 40°.
+
+| Face slope | Height | Volume |
+|---|---|---|
+| 30° | 1.732 m | 20.78 m³ |
+| 35° | 2.101 m | 25.21 m³ |
+| 40° | 2.517 m | 30.21 m³ |
+| 45° | 3.000 m | 36.00 m³ |
+| 52° | 3.840 m | 46.08 m³ |
+
+## Using the calculator in practice
+
+- **Stockpile tonnage.** A 6 m square pile 4 m high holds 48 m³. At a bulk density of 1,600 kg/m³ for dry sand, that is 76.8 t.
+- **Hip roofs.** A pyramid roof over a square plan has a sloped area equal to the lateral area, so the default shape needs 60 m² of covering before laps and waste.
+- **Hopper bottoms.** An inverted pyramid below a bin that runs to a point holds l × w × h ÷ 3. A hopper that ends in a smaller square outlet is a frustum, so use the [frustum volume calculator](/math/frustum-volume/) for it.
+
+## Common mistakes
+
+- **Entering the slant height as the height.** The calculator needs the vertical height. Using the 5 m slant height for the default shape gives 60 m³ instead of 48 m³.
+- **Forgetting the one third.** l × w × h alone is the volume of the box around the pyramid, three times too much.
+- **Confusing the slant height with the lateral edge.** The slant height runs down the middle of a face (5 m here); the edge runs to a corner (5.831 m) and is always longer.
+- **Treating a cone as a pyramid.** A cone 6 m across and 4 m high holds 37.70 m³, about 78.5% of the square pyramid with the same width and height.
+- **Ordering material for the total area on a roof.** The base l × w is not covered on a roof, so use the lateral area.

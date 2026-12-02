@@ -2,10 +2,10 @@
 title: Probability Calculator (Two Events)
 description: Calculate the probability of A and B, A or B, not A, and neither — for two independent events.
 category: statistics
-intro: "Probability measures how likely an event is, from 0 (impossible) to 1 (certain). Combining the probabilities of two events answers questions about “and”, “or” and “not”."
+intro: "Probability puts a number from 0 to 1 on how likely an event is, and two independent events combine by simple rules for and, or and not. This probability calculator takes P(A) and P(B) and returns the chance of both, either, not A and neither.\n\nStudents use it for dice, coins and card problems, while reliability engineers and risk analysts use the same rules to combine the chances of independent failures or outcomes."
 keywords: [probability calculator, independent events, a and b, a or b, complement, probability of both]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - { id: pa, label: Probability of A, family: percent, unit: '%', default: 50, min: 0, max: 1 }
   - { id: pb, label: Probability of B, family: percent, unit: '%', default: 30, min: 0, max: 1 }
@@ -27,6 +27,10 @@ faq:
     a: "One event doesn't change the chance of the other, like two separate coin flips."
   - q: "What is the probability of rolling a 6 on a die?"
     a: "1 in 6, or about 16.7%."
+  - q: "What is the probability that exactly one of the two events happens?"
+    a: "Subtract the overlap from the \"or\" result: P(exactly one) = P(A or B) − P(A and B). For 50% and 30% that is 65% − 15% = 50%."
+  - q: "How does this apply to redundant equipment?"
+    a: "Enter each unit's availability. For two independent pumps at 95%, P(A or B) = 99.75% is the chance at least one is running, and P(A and B) = 90.25% is the chance both are. Shared supplies or common causes make the real figure worse."
 related: [statistics/standard-deviation, statistics/empirical-rule, statistics/normal-distribution, statistics/poisson-probability, statistics/combinations, statistics/binomial-probability, statistics/odds-probability]
 ---
 
@@ -85,3 +89,32 @@ Drawing two aces from a deck without replacement: 4/52 × 3/51 = **0.45%**.
 ## At least once in several tries
 
 The chance of at least one six in four dice rolls is 1 − (5/6)⁴ = **51.8%** — a classic gambling puzzle.
+
+## Two events with the same probability
+
+When P(A) = P(B) = p, the combinations follow directly. The table shows how fast the chance of both falls and the chance of either rises.
+
+| p | Both | Either | Exactly one | Neither |
+|---|---|---|---|---|
+| 10% | 1.00% | 19.00% | 18.00% | 81.00% |
+| 20% | 4.00% | 36.00% | 32.00% | 64.00% |
+| 30% | 9.00% | 51.00% | 42.00% | 49.00% |
+| 50% | 25.00% | 75.00% | 50.00% | 25.00% |
+| 70% | 49.00% | 91.00% | 42.00% | 9.00% |
+| 90% | 81.00% | 99.00% | 18.00% | 1.00% |
+| 95% | 90.25% | 99.75% | 9.50% | 0.25% |
+| 99% | 98.01% | 99.99% | 1.98% | 0.01% |
+
+## Applying it to redundant equipment
+
+The same rules give the availability of duplicated equipment. Two independent pumps, each available 95% of the time, are both down only 0.25% of the time, so a duty and standby pair is available 99.75% of the time. If the plant needs both pumps running together (a series arrangement), availability drops to 90.25%. Enter 95% for both events: P(A and B) is the series figure and P(A or B) is the redundant figure.
+
+The weak point is independence. Two pumps fed from the same electrical board or the same suction line share a common cause, and the real chance of losing both is far higher than the product suggests.
+
+## Common mistakes
+
+- **Adding probabilities for "or".** 50% + 30% = 80% counts the overlap twice. The correct P(A or B) is 65%.
+- **Multiplying dependent events.** Drawing cards without replacement or failures with a shared cause need conditional probabilities, not P(A) × P(B).
+- **Confusing "either" with "exactly one".** P(A or B) includes both happening. Exactly one of them is 65% − 15% = 50%.
+- **Treating mutually exclusive events as independent.** If A and B cannot happen together, P(A and B) is zero and the calculator's product does not apply.
+- **Expecting a "due" result.** Independent trials have no memory. After five tails, the next fair toss is still 50% heads.

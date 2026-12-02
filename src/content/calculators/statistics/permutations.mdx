@@ -2,10 +2,10 @@
 title: Permutation Calculator (nPr, Order Matters)
 description: Calculate permutations nPr = n!/(n − r)! — ordered arrangements of r items from n — plus permutations with repetition and the matching combinations.
 category: statistics
-intro: "A permutation counts the ways to arrange items when the order matters — race finishing positions, PIN codes or the order of songs in a playlist. This permutation calculator works out nPr = n! ÷ (n − r)! for any n and r, and also gives the count when items may repeat (n to the power r) and the number of combinations nCr, so you can see how much the order adds."
+intro: "A permutation is an ordered arrangement, so ABC and CBA count as different outcomes. This permutation calculator returns nPr = n! ÷ (n − r)! for any n and r, the count with repetition allowed, and the matching number of combinations for comparison.\n\nStudents, teachers, quiz setters and anyone sizing a password, PIN or schedule use it to count outcomes quickly and to see how much order multiplies the total."
 keywords: [permutation calculator, npr calculator, permutation formula, permutations with repetition, number of arrangements, order matters, npr vs ncr, how many ways to arrange]
 published: 2026-10-27
-updated: 2026-11-14
+updated: 2026-12-02
 variables:
   - { id: n, label: Total items (n), default: 10, min: 0 }
   - { id: r, label: Items chosen and arranged (r), default: 3, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: When each position can reuse any of the n items, there are nʳ arrangements. A 4-digit PIN with repeats allowed has 10⁴ = 10,000 possibilities, against 10P4 = 5,040 when every digit must be different.
   - q: How many ways can letters with repeats be arranged?
     a: Divide n! by the factorial of each repeat count. MISSISSIPPI has 11 letters with 4 S, 4 I and 2 P, so there are 11! ÷ (4! × 4! × 2!) = 34,650 distinct arrangements.
+  - q: "What is nP0 and why is it 1?"
+    a: "nP0 = n! ÷ n! = 1 for any n. There is exactly one way to arrange nothing: the empty arrangement. The same reasoning gives 0! = 1, which keeps formulas like nPn = n! ÷ 0! = n! consistent."
+  - q: "How do I count arrangements where some positions are fixed?"
+    a: "Fix those positions first and arrange only what is left. If one of 10 runners is already known to win gold, the silver and bronze places can be filled in 9P2 = 72 ways instead of 10P3 = 720."
 related: [statistics/combinations, math/factorial, statistics/probability, statistics/binomial-probability, statistics/birthday-paradox, statistics/hypergeometric-distribution]
 ---
 
@@ -84,3 +88,26 @@ How many ways can gold, silver and bronze be awarded among 10 runners?
 - **Circular arrangements:** seating n people around a round table, where rotations count as the same, gives (n − 1)! arrangements — 6 people can sit in 5! = 120 distinct ways.
 - **Huge numbers:** a deck of 52 cards can be ordered in 52! ≈ 8.07 × 10<sup>67</sup> ways, so every well-shuffled deck is almost certainly in an order never seen before. Use the [factorial calculator](/math/factorial/) for large factorials.
 - **Probability:** the chance of guessing an ordered outcome at random is 1 ÷ nPr — 1 in 720 for the podium example. Unordered outcomes use the [combinations calculator](/statistics/combinations/).
+
+## Where permutation counts are used
+
+- **Password and PIN strength.** The size of the search space is a permutation count. At one million guesses per second the time to try every option grows very fast with length:
+
+| Code | Arrangements | Time to try all at 10<sup>6</sup>/s |
+|---|---|---|
+| 8 lowercase letters, no repeats | 6.30 × 10<sup>10</sup> | 17.5 hours |
+| 8 lowercase letters, repeats allowed | 2.09 × 10<sup>11</sup> | 2.4 days |
+| 8 characters from 62, repeats allowed | 2.18 × 10<sup>14</sup> | 6.9 years |
+| 12 characters from 62, repeats allowed | 3.23 × 10<sup>21</sup> | 1.02 × 10<sup>8</sup> years |
+
+- **Fixture lists.** A league of 10 teams where every team plays every other team at home and away needs 10P2 = 90 matches, because Pune at home to Delhi is a different game from Delhi at home to Pune.
+- **Test sequences.** Running 4 machine startup checks in every possible order to find an order dependence means 4! = 24 trials.
+- **Seating and rosters.** Ordered assignments such as shift slots, speaker order or lane allocation are all nPr problems.
+
+## Common mistakes
+
+- **Counting order when it does not matter.** Choosing 3 people for a committee is 10C3 = 120, not 10P3 = 720. Ask whether swapping two chosen items gives a new outcome.
+- **Forgetting identical items.** Arranging the letters of BOOK is not 4! = 24, because the two O are interchangeable; the answer is 24 ÷ 2! = 12.
+- **Using nPr when repeats are allowed.** A 3-digit lock with digits 0 to 9 has 1,000 settings, since a digit can appear twice; nPr gives only 720.
+- **Treating a round table like a row.** Rotations of a circle are the same arrangement, so 6 guests give (6 − 1)! = 120 seatings, not 720.
+- **Entering r larger than n.** Without repetition you cannot arrange 12 items out of 10, so nPr is 0; only the repetition count stays meaningful.

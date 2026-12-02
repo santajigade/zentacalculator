@@ -2,10 +2,10 @@
 title: Relative Risk & Odds Ratio Calculator
 description: Calculate relative risk, odds ratio and absolute risk difference from a 2×2 table of exposed and unexposed groups.
 category: statistics
-intro: "Relative risk and odds ratio compare how likely an outcome is in two groups — for example, people who were exposed to something and people who were not. This free relative risk & odds ratio calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Relative risk and the odds ratio compare how often an outcome happens in an exposed group and an unexposed group, using a 2×2 table of counts. This relative risk calculator returns the risk ratio, the odds ratio and the absolute risk difference.\n\nEpidemiologists, clinicians, safety engineers and students use it to read study results, compare injury or failure rates between groups, and explain how much an exposure or treatment really changes the risk."
 keywords: [relative risk, odds ratio, risk ratio, 2x2 table, epidemiology, absolute risk reduction, nnt]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - { id: a, label: Exposed — with outcome (a), default: 30, min: 0 }
   - { id: b, label: Exposed — without outcome (b), default: 70, min: 0 }
@@ -29,6 +29,10 @@ faq:
     a: "The exposed group has half the risk of the unexposed group — a 50% relative reduction."
   - q: "When is odds ratio close to relative risk?"
     a: "When the outcome is rare, typically under about 10% in both groups."
+  - q: "How do I calculate the confidence interval for an odds ratio?"
+    a: "Take the natural log of the OR, find SE = √(1/a + 1/b + 1/c + 1/d), and use exp(ln OR ± 1.96 × SE). For the default table the OR of 3.857 has SE 0.3984 and a 95% interval of 1.77 to 8.42."
+  - q: "What is the attributable fraction?"
+    a: "The share of cases among the exposed that is due to the exposure, (RR − 1) ÷ RR. With RR = 3 it is 66.7%, meaning two of every three cases in the exposed group would not have happened at the unexposed risk."
 related: [statistics/odds-probability, statistics/probability]
 ---
 
@@ -85,3 +89,36 @@ A headline saying “risk doubled” (RR = 2) sounds alarming, but if the baseli
 ## Confidence interval
 
 The 95% CI for RR is usually calculated on the log scale: exp(ln RR ± 1.96 × SE), with SE = √(1/a − 1/(a+b) + 1/c − 1/(c+d)). If the interval includes 1, the difference may be due to chance.
+
+## Confidence intervals for the default table
+
+Using the log method above with the default counts:
+
+- ln RR = 1.0986, SE = √(1/30 − 1/100 + 1/10 − 1/100) = 0.3367
+- 95% CI for RR = **1.55 to 5.80**
+- SE of ln OR = √(1/30 + 1/70 + 1/10 + 1/90) = 0.3984, so the 95% CI for OR = **1.77 to 8.42**
+
+Both intervals stay above 1, so the higher risk in the exposed group is unlikely to be chance. The attributable fraction among the exposed, (RR − 1) ÷ RR, is 66.7%: two thirds of the cases in the exposed group would not have occurred at the unexposed rate.
+
+## How far the odds ratio drifts from the relative risk
+
+Here the relative risk is held at 2 while the baseline risk rises:
+
+| Unexposed risk | Exposed risk | RR | OR |
+|---|---|---|---|
+| 1% | 2% | 2.00 | 2.02 |
+| 5% | 10% | 2.00 | 2.11 |
+| 10% | 20% | 2.00 | 2.25 |
+| 20% | 40% | 2.00 | 2.67 |
+| 30% | 60% | 2.00 | 3.50 |
+| 40% | 80% | 2.00 | 6.00 |
+
+Below about 10% the two measures agree closely. At a 40% baseline the OR is several times the RR, which is why an odds ratio from a study of a common outcome should not be read as "times the risk".
+
+## Common mistakes
+
+- **Putting the groups in the wrong rows.** Swapping exposed and unexposed gives RR = 0.333 instead of 3.00. Row one must be the exposed or treated group.
+- **Reporting RR from a case-control study.** The number of cases and controls is chosen by the researcher, so a/(a + b) is not a real risk. Only the odds ratio is valid there.
+- **Quoting only the relative change.** RR = 3 sounds large, but the risk difference here is 20 percentage points, and the same RR on a 0.1% baseline adds only 0.2 points.
+- **Dividing by a zero cell.** If no unexposed person has the outcome, RR and OR are infinite. A common fix adds 0.5 to every cell: with a = 5, b = 95, c = 0, d = 100 the corrected OR is 11.6, with a very wide interval.
+- **Confusing percentage points with percent.** A risk going from 10% to 30% rises by 20 percentage points, which is a 200% relative increase.

@@ -2,10 +2,10 @@
 title: Torus Volume Calculator (Volume & Surface Area)
 description: Calculate the volume and surface area of a torus (doughnut or ring shape) from its major and minor radii, plus the inner and outer diameters of the ring.
 category: math
-intro: "A torus is the doughnut shape made by sweeping a circle of radius r around an axis at distance R from its centre. This torus volume calculator gives the volume and surface area with Pappus's theorem, along with the inner and outer diameters — handy for O-rings, inner tubes and ring-shaped tanks."
+intro: "A torus is the ring or doughnut shape traced when a circle of radius r sweeps around an axis at distance R from its centre. This torus volume calculator gives the volume and surface area with Pappus's theorem, together with the inner and outer diameters of the ring.\n\nSeal designers use it to work out O-ring rubber volume and gland fill, and engineers use it for toroidal tanks, inner tubes, coil formers and ring-shaped castings."
 keywords: [torus volume calculator, volume of a torus, torus surface area calculator, doughnut volume formula, ring volume calculator, o-ring volume, pappus theorem torus]
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-02
 variables:
   - { id: R, label: Major radius R (centre of torus to centre of tube), family: length, unit: cm, imperialUnit: in, default: 10, min: 0 }
   - { id: r, label: Minor radius r (radius of the tube), family: length, unit: cm, imperialUnit: in, default: 3, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: r = (outer − inner) ÷ 4 and R = (outer + inner) ÷ 4. An O-ring of 90 mm inner diameter and 5 mm section has r = 2.5 mm and R = 47.5 mm.
   - q: What if r is larger than R?
     a: The tube overlaps itself (a spindle torus) and the formulas overcount the volume. They are valid for r ≤ R.
+  - q: "How much rubber is in an O-ring?"
+    a: "Treat it as a torus with R = (ID + section) ÷ 2 and r = section ÷ 2. A 50 × 3.53 mm O-ring holds about 1.646 cm³ of rubber, roughly 2.06 g of NBR at 1.25 g/cm³."
+  - q: "How do I find the material volume of a ring bent from tube?"
+    a: "Subtract the hollow torus from the solid one: V = 2π²R(r₀² − rᵢ²), where r₀ and rᵢ are the outer and inner tube radii. A ring with R = 10 cm, r₀ = 3 cm and a 0.4 cm wall contains 442.2 cm³ of material."
 related: [math/sphere, math/cylinder-volume, math/circle, math/frustum-volume]
 ---
 
@@ -57,3 +61,34 @@ R = 10 cm, r = 3 cm:
 | O-ring 100 × 5 mm | 5.25 cm | 0.25 cm | 6.5 cm³ | 51.8 cm² |
 | Swim ring | 25 cm | 10 cm | 49,348.0 cm³ | 9,869.6 cm² |
 | Car tyre inner tube | 30 cm | 9 cm | 47,966.3 cm³ | 10,659.2 cm² |
+
+## Checking the result with Pappus's theorem
+
+For the default ring the tube cross-section is π × 3² = 28.274 cm² and its centre travels 2π × 10 = 62.832 cm around the axis. Multiplying the two gives 1776.53 cm³, the same as 2π²Rr². This view is useful when the tube is not round: any cross-section area times its centroid path length gives the volume of the ring.
+
+## Rubber in standard O-rings
+
+O-rings are tori, so the formula gives the rubber volume directly. The table uses a 50 mm inner diameter, standard metric cross-sections and NBR at about 1.25 g/cm³. Here R = (ID + section) ÷ 2 and r = section ÷ 2.
+
+| O-ring (ID × section) | Outer diameter | Rubber volume | Mass (NBR) |
+|---|---|---|---|
+| 50 × 1.78 mm | 53.56 mm | 0.405 cm³ | 0.51 g |
+| 50 × 2.62 mm | 55.24 mm | 0.891 cm³ | 1.11 g |
+| 50 × 3.53 mm | 57.06 mm | 1.646 cm³ | 2.06 g |
+| 50 × 5.33 mm | 60.66 mm | 3.878 cm³ | 4.85 g |
+| 50 × 6.99 mm | 63.98 mm | 6.871 cm³ | 8.59 g |
+
+## How the torus formula is used in practice
+
+- **Gland fill.** Seal designers divide the O-ring volume by the volume of the groove around the circumference. A fill of about 75 to 85% leaves room for swell and thermal expansion.
+- **Toroidal tanks.** LPG tanks for cars sit in the spare wheel well. Their water capacity is the torus volume minus the wall material.
+- **Pipe and tube rings.** A ring bent from tube has a material volume of 2π²R(r₀² − rᵢ²). With a 0.4 cm wall on the default ring, that is 442.2 cm³ of metal.
+- **Toroidal transformer cores.** Core volume sets core loss, so it is found from the same R and r (or from a rectangular section times 2πR).
+
+## Common mistakes
+
+- **Using the inner radius as R.** R runs to the centre of the tube, not to its inner edge. Entering 7 cm instead of 10 cm for the default ring gives 1243.6 cm³, 30% too low.
+- **Entering the tube diameter as r.** Typing 6 cm for a 6 cm thick tube gives 7,106.1 cm³, four times the real volume, because r is squared.
+- **Taking an O-ring's outside diameter as its size.** Catalogue sizes quote the inner diameter and the section. Convert with R = (ID + section) ÷ 2 before calculating.
+- **Applying the formula when r is larger than R.** The tube then passes through the axis and overlaps itself, so 2π²Rr² counts the overlap twice.
+- **Using total surface area for a hollow tube's paint or plating.** The calculator gives the outer skin only. A tube open at the ends also has an inner skin of 4π²Rrᵢ.

@@ -2,10 +2,10 @@
 title: Vector Calculator (Magnitude, Dot & Cross Product)
 description: Calculate the magnitude of two 3D vectors, their dot product, cross product and the angle between them from the x, y and z components, with steps.
 category: math
-intro: "Vectors have both size and direction, and two products combine them: the dot product (a number) and the cross product (a new vector at right angles to both). This vector calculator takes the x, y and z components of vectors a and b and returns each magnitude, a · b, a × b and the angle between them."
+intro: "A vector has a size and a direction, and two vectors can be combined into a dot product, which is a number, or a cross product, which is a new vector. This vector calculator returns both magnitudes, a · b, a × b and the angle between two 3D vectors.\n\nPhysics and engineering students use it for work, torque and force resolution, and CAD, robotics and game developers use it to find normals, projections and angles."
 keywords: [vector calculator, dot product calculator, cross product calculator, vector magnitude calculator, angle between two vectors, 3d vector calculator, vector length]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-02
 variables:
   - { id: ax, label: Vector a — x, default: 3 }
   - { id: ay, label: Vector a — y, default: -2 }
@@ -39,6 +39,10 @@ faq:
     a: A vector perpendicular to both a and b, with length |a||b| sin θ — the area of the parallelogram they span. Its direction follows the right-hand rule, and a × b = −(b × a).
   - q: How do I use this for 2D vectors?
     a: Set both z components to 0. The cross product then points purely along z, and its z component equals aₓb_y − a_ybₓ.
+  - q: "How do I project one vector onto another?"
+    a: "The scalar projection of a onto b is a · b ÷ |b|, and the vector projection is (a · b ÷ |b|²) × b. For a = (3, −2, 1) and b = (1, 4, 2) the scalar projection is −0.6547 and the vector projection is (−0.1429, −0.5714, −0.2857). Engineers use this to split a force into components along and across a member."
+  - q: "How do I find the area of a triangle or parallelogram from two vectors?"
+    a: "The parallelogram spanned by a and b has area |a × b|, and the triangle with the same two sides has half that. For the default vectors |a × b| = 16.8819, so the parallelogram is 16.8819 and the triangle 8.4410 square units."
 related: [math/pythagorean-theorem, math/distance-midpoint, physics/torque, physics/force]
 ---
 
@@ -77,3 +81,33 @@ a = (3, −2, 1) and b = (1, 4, 2):
 
 - A dot product of zero means the vectors are perpendicular; a cross product of zero means they are parallel.
 - The torque on a lever is the cross product r × F — see the [torque calculator](/physics/torque/).
+
+## Using the results
+
+**Work done by a force.** A force F = (10, 0, 5) N moving an object through d = (4, 3, 0) m does work W = F · d = 10 × 4 + 0 × 3 + 5 × 0 = **40 J**. Only the part of the force along the motion counts.
+
+**Projection.** With the default vectors, the scalar projection of a onto b is a · b ÷ |b| = −3 ÷ 4.5826 = **−0.6547**. The negative sign says a points partly against b. The vector projection is (a · b ÷ |b|²) b = (−0.1429, −0.5714, −0.2857).
+
+**Area of a triangle.** The triangle with sides a and b from a common corner has area |a × b| ÷ 2 = 16.8819 ÷ 2 = **8.4410** square units.
+
+**Surface normal.** In 3D graphics and CAD, the cross product of two edges of a face gives the normal used for lighting and for checking which way a surface faces. Here a × b = (−8, −5, 14) has a zero dot product with both a and b, confirming it is perpendicular to each.
+
+## Unit vectors and direction angles
+
+Dividing a vector by its magnitude gives the unit vector, and the arccos of each component is the angle it makes with the x, y and z axes:
+
+| Vector | Unit vector | Angle to x | Angle to y | Angle to z |
+|---|---|---|---|---|
+| a | (0.8018, −0.5345, 0.2673) | 36.70° | 122.31° | 74.50° |
+| b | (0.2182, 0.8729, 0.4364) | 77.40° | 29.21° | 64.12° |
+| a × b | (−0.4739, −0.2962, 0.8293) | 118.29° | 107.23° | 33.97° |
+
+The squares of each unit vector's components add up to 1, which is a quick check on the arithmetic.
+
+## Common mistakes
+
+- **Swapping the order of the cross product.** b × a = (8, 5, −14), the opposite direction to a × b. For torque, the order is r × F.
+- **Finding the angle from the cross product.** arcsin(|a × b| ÷ (|a||b|)) gives 79.92°, but the true angle is 100.08°. Arcsin cannot tell an obtuse angle from an acute one, so use the dot product.
+- **Leaving z blank for a 2D vector.** Enter 0 for both z components, or the calculator has no value to work with.
+- **Using rounded magnitudes in arccos.** For nearly parallel vectors, rounding can push a · b ÷ (|a||b|) just above 1, which has no arccos. Keep full precision until the last step.
+- **Treating the dot product as a vector.** a · b is a single number; it has no direction and cannot be added to a vector.

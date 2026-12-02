@@ -2,10 +2,10 @@
 title: Sum of Squares Calculator
 description: Calculate the total sum of squares (squared deviations from the mean) and the sum of squared values for a data set.
 category: statistics
-intro: "The sum of squares adds up the squared differences between each value and the mean. It is the foundation of variance, standard deviation and regression."
+intro: "The sum of squares adds the squared distance of every value from the mean, giving a single number for the total variation in a data set. This sum of squares calculator returns that total, the sum of the squared values, the mean and the count.\n\nStudents, analysts and engineers use it as the first step to variance and standard deviation, and to split variation in ANOVA and regression."
 keywords: [sum of squares, ss, squared deviations, total sum of squares, anova, variance]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 dataset:
   label: Your data
   default: '2, 4, 4, 4, 5, 5, 7, 9'
@@ -30,6 +30,10 @@ faq:
     a: "It measures total variation around the mean and is the basis for variance, standard deviation, regression and ANOVA."
   - q: "How do I get variance from the sum of squares?"
     a: "Divide by n − 1 for a sample or by n for a population."
+  - q: "Can the sum of squares be zero or negative?"
+    a: "It can never be negative, because every term is a square. It is zero only when every value equals the mean, that is when all the data are identical. A negative result from the computational formula is a rounding error."
+  - q: "What is the sum of the squares of 1 to n?"
+    a: "For the integers 1, 2, ..., n, Σk² = n(n + 1)(2n + 1) ÷ 6. For n = 10 that is 10 × 11 × 21 ÷ 6 = 385. This is the sum of squared values, not the sum of squared deviations; for 1 to 10 the deviations from the mean 5.5 give 82.5."
 related: [statistics/odds-probability, statistics/relative-risk, statistics/standard-deviation, statistics/coefficient-of-variation]
 ---
 
@@ -74,3 +78,41 @@ For a fitted line, the **residual sum of squares** adds up the squared vertical 
 ## Degrees of freedom
 
 Each SS comes with degrees of freedom: n − 1 for total SS around the mean, n − 2 for residuals in simple linear regression. Mean squares (SS ÷ df) are what F-tests compare.
+
+## Deviation table for the default data
+
+Writing out each deviation shows where the total of 32 comes from. The deviations always sum to zero, which is why they must be squared before adding.
+
+| x | x − x̄ | (x − x̄)² |
+|---|---|---|
+| 2 | −3 | 9 |
+| 4 | −1 | 1 |
+| 4 | −1 | 1 |
+| 4 | −1 | 1 |
+| 5 | 0 | 0 |
+| 5 | 0 | 0 |
+| 7 | 2 | 4 |
+| 9 | 4 | 16 |
+| **Σ = 40** | **0** | **32** |
+
+The single value 9 contributes 16, half the total, which shows how strongly squaring weights values far from the mean. From SS = 32 the sample variance is 32 ÷ 7 = 4.571 and the sample SD is 2.138.
+
+## Splitting the total: a one-way ANOVA
+
+Suppose the first four values came from machine A and the last four from machine B. Means are 3.5 and 6.5.
+
+| Source | Sum of squares | df | Mean square |
+|---|---|---|---|
+| Between machines | 18 | 1 | 18 |
+| Within machines | 14 | 6 | 2.333 |
+| Total | 32 | 7 | |
+
+F = 18 ÷ 2.333 = 7.71. Between-group and within-group SS always add up exactly to the total SS, which is a useful arithmetic check.
+
+## Common mistakes
+
+- **Confusing Σx² with Σ(x − x̄)².** For the default data these are 232 and 32; using 232 as the variation would give a variance more than seven times too large.
+- **Squaring the sum.** (Σx)² = 1600 is not Σx². The computational formula needs both, as Σx² − (Σx)² ÷ n = 232 − 1600 ÷ 8 = 32.
+- **Dividing by the wrong count.** SS ÷ n is the population variance (4); for a sample divide by n − 1 to get 4.571.
+- **Rounding the mean before squaring.** With a mean like 5.37 rounded to 5.4, every deviation carries the error and the SS drifts; keep full precision until the end.
+- **Comparing SS between data sets of different size.** SS grows with every added value, so compare variances or standard deviations instead.

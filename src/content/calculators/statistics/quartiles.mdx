@@ -2,10 +2,10 @@
 title: Quartile & IQR Calculator (Five-Number Summary)
 description: Calculate quartiles Q1, Q2, Q3, the interquartile range and outlier fences — the five-number summary for a box plot.
 category: statistics
-intro: "Quartiles split ordered data into four equal parts. The interquartile range and five-number summary describe spread and help spot outliers. This free quartile & IQR calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Quartiles cut sorted data into four groups of equal count, and the interquartile range measures the spread of the middle half. This quartile calculator returns the five-number summary, the IQR and the 1.5 × IQR outlier fences for any list of numbers.\n\nStudents use it to draw box plots, analysts to describe skewed data such as incomes or response times, and quality engineers to screen process data for readings that need a second look."
 keywords: [quartile calculator, iqr, interquartile range, five number summary, box plot, outliers]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 dataset:
   label: Your data
   default: '1, 3, 5, 6, 7, 8, 9, 12, 15, 21'
@@ -36,6 +36,10 @@ faq:
     a: "There are several methods. This one uses linear interpolation, the same as Excel's QUARTILE.INC and PERCENTILE.INC."
   - q: "How do I find Q1?"
     a: "Sort the data and find the median of the lower half. The calculator does this automatically."
+  - q: "What is the semi-interquartile range?"
+    a: "Half the IQR, also called the quartile deviation. For the default data the IQR is 6, so the semi-interquartile range is 3. For a normal distribution it is about 0.674 standard deviations."
+  - q: "Why does Excel QUARTILE.EXC give a different answer?"
+    a: "QUARTILE.EXC places the quartiles at positions (n + 1)/4 and 3(n + 1)/4, while QUARTILE.INC and this calculator use 1 + (n − 1)/4 and 1 + 3(n − 1)/4. For the ten default values that gives Q1 = 4.5 and Q3 = 12.75 instead of 5.25 and 11.25."
 related: [statistics/combinations, statistics/odds-probability, statistics/permutations, statistics/mean-median-mode, statistics/standard-deviation]
 ---
 
@@ -87,3 +91,27 @@ The IQR ignores extreme values, so it is a robust measure of spread for skewed d
 ## Box plots
 
 A box plot draws a box from Q1 to Q3 with a line at the median, and "whiskers" to the smallest and largest values inside the fences. Points beyond the fences are drawn individually as outliers.
+
+## How much the method matters
+
+The ten default values give three different answers depending on the quartile method. Each row is computed from the same data:
+
+| Method | Q1 | Q3 | IQR | Fences | Flagged |
+|---|---|---|---|---|---|
+| Linear interpolation (Excel QUARTILE.INC, this calculator) | 5.25 | 11.25 | 6 | −3.75 to 20.25 | 21 |
+| Exclusive (Excel QUARTILE.EXC, Minitab) | 4.5 | 12.75 | 8.25 | −7.88 to 25.125 | none |
+| Tukey hinges (median of each half) | 5 | 12 | 7 | −5.50 to 22.5 | none |
+
+Linear interpolation flags 21 (21), the exclusive method gives none and Tukey hinges give none, so whether 21 counts as an outlier depends on the method. With ten points the method decides borderline cases, so state the method whenever a quartile or an outlier decision is reported.
+
+## Using quartiles on real data
+
+Response times, repair durations and particle sizes are usually skewed, with a long tail on the high side. The median and the IQR describe such data better than the mean and standard deviation, because a handful of slow cases cannot drag them. Service teams often quote the median with the 75th or 90th percentile, and process engineers compare the IQR of one shift with another to see which runs are more consistent. For the default data the extreme outlier fences at 3 × IQR are −12.75 and 29.25, so 21 is a mild outlier, not an extreme one.
+
+## Common mistakes
+
+- **Finding quartiles from unsorted data.** By hand, the position rule only works after sorting. The calculator sorts the values itself.
+- **Comparing quartiles from different software.** Excel's QUARTILE.EXC gives Q3 = 12.75 here while QUARTILE.INC gives 11.25. Use one method for every group being compared.
+- **Deleting flagged points automatically.** A value beyond the fence is a prompt to check the record, the instrument or the sample, not proof of an error.
+- **Applying 1.5 × IQR fences to strongly skewed data.** Log-normal data such as particle sizes produce many high "outliers" that are normal for the process. Take logarithms first or use percentiles.
+- **Calling a quartile a quarter of the range.** Q1 is the value below which a quarter of the observations fall, which is not the minimum plus a quarter of the range.

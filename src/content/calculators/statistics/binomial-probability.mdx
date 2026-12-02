@@ -2,10 +2,10 @@
 title: Binomial Probability Calculator
 description: Calculate the probability of exactly k successes in n independent trials with success probability p.
 category: statistics
-intro: "The binomial distribution gives the probability of a certain number of successes in a fixed number of independent tries — like heads in coin tosses or defects in a batch. This free binomial probability calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The binomial distribution counts successes in a fixed number of independent trials that each have the same chance of success, such as heads in coin tosses or faulty parts in a sample. This binomial probability calculator gives the chance of exactly k successes and the expected count.\n\nQuality inspectors use it to design sampling plans, students use it for probability homework, and engineers use it to judge how many failures a test run can show by chance."
 keywords: [binomial probability, binomial distribution, exactly k successes, bernoulli trials, coin flip probability]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - { id: n, label: Number of trials (n), default: 10, min: 0 }
   - { id: k, label: Number of successes (k), default: 3, min: 0 }
@@ -26,6 +26,10 @@ faq:
     a: "24.61%."
   - q: "What does nCr mean in the binomial formula?"
     a: "The number of ways to choose which k of the n trials are successes. See the combinations calculator."
+  - q: "What is the probability of at least 3 heads in 10 coin flips?"
+    a: "94.53%. Subtract the chance of 0, 1 or 2 heads from 1: 1 minus (0.10% + 0.98% + 4.39%) gives 94.53%."
+  - q: "How do I check a sampling plan with the binomial distribution?"
+    a: "Add the exact probabilities for every acceptable number of faulty parts. For a sample of 20 that accepts 1 or fewer, a lot that is 5% defective passes 73.6% of the time and a 10% defective lot passes 39.2% of the time."
 related: [statistics/combinations, statistics/probability, statistics/poisson-probability]
 ---
 
@@ -93,3 +97,26 @@ When n × p and n × (1 − p) are both at least about 10, the binomial is close
 ## Quality-control example
 
 If 2% of parts are faulty, the chance a box of 50 has **no** faulty parts is 0.98⁵⁰ = **36.4%**.
+
+## Binomial probability in acceptance sampling
+
+A common inspection plan takes 20 parts from a lot and accepts the lot if at most 1 is faulty. The chance of acceptance is P(0) + P(1) with n = 20, and plotting it against the true defect rate gives the operating characteristic (OC) curve of the plan:
+
+| True defect rate | P(no faulty part) | P(accept lot, 1 or fewer) | P(reject lot) |
+|---|---|---|---|
+| 1% | 81.8% | 98.3% | 1.7% |
+| 2% | 66.8% | 94.0% | 6.0% |
+| 5% | 35.8% | 73.6% | 26.4% |
+| 10% | 12.2% | 39.2% | 60.8% |
+| 15% | 3.9% | 17.6% | 82.4% |
+| 20% | 1.2% | 6.9% | 93.1% |
+
+A lot running at 5% defective is still accepted 73.6% of the time, so a sample of 20 cannot reliably separate 2% from 5%. A larger sample makes the curve steeper. Run the calculator once for k = 0 and once for k = 1 with n = 20 and add the two results to check any row.
+
+## Common mistakes
+
+- **Answering "at least" with the exact value.** P(exactly 3 heads in 10) is 11.72%, but P(at least 3 heads) is 94.53%. Add the exact values or use the cumulative columns in the table above.
+- **Sampling without replacement from a small lot.** Drawing 5 parts from a lot of 20 that holds 4 faulty ones gives P(no faulty part) = 28.2% by the hypergeometric distribution, while the binomial with p = 20% gives 32.8%. The binomial is fine only when the sample is under about 10% of the lot.
+- **Using the normal approximation with a small n × p.** With n = 20 and p = 5%, n × p is only 1. The exact chance of zero successes is 35.8%, but the normal curve with a continuity correction gives 30.4%.
+- **Assuming trials are independent when failures cluster.** Parts from the same mould cavity or the same shift tend to fail together, which widens the real spread beyond n × p × (1 − p).
+- **Entering k larger than n.** There is no way to get 11 successes in 10 trials, so the probability is zero. Check that n counts trials and k counts successes.

@@ -2,10 +2,10 @@
 title: Distance & Midpoint Calculator (Two Points)
 description: Calculate the distance between two points, the midpoint and the slope of the line joining them from (x₁, y₁) and (x₂, y₂), with the formula and steps.
 category: math
-intro: "The distance between two points on a graph comes from the Pythagorean theorem, and the midpoint is simply the average of their coordinates. This distance and midpoint calculator takes two points (x₁, y₁) and (x₂, y₂) and returns the straight-line distance, the midpoint and the slope of the line through them."
+intro: "Two points on a coordinate plane are joined by a straight segment whose length comes from the Pythagorean theorem and whose centre is the average of the coordinates. This distance and midpoint calculator returns that length, the midpoint and the slope from (x₁, y₁) and (x₂, y₂).\n\nStudents use it to check coordinate geometry homework, while surveyors, CAD users and GIS analysts use the same arithmetic on grid coordinates to get chainages, offsets and centre points."
 keywords: [distance calculator, midpoint calculator, distance between two points calculator, distance formula, midpoint formula, distance and midpoint calculator, coordinate geometry]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-02
 variables:
   - { id: x1, label: Point 1 — x₁, default: 1 }
   - { id: y1, label: Point 1 — y₁, default: 2 }
@@ -29,6 +29,10 @@ faq:
     a: Rearrange the midpoint formula — x₂ = 2xₘ − x₁ and y₂ = 2yₘ − y₁. In this calculator, clear x₂ and y₂ and enter the midpoint instead.
   - q: How do I find the distance between two points in 3D?
     a: Add the z term — d = √(Δx² + Δy² + Δz²). The vector calculator gives the magnitude of a 3D difference vector directly.
+  - q: "Can I use this for the distance between two latitude and longitude points?"
+    a: "Not directly. Degrees of longitude shrink towards the poles, so at 19° N one degree of longitude spans about 105.3 km while one degree of latitude spans about 111.2 km. For points a few kilometres apart, convert both to a projected grid such as UTM and use this calculator; for longer distances use the haversine great-circle formula."
+  - q: "How do I find the point that divides a segment in a given ratio?"
+    a: "Use the section formula P = ((m x₂ + n x₁) ÷ (m + n), (m y₂ + n y₁) ÷ (m + n)) for a ratio m : n measured from point 1. For the default points (1, 2) and (7, 10) a 1 : 3 split gives (2.5, 4), a quarter of the way along. The midpoint is the special case m = n."
 related: [math/slope, math/pythagorean-theorem, math/vector, math/linear-interpolation]
 ---
 
@@ -66,3 +70,37 @@ Points (1, 2) and (7, 10):
 - Distance is always positive and does not depend on which point you call "1".
 - A vertical line (x₁ = x₂) has an undefined slope; the distance and midpoint are still valid.
 - For the full equation of the line, use the [slope calculator](/math/slope/).
+
+## Using it with survey and CAD coordinates
+
+On a projected grid such as UTM, eastings play the part of x and northings the part of y, both in metres. Take station A at E 512,340.0, N 2,105,620.0 and station B at E 512,820.0, N 2,106,180.0:
+
+- ΔE = 480.0 m and ΔN = 560.0 m
+- Horizontal distance = √(480² + 560²) = **737.56 m**
+- Midpoint = E 512,580.0, N 2,105,900.0, a handy spot for an intermediate peg
+- Grid bearing from A to B = atan2(ΔE, ΔN) = **40.60°**, measured clockwise from grid north
+
+Note that surveyors put ΔE first inside atan2 because bearings start from north, while the slope in this calculator is Δy ÷ Δx measured from the x axis. In CAD the same distance is what the DIST or MEASURE command reports between two snapped points.
+
+## Straight line, grid and chessboard distance
+
+The Euclidean distance is the shortest straight path. Two other measures turn up in routing, image processing and machine learning: the Manhattan (taxicab) distance |Δx| + |Δy|, for movement along a street grid, and the Chebyshev distance max(|Δx|, |Δy|), for moves like a king on a chessboard.
+
+| Point 1 | Point 2 | Euclidean | Manhattan | Chebyshev |
+|---|---|---|---|---|
+| (1, 2) | (7, 10) | 10 | 14 | 8 |
+| (0, 0) | (3, 4) | 5 | 7 | 4 |
+| (−3, 5) | (4, −2) | 9.899 | 14 | 7 |
+| (2, −1) | (−6, 3) | 8.944 | 12 | 8 |
+| (0, 0) | (5, 12) | 13 | 17 | 12 |
+| (10, 10) | (13, 10) | 3 | 3 | 3 |
+
+The Euclidean value is never larger than the Manhattan value and never smaller than the Chebyshev value. They are equal only when the two points share an x or a y coordinate.
+
+## Common mistakes
+
+- **Typing a negative difference without brackets.** On many calculators −7² is read as −(7²) = −49, so √(−49 + 49) gives 0 for the points (−3, 5) and (4, −2) instead of 9.899. Square the difference in brackets, (−7)².
+- **Mixing the order of subtraction.** For the distance it does not matter, but writing (y₂ − y₁) ÷ (x₁ − x₂) flips the sign of the slope. Keep point 2 minus point 1 in both differences.
+- **Using latitude and longitude as x and y.** A degree of latitude is about 111.2 km, but at 19° N a degree of longitude is only 105.3 km, so the plain formula distorts the result. Convert to grid coordinates first or use a great-circle formula.
+- **Mixing units.** One point in metres and the other in feet, or a drawing in millimetres measured against a site plan in metres, gives a result that is off by a constant factor.
+- **Expecting a slope for a vertical segment.** When x₁ = x₂ the slope is undefined, although the distance and midpoint are still valid.

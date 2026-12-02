@@ -2,10 +2,10 @@
 title: Poisson Probability Calculator
 description: Calculate the probability of exactly k events in an interval when events occur at an average rate λ.
 category: statistics
-intro: "The Poisson distribution gives the probability of a number of events in a fixed time or space when events happen independently at a steady rate — calls per hour, defects per metre or failures per year. This free Poisson probability calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The Poisson distribution gives the chance of seeing a certain number of events in a fixed interval when the events occur independently at a steady average rate. This Poisson probability calculator returns the probability of exactly k events and of none from the average count λ.\n\nCall centre planners, reliability engineers and quality inspectors use it to size staff, spares and sampling plans for arrivals, failures and defects that occur at random."
 keywords: [poisson distribution, poisson probability, events per hour, lambda, rare events, queueing]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - { id: lam, label: Average number of events (λ), default: 3, min: 0 }
   - { id: k, label: Number of events (k), default: 5, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: "The average number of events in the interval you are studying."
   - q: "What is the probability of at least one event?"
     a: "P(at least 1) = 1 − e^(−λ). For λ = 3, it is about 95%."
+  - q: "What is the probability of 5 or more events when λ is 3?"
+    a: "Add the probabilities for 0 to 4 and subtract from 1. P(X ≤ 4) = 81.53%, so P(X ≥ 5) = 18.47%."
+  - q: "How do I estimate λ from my own data?"
+    a: "Divide the total number of events by the number of intervals observed. 42 calls in 14 hours gives λ = 3 per hour. Use a long enough record that the average is stable."
 related: [statistics/binomial-probability, statistics/probability]
 ---
 
@@ -88,3 +92,34 @@ When n is large and p is small (such as n ≥ 50 and n × p ≤ 5), the [binomia
 | 3 | 22.4% |
 | 4 | 16.8% |
 | 5 | 10.1% |
+
+## Reference table for different rates
+
+The probability of none, at least one, exactly five and five or more events for a range of λ values.
+
+| λ | P(0) | P(at least 1) | P(exactly 5) | P(5 or more) |
+|---|---|---|---|---|
+| 0.5 | 60.65% | 39.35% | 0.02% | 0.02% |
+| 1 | 36.79% | 63.21% | 0.31% | 0.37% |
+| 2 | 13.53% | 86.47% | 3.61% | 5.27% |
+| 3 | 4.98% | 95.02% | 10.08% | 18.47% |
+| 4 | 1.83% | 98.17% | 15.63% | 37.12% |
+| 5 | 0.67% | 99.33% | 17.55% | 55.95% |
+| 6 | 0.25% | 99.75% | 16.06% | 71.49% |
+| 8 | 0.03% | 99.97% | 9.16% | 90.04% |
+
+## How it is used in practice
+
+**Estimating λ.** Count events over a long period and divide by the number of intervals. A help desk that logged 42 calls in 14 hours has λ = 3 per hour.
+
+**Staffing and spares.** Find the smallest number c whose cumulative probability reaches your service level. With λ = 3 per hour, P(X ≤ 6) = 96.65%, so planning for 6 calls covers at least 95% of hours. A maintenance store uses the same logic to set the number of spare parts held for random failures.
+
+**Checking the model.** Compare the variance of your counts with their mean. If the variance is clearly larger, events arrive in bursts and a negative binomial model fits better.
+
+## Common mistakes
+
+- **Answering "at least k" with "exactly k".** The chance of exactly 5 calls is 10.08%, but the chance of 5 or more is 18.47%.
+- **Keeping λ for the wrong interval.** For a 15-minute window at 3 calls per hour, λ is 0.75 and the chance of at least one call is 52.8%, not 95%.
+- **Using one λ for a whole day.** Arrivals that peak at lunchtime need a separate λ for each period.
+- **Applying it to linked events.** Failures with a common cause, or customers arriving in groups, are not independent.
+- **Entering a fractional k.** The count k must be a whole number. Only λ can be a decimal.

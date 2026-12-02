@@ -2,10 +2,10 @@
 title: Arithmetic Sequence Calculator (nth Term & Sum)
 description: Find the nth term and the sum of the first n terms of an arithmetic sequence from the first term and common difference, or solve for any missing value.
 category: math
-intro: "An arithmetic sequence adds the same common difference d to get from one term to the next — 3, 7, 11, 15 and so on. This arithmetic sequence calculator finds the nth term and the sum of the first n terms, and can solve backwards for the first term, the difference or the number of terms."
+intro: "An arithmetic sequence adds the same common difference d to get from one term to the next, as in 3, 7, 11, 15. This arithmetic sequence calculator finds the nth term and the sum of the first n terms, and solves backwards for the first term, the difference or n.\n\nStudents use it to check homework on progressions, while teachers, planners and accountants use it for any quantity that rises or falls by a fixed step: seating plans, savings schedules and straight-line depreciation."
 keywords: [arithmetic sequence calculator, arithmetic series calculator, nth term calculator, sum of arithmetic sequence, arithmetic progression calculator, common difference, ap formula]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-02
 variables:
   - { id: a1, label: First term (a₁), default: 3 }
   - { id: d, label: Common difference (d), default: 4 }
@@ -24,6 +24,10 @@ faq:
     a: Subtract any term from the next one — d = a₂ − a₁. From two known terms, d = (aₙ − aₘ) ÷ (n − m).
   - q: What is the sum of the numbers 1 to 100?
     a: 5,050 — with a₁ = 1, d = 1 and n = 100, Sₙ = 100 × (1 + 100) ÷ 2.
+  - q: "How many terms are there between 3 and 99 in steps of 4?"
+    a: "Use n = (last − first) ÷ d + 1 = (99 − 3) ÷ 4 + 1 = 25. Forgetting the + 1 is the most common counting error. The sum of those 25 terms is 1,275."
+  - q: "What happens if the calculated number of terms is not a whole number?"
+    a: "Then the value is not a term of the sequence. For example 100 gives n = 25.25 in the sequence 3, 7, 11, ..., so it falls between the 25th term (99) and the 26th term (103)."
 related: [math/geometric-sequence, math/average, math/exponent, math/quadratic-equation]
 ---
 
@@ -63,3 +67,32 @@ First term 3, common difference 4, n = 10:
 
 - A negative common difference gives a decreasing sequence.
 - The terms of an arithmetic sequence grow linearly; for terms that grow by a constant *ratio*, use the [geometric sequence calculator](/math/geometric-sequence/).
+
+## Solving for a missing value
+
+Rearranging aₙ = a₁ + (n − 1)d gives each unknown in turn:
+
+- **Which term equals a value?** n = (aₙ − a₁) ÷ d + 1. For 99 in the default sequence, n = (99 − 3) ÷ 4 + 1 = **25**, and the sum up to it is 25 × (3 + 99) ÷ 2 = **1,275**.
+- **Is a value in the sequence at all?** For 100, n = (100 − 3) ÷ 4 + 1 = 25.25. A fractional n means 100 is not a term.
+- **First term from a later term:** a₁ = aₙ − (n − 1)d.
+- **Common difference from two terms:** d = (aₙ − a₁) ÷ (n − 1).
+- **How many terms to pass a total?** The running sum first reaches 1,000 at n = **23**, where S = 1,081 (after 22 terms it is only 990).
+
+## Arithmetic sequences in everyday problems
+
+| Situation | a₁ | d | n | aₙ | Sₙ |
+|---|---|---|---|---|---|
+| Theatre seats, 20 in row 1 and 2 more per row | 20 | 2 | 25 | 68 | 1,100 |
+| Savings, 2,000 in month 1 rising by 500 a month | 2,000 | 500 | 12 | 7,500 | 57,000 |
+| Machine value, 120,000 losing 15,000 a year (year-end values) | 105,000 | −15,000 | 8 | 0 | not meaningful |
+| Odd numbers 1, 3, 5, ... | 1 | 2 | 50 | 99 | 2,500 |
+
+The theatre needs 1,100 seats in total and its last row holds 68. The saver puts away 57,000 over the year. For the machine, the year-end book values form the sequence, but adding them up has no physical meaning, so only aₙ is useful: 0 after 8 years.
+
+## Common mistakes
+
+- **Using n instead of n − 1.** The first term already counts as one step-free term, so a₁₀ = 3 + 9 × 4 = 39, not 3 + 10 × 4 = 43.
+- **Counting terms with subtraction alone.** The numbers from 3 to 99 in steps of 4 are 25 terms, not (99 − 3) ÷ 4 = 24. Always add 1.
+- **Getting the sign of d wrong.** A falling sequence such as 50, 46, 42 has d = −4; entering +4 makes it rise.
+- **Applying the arithmetic formulas to a ratio pattern.** 3, 6, 12, 24 doubles each time. Check that the differences, not the ratios, are constant before using this page.
+- **Accepting a fractional n.** If the solved term number is not a whole number, the value you entered is not in the sequence.

@@ -2,10 +2,10 @@
 title: Geometric Sequence Calculator (nth Term & Series Sum)
 description: Find the nth term and the sum of a geometric sequence or series from the first term and common ratio, with the infinite-series sum for ratios between −1 and 1.
 category: math
-intro: "A geometric sequence multiplies each term by the same common ratio r — 2, 6, 18, 54 and so on. This geometric sequence calculator returns the nth term and the sum of the first n terms (the geometric series), and solves backwards for the first term, the ratio or the number of terms."
+intro: "In a geometric sequence each term is the previous one multiplied by a fixed common ratio, as in 2, 6, 18, 54. This geometric sequence calculator gives the nth term and the sum of the first n terms, and can solve back for the first term, the ratio or the number of terms.\n\nStudents use it for algebra and series problems, and analysts and engineers use it for compound growth, declining balance depreciation, doubling times and preferred number series."
 keywords: [geometric sequence calculator, geometric series calculator, sum of geometric series, nth term geometric sequence, common ratio calculator, geometric progression calculator, infinite geometric series]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-02
 variables:
   - { id: a1, label: First term (a₁), default: 2 }
   - { id: r, label: Common ratio (r), default: 3, help: 'Any value except 1. For r = 1 every term equals a₁ and Sₙ = n × a₁.' }
@@ -24,6 +24,10 @@ faq:
     a: Only when −1 < r < 1. The sum is then S∞ = a₁ ÷ (1 − r) — for example 1 + ½ + ¼ + … = 1 ÷ (1 − 0.5) = 2.
   - q: How do I find the common ratio?
     a: Divide any term by the one before it — r = a₂ ÷ a₁. From two terms n − m places apart, r = (aₙ ÷ aₘ)^(1/(n − m)).
+  - q: "How many terms of a geometric series are needed to reach a target sum?"
+    a: "Solve Sₙ = a₁(1 − rⁿ) ÷ (1 − r) for n, which gives n = log(1 − S(1 − r) ÷ a₁) ÷ log r, then round up. For 2, 6, 18 and so on, a target of 10,000 needs n = 9 terms, because S₈ is 6,560 and S₉ is 19,682."
+  - q: "What common ratio doubles a value in a given number of steps?"
+    a: "Use r = 2^(1/k) for doubling in k steps. Doubling in 10 steps needs r = 1.0718, a rise of 7.18% per step. The rule of 70 gives a quick check: 70 ÷ 7.18 is close to 10."
 related: [math/arithmetic-sequence, math/exponent, math/logarithm, finance/compound-interest]
 ---
 
@@ -63,3 +67,40 @@ The second pair of columns shows a converging series: the partial sums approach 
 
 - A negative ratio makes the terms alternate in sign.
 - Compound interest is a geometric sequence with r = 1 + the interest rate per period — see the [compound interest calculator](/finance/compound-interest/).
+
+## Practical uses of geometric sequences
+
+**Declining balance depreciation.** An asset bought for 500,000 that loses 15% of its value each year follows r = 0.85. Its value after 5 years is 500,000 × 0.85⁵ = **221,853**. In the calculator that is a₁ = 500,000, r = 0.85 and n = 6, because the purchase value is term 1.
+
+**Doubling.** A quantity that doubles every 10 steps grows by r = 2^(1/10) = 1.0718 per step, about 7.18% each time.
+
+**How many terms reach a target.** For 2, 6, 18 and so on, the sum passes 10,000 at n = 9: S₈ = 6,560 and S₉ = 19,682. Enter the target as Sₙ and clear n to let the calculator solve it, then round up to the next whole term.
+
+## Resistor values: a geometric series in your parts drawer
+
+The E12 resistor series spaces 12 values per decade with ratio 10^(1/12) = 1.2115, so each value is about 21.2% above the previous one. The standard values are the exact terms rounded to two figures, with a few historical adjustments:
+
+| Term | Exact 10 × 10^((n − 1)/12) | E12 value | Difference |
+|---|---|---|---|
+| 1 | 10.000 | 10 | +0.0% |
+| 2 | 12.115 | 12 | −1.0% |
+| 3 | 14.678 | 15 | +2.2% |
+| 4 | 17.783 | 18 | +1.2% |
+| 5 | 21.544 | 22 | +2.1% |
+| 6 | 26.102 | 27 | +3.4% |
+| 7 | 31.623 | 33 | +4.4% |
+| 8 | 38.312 | 39 | +1.8% |
+| 9 | 46.416 | 47 | +1.3% |
+| 10 | 56.234 | 56 | −0.4% |
+| 11 | 68.129 | 68 | −0.2% |
+| 12 | 82.540 | 82 | −0.7% |
+
+The same idea gives Renard preferred numbers for shaft sizes and the twelve equal semitones of a musical octave, with r = 2^(1/12).
+
+## Common mistakes
+
+- **Using rⁿ instead of rⁿ⁻¹.** With the defaults this gives 1,458 instead of 486, the 7th term rather than the 6th.
+- **Entering a growth rate as the ratio.** A 5% rise per period is r = 1.05, not 5 or 0.05. A 15% fall is r = 0.85.
+- **Off by one on the period count.** If the starting value is term 1, the value after k periods is term k + 1.
+- **Applying the infinite sum when |r| ≥ 1.** For r = 3 the series has no finite sum; a₁ ÷ (1 − r) would give a meaningless −1.
+- **Solving for r with a negative ratio.** Taking an even root of a positive term ratio returns only the positive r, so check alternating signs separately.

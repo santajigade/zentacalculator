@@ -2,10 +2,10 @@
 title: System of Equations Calculator (2 Variables, Cramer's Rule)
 description: Solve a system of two linear equations in x and y with Cramer's rule — shows the determinant and tells you when there is no unique solution.
 category: math
-intro: "A system of two linear equations ax + by = c has one solution where the two lines cross, none if they are parallel and infinitely many if they are the same line. This system of equations calculator solves for x and y with Cramer's rule and shows the determinant, which is zero exactly when there is no unique solution."
+intro: "A system of two linear equations ax + by = c has one solution where the two lines cross, none if they are parallel and infinitely many if they are the same line. This system of equations calculator solves for x and y with Cramer's rule and shows the determinant, which is zero exactly when no unique solution exists.\n\nStudents use it to check substitution and elimination homework, and engineers, chemists and shopkeepers use it for two-unknown problems such as circuit mesh currents, blends and break-even points."
 keywords: [system of equations calculator, simultaneous equations calculator, solve two equations two unknowns, cramer's rule calculator, linear equations solver 2x2, solve for x and y, elimination method calculator]
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-02
 variables:
   - { id: a1, label: "a₁ (x coefficient, equation 1)", default: 2 }
   - { id: b1, label: "b₁ (y coefficient, equation 1)", default: 3 }
@@ -29,6 +29,10 @@ faq:
     a: Rearrange it to the form ax + by = c first, i.e. −2x + y = 1, so a = −2, b = 1 and c = 1.
   - q: How can I check the answer?
     a: Substitute x and y back into both original equations — each left-hand side should equal its right-hand side.
+  - q: "Why does a tiny change in one number change the answer so much?"
+    a: "When the determinant is close to zero the two lines are nearly parallel, so moving one line slightly slides the crossing point a long way. In the example on this page, changing a constant from 2.001 to 2.002 moves the solution from (1, 1) to (0, 2)."
+  - q: "Can I use this calculator for a mixture problem?"
+    a: "Yes. Write one equation for the total quantity and one for the total value or concentration. Mixing 6 and 10 per kg beans to get 10 kg at 8.40 per kg gives x + y = 10 and 6x + 10y = 84, so x = 4 kg and y = 6 kg."
 related: [math/system-of-3-equations, math/quadratic-equation, math/slope, math/linear-interpolation]
 ---
 
@@ -62,3 +66,33 @@ Solve 2x + 3y = 13 and x − y = −1:
 | D ≠ 0 | Intersect at one point | Exactly one |
 | D = 0, equations proportional | Same line | Infinitely many |
 | D = 0, not proportional | Parallel | None |
+
+## The same example by elimination
+
+Multiply x − y = −1 by 3 to get 3x − 3y = −3, then add it to 2x + 3y = 13. The y terms cancel and 5x = 10, so x = **2**. Substituting into x − y = −1 gives y = **3**, matching Cramer's rule.
+
+## Two-unknown problems from real life
+
+**Blending.** A shop mixes beans costing 6 and 10 per kg to make 10 kg selling at 8.40 per kg. The equations are x + y = 10 and 6x + 10y = 84. The determinant is 4, so x = **4 kg** of the cheaper beans and y = **6 kg** of the dearer ones.
+
+**Circuit mesh currents.** Two loops share a 2 Ω resistor. Loop 1 has 4 Ω and a 12 V source, loop 2 has 6 Ω and a 6 V source driving the other way. Kirchhoff's voltage law gives 6I₁ − 2I₂ = 12 and −2I₁ + 8I₂ = −6. With D = 44, I₁ = **1.9091 A**, I₂ = **−0.2727 A**, and the shared resistor carries I₁ − I₂ = 2.1818 A.
+
+## When nearly parallel lines cause trouble
+
+If D is close to zero the lines are almost parallel and the answer is very sensitive to the inputs. Keep x + y = 2 fixed and change only the right-hand side of the second equation:
+
+| Second equation | D | x | y |
+|---|---|---|---|
+| x + 1.001y = 2.001 | 0.001 | 1.000 | 1.000 |
+| x + 1.001y = 2.002 | 0.001 | 0.000 | 2.000 |
+| x + 1.001y = 2.000 | 0.001 | 2.000 | 0.000 |
+
+A change of 0.001 in one constant moves the solution from (1, 1) to (0, 2). With measured coefficients, a tiny determinant means the result cannot be trusted to many digits, and rounding the inputs can change the answer completely.
+
+## Common mistakes
+
+- **Not rearranging into ax + by = c first.** For 3y = 2x + 5, enter a = −2, b = 3, c = 5, not a = 2.
+- **Dropping a minus sign.** The default second equation x − y = −1 needs b₂ = −1 and c₂ = −1; entering +1 for either gives a different system.
+- **Mixing up the columns.** Every x coefficient goes in an a field and every y coefficient in a b field, even when an equation is written as y first.
+- **Treating D = 0 as "no solution".** It can also mean infinitely many; check whether one equation is a multiple of the other.
+- **Rounding before solving.** As the table shows, rounding coefficients of a near-parallel system can change the solution far more than the rounding itself.

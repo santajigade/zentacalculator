@@ -2,10 +2,10 @@
 title: Linear Interpolation Calculator (Find y Between Two Points)
 description: Interpolate a value between two known data points with y = y₁ + (x − x₁)(y₂ − y₁)/(x₂ − x₁) — for steam tables, calibration charts and any table lookup.
 category: math
-intro: "Engineering tables only list values at fixed steps, so values in between are found by drawing a straight line between the two nearest points. This linear interpolation calculator does that for any table — steam tables, density charts or sensor calibration points, where the error depends on how well the curve follows a straight line, the [sensor linearity](https://www.instrumentationblog.in/what-is-sensor-linearity/)."
+intro: "Engineering tables list values only at fixed steps, so anything in between is estimated by drawing a straight line through the two nearest rows. This linear interpolation calculator does that for steam tables, density charts or sensor calibration points, and it also solves the inverse problem.\n\nEngineers, technicians and students use it whenever a lookup falls between rows. The error depends on how closely the curve follows a straight line, the [sensor linearity](https://www.instrumentationblog.in/what-is-sensor-linearity/)."
 keywords: [linear interpolation calculator, interpolation calculator, interpolate between two points, linear interpolation formula, extrapolation calculator, table interpolation, double interpolation]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-02
 variables:
   - { id: x1, label: Known point 1 — x₁, default: 20 }
   - { id: y1, label: Known point 1 — y₁, default: 0.99821 }
@@ -24,6 +24,10 @@ faq:
     a: It is exact for straight-line data. For curved data the error grows with the curvature and the spacing between table rows — use the closest bracketing rows, or a closer-spaced table.
   - q: How do I interpolate in a two-way table?
     a: Use double (bilinear) interpolation — interpolate along one variable in two rows, then interpolate between those two results along the other variable.
+  - q: "When should I interpolate on a logarithmic scale?"
+    a: "When the data grows or decays exponentially, such as vapour pressure, reaction rate or attenuation. Interpolate ln(y) linearly and take the exponential of the result. For water vapour pressure at 25 °C this gives 3.152 kPa against 3.293 kPa for a plain straight line, and the true value is 3.170 kPa."
+  - q: "How much does a closer table spacing improve accuracy?"
+    a: "For smooth data the error of a straight chord is proportional to the square of the step. Halving the spacing cuts the error to about one quarter, and a step one tenth as wide cuts it to about one hundredth."
 related: [math/slope, math/distance-midpoint, engineering/five-point-calibration, engineering/4-20ma-scaling]
 ---
 
@@ -59,3 +63,41 @@ The tabulated value at 25 °C is 0.99705 g/cm³, so the straight-line estimate i
 
 - Always interpolate between the two closest table rows.
 - A 4–20 mA signal is converted to engineering units with exactly this formula — see the [4–20 mA scaling calculator](/engineering/4-20ma-scaling/).
+
+## Inverse interpolation
+
+The same straight line answers the opposite question. At what temperature does water reach 0.99700 g/cm³? Rearranged, x = x₁ + (y − y₁)(x₂ − x₁) ÷ (y₂ − y₁):
+
+- x = 20 + (0.99700 − 0.99821) × 10 ÷ (0.99565 − 0.99821)
+- x = 20 + (−0.00121 × 10) ÷ (−0.00256) = **24.73 °C**
+
+In the calculator, clear the x field and type 0.997 into the result field to get the same answer.
+
+## How much error does a wide table step add?
+
+The table compares handbook water densities with values interpolated across the full 20 to 30 °C step. The error is in units of 0.00001 g/cm³.
+
+| Temperature | Handbook density | Interpolated from 20 and 30 °C | Error (×10⁻⁵) |
+|---|---|---|---|
+| 22 °C | 0.99777 | 0.99770 | −7.2 |
+| 24 °C | 0.99730 | 0.99719 | −11.4 |
+| 25 °C | 0.99705 | 0.99693 | −12.0 |
+| 26 °C | 0.99679 | 0.99667 | −11.6 |
+| 28 °C | 0.99624 | 0.99616 | −7.8 |
+
+The error peaks near the middle of the step, as it does for any smoothly curved function. Using the closer 24 and 26 °C rows instead gives 0.997045 g/cm³ at 25 °C, within 0.000005 of the handbook figure. Halving the step cuts the error to roughly a quarter, because the error of a straight chord grows with the square of the spacing.
+
+## Where interpolation is used in practice
+
+- **Steam and refrigerant tables.** Enthalpy, specific volume and saturation temperature are read between pressure rows, often twice for superheated steam (double interpolation).
+- **Thermocouple and RTD tables.** A transmitter reading of millivolts or ohms is turned into temperature by inverse interpolation between the reference table rows.
+- **Calibration certificates.** The correction at a reading between two test points is interpolated from the certificate's error column.
+- **Tank strapping tables.** Volume at a measured dip between two tabulated levels is interpolated in the same way.
+
+## Common mistakes
+
+- **Pairing the wrong x with the wrong y.** Typing 30 °C with the 20 °C density reverses the slope and gives a value outside the bracket. Check that the result lies between y₁ and y₂.
+- **Interpolating exponential data on a linear scale.** Water vapour pressure is 2.3392 kPa at 20 °C and 4.2469 kPa at 30 °C. A straight line gives 3.2931 kPa at 25 °C, 3.9% high against the true 3.1699 kPa. Interpolating the logarithm of pressure gives 3.1519 kPa, only −0.6% off.
+- **Using rows that do not bracket the value.** Two rows on the same side of x turn the job into extrapolation, which magnifies any curvature.
+- **Interpolating across a phase change.** In a steam table, a row in the liquid region and a row in the superheated region describe different states. Interpolate within one region only.
+- **Rounding the slope too early.** The density slope here is only −0.000256 per °C, so rounding it to three decimals would wipe it out completely.

@@ -2,10 +2,10 @@
 title: P-Value Calculator (from z-Score or t-Score)
 description: Convert a z-score or t-score into a p-value — two-tailed, left-tailed and right-tailed — using the normal or Student t distribution with any df.
 category: statistics
-intro: "A p-value is the probability of getting a test statistic at least as extreme as the one observed if the null hypothesis were true. This p-value calculator converts a z-score (normal distribution) or a t-score with its degrees of freedom (Student t distribution) into two-tailed, left-tailed and right-tailed p-values."
+intro: "A p-value is the chance of a test statistic at least as extreme as the one observed if the null hypothesis were true. This p-value calculator turns a z-score, or a t-score with its degrees of freedom, into two-tailed, left-tailed and right-tailed p-values.\n\nStudents, researchers and quality engineers use it to finish a hypothesis test when they already have the statistic, to check software output, or to read a printed result without statistical tables."
 keywords: [p value calculator, p value from z score, p value from t score, z score to p value, t score to p value, two tailed p value, one tailed p value]
 published: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-02
 variables:
   - id: dist
     label: Distribution of the test statistic
@@ -31,6 +31,10 @@ faq:
     a: By convention p < 0.05, but the threshold α should be chosen before the test. Fields such as particle physics use far stricter thresholds (5σ, about p < 3×10⁻⁷).
   - q: Is the p-value the probability that the null hypothesis is true?
     a: No. It is the probability of data this extreme assuming the null hypothesis is true. A small p-value says the data are surprising under the null, not how likely the null is.
+  - q: "Which degrees of freedom should I enter for a t-score?"
+    a: "For a one-sample or paired t-test use n − 1, where n is the number of readings or pairs. For a two-sample test with pooled variance use n₁ + n₂ − 2. For a Welch test use the fractional value from the Welch formula, which the calculator accepts as it is."
+  - q: "Can I get a p-value for an F or chi-square statistic here?"
+    a: "Only in two special cases. An F statistic with 1 numerator degree of freedom equals t², so F = 6.25 with (1, 20) df is t = 2.50 with 20 df, which gives a two-tailed p of 0.0212. A chi-square statistic with 1 df equals z², so enter its square root as a z-score and read the two-tailed value."
 related: [statistics/z-score, statistics/one-sample-t-test, statistics/two-sample-t-test, statistics/normal-distribution]
 ---
 
@@ -86,3 +90,31 @@ If the same value were a t-score with 20 degrees of freedom, the two-tailed p-va
 - Report the exact p-value (for example p = 0.031) rather than just "p < 0.05".
 - A two-tailed p-value is twice the smaller one-tailed value — never halve it after seeing which way the result went.
 - Running many tests inflates false positives; with m tests a Bonferroni correction compares each p-value with α ÷ m.
+
+## Where the test statistic comes from in practice
+
+The p-value is the last step of a test. A typical case is a calibration check: ten readings from a transmitter average 100.12 against a reference of 100.00, with a sample standard deviation of 0.15. The one-sample statistic is t = 0.12 ÷ (0.15 ÷ √10) = 2.530 with 9 degrees of freedom. Choose Student t, enter 2.530 and df = 9, and the two-tailed p-value is 0.0322, so the offset is significant at the 5% level. The [one-sample t-test calculator](/statistics/one-sample-t-test/) works out the statistic from the raw summary figures.
+
+## Critical values of t
+
+A statistic beyond the critical value gives a p-value below the chosen α. These are computed from the inverse t distribution:
+
+| df | one-tailed α = 0.05 | two-tailed α = 0.05 | two-tailed α = 0.01 |
+|---|---|---|---|
+| 1 | 6.314 | 12.706 | 63.657 |
+| 2 | 2.920 | 4.303 | 9.925 |
+| 5 | 2.015 | 2.571 | 4.032 |
+| 10 | 1.812 | 2.228 | 3.169 |
+| 20 | 1.725 | 2.086 | 2.845 |
+| 30 | 1.697 | 2.042 | 2.750 |
+| 60 | 1.671 | 2.000 | 2.660 |
+| 120 | 1.658 | 1.980 | 2.617 |
+| ∞ (z) | 1.645 | 1.960 | 2.576 |
+
+## Common mistakes
+
+- **Treating a small-sample t-score as a z-score.** t = 2.2 from a test with 5 degrees of freedom has a two-tailed p of 0.0791. Read as z, it gives 0.0278 and wrongly looks significant.
+- **Choosing the tail after seeing the data.** Switching to a one-tailed test because the result went the expected way halves the p-value and doubles the false positive rate. Fix the alternative hypothesis before collecting data.
+- **Reading a small p-value as a large effect.** A difference of only 0.02 standard deviations measured on 10,000 items gives z = 2.0 and p = 0.0455. Report the size of the effect with its confidence interval as well.
+- **Taking p above 0.05 as proof of no difference.** In the calibration example above, the same 0.12 offset measured with only 3 readings would not reach significance, yet the instrument would be just as far off.
+- **Using the wrong degrees of freedom.** A one-sample or paired test uses n − 1, a pooled two-sample test n₁ + n₂ − 2, and a Welch test a fractional df from its own formula. The calculator accepts non-integer df.

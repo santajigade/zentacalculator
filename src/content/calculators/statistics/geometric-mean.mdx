@@ -2,10 +2,10 @@
 title: Geometric Mean Calculator
 description: Calculate the geometric mean of positive numbers — the correct average for growth rates, ratios and returns.
 category: statistics
-intro: "The geometric mean multiplies values together and takes the root. It is the right average for growth rates, returns and ratios."
+intro: "The geometric mean multiplies n positive values together and takes the nth root, giving the typical factor for quantities that compound. This geometric mean calculator returns it alongside the ordinary arithmetic mean and the count, so you can see how far the two differ.\n\nInvestors use it for average annual returns, microbiologists for bacterial and spore counts, and analysts for growth rates and index numbers where values multiply rather than add."
 keywords: [geometric mean calculator, average growth rate, average return, compound average, multiplicative mean]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 dataset:
   label: Your positive numbers
   default: '1.05, 1.10, 0.95, 1.20'
@@ -28,6 +28,8 @@ faq:
     a: "It multiplies the values and takes a root. A zero makes the product zero, and negative values can make it undefined. Use growth factors (1 + rate) for returns."
   - q: "Is CAGR a geometric mean?"
     a: "Yes. CAGR is the geometric mean of the yearly growth factors, minus 1."
+  - q: "Why do labs use the geometric mean for bacteria counts?"
+    a: "Counts vary over orders of magnitude and follow a roughly log-normal pattern. The geometric mean of 10, 100 and 1,000 is 100, the middle value on a log scale, while the arithmetic mean of 370 is pulled up by the single high count."
 related: [finance/cagr, math/average]
 ---
 
@@ -83,3 +85,33 @@ For rates such as speeds over equal distances, use the harmonic mean: n ÷ Σ(1/
 - Investment returns and CAGR
 - Population or sales growth rates
 - Averaging ratios and indexes
+
+## Calculating it with logarithms
+
+Multiplying many values can overflow, so software takes the mean of the natural logs and converts back. For the default factors the logs are 0.0488, 0.0953, −0.0513, 0.1823. Their mean is 0.06878, and e to that power is 1.0712, the same geometric mean. Starting from 100, four years at these factors end at 131.67, exactly what 1.0712 compounded four times gives.
+
+## Volatility drag: equal gains and losses
+
+Each pair below has an arithmetic mean return of zero, yet the geometric mean is negative and grows with the swing.
+
+| Two years | Arithmetic mean | Geometric mean per year | 100 becomes |
+|---|---|---|---|
+| +5% then −5% | 0.00% | −0.13% | 99.75 |
+| +10% then −10% | 0.00% | −0.50% | 99.00 |
+| +20% then −20% | 0.00% | −2.02% | 96.00 |
+| +30% then −30% | 0.00% | −4.61% | 91.00 |
+| +50% then −50% | 0.00% | −13.40% | 75.00 |
+
+## Where it is used
+
+- **Fund returns.** Fact sheets quote annualised returns, which are geometric means of yearly factors.
+- **Water and food microbiology.** Bathing water and shellfish limits are often set on the geometric mean of coliform counts. Counts of 10, 100 and 1,000 give a geometric mean of 100 against an arithmetic mean of 370, so one high sample does not dominate.
+- **Price indices.** Many consumer price indices average price relatives geometrically at the lowest level.
+
+## Common mistakes
+
+- **Entering percentages instead of growth factors.** Typing 5, 10 and 20 gives a geometric mean of 10.00, which has no meaning as a return. Enter 1.05, 1.10 and 1.20.
+- **Forgetting to subtract 1.** A result of 1.0712 is a factor. The average return is 7.12%.
+- **Averaging speeds or flow rates.** For rates over equal distances or volumes the harmonic mean is correct, not the geometric mean.
+- **Mixing periods of different length.** Quarterly and yearly factors cannot go into one list. Convert them all to the same period first.
+- **Dropping a zero count.** A zero makes the product zero. Labs usually replace a zero count with half the detection limit and state that they did so.

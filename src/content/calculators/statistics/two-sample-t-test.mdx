@@ -2,10 +2,10 @@
 title: Two-Sample t-Test Calculator (Welch & Pooled)
 description: Compare two means with a two-sample t-test from summary statistics — Welch or pooled — and get the t statistic, degrees of freedom and p-values.
 category: statistics
-intro: "A two-sample t-test asks whether two independent groups have different population means, using each group's mean, standard deviation and size. This two-sample t-test calculator runs Welch's unequal-variance test by default, or the classic pooled Student's t-test, and returns the t statistic, degrees of freedom and two-tailed and one-tailed p-values."
+intro: "A two-sample t-test asks whether two independent groups have different population means, using only each group's mean, standard deviation and size. This two-sample t-test calculator runs Welch's unequal-variance test or the pooled Student's test and returns t, the degrees of freedom and the p-values.\n\nQuality engineers use it to compare two machines, suppliers or shifts, researchers to compare a treatment group with a control, and analysts to judge an A/B test on an averaged metric."
 keywords: [two sample t test calculator, independent t test calculator, welch t test calculator, pooled t test, compare two means, t test from summary statistics, unequal variance t test]
 published: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-02
 variables:
   - id: pool
     label: Test
@@ -43,6 +43,10 @@ faq:
     a: No. Measurements on the same subjects are paired, not independent. Take the difference for each subject and use the one-sample t-test on the differences with a hypothesised mean of 0.
   - q: What does the p-value mean here?
     a: It is the probability of seeing a difference in means at least as large as yours if the two population means were actually equal. It is not the probability that the null hypothesis is true.
+  - q: "How do I get a confidence interval for the difference in means?"
+    a: "Use x̄₁ − x̄₂ ± t* × SE with the same degrees of freedom as the test. For the default data, 4.3 ± 2.0185 × 2.1094 gives a 95% interval of 0.04 to 8.56. If the interval excludes zero, the two-tailed test is significant at the matching α."
+  - q: "What is Cohen's d for two independent groups?"
+    a: "It is the difference in means divided by the pooled standard deviation. For the default data the pooled SD is 7.543, so d = 4.3 ÷ 7.543 = 0.570, a medium effect by the usual 0.2, 0.5 and 0.8 guide."
 related: [statistics/one-sample-t-test, statistics/p-value, statistics/standard-error, statistics/sample-size]
 ---
 
@@ -94,3 +98,31 @@ The same 4.3-point difference is not significant with 5 per group but highly sig
 - Groups must be **independent** — different people, batches or machines in each.
 - Each group should be roughly normal, or large enough (about 30+) for the central limit theorem to help.
 - For more than two groups use ANOVA rather than repeated t-tests, which inflate the false-positive rate.
+
+## Confidence interval for the difference
+
+A p-value says only whether the difference could be zero. The interval x̄₁ − x̄₂ ± t* × SE shows how large it plausibly is. For the example data with Welch's 41.69 degrees of freedom:
+
+| Confidence level | t* | Lower limit | Upper limit | Excludes 0? |
+|---|---|---|---|---|
+| 90% | 1.6822 | 0.75 | 7.85 | Yes |
+| 95% | 2.0185 | 0.04 | 8.56 | Yes |
+| 99% | 2.6990 | −1.39 | 9.99 | No |
+
+At 95% the interval runs from 0.04 to 8.56 points. It only just clears zero, which matches p = 0.0479: the groups probably differ, but the true gap could be anything from a trivial fraction of a point to about 8.6 points.
+
+## How the test is used in practice
+
+- **Machine or supplier comparison.** Take a random sample of parts from each source over several shifts, measure the same characteristic with the same gauge, and test the means. Record the gauge, the dates and the sampling method so the result can be repeated.
+- **Clinical and lab studies.** Subjects are randomised into two arms before treatment, so the groups are independent by design.
+- **A/B tests on a continuous metric** such as order value or session time. With thousands of users per arm the test detects tiny differences, so judge the size of the gap as well as p.
+
+Report the means, SDs, sizes, the test used (Welch or pooled), t, df, p and the confidence interval. A standardised effect size helps readers compare studies: here Cohen's d = 4.3 ÷ 7.543 = **0.570**, using the pooled SD of 7.543.
+
+## Common mistakes
+
+- **Choosing pooled because it gives the smaller p-value.** In the example the pooled test gives p = 0.0400 against Welch's 0.0479. Decide on the method before looking at the result; Welch is the default.
+- **Entering the standard error instead of the standard deviation.** Many reports quote mean ± SE. Multiply the SE by √n to get the SD before entering it, or the test becomes far too sensitive.
+- **Testing paired data as two samples.** Before-and-after readings on the same units carry a correlation that this test ignores, so it wastes power.
+- **Running many pairwise tests.** Comparing four groups two at a time is six tests, and the chance of at least one false positive at α = 0.05 rises to about 26%.
+- **Ignoring a large variance ratio.** Here s₂²/s₁² = 2.06. A ratio like this is exactly when the pooled test misleads, especially when the larger variance sits in the smaller group.

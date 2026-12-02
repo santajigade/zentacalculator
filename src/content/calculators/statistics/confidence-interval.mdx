@@ -2,10 +2,10 @@
 title: Confidence Interval Calculator (Mean)
 description: Calculate a confidence interval for a mean from the sample mean, standard deviation and sample size.
 category: statistics
-intro: "A confidence interval gives a range that is likely to contain the true population mean, based on a sample. It shows how precise an estimate is."
+intro: "A confidence interval is a range built around a sample mean that is likely to contain the true population mean. This confidence interval calculator takes the sample mean, standard deviation, sample size and confidence level and returns the margin of error and both bounds.\n\nResearchers, quality engineers and lab analysts use it to report how precise an average is, to compare batches or methods, and to judge whether more samples are worth collecting."
 keywords: [confidence interval calculator, 95% confidence interval, margin of error, sample mean, z interval]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - id: zc
     label: Confidence level
@@ -32,6 +32,10 @@ faq:
     a: "Increase the sample size (quadrupling n halves the width) or accept a lower confidence level."
   - q: "Should I use z or t?"
     a: "This uses z, which is accurate for samples of about 30 or more. For small samples, a t-interval is wider."
+  - q: "How many samples do I need for a given margin of error?"
+    a: "Rearrange the formula: n = (z × s ÷ E)². For a 95% margin of 1.0 with a standard deviation of 12, n = (1.96 × 12)² = 553.2, so collect 554 samples. Halving the margin needs four times as many."
+  - q: "What is the difference between a confidence interval and a prediction interval?"
+    a: "A confidence interval covers the population mean. A prediction interval covers one future observation and also includes the scatter of individual values. For the default data the 95% confidence interval is 47.65 to 52.35, while a single new reading is expected between about 26.5 and 73.5."
 related: [statistics/margin-of-error, statistics/sample-size, statistics/standard-error]
 ---
 
@@ -99,3 +103,31 @@ For percentages (such as survey results) use the [margin of error calculator](/s
 | 95% | 1.960 |
 | 98% | 2.326 |
 | 99% | 2.576 |
+
+## Margin of error against sample size
+
+Standard deviation 12 and mean 50, as in the default example. The margin falls with the square root of n, so each extra sample buys less precision than the one before.
+
+| n | 95% margin | 95% interval | 99% margin |
+|---|---|---|---|
+| 10 | 7.44 | 42.56 to 57.44 | 9.77 |
+| 25 | 4.70 | 45.30 to 54.70 | 6.18 |
+| 50 | 3.33 | 46.67 to 53.33 | 4.37 |
+| 100 | 2.35 | 47.65 to 52.35 | 3.09 |
+| 200 | 1.66 | 48.34 to 51.66 | 2.19 |
+| 400 | 1.18 | 48.82 to 51.18 | 1.55 |
+| 1,000 | 0.74 | 49.26 to 50.74 | 0.98 |
+
+## Using confidence intervals in practice
+
+A laboratory that reports a mean of 50 from 100 readings should write it as 50 ± 2.35 (95%), not just 50. The interval tells the reader how far the true value could plausibly be from the reported one. Quality engineers compare a batch interval against a specification: if the whole interval sits inside the limits, the batch mean is acceptably on target.
+
+When planning a study, run the formula backwards. To get a 95% margin of 1.0 with a standard deviation of 12, you need n = (1.96 × 12 ÷ 1.0)² rounded up, which is 554 samples. A pilot run gives the standard deviation estimate.
+
+## Common mistakes
+
+- **Using z with a small sample.** With n = 10 the correct t* is 2.262, giving a margin of 8.58 instead of the z margin of 7.44. The z interval is about 13% too narrow.
+- **Reading the interval as the spread of individual values.** The interval 47.65 to 52.35 is for the mean. About 95% of single values fall between 26.5 and 73.5, a range ten times wider.
+- **Entering the standard error as the standard deviation.** If you already divided by √n, the calculator divides again and the margin comes out 10 times too small for n = 100.
+- **Treating overlapping intervals as proof of no difference.** Two means can differ significantly even when their 95% intervals overlap slightly. Use a [two-sample t-test](/statistics/two-sample-t-test/) for the comparison.
+- **Ignoring how the sample was taken.** The formula assumes random, independent readings. Readings taken one after another from a drifting instrument give an interval that is too narrow.

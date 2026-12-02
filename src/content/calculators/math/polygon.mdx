@@ -2,10 +2,10 @@
 title: Regular Polygon Calculator (Angles, Area, Perimeter)
 description: Find the interior and exterior angles, number of diagonals, perimeter and area of any regular polygon — triangle, hexagon, octagon and more.
 category: math
-intro: "A regular polygon has equal sides and equal angles. Its area, perimeter and angles all follow from the number of sides and one length."
+intro: "A regular polygon has all sides equal and all angles equal, so its angles, area and perimeter follow from the number of sides and one length. This regular polygon calculator returns the angle sum, each interior and exterior angle, the number of diagonals, the perimeter and the area.\n\nStudents use it for geometry homework, while machinists, tilers and woodworkers use it to set out hexagonal nuts, octagonal frames, paving patterns and mitre angles."
 keywords: [polygon calculator, interior angle of polygon, sum of interior angles, hexagon area, octagon area, regular polygon area, exterior angle, number of diagonals]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - { id: n, label: Number of sides, default: 6, min: 3, decimals: 0 }
   - { id: s, label: Side length, family: length, unit: cm, imperialUnit: in, default: 10, min: 0 }
@@ -31,6 +31,10 @@ faq:
     a: (3√3 ÷ 2) × s², about 2.598 × s². With 10 cm sides, about 259.8 cm².
   - q: Do exterior angles always add to 360°?
     a: Yes, for any convex polygon the exterior angles sum to 360°.
+  - q: "How do I find the side of a hexagon from the across-flats size?"
+    a: "Divide the across-flats distance by √3. A 10 mm hex has sides of 5.774 mm and measures 11.547 mm across the corners."
+  - q: "What is the area of a regular polygon from its circumradius?"
+    a: "A = ½ n R² sin(360° ÷ n). A regular octagon drawn inside a circle of 10 cm radius has an area of 282.84 cm²."
 related: [math/triangle-area, math/circle, math/rectangle, math/law-of-cosines]
 ---
 
@@ -74,3 +78,43 @@ Regular hexagons tile a flat surface with no gaps and use the least perimeter fo
 - Inradius (centre to middle of a side): r = s ÷ (2 tan(π ÷ n))
 
 As n grows large, the polygon approaches a circle.
+
+## Worked example
+
+A regular hexagon with 10 cm sides, the default:
+
+- Sum of interior angles = (6 − 2) × 180° = **720°**
+- Each interior angle = 720° ÷ 6 = **120°**, each exterior angle = 360° ÷ 6 = **60°**
+- Diagonals = 6 × (6 − 3) ÷ 2 = **9**
+- Perimeter = 6 × 10 = **60 cm**
+- Area = 6 × 10² ÷ (4 × tan 30°) = **259.81 cm²**
+
+The circumradius is 10.00 cm and the inradius is 8.660 cm. As a check, half the perimeter times the inradius gives 0.5 × 60 × 8.660 = 259.81 cm², the same area.
+
+## Hexagon nut dimensions
+
+A hex nut is a regular hexagon. Its spanner size is the distance across flats, twice the inradius, and the distance across corners is twice the circumradius. The side and area below are computed from ISO 4032 across-flats sizes.
+
+| Thread | Across flats | Side length | Across corners | Hexagon area |
+|---|---|---|---|---|
+| M6 | 10 mm | 5.77 mm | 11.55 mm | 86.6 mm² |
+| M8 | 13 mm | 7.51 mm | 15.01 mm | 146.4 mm² |
+| M10 | 16 mm | 9.24 mm | 18.48 mm | 221.7 mm² |
+| M12 | 18 mm | 10.39 mm | 20.78 mm | 280.6 mm² |
+| M16 | 24 mm | 13.86 mm | 27.71 mm | 498.8 mm² |
+| M20 | 30 mm | 17.32 mm | 34.64 mm | 779.4 mm² |
+| M24 | 36 mm | 20.78 mm | 41.57 mm | 1122.4 mm² |
+
+## Setting out polygons in practice
+
+- **Mitre angle.** Each joint of an n-sided frame is cut at half the exterior angle, 180° ÷ n. An octagonal frame needs 22.5° cuts and a hexagonal one 30°.
+- **Drawing on a circle.** Mark the circumradius with compasses and step around with chords of length s. For a hexagon the chord equals the radius, which is why a compass marks six equal steps around a circle.
+- **Bar stock.** The smallest round bar that a hexagon or square can be machined from has a diameter equal to the distance across corners.
+
+## Common mistakes
+
+- **Evaluating tan in degrees as if it were radians.** π ÷ n is in radians. A spreadsheet that receives 180 ÷ 6 = 30 as radians gives −23.4 cm² for the default hexagon instead of 259.8 cm².
+- **Using the spanner size as the side length.** A 13 mm nut has 13 mm across the flats, but each side is only 7.51 mm.
+- **Applying "each interior angle" to an irregular polygon.** The sum (n − 2) × 180° holds for every simple polygon, but dividing it by n only works when all angles are equal.
+- **Mixing up circumradius and inradius.** For a hexagon with 10 cm sides they differ by 1.34 cm, enough to make a cut-out too tight or too loose.
+- **Counting sides as diagonals.** n(n − 3) ÷ 2 counts only the lines through the inside. The 6 sides of the hexagon are not among its 9 diagonals.

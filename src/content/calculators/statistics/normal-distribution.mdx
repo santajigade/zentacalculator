@@ -2,10 +2,10 @@
 title: Normal Distribution Probability Calculator
 description: Find the probability that a normally distributed value is below, above or between limits — from mean and standard deviation.
 category: statistics
-intro: "The normal distribution is the familiar bell curve. It describes heights, measurement errors and many natural quantities, and lets you find the probability of values in any range. This free normal distribution probability calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The normal distribution is the symmetric bell curve that describes measurement errors, test scores, part dimensions and many natural quantities. This normal distribution calculator finds the probability below, above or between two limits from the mean and standard deviation, and can also work back from a probability to a limit.\n\nStudents, quality engineers and analysts use it to estimate reject rates, set tolerance limits, read percentiles and check how unusual a result is."
 keywords: [normal distribution calculator, bell curve, probability, normal cdf, between two values, percentile]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-02
 variables:
   - { id: mu, label: Mean (μ), default: 100 }
   - { id: s, label: Standard deviation (σ), default: 15, min: 0.0000001 }
@@ -29,6 +29,10 @@ faq:
     a: "About 15.9% of values lie more than one standard deviation above the mean."
   - q: "How do I find the probability between two values?"
     a: "Enter both limits. The calculator gives P(a < X < b) = P(X < b) − P(X < a)."
+  - q: "How do I find the probability for an average of several values?"
+    a: "Use the standard error σ ÷ √n as the standard deviation. For the average of 9 IQ scores, enter σ = 5. The chance that the average exceeds 105 is 15.87%."
+  - q: "What is the continuity correction?"
+    a: "When a normal curve approximates whole-number counts, widen each limit by 0.5. For 100 fair coin flips (mean 50, σ 5), P(55 or fewer heads) uses 55.5 as the limit and gives 86.4%."
 related: [statistics/z-score, statistics/empirical-rule]
 ---
 
@@ -81,3 +85,32 @@ Incomes, waiting times, insurance claims and many financial returns are skewed o
 ## Manufacturing example
 
 Bolts have a mean length of 50.0 mm with σ = 0.1 mm and a tolerance of 49.8–50.2 mm. The share within tolerance is 95.4%, so about 4.6% are rejected.
+
+## Probability table for μ = 100, σ = 15
+
+Computed from Φ(z) for the default distribution. Use it to check a result or to read percentiles directly.
+
+| x | z | P(X < x) | P(X > x) |
+|---|---|---|---|
+| 70 | −2.00 | 2.28% | 97.72% |
+| 80 | −1.33 | 9.12% | 90.88% |
+| 90 | −0.67 | 25.25% | 74.75% |
+| 100 | +0.00 | 50.00% | 50.00% |
+| 110 | +0.67 | 74.75% | 25.25% |
+| 120 | +1.33 | 90.88% | 9.12% |
+| 130 | +2.00 | 97.72% | 2.28% |
+| 145 | +3.00 | 99.87% | 0.13% |
+
+## How it is used in practice
+
+In manufacturing the calculator turns a process mean and standard deviation into a reject rate. The bolt example above has 95.4% within tolerance when centred, but if the mean drifts to 50.05 mm with the same σ, the in-tolerance share falls to 92.7%. That drop is why process capability indices track centring as well as spread.
+
+For sample averages rather than single values, divide σ by √n first. The mean of 9 IQ scores has a standard deviation of 15 ÷ 3 = 5, so the chance that the average of 9 people exceeds 105 is 15.87%, the same as one person exceeding 115.
+
+## Common mistakes
+
+- **Entering the variance instead of the standard deviation.** Typing 225 for σ makes P(IQ < 115) come out as 52.7% instead of 84.1%.
+- **Swapping the limits.** If a is larger than b the between result goes negative or meaningless. Keep a as the lower limit.
+- **Skipping the continuity correction for counts.** For 100 coin flips, P(55 or fewer heads) is 86.4% with 55.5 as the limit but 84.1% with 55.
+- **Assuming normality for skewed data.** Repair times, incomes and particle sizes are usually right-skewed, so the normal model underestimates the long tail.
+- **Using single-value σ for a sample mean.** Probabilities for averages need σ ÷ √n, otherwise unusual averages look common.

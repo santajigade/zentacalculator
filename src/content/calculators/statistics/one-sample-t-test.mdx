@@ -2,10 +2,10 @@
 title: One-Sample t-Test Calculator (t Statistic & p-Value)
 description: Run a one-sample t-test from the sample mean, standard deviation and size — get the t statistic, degrees of freedom, p-values and effect size.
 category: statistics
-intro: "A one-sample t-test checks whether the mean of a sample differs from a hypothesised population mean when the population standard deviation is unknown. This one-sample t-test calculator turns the sample mean, standard deviation and sample size into the t statistic, degrees of freedom, two-tailed and one-tailed p-values and Cohen's d."
+intro: "A one-sample t-test checks whether a sample mean differs from a hypothesised population mean when the population standard deviation is unknown. This one-sample t-test calculator turns the sample mean, standard deviation and size into the t statistic, degrees of freedom, p-values and Cohen's d.\n\nQuality inspectors use it to check fill weights or dimensions against a target, lab analysts to test a method against a certified value, and students to learn hypothesis testing step by step."
 keywords: [one sample t test calculator, t test calculator, t statistic calculator, one sample t test p value, t test from mean and standard deviation, student t test, hypothesis test mean]
 published: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-02
 variables:
   - { id: xbar, label: Sample mean x̄, default: 103.2 }
   - { id: mu0, label: Hypothesised mean μ₀, default: 100 }
@@ -35,6 +35,10 @@ faq:
     a: The observations are independent and come from a roughly normal population. The test is fairly robust to non-normality for n of 30 or more, but small samples with strong skew or outliers call for a non-parametric test such as the Wilcoxon signed-rank test.
   - q: Should I use the one-tailed or two-tailed p-value?
     a: Use the two-tailed p-value unless you decided before seeing the data that only one direction matters. A one-tailed p-value is half the two-tailed one when the effect is in the predicted direction.
+  - q: "How large a sample would make the default result significant?"
+    a: "With the same mean of 103.2 g and SD of 8.5 g, the two-tailed p-value falls below 0.05 from n = 30. At n = 25 it is 0.0720. Plan the sample size before testing so a real difference of this size is not missed."
+  - q: "How does the confidence interval relate to the one-sample t-test?"
+    a: "A two-tailed test at α rejects μ₀ exactly when μ₀ lies outside the (1 − α) confidence interval. For the default data the 95% interval is 99.69 to 106.71 g, which contains 100 g, so the test does not reject at 0.05."
 related: [statistics/two-sample-t-test, statistics/p-value, statistics/standard-error, statistics/confidence-interval]
 ---
 
@@ -88,3 +92,33 @@ Reject the null hypothesis when |t| exceeds the critical value for your df and �
 - **Statistical vs practical significance** — with a large n even a tiny difference gives a small p-value. Report the effect size (Cohen's d ≈ 0.2 small, 0.5 medium, 0.8 large) and a [confidence interval](/statistics/confidence-interval/) alongside p.
 - **Paired data** — for before/after measurements on the same items, compute the differences and run a one-sample t-test on them with μ₀ = 0. That is exactly a paired t-test.
 - **Outliers** — one extreme value inflates s and can hide a real difference; check the data with a [box-plot or quartiles](/statistics/quartiles/) first.
+
+## Confidence interval for the mean
+
+The same numbers give a 95% interval: x̄ ± t* × SE = 103.2 ± 2.064 × 1.7 = **99.69 g to 106.71 g**. The interval includes 100 g, which is why the two-tailed test at α = 0.05 does not reject μ₀. The test and the interval always agree when they use the same α and df.
+
+## How sample size changes the verdict
+
+Keeping x̄ = 103.2 g and s = 8.5 g but changing the number of packs:
+
+| n | SE (g) | t | p (two-tailed) | Significant at 0.05? |
+|---|---|---|---|---|
+| 10 | 2.6879 | 1.1905 | 0.2643 | No |
+| 25 | 1.7000 | 1.8824 | 0.0720 | No |
+| 40 | 1.3440 | 2.3810 | 0.0222 | Yes |
+| 50 | 1.2021 | 2.6620 | 0.0105 | Yes |
+| 100 | 0.8500 | 3.7647 | 0.0003 | Yes |
+
+The 3.2 g overfill becomes significant from n = 30 packs. A non-significant result at n = 25 does not show that the machine is on target; it shows the sample was too small to tell.
+
+## Using the test in practice
+
+In a filling or machining check, weigh or measure a random sample spread across the run rather than consecutive parts, so the sample reflects the whole batch. Use a calibrated balance or gauge whose resolution is at least ten times finer than the difference you care about. In a lab, the same test compares repeated measurements of a reference material with its certified value to look for method bias.
+
+## Common mistakes
+
+- **Using n instead of n − 1 for the degrees of freedom.** With small samples this lowers the critical t and overstates significance.
+- **Using the population SD formula for s.** Compute s with the n − 1 divisor; most spreadsheets call it STDEV.S.
+- **Choosing the tail after seeing the data.** The example is significant one-tailed (p = 0.036) but not two-tailed (p = 0.072); switching tails afterwards doubles the false-positive rate.
+- **Reading p > 0.05 as proof that μ = μ₀.** It only means the data are compatible with μ₀; the interval above also allows a mean as high as 106.7 g.
+- **Testing non-independent readings.** Repeat measurements of the same pack, or consecutive parts from a drifting process, make s too small and p misleadingly low.

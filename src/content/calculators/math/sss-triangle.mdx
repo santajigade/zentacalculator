@@ -2,10 +2,10 @@
 title: SSS Triangle Calculator (Angles, Area from 3 Sides)
 description: Solve a triangle from its three sides (SSS) — all three angles, area by Heron's formula, perimeter, heights, medians, inradius and circumradius.
 category: math
-intro: "When you know the lengths of all three sides of a triangle, everything else about it is fixed: the law of cosines gives the angles and Heron's formula gives the area. This SSS triangle calculator solves the whole triangle from three sides — the three angles, the area, the perimeter and semi-perimeter, the three heights and medians, and the radii of the inscribed and circumscribed circles."
+intro: "Three side lengths fix a triangle completely: the law of cosines gives each angle and Heron's formula gives the area. This SSS triangle calculator solves the whole triangle from three sides, including the angles, area, perimeter, heights, medians, inradius and circumradius.\n\nSurveyors, builders and students use it when sides can be taped but angles are hard to measure, such as plots, roof trusses and set-out triangles."
 keywords: [sss triangle calculator, triangle calculator 3 sides, find angles of a triangle given 3 sides, herons formula calculator, triangle area from three sides, triangle solver, sss calculator]
 published: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-03
 variables:
   - { id: a, label: Side a, family: length, unit: cm, imperialUnit: in, default: 7, min: 0 }
   - { id: b, label: Side b, family: length, unit: cm, imperialUnit: in, default: 8, min: 0 }
@@ -46,6 +46,10 @@ faq:
     a: No — each side must be shorter than the sum of the other two (the triangle inequality). For 2, 3 and 6 the two short sides add up to only 5, so no triangle exists and the calculator shows no valid angles or area.
   - q: How do I tell if a triangle is right, acute or obtuse from its sides?
     a: Compare the square of the longest side c with a² + b². If c² = a² + b² the triangle is right-angled, if c² is smaller it is acute and if c² is larger it is obtuse. The largest angle is always opposite the longest side.
+  - q: "How do I find the area of a four-sided plot from its sides?"
+    a: "Measure one diagonal as well and treat the plot as two triangles, each solved from three sides. For sides 40, 55, 48 and 35 m with a 62 m diagonal, the areas are 1,082.5 m² and 836.3 m², a total of 1,918.8 m²."
+  - q: "How accurate are angles worked out from measured sides?"
+    a: "For a well-shaped triangle the error is small: lengthening side c of the default 7, 8, 9 triangle by 0.1 cm changes angle C by 0.96°. For very flat triangles the same 0.1 error can change the largest angle by several degrees."
 related: [math/law-of-cosines, math/law-of-sines, math/triangle-area, math/pythagorean-theorem]
 ---
 
@@ -93,3 +97,35 @@ A triangle with sides a = 7 cm, b = 8 cm and c = 9 cm:
 - **Setting out on site:** builders use three measured sides — a 3-4-5 or 6-8-10 triangle — to set out a right angle, and surveyors solve plots of land by dividing them into triangles measured on all three sides.
 - The medians meet at the centroid, two thirds of the way from each corner; the inscribed circle touches all three sides and the circumscribed circle passes through all three corners.
 - For a right triangle with two known sides, the [Pythagorean theorem calculator](/math/pythagorean-theorem/) gives the third side directly.
+
+## Field example: area of a four-sided plot
+
+A plot with sides of 40 m, 55 m, 48 m and 35 m has a measured diagonal of 62 m that splits it into two triangles:
+
+- Triangle 1, sides 40, 55 and 62 m: area **1,082.5 m²**
+- Triangle 2, sides 62, 48 and 35 m: area **836.3 m²**
+- Plot area = 1,918.8 m², which is 0.1919 ha or 0.474 acres
+
+Four sides alone do not fix a quadrilateral, because it can flex like a hinged frame. Taping one diagonal makes it rigid and solvable.
+
+## How measurement errors affect the answer
+
+Angles from three sides are reliable for well-shaped triangles but become sensitive as the triangle flattens. The table adds 0.1 to the third side of a 10, 10, c triangle and shows the change.
+
+| Sides | Angle C | Change in C | Area | Change in area |
+|---|---|---|---|---|
+| 10, 10, 10 | 60.00° | +0.66° | 43.30 | +0.66% |
+| 10, 10, 14 | 88.85° | +0.81° | 49.99 | +0.02% |
+| 10, 10, 17 | 116.42° | +1.10° | 44.78 | −0.97% |
+| 10, 10, 19 | 143.61° | +1.88° | 29.66 | −4.51% |
+| 10, 10, 19.8 | 163.78° | +4.76° | 13.97 | −28.84% |
+
+For the default 7, 8, 9 cm triangle, measuring c as 9.1 cm instead of 9 cm moves angle C by 0.96° and the area by 0.131 cm². On site, keep triangles close to equilateral where you can and avoid angles under about 20°.
+
+## Common mistakes
+
+- **Matching angles to the wrong sides.** Angle A is opposite side a. In the default triangle the largest angle, 73.40°, is opposite the longest side of 9 cm.
+- **Mixing units across sides.** All three sides must be in the same unit, or each field must show its own unit. One side in metres among two in centimetres gives a triangle that cannot exist.
+- **Using sides that break the triangle inequality.** 3, 4 and 7 make a flat line with zero area, not a triangle. Recheck the measurements before trusting any output.
+- **Rounding angles before checking the sum.** 48.19° + 58.41° + 73.40° = 180.00°. If rounded angles add to 179.99° or 180.01°, that is rounding, not an error.
+- **Confusing a median with a height.** The median runs to the middle of a side; the height meets it at 90°. They match only in an isosceles triangle on its base.

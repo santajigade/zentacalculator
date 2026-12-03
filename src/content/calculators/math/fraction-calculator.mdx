@@ -2,10 +2,10 @@
 title: Fraction Calculator (Add, Subtract, Multiply, Divide)
 description: Add, subtract, multiply and divide two fractions at once — every answer simplified to lowest terms and shown as a decimal, with the steps explained.
 category: math
-intro: "Working with fractions means finding common denominators, multiplying across and simplifying the result — easy to get wrong by hand. This fraction calculator takes two fractions and gives their sum, difference, product and quotient at the same time, each reduced to lowest terms with the greatest common factor and also shown as a decimal."
+intro: "Adding, subtracting, multiplying and dividing fractions needs common denominators, reciprocals and a final simplification. This fraction calculator takes two fractions and returns all four results at once, each in lowest terms and as a decimal.\n\nStudents use it to check homework, and cooks, carpenters and machinists use it for recipe amounts and inch measurements such as 3/4 in plus 5/16 in."
 keywords: [fraction calculator, adding fractions calculator, subtracting fractions, multiplying fractions calculator, dividing fractions calculator, simplify fractions, fractions with different denominators]
 published: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-03
 variables:
   - { id: a, label: Numerator of the first fraction, default: 3, decimals: 0 }
   - { id: b, label: Denominator of the first fraction, default: 4, min: 1, decimals: 0 }
@@ -46,6 +46,10 @@ faq:
     a: Divide the numerator and the denominator by their greatest common factor. For 38/24 the GCF is 2, giving 19/12. A fraction is in lowest terms when the GCF of the numerator and denominator is 1.
   - q: How do I enter a mixed number or a negative fraction?
     a: Convert a mixed number to an improper fraction first — 2 1/3 becomes (2 × 3 + 1)/3 = 7/3. For a negative fraction, put the minus sign on the numerator, for example −3 over 4.
+  - q: "How do I add three or more fractions?"
+    a: "Add two at a time, or put them all over one common denominator. For 1/2 + 1/3 + 1/4 the LCD is 12, giving 6/12 + 4/12 + 3/12 = 13/12, or 1 1/12. With this calculator, add the first two, then enter that result with the third fraction."
+  - q: "Why does dividing by a fraction give a bigger number?"
+    a: "Dividing asks how many of the second fraction fit into the first. Since 5/6 is less than 1, it fits into 3/4 almost once, 9/10 of a time, and dividing by 1/2 doubles a number because two halves fit into every whole."
 related: [math/fraction-to-decimal, math/gcf-lcm, math/ratio, math/percentage]
 ---
 
@@ -88,3 +92,32 @@ With the lowest common denominator (12) the sum is 9/12 + 10/12 = 19/12 — the 
 - **Dividing by zero:** a fraction with a denominator of 0 is undefined, and you cannot divide by a fraction whose numerator is 0.
 - **Cancel first:** when multiplying, cancelling common factors across before multiplying keeps the numbers small — 4/9 × 3/8 = (1 × 1)/(3 × 2) = 1/6.
 - To turn a fraction into a decimal or percentage, use the [fraction to decimal calculator](/math/fraction-to-decimal/); to find the GCF or LCM of two numbers, use the [GCF and LCM calculator](/math/gcf-lcm/).
+
+## Lowest common denominator in practice
+
+For 3/4 and 5/6 the lowest common denominator is the least common multiple of 4 and 6, which is 12. Rewriting gives 9/12 and 10/12, so the sum is 19/12 straight away. Multiplying the denominators (24) also works but leaves 38/24 to simplify. For large denominators the [GCF and LCM calculator](/math/gcf-lcm/) finds the LCD.
+
+## Inch fractions in the workshop
+
+Imperial rules and drill sets are marked in halves, quarters, eighths and sixteenths. A 3/4 in board on a 5/16 in shim stands 17/16 in = 1.0625 in = 26.99 mm tall. Enter 3, 4, 5 and 16 to check.
+
+| Fraction | Decimal inch | Millimetres |
+|---|---|---|
+| 1/16 in | 0.0625 | 1.5875 mm |
+| 1/8 in | 0.1250 | 3.1750 mm |
+| 3/16 in | 0.1875 | 4.7625 mm |
+| 1/4 in | 0.2500 | 6.3500 mm |
+| 5/16 in | 0.3125 | 7.9375 mm |
+| 3/8 in | 0.3750 | 9.5250 mm |
+| 1/2 in | 0.5000 | 12.7000 mm |
+| 5/8 in | 0.6250 | 15.8750 mm |
+| 3/4 in | 0.7500 | 19.0500 mm |
+| 7/8 in | 0.8750 | 22.2250 mm |
+
+## Common mistakes
+
+- **Adding tops and bottoms.** 3/4 + 5/6 is not (3 + 5)/(4 + 6) = 4/5. The correct sum, 19/12, is more than 1, as two fractions near 1 must be.
+- **Flipping the wrong fraction when dividing.** Only the second fraction is inverted. 4/3 × 5/6 = 10/9 is wrong; 3/4 × 6/5 = 9/10 is right.
+- **Multiplying mixed numbers part by part.** 1 1/2 × 2 1/2 is not 1 × 2 + 1/2 × 1/2 = 2 1/4. Convert to 3/2 × 5/2 = 15/4 = 3 3/4 first.
+- **Losing the minus sign.** 3/4 − 5/6 is −1/12, a small negative number, because 5/6 is the larger fraction.
+- **Stopping before lowest terms.** 15/24 and 5/8 are the same value, but most answer keys and drawings expect 5/8.

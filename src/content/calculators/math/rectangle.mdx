@@ -2,10 +2,10 @@
 title: Rectangle Calculator (Area, Perimeter, Diagonal)
 description: Calculate a rectangle's area, perimeter and diagonal from length and width — or a missing side from the area.
 category: math
-intro: "A rectangle's area, perimeter and diagonal follow from its length and width. These are the most common calculations for rooms, plots and screens."
+intro: "Length and width are all you need to describe a rectangle: area, perimeter and diagonal follow directly. This rectangle calculator works them out, and it can also run backwards to find a missing side from the area or the diagonal.\n\nHomeowners use it for flooring, paint and fencing, builders use the diagonal to check that corners are square, and students use it for basic geometry and unit conversion."
 keywords: [rectangle area, perimeter, diagonal, length width, area of rectangle, square feet, square metres]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: l, label: Length, family: length, unit: m, imperialUnit: ft, default: 8, min: 0 }
   - { id: w, label: Width, family: length, unit: m, imperialUnit: ft, default: 5, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: 12 × 15 = 180 square feet.
   - q: How do I convert square metres to square feet?
     a: Multiply by 10.764. Or switch the area unit in the calculator.
+  - q: "Does doubling the length and width double the area?"
+    a: "No, it multiplies the area by four. An 8 m by 5 m rectangle has 40 m², while a 16 m by 10 m rectangle has 160 m². The perimeter does double, from 26 m to 52 m."
+  - q: "How do I find the length and width from the area and perimeter?"
+    a: "Solve x² − (P ÷ 2)x + A = 0. With A = 40 m² and P = 26 m this is x² − 13x + 40 = 0, whose roots are 8 and 5, so the rectangle is 8 m by 5 m."
 related: [math/polygon, math/triangle-area, math/trapezoid-area, math/pythagorean-theorem]
 ---
 
@@ -86,3 +90,33 @@ For a room that is not quite rectangular, measure the length at both ends and th
 ## Unit reminders
 
 1 m² = 10.764 ft² · 1 acre = 4,046.9 m² · 1 hectare = 10,000 m²
+
+## Checking corners with the diagonal
+
+Builders set out a rectangle by measuring both diagonals. The default 8 m × 5 m room should have diagonals of 9.434 m each. If one corner is just 1° out of square, the shape becomes a parallelogram and the diagonals measure **9.508 m and 9.360 m**, a difference of -148 mm that is easy to see with a tape. Adjust until the two match.
+
+## Screen sizes are rectangle diagonals
+
+A television or monitor is sold by its diagonal. For the 16:9 shape the width is the diagonal × 16 ÷ √(16² + 9²) = diagonal × 0.8716 and the height is the diagonal × 0.4903. A 55 inch screen is therefore 47.9 in wide and 27.0 in tall.
+
+| Diagonal | Width | Height | Screen area |
+|---|---|---|---|
+| 32 in | 27.9 in (70.8 cm) | 15.7 in (39.8 cm) | 438 in² |
+| 43 in | 37.5 in (95.2 cm) | 21.1 in (53.5 cm) | 790 in² |
+| 55 in | 47.9 in (121.8 cm) | 27.0 in (68.5 cm) | 1,293 in² |
+| 65 in | 56.7 in (143.9 cm) | 31.9 in (80.9 cm) | 1,805 in² |
+| 75 in | 65.4 in (166.0 cm) | 36.8 in (93.4 cm) | 2,404 in² |
+
+Going from 55 in to 75 in adds only 20 in to the diagonal but 86% to the screen area, because area grows with the square of the size.
+
+## Finding the sides from area and perimeter
+
+If you know only that a plot has an area of 40 m² and a perimeter of 26 m, the sides are the two roots of x² − 13x + 40 = 0, which are **8 m and 5 m**. When the square of half the perimeter is smaller than four times the area, no rectangle fits.
+
+## Common mistakes
+
+- **Mixing units.** Entering 8 m and 500 cm as 8 × 500 gives 4,000 instead of 40 m². Convert both sides to one unit first, or use the unit menus.
+- **Converting area with the length factor.** 40 m² is 430.6 ft², not 40 × 3.281 = 131.2 ft². Area conversion uses the length factor squared, 10.764.
+- **Expecting area to double when the sides double.** Doubling both sides of the 8 × 5 room gives 16 × 10 = 160 m², four times the area, while the perimeter only doubles.
+- **Measuring to the wrong face.** Floor area uses the inside faces of the walls; an outside measurement on a house with 230 mm walls adds a strip all round.
+- **Using the perimeter as wall area.** Paint and wallpaper need the perimeter times the wall height, so the 26 m perimeter becomes 26 × 2.4 = 62.4 m² of wall at a 2.4 m ceiling before openings are deducted.

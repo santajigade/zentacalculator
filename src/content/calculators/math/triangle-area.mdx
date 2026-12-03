@@ -2,10 +2,10 @@
 title: Triangle Area Calculator
 description: Calculate the area of a triangle from its base and height, or find the height or base from the area.
 category: math
-intro: "A triangle's area can be found from its base and height, from three sides using Heron's formula, or from two sides and the angle between them. This free triangle area calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Any triangle covers exactly half the area of the rectangle drawn around its base and height. This triangle area calculator finds the area from the base and perpendicular height, or works backwards to the base or height when the area is known.\n\nStudents use it for geometry homework, while builders, surveyors, sailmakers and gardeners use it for gable walls, plots, sails and beds with sloping edges."
 keywords: [triangle area, area of triangle, base height, half base times height]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: b, label: Base, family: length, unit: cm, imperialUnit: in, default: 12, min: 0 }
   - { id: h, label: Height, family: length, unit: cm, imperialUnit: in, default: 8, min: 0 }
@@ -24,6 +24,10 @@ faq:
     a: 10 × 6 ÷ 2 = 30.
   - q: Can I find the area with only the three sides?
     a: Yes, using Heron's formula shown above.
+  - q: "Why do triangles with the same base and height have the same area?"
+    a: "Moving the top corner parallel to the base keeps its height above the base unchanged, so ½ × base × height does not change. A 12 cm base with an 8 cm height always gives 48 cm², whether the triangle is right, acute or leaning."
+  - q: "How do I find the area of a gable wall?"
+    a: "Multiply half the span by the ridge height above the wall plate. An 8 m span with a 30° roof pitch has a ridge 2.31 m high and a gable area of 9.24 m²."
 related: [math/pythagorean-theorem, math/circle]
 ---
 
@@ -82,3 +86,43 @@ For (0, 0), (4, 0) and (0, 3), the area is 6.
 ## Right triangles
 
 In a right triangle, the two sides that meet at the right angle are a base and its height. A 3-4-5 triangle has an area of ½ × 3 × 4 = 6. Use the [Pythagorean theorem calculator](/math/pythagorean-theorem/) to find a missing side first.
+
+## Worked example: the default triangle
+
+The default base is 12 cm and the perpendicular height is 8 cm:
+
+- Area = ½ × 12 × 8 = **48 cm²**
+- In square metres: 48 ÷ 10,000 = 0.0048 m²
+- Backwards: with an area of 48 cm² and a base of 12 cm, the height is 2 × 48 ÷ 12 = 8 cm
+
+If the triangle is isosceles, each sloping side is √(6² + 8²) = 10 cm. That 10 cm is not the height.
+
+## Gable end areas
+
+The triangular wall under a pitched roof is a common real case. For a span of 8 m, the ridge height is 4 × tan(pitch) and the area is ½ × 8 × height.
+
+| Roof pitch | Ridge height above wall plate | Gable area |
+|---|---|---|
+| 15° | 1.072 m | 4.29 m² |
+| 22.5° | 1.657 m | 6.63 m² |
+| 30° | 2.309 m | 9.24 m² |
+| 35° | 2.801 m | 11.20 m² |
+| 40° | 3.356 m | 13.43 m² |
+| 45° | 4.000 m | 16.00 m² |
+
+At a 30° pitch the gable is 2.309 m high and needs 9.24 m² of cladding, before allowing for laps and offcuts. The [roof pitch calculator](/construction/roof-pitch/) converts between angles and rise per run.
+
+## Measuring a triangle in the field
+
+- **Use a square or a string line for the height.** Measure from the base to the opposite corner at 90°, not along a sloping edge.
+- **For an obtuse triangle, extend the base.** The height of a triangle with a corner hanging past the base falls outside it; stretch a line along the base and measure square to it.
+- **When a right angle is hard to set out, measure all three sides.** The [SSS triangle calculator](/math/sss-triangle/) gives the area from Heron's formula without any height.
+- **Split awkward plots.** Any straight-sided area can be divided into triangles by diagonals; add up the triangles for the total.
+
+## Common mistakes
+
+- **Using a sloping side as the height.** For the default isosceles triangle, ½ × 12 × 10 = 60 cm², which overstates the true 48 cm² by 25%.
+- **Dropping the half.** 12 × 8 = 96 cm² is the area of the surrounding rectangle, twice the triangle.
+- **Converting area units like lengths.** 1 m² is 10,000 cm², not 100 cm², so 48 cm² is 0.0048 m².
+- **Pairing a height with the wrong side.** Each height belongs to one base. Using the height to one side with the length of another gives a wrong answer unless the triangle is equilateral.
+- **Expecting a different area for a leaning triangle.** Sliding the top corner sideways keeps the base and height, so the area stays the same even though the triangle looks larger.

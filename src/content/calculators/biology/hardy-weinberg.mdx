@@ -2,10 +2,10 @@
 title: Hardy–Weinberg Equilibrium Calculator
 description: Calculate allele and genotype frequencies (p, q, p², 2pq, q²) from the frequency of the recessive phenotype.
 category: biology
-intro: "The Hardy–Weinberg principle predicts genotype frequencies in a population that is not evolving. Comparing real data with these predictions shows whether selection, migration or other forces are at work. This free Hardy–Weinberg equilibrium calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The Hardy-Weinberg principle predicts the genotype frequencies in a population that is not evolving, from the frequencies of the two alleles. This Hardy-Weinberg equilibrium calculator starts from the share of people showing the recessive trait and returns p, q, p², 2pq and q².\n\nGenetics students, genetic counsellors and conservation biologists use it to estimate carrier rates, plan screening programmes and test whether real populations depart from equilibrium."
 keywords: [hardy weinberg, allele frequency, genotype frequency, p2 + 2pq + q2, population genetics, carrier frequency]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: qq, label: Recessive phenotype frequency (q²), family: percent, unit: '%', default: 4, min: 0, max: 1 }
   - { id: q, label: Recessive allele frequency (q), min: 0, max: 1, decimals: 4 }
@@ -28,6 +28,10 @@ faq:
     a: "q = 0.02, so 2pq ≈ 3.9% — about 1 in 26."
   - q: "What is p + q?"
     a: "p + q = 1, because the two allele frequencies add up to all alleles at that gene."
+  - q: "Why does the chi-square test for Hardy-Weinberg have only 1 degree of freedom?"
+    a: "There are three genotype classes, which would give 2 degrees of freedom, but one more is lost because the allele frequency p is estimated from the same data. That leaves 1, so the 5% critical value is 3.84."
+  - q: "How fast does selection remove a harmful recessive allele?"
+    a: "If every aa individual fails to reproduce, q falls as q ÷ (1 + q) each generation, so halving q takes about 1 ÷ q generations. From q = 0.2 that is 5 generations, but from q = 0.01 it takes 100."
 related: [biology/cell-doubling-time, statistics/probability, biology/exponential-population-growth]
 ---
 
@@ -79,3 +83,43 @@ Compare observed genotype counts with expected counts using a chi-square test wi
 ## Sex-linked traits
 
 For X-linked recessive traits, the frequency in males equals q directly (males have one X). In females it is q². Colour blindness affecting about 8% of men of northern European descent gives q ≈ 0.08 and about 0.64% of women affected.
+
+## Worked example: chi-square test with real counts
+
+A sample of 500 people contains 290 AA, 160 Aa and 50 aa individuals. Counting alleles, p = (2 × 290 + 160) ÷ 1000 = **0.74** and q = **0.26**.
+
+| Genotype | Observed | Expected | (O − E)² ÷ E |
+|---|---|---|---|
+| AA | 290 | 273.8 | 0.96 |
+| Aa | 160 | 192.4 | 5.46 |
+| aa | 50 | 33.8 | 7.76 |
+
+The total is χ² = **14.2**, far above the 3.84 critical value for 1 degree of freedom, so this population is not in equilibrium. The shortage of heterozygotes points to inbreeding or to a sample that mixes two populations with different allele frequencies.
+
+## Why selection against a recessive allele is slow
+
+When an allele is rare, almost all copies of it sit in healthy carriers where selection cannot see them. The table also shows how many generations complete selection against aa individuals takes to halve q, which works out to 1 ÷ q.
+
+| q | Affected (q²) | Carriers (2pq) | Share of a alleles in carriers | Generations to halve q |
+|---|---|---|---|---|
+| 0.5 | 25.00% | 50.0% | 50% | 2 |
+| 0.2 | 4.00% | 32.0% | 80% | 5 |
+| 0.1 | 1.00% | 18.0% | 90% | 10 |
+| 0.05 | 0.25% | 9.5% | 95% | 20 |
+| 0.01 | 0.01% | 2.0% | 99% | 100 |
+
+With the default q = 0.2, 80% of recessive alleles are in carriers.
+
+## Where the calculation is used
+
+- **Genetic screening.** Carrier frequencies for recessive conditions guide which tests to offer to couples planning a family.
+- **Forensic DNA.** Genotype frequencies at each marker are combined assuming equilibrium to estimate how rare a DNA profile is.
+- **Genotyping quality checks.** Large departures from equilibrium at a single marker often flag genotyping errors rather than biology.
+
+## Common mistakes
+
+- **Treating the affected share as q.** The 4% showing the trait is q², so q = √0.04 = 0.2, not 0.04.
+- **Starting from the dominant phenotype as p².** People showing the dominant trait include carriers, so their share is p² + 2pq. Always start from the recessive class.
+- **Using 2 degrees of freedom.** Three genotype classes minus one, minus one more for the estimated allele frequency, leaves 1 degree of freedom.
+- **Applying autosomal formulas to X-linked traits.** For X-linked recessive traits the male frequency is q itself.
+- **Assuming equilibrium in a small or isolated group.** Drift and inbreeding change genotype frequencies quickly in small populations.

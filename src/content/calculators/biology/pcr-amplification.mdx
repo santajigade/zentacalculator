@@ -5,7 +5,7 @@ category: biology
 intro: "Each PCR cycle can copy every target molecule once, so the amount of DNA grows exponentially. This PCR amplification calculator applies N = N₀ × (1 + E)ⁿ to give the theoretical copies and fold amplification for any efficiency.\n\nMolecular biology students and lab scientists use it to plan cycle numbers, see why efficiency matters so much and check whether a reaction is likely to reach the plateau."
 keywords: [pcr calculator, pcr cycles, amplification efficiency, dna copies after pcr, exponential amplification, qpcr]
 published: 2026-10-27
-updated: 2026-11-18
+updated: 2026-12-03
 variables:
   - { id: N0, label: Starting copies, default: 1000, min: 0 }
   - { id: n, label: Number of cycles, default: 30, min: 0 }
@@ -28,6 +28,8 @@ faq:
     a: "Between 90% and 110%, with a standard curve R² above 0.98."
   - q: "How many cycles do I need to reach a set number of copies?"
     a: "Use n = log(N ÷ N₀) ÷ log(1 + E). Going from 1,000 to 10¹⁰ copies at 90% efficiency takes about 25.1 cycles, or 23.3 cycles at 100%."
+  - q: "How much DNA mass does the default reaction produce?"
+    a: "At about 650 g/mol per base pair, 2.305e+11 copies of a 500 bp product weigh 2.305e+11 × 500 × 650 ÷ 6.022 × 10²³ = about 124 ng. Real yields are often lower because the reaction plateaus."
 related: [biology/dna-copy-number, biology/dna-concentration, biology/primer-tm, biology/serial-dilution]
 ---
 
@@ -118,3 +120,11 @@ These are theoretical values; real reactions stop growing once they reach roughl
 - Use the fewest cycles that give enough product. Extra cycles past the plateau mostly add primer dimers and non-specific bands.
 - For cloning or sequencing, start from more template rather than adding cycles, which also lowers the chance of copying polymerase errors.
 - Count starting copies from DNA mass and length with a copy number calculation before planning a reaction.
+
+## Common mistakes
+
+- **Typing the efficiency as an amplification factor.** An efficiency of 90% is a factor of 1.9 per cycle. Entering 190% would mean a factor of 2.9, giving 7.45e+13 fold after 30 cycles instead of 2.305e+08.
+- **Guessing the starting copy number.** Work it out from template mass. A human diploid cell holds about 6.6 pg of DNA, so one haploid genome is about 3.3 pg and 10 ng of genomic DNA contains roughly 3,030 copies of a single-copy gene.
+- **Trusting the theoretical yield after 25 cycles.** The default reaction predicts 2.30e+11 copies, which is at the level where real reactions plateau. Gel band intensity will not keep rising with extra cycles.
+- **Ignoring tiny contamination.** Ten stray copies of an earlier product amplified for 30 cycles at 90% efficiency become 2.3e+09 copies, enough for a clear band in a no-template control.
+- **Reading qPCR efficiency above 110% as a better assay.** Values that high usually come from inhibition in the concentrated standards or from primer dimers adding signal, not from more than perfect copying.

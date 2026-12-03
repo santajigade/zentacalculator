@@ -2,10 +2,10 @@
 title: Logistic Growth Calculator (Carrying Capacity)
 description: "Model population growth that slows as it approaches the environment's carrying capacity (K). Free online logistic growth calculator with formula and examples."
 category: biology
-intro: "Real populations cannot grow forever: as resources run short, growth slows and levels off at the carrying capacity. The logistic model describes this S-shaped curve. This free logistic growth calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Real populations cannot grow forever: as food, space or nutrients run short, growth slows and levels off at the carrying capacity K. This logistic growth calculator applies the Verhulst model to give the population at any time on the S-shaped curve.\n\nEcology students, wildlife and fisheries managers and microbiologists use it to predict when a population will approach its limit and where harvesting or sampling has the most effect."
 keywords: [logistic growth, carrying capacity, population model, s curve, ecology growth, verhulst]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: N0, label: Initial population, default: 50, min: 0 }
   - { id: K, label: Carrying capacity (K), default: 1000, min: 0.0001 }
@@ -22,6 +22,10 @@ faq:
     a: "At half the carrying capacity (N = K/2), where the S-shaped curve is steepest."
   - q: "Where is the logistic model used?"
     a: "Ecology, fisheries management, the spread of innovations and epidemics in their early stages."
+  - q: "What happens if the starting population is above the carrying capacity?"
+    a: "The model predicts a decline toward K instead of growth. Starting at 1,500 with K = 1,000 and r = 0.4, the population after 10 time units is 1006.1, already very close to the carrying capacity."
+  - q: "How can I estimate r and K from my own counts?"
+    a: "Calculate the per capita growth rate, (change in N ÷ time) ÷ N, for each interval and plot it against the average N. For logistic growth the points fall on a straight line: the intercept on the vertical axis is r and the point where the line crosses zero is K."
 related: [biology/cell-doubling-time, biology/exponential-population-growth, ecology/mark-recapture]
 ---
 
@@ -73,3 +77,43 @@ The population grows fastest when it reaches half the carrying capacity, at a ra
 ## Beyond biology
 
 The logistic curve also models technology adoption, the spread of rumours and some epidemics in their early stages.
+
+## Worked example step by step
+
+With the default values N₀ = 50, K = 1,000, r = 0.4 per year and t = 10 years:
+
+1. (K − N₀) ÷ N₀ = 950 ÷ 50 = **19**
+2. e<sup>−rt</sup> = e<sup>−4</sup> = 0.01832
+3. 1 + 19 × 0.01832 = 1.3480
+4. N = 1,000 ÷ 1.3480 = **741.8**
+
+At that moment the population is still adding r × N × (1 − N ÷ K) = 0.4 × 741.8 × 0.2582 = **76.6 individuals per year**. It passed the steepest point, K ÷ 2 = 500, at t = ln 19 ÷ 0.4 = 7.36 years, when growth peaked at r × K ÷ 4 = 100 per year.
+
+## How fast different populations approach K
+
+Starting from 50 with K = 1,000, the time to reach half, 90% and 99% of the carrying capacity depends only on r:
+
+| r (per time unit) | Time to K ÷ 2 | Time to 90% of K | Time to 99% of K | Peak growth r × K ÷ 4 |
+|---|---|---|---|---|
+| 0.1 | 29.4 | 51.4 | 75.4 | 25 |
+| 0.2 | 14.7 | 25.7 | 37.7 | 50 |
+| 0.4 | 7.4 | 12.9 | 18.8 | 100 |
+| 0.8 | 3.7 | 6.4 | 9.4 | 200 |
+| 1.2 | 2.5 | 4.3 | 6.3 | 300 |
+
+Doubling r halves every time in the table, because time enters the model only as the product r × t.
+
+## Where the model is applied
+
+- **Laboratory cultures.** Yeast and Paramecium grown in a fixed volume of medium follow a logistic curve closely; G. F. Gause used such cultures in the 1930s to test the model.
+- **Fisheries and game harvests.** Taking r × K ÷ 4 per year from a stock held near K ÷ 2 is the classic maximum sustainable yield. For the default stock that is 100 animals a year.
+- **Reintroduced species.** Managers track counts after a release and fit K and r to judge how much habitat the population is using.
+- **Market and technology adoption.** The same S curve describes how a new product spreads until most potential users have it.
+
+## Common mistakes
+
+- **Mixing time units.** r per year with t in months gives a population twelve times too far along the curve. Convert one so both use the same unit.
+- **Using the observed growth rate as r.** r is the per capita rate when the population is tiny. A count that rose 20% in a year while already near K implies a much larger r.
+- **Assuming K never changes.** A dry year, a new predator or habitat loss moves K, so a fit from one decade may not hold in the next.
+- **Expecting a smooth approach in every species.** Animals that breed once a year or respond to crowding after a delay often overshoot K and oscillate, which the continuous model cannot show.
+- **Entering a starting population of zero.** The model needs N₀ greater than 0; a population of zero stays at zero.

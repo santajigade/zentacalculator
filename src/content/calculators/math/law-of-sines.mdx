@@ -2,10 +2,10 @@
 title: Law of Sines Calculator (Solve a Triangle, AAS & ASA)
 description: Solve any triangle with the law of sines — enter one side and two angles to get the third angle, the missing sides and the area, with the formula and steps.
 category: math
-intro: "The law of sines says that each side of a triangle divided by the sine of its opposite angle gives the same ratio. This law of sines calculator uses that rule to solve a triangle from one side and two angles (AAS or ASA), returning the third angle, both missing sides and the area."
+intro: "The law of sines states that every side of a triangle divided by the sine of its opposite angle gives the same number. This law of sines calculator solves a triangle from one side and two angles, returning the third angle, both missing sides and the area.\n\nStudents use it for AAS and ASA problems, while surveyors, navigators and engineers use it to find distances they cannot tape directly, such as across a river or to a mast."
 keywords: [law of sines calculator, sine rule calculator, solve triangle calculator, law of sines formula, aas triangle, asa triangle, missing side of a triangle]
 published: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-03
 variables:
   - { id: a, label: Side a, default: 10, min: 0 }
   - { id: A, label: Angle A (opposite side a), family: angle, unit: deg, default: 30, min: 0, max: 3.14159265 }
@@ -28,6 +28,10 @@ faq:
     a: With two sides and a non-included angle (SSA) there can be two different triangles, because sin B = sin(180° − B). Check whether 180° − B also leaves a positive third angle; if it does, both triangles are valid.
   - q: Do the sides need units?
     a: Any length unit works — the missing sides come out in the same unit you used for side a, and the area in that unit squared.
+  - q: "Can the law of sines be used on a right triangle?"
+    a: "Yes. With C = 90°, sin C = 1, so c = a ÷ sin A, which is the ordinary definition sin A = a ÷ c. A right triangle calculator is quicker, but the law of sines gives the same answer."
+  - q: "How do I find the width of a river with the law of sines?"
+    a: "Lay out a measured baseline on your bank, sight the same object on the far bank from both ends and record the two angles. With a 120 m baseline and angles of 62° and 71°, the object is 155.1 m from the first end and the river is 137.0 m wide."
 related: [math/law-of-cosines, math/right-triangle-trig, math/triangle-area, math/pythagorean-theorem]
 ---
 
@@ -64,3 +68,36 @@ Side a = 10, angle A = 30°, angle B = 45°:
 ## The ambiguous case (SSA)
 
 When you know a, b and A, sin B = b sin A ÷ a. If that value is above 1 there is no triangle; if it equals 1 there is one right triangle; if it is below 1, B can be acute or 180° minus that angle, and both give a valid triangle whenever A + B stays below 180°. For three known sides use the [law of cosines calculator](/math/law-of-cosines/).
+
+## Checking the answer with the circumscribed circle
+
+The common ratio a ÷ sin A is the diameter of the circle through all three corners. For the default triangle it is 10 ÷ sin 30° = **20**, so the circumradius is 10. A quick check of any solved triangle: b ÷ sin 45° = 14.142 ÷ 0.7071 = 20.00 and c ÷ sin 105° = 19.319 ÷ 0.9659 = 20.00. If the three ratios disagree, a side has been paired with the wrong angle.
+
+## Measuring a distance you cannot tape
+
+Triangulation is the classic field use. Peg out a baseline of 120 m along one bank and sight a tree on the far bank from each end. If the sight lines make 62° and 71° with the baseline, the angle at the tree is 180° − 62° − 71° = 47°. Then:
+
+- Distance from the first peg = 120 × sin 71° ÷ sin 47° = **155.1 m**
+- Distance from the second peg = 120 × sin 62° ÷ sin 47° = **144.9 m**
+- Width of the river measured square to the baseline = 155.1 × sin 62° = **137.0 m**
+
+The same method fixes a ship from two bearings or locates a radio source from two receiving stations.
+
+## The ambiguous case worked through
+
+Take a = 8, b = 10 and A = 40°. Then sin B = 10 × sin 40° ÷ 8 = 0.8035, which is below 1, so two angles fit:
+
+| Angle B | Angle C | Side c | Area |
+|---|---|---|---|
+| 53.46° | 86.54° | 12.423 | 39.93 |
+| 126.54° | 13.46° | 2.898 | 9.31 |
+
+Both triangles are valid because 40° + 126.54° is still below 180°. A drawing or one extra measurement (for example whether the angle at B is obtuse) decides which one is real.
+
+## Common mistakes
+
+- **Calculator in radian mode.** sin 30 in radians is -0.9880, not 0.5, and every side comes out wrong or negative. Check the angle unit before trusting the result.
+- **Pairing a side with the wrong angle.** Side a must be opposite angle A. Using the angle next to the side instead of the one across from it breaks the ratio.
+- **Dropping the second SSA solution.** Inverse sine only returns angles up to 90°, so the obtuse answer 180° − B has to be tested by hand.
+- **Angles that add up to 180° or more.** If A + B is 180° or larger there is no triangle; a negative third angle is a sign of a typing error.
+- **Small angle errors on long sides.** Reading angle A as 31° instead of 30° changes side b from 14.142 to 13.729, a 2.9% error, so measure the angle opposite the known side carefully.

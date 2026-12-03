@@ -2,10 +2,10 @@
 title: Pythagorean Theorem Calculator
 description: Find the hypotenuse or a missing side of a right triangle from the other two sides, in any length unit.
 category: math
-intro: "In a right-angled triangle, the square of the longest side equals the sum of the squares of the other two. Pythagoras' theorem is used everywhere from building to navigation. This free Pythagorean theorem calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "In a right-angled triangle the square on the hypotenuse equals the sum of the squares on the two shorter sides, a² + b² = c². This Pythagorean theorem calculator finds the hypotenuse from the two legs, or a missing leg from the hypotenuse and the other leg.\n\nCarpenters, surveyors, electricians and students use it to square corners, size ladders, braces and cable runs, and measure straight-line distances."
 keywords: [pythagorean theorem, pythagoras, hypotenuse, right triangle, a2 b2 c2, missing side]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: a, label: Side a, family: length, unit: cm, imperialUnit: in, default: 3, min: 0 }
   - { id: b, label: Side b, family: length, unit: cm, imperialUnit: in, default: 4, min: 0 }
@@ -24,6 +24,10 @@ faq:
     a: "No, only right-angled triangles. For other triangles use the law of cosines: c² = a² + b² − 2ab cos C."
   - q: How do I find the hypotenuse of a 45-45-90 triangle?
     a: Multiply a leg by √2 (about 1.414). Legs of 10 give a hypotenuse of 14.14.
+  - q: "How do I find the diagonal of a box?"
+    a: "Use d = √(l² + w² + h²). A box 60 cm long, 40 cm wide and 30 cm high has a space diagonal of 78.10 cm."
+  - q: "How far from the wall should a ladder stand?"
+    a: "About a quarter of the height it reaches, which puts it at 76.0° to the ground. A 6 m ladder then stands 1.46 m out and reaches 5.82 m up the wall."
 related: [math/triangle-area, math/circle]
 ---
 
@@ -90,3 +94,42 @@ Builders mark a right angle by measuring 3 units along one line, 4 along the oth
 - **Checking a right angle on site.** Builders mark 3 units on one side and 4 on the other; if the diagonal is exactly 5, the corner is square.
 - **Screen sizes.** A TV's size is its diagonal. A screen 120 cm wide and 67.5 cm tall has a diagonal of about 137.7 cm (54 inches).
 - **Distance on a map.** Moving 3 km east and 4 km north puts you 5 km from where you started in a straight line.
+
+## Worked example: the default 3-4-5 triangle
+
+With side a = 3 cm and side b = 4 cm:
+
+- a² + b² = 9 + 16 = 25
+- c = √25 = **5 cm**
+- Backwards: with c = 5 and b = 4, a = √(25 − 16) = √9 = 3 cm
+
+## Ladder placement by the 4 to 1 rule
+
+Ladder safety guidance asks for one unit out at the foot for every four units up, an angle of 76.0° to the ground. The ladder is the hypotenuse, so the foot distance is L ÷ √17 and the height reached is 4 × L ÷ √17.
+
+| Ladder length | Foot from wall | Height reached |
+|---|---|---|
+| 3 m | 0.73 m | 2.91 m |
+| 4 m | 0.97 m | 3.88 m |
+| 5 m | 1.21 m | 4.85 m |
+| 6 m | 1.46 m | 5.82 m |
+| 7 m | 1.70 m | 6.79 m |
+| 9 m | 2.18 m | 8.73 m |
+
+The height reached is the point where the ladder touches the wall. To step off at a landing, the ladder should extend about 1 m above it.
+
+## Diagonals in three dimensions
+
+Apply the theorem twice for a box. A carton 60 × 40 × 30 cm has a floor diagonal of √(60² + 40²) = 72.11 cm and a space diagonal of √(60² + 40² + 30²) = **78.10 cm**, the longest rod that fits inside it.
+
+## Checking a room for square
+
+Measure the two walls from the same corner and the diagonal between their ends. A room 4.8 m by 3.6 m should have a diagonal of exactly 6.0 m. A diagonal longer than that means the corner is wider than 90°; shorter means it is tighter.
+
+## Common mistakes
+
+- **Adding the sides instead of their squares.** 3 + 4 = 7 is not the hypotenuse. Only the squares add: 9 + 16 = 25, then take the root.
+- **Putting the longest side in a leg field.** When solving for a leg, c must be the longest side. Entering c = 4 and b = 5 asks for √(16 − 25), which has no real answer.
+- **Using it on a triangle without a right angle.** For any other triangle, use the [law of cosines calculator](/math/law-of-cosines/), which reduces to a² + b² = c² when the angle is 90°.
+- **Rounding the square before the root.** Rounding 42.25 to 42 in the ladder example gives 6.48 m instead of 6.5 m. Keep full precision until the last step.
+- **Mixing units.** A 2 m leg and a 150 cm leg must be in the same unit before squaring, or each field must carry its own unit.

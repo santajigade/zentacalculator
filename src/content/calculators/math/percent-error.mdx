@@ -2,10 +2,10 @@
 title: Percent Error Calculator
 description: Calculate the percent error between a measured (experimental) value and the true (accepted) value.
 category: math
-intro: "Percent error shows how far a measured value is from the true or expected value. In instrumentation it is the core of [calibration error calculation](https://www.instrumentationblog.in/calibration-error-calculation/) — see also [instrument accuracy and error](https://www.instrumentationblog.in/instrument-accuracy-and-error/)."
+intro: "Percent error tells you how far a measured value lies from the true or accepted value, as a share of that true value. This percent error calculator gives the signed absolute error and the percent error; in instrumentation it is the core of [calibration error calculation](https://www.instrumentationblog.in/calibration-error-calculation/).\n\nStudents use it to grade lab results, and technicians use it to judge [instrument accuracy and error](https://www.instrumentationblog.in/instrument-accuracy-and-error/) during calibration checks."
 keywords: [percent error, percentage error, experimental error, accuracy, measured vs actual, relative error]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: m, label: Measured (experimental) value, default: 9.6 }
   - { id: t, label: True (accepted) value, default: 9.81 }
@@ -25,6 +25,10 @@ faq:
     a: For most school and undergraduate experiments, under 5% is considered good and under 10% acceptable, depending on the equipment.
   - q: What is the difference between accuracy and precision?
     a: Accuracy is how close results are to the true value. Precision is how close repeated results are to each other. You can be precise but inaccurate if there is a systematic error.
+  - q: "Should I divide by the measured value or the true value?"
+    a: "By the true (accepted) value. For 9.6 against 9.81 that gives 2.14%; dividing by the measurement gives 2.19%, a different number that no lab marking scheme expects."
+  - q: "How do I find percent error when I have several trials?"
+    a: "Average the trials first, then compare the mean with the accepted value. Five trials averaging 9.730 m/s² give a percent error of 0.82% against 9.81 m/s². Quote the standard deviation alongside it."
 related: [engineering/instrument-accuracy, math/percentage-change, math/average]
 ---
 
@@ -84,3 +88,35 @@ Percent error is undefined when the accepted value is zero, because you would di
 ## Accuracy specs in instrumentation
 
 Instrument accuracy is often given as a percentage of **reading** or of **span**. A 0–10 bar transmitter with ±0.5% of span accuracy can be off by ±0.05 bar anywhere in its range — which is ±1% at a 5 bar reading and ±5% at 1 bar.
+
+## Percent error from several trials
+
+A single reading can be lucky or unlucky. Five pendulum runs gave g = 9.62, 9.75, 9.71, 9.88, 9.69 m/s².
+
+- Mean = **9.730 m/s²**, sample standard deviation = 0.096 m/s²
+- Percent error of the mean = |9.730 − 9.81| ÷ 9.81 × 100 = **0.82%**
+- The individual trials range from 0.61% to 1.94% error, so quoting only the best trial would overstate the accuracy.
+
+Report the percent error of the mean together with the spread from the [standard deviation calculator](/statistics/standard-deviation/): a small percent error with a large spread means the agreement may be partly luck.
+
+## Calibration check: percent of reading or percent of span
+
+A 0 to 10 bar pressure transmitter rated at ±0.5% of span is checked at five points against a reference gauge. The allowed error is ±0.05 bar at every point.
+
+| Reference (bar) | As found (bar) | Error (bar) | % of reading | % of span | Result |
+|---|---|---|---|---|---|
+| 0.0 | 0.03 | +0.03 | undefined | +0.30% | pass |
+| 2.5 | 2.55 | +0.05 | +2.00% | +0.50% | pass |
+| 5.0 | 5.04 | +0.04 | +0.80% | +0.40% | pass |
+| 7.5 | 7.46 | −0.04 | −0.53% | −0.40% | pass |
+| 10.0 | 9.97 | −0.03 | −0.30% | −0.30% | pass |
+
+At 2.5 bar the error is 2% of reading, which looks poor, yet the instrument passes because its specification is written against span. At zero the percent-of-reading figure does not exist at all.
+
+## Common mistakes
+
+- **Dividing by the measured value.** 0.21 ÷ 9.6 gives 2.19% instead of 2.14%. The accepted value is always the denominator.
+- **Dropping the sign of the error too early.** The percent error is positive by definition, but the signed error (−0.21 m/s² here) shows the result was low, which points to drag or a timing bias.
+- **Comparing a percent-of-reading result with a percent-of-span specification.** Convert one to the other before deciding pass or fail, as the table above shows.
+- **Rounding before dividing.** Rounding 9.6 and 9.81 to 10 and 10 gives 0% error; keep full precision until the final step.
+- **Using percent error when the true value is near zero.** A zero offset of 0.03 bar has no meaningful percent error; quote the absolute error or a percentage of span.

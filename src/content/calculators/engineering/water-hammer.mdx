@@ -1,11 +1,11 @@
 ---
 title: Water Hammer Calculator (Joukowsky Equation)
-description: Calculate the surge pressure from sudden valve closure or pump trip with the Joukowsky equation — with wave speed and critical closure time.
+description: "Water hammer calculator using the Joukowsky equation: surge pressure and head from a fast valve closure or pump trip, plus critical closure time."
 category: engineering
 intro: "Water hammer is the pressure spike that appears when a valve closes quickly or a pump trips and the moving liquid stops almost at once. This water hammer calculator uses the Joukowsky equation to find the surge pressure, the surge head and the critical closure time of a pipeline.\n\nPipeline, water utility and plant engineers use it to set pipe pressure ratings, choose valve closing times and protect gauges. Read more on the [Joukowsky equation for water hammer](https://www.instrumentationblog.in/joukowsky-equation-water-hammer/) and the [hammer effect in pressure gauges](https://www.instrumentationblog.in/hammer-effect-in-pressure-gauges/)."
 keywords: [water hammer calculator, joukowsky equation, surge pressure calculation, pressure surge valve closure, water hammer formula, pipeline surge, critical closure time]
 published: 2026-10-28
-updated: 2026-11-15
+updated: 2026-12-03
 variables:
   - { id: rho, label: Liquid density, family: density, unit: kgm3, imperialUnit: lbft3, default: 1000, min: 0 }
   - { id: a, label: Pressure wave speed, family: velocity, unit: ms, imperialUnit: fts, default: 1200, min: 0, help: 'About 1,000–1,400 m/s in steel pipe full of water, 300–500 m/s in PVC/HDPE.' }
@@ -20,9 +20,9 @@ equations:
   - tc = 2 * L / a
 faq:
   - q: What is the Joukowsky equation?
-    a: ΔP = ρ × a × Δv — the pressure rise when flow velocity changes suddenly, where ρ is density, a the pressure wave speed and Δv the velocity change.
+    a: ΔP = ρ × a × Δv, the pressure rise when flow velocity changes suddenly, where ρ is density, a the pressure wave speed and Δv the velocity change.
   - q: How big can water hammer be?
-    a: Stopping water flowing at 2 m/s in steel pipe causes a surge of about 24 bar — often more than the operating pressure.
+    a: Stopping water flowing at 2 m/s in steel pipe causes a surge of about 24 bar, often more than the operating pressure.
   - q: What is the critical closure time?
     a: 2L ÷ a, the time for a pressure wave to travel to the reservoir and back. Closing faster than this gives the full Joukowsky surge; closing slower reduces it.
   - q: How is water hammer prevented?
@@ -31,6 +31,8 @@ faq:
     a: "Use the Korteweg formula a = √[(K/ρ) ÷ (1 + (K/E)(D/e))]. For water (K = 2.19 GPa) in steel pipe with D/e = 50 it gives about 1,197 m/s; in PVC with the same D/e it gives about 242 m/s."
   - q: "Does closing a valve slowly stop water hammer?"
     a: "It reduces it. If the closure is slower than the critical time 2L/a, the surge falls roughly in proportion; for a 500 m line at 2 m/s, closing over 5 s cuts the head rise from about 245 m to about 41 m."
+  - q: "Why does plastic pipe give a smaller water hammer surge?"
+    a: "The pressure wave travels more slowly in a flexible wall. With D/e = 50, water in PVC has a wave speed near 242 m/s against about 1,197 m/s in steel, so the same 2 m/s stop gives roughly 4.8 bar instead of 23.9 bar. The surge also takes longer to return, so the critical closure time is longer."
 related: [engineering/pipe-flow-velocity, engineering/darcy-weisbach-head-loss, engineering/pump-power, engineering/hydrostatic-pressure]
 ---
 
@@ -66,11 +68,11 @@ The surge adds to the pressure already in the line, so a pipe running at 6 bar b
 
 | Pipe | Wave speed |
 |---|---|
-| Steel | 1,000–1,400 m/s |
-| Ductile iron | 1,000–1,300 m/s |
-| Concrete | 900–1,200 m/s |
-| PVC | 300–500 m/s |
-| HDPE | 200–400 m/s |
+| Steel | 1,000 to 1,400 m/s |
+| Ductile iron | 1,000 to 1,300 m/s |
+| Concrete | 900 to 1,200 m/s |
+| PVC | 300 to 500 m/s |
+| HDPE | 200 to 400 m/s |
 
 Flexible plastic pipes have lower wave speeds, so surges are smaller.
 
@@ -113,3 +115,16 @@ Most of the velocity change in a gate or butterfly valve happens in the last 10 
 - **Taking the steel wave speed for plastic pipe.** PVC and HDPE give wave speeds three to five times lower, so using 1,200 m/s overstates their surge.
 - **Comparing the surge alone with the pipe rating.** Add the steady operating pressure to the surge before comparing with the pressure class of the pipe, valves and flanges.
 - **Using the length of the whole network.** L is the distance from the valve to the nearest point where the wave reflects, such as a reservoir, a large tank or a big header.
+
+## Pump trip on a rising main
+
+When a pump trips, the column of water in the discharge line decelerates almost at once, giving a down-surge first and an up-surge when the column returns. The table shows the Joukowsky head for a 1.5 m/s flow stopping in a 2 km rising main, with the return time 2L/a for each pipe material:
+
+| Pipe | Wave speed | Head change | Pressure change | 2L/a |
+|---|---|---|---|---|
+| Steel | 1,200 m/s | 184 m | 18.0 bar | 3.3 s |
+| Ductile iron | 1,100 m/s | 168 m | 16.5 bar | 3.6 s |
+| PVC | 400 m/s | 61 m | 6.0 bar | 10.0 s |
+| HDPE | 300 m/s | 46 m | 4.5 bar | 13.3 s |
+
+A pump with a low inertia stops in well under 2L/a, so the full value applies. If the down-surge takes the pressure below vapour pressure at a high point, the column separates; that is why rising mains with a high point near the pump often need an air vessel or a surge tank rather than a slow-closing valve.

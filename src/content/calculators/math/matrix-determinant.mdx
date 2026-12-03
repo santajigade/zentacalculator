@@ -2,10 +2,10 @@
 title: Matrix Determinant Calculator 3×3 (with Inverse Matrix)
 description: Calculate the determinant, trace and inverse of a 3×3 matrix by cofactor expansion, with step-by-step working — also works for 2×2 matrices.
 category: math
-intro: "The determinant of a square matrix is a single number that tells you whether the matrix can be inverted, how it scales areas and volumes, and whether a system of linear equations has a unique solution. This matrix determinant calculator expands a 3×3 matrix by cofactors, gives its trace and, when the determinant is not zero, the full inverse matrix from the adjugate."
+intro: "The determinant of a square matrix is one number that shows whether the matrix can be inverted and how much it scales volume. This matrix determinant calculator expands a 3×3 matrix by cofactors and returns the determinant, the trace and, when the determinant is not zero, the inverse.\n\nStudents use it to check linear algebra by hand, and engineers use it for mesh and nodal circuit equations, coordinate rotations and stiffness matrices."
 keywords: [matrix determinant calculator, determinant calculator 3x3, inverse matrix calculator, 3x3 matrix inverse, determinant of a matrix, cofactor expansion, adjugate matrix]
 published: 2026-11-10
-updated: 2026-11-10
+updated: 2026-12-03
 variables:
   - { id: a11, label: 'Row 1, column 1 (a11)', default: 2 }
   - { id: a12, label: 'Row 1, column 2 (a12)', default: 1 }
@@ -48,6 +48,10 @@ faq:
     a: The matrix is singular — its rows (and columns) are linearly dependent, it squashes space into a plane or line, and it has no inverse. A system of equations with that coefficient matrix has either no solution or infinitely many.
   - q: How do I use this for a 2×2 matrix?
     a: Enter the 2×2 matrix in the top-left corner, set a₃₃ = 1 and the other entries of row 3 and column 3 to 0. The determinant is then ad − bc and the top-left block of the inverse is the 2×2 inverse.
+  - q: "How does multiplying a matrix by a number change its determinant?"
+    a: "For an n×n matrix, det(kA) = kⁿ det A. A 3×3 matrix multiplied by 2 has a determinant 8 times larger, so the default determinant of −1 becomes −8."
+  - q: "How are determinants used to solve circuit equations?"
+    a: "Mesh or nodal analysis gives a matrix equation such as R × I = V. By Cramer's rule each current is the determinant with one column replaced by V, divided by det R. For the three-loop example on this page, det R = 5,375 and I₁ = 0.6977 A."
 related: [math/system-of-3-equations, math/system-of-equations, math/vector, math/cubic-equation]
 ---
 
@@ -97,3 +101,27 @@ A = [2 1 1 ; 1 3 2 ; 1 0 0] (rows separated by semicolons):
 - A determinant that is tiny compared with the size of the elements means the matrix is **ill-conditioned**: small changes in the data cause large changes in the inverse or in the solution of the equations.
 - To solve **A x = b** for three unknowns, use the [system of 3 equations calculator](/math/system-of-3-equations/) — it applies Cramer's rule, which is det-based too.
 - In engineering, 3×3 determinants appear in vector cross products, rotation matrices, stress tensors and the Clarke and Park transformations.
+
+## Practical example: three-loop circuit
+
+Mesh analysis of a circuit with three loops gives a resistance matrix and a voltage vector. With loop resistances of 15, 20 and 25 Ω, 5 Ω shared between loops 1 and 2, 10 Ω shared between loops 2 and 3, and sources of 10 V in loop 1 and 5 V opposing in loop 3:
+
+<p class="formula">[15 −5 0 ; −5 20 −10 ; 0 −10 25] × [I₁ ; I₂ ; I₃] = [10 ; 0 ; −5]</p>
+
+- det R = 15 × (20 × 25 − 10 × 10) + 5 × (−5 × 25 − 0) = 6,000 − 625 = **5,375**
+- Cramer's rule replaces one column at a time with the voltages: the three determinants are 3750, 500, −875
+- I₁ = 3750 ÷ 5,375 = **0.6977 A**, I₂ = 500 ÷ 5,375 = **0.0930 A**, I₃ = −875 ÷ 5,375 = **−0.1628 A**
+
+A resistance matrix from a real circuit is symmetric and its determinant is always positive, so a zero or negative result points to an error in the loop equations.
+
+## What the default result means geometrically
+
+The rows of the default matrix span a parallelepiped of volume |det A| = 1. The negative sign means the three rows form a left-handed set, like a mirror image of the x, y and z axes. Doubling every element multiplies the determinant by 2³, giving −8.
+
+## Common mistakes
+
+- **Missing the alternating sign.** The middle term of the first-row expansion is subtracted. Adding it for the default matrix gives −5 instead of −1.
+- **Forgetting to transpose the cofactors.** Dividing the cofactor matrix C by det A without transposing gives the transpose of the inverse; for the default matrix the first row would read 0, −2, 3 instead of 0, 0, 1.
+- **Entering the matrix by columns.** The determinant is unchanged because det Aᵀ = det A, but the inverse comes out transposed. Fill the fields row by row.
+- **Judging singularity by the size of the determinant.** Scaling a matrix by 10 multiplies a 3×3 determinant by 1,000 without changing whether it is invertible. Compare the determinant with the product of the row sizes, not with 1.
+- **Rounding inputs such as 1/3 to 0.33.** Near-singular matrices are sensitive to this. Enter at least six significant figures for fractions.

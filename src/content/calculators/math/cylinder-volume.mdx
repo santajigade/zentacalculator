@@ -2,10 +2,10 @@
 title: Cylinder Volume Calculator
 description: Find the volume and surface area of a cylinder from radius and height — in litres, gallons, m³ or ft³.
 category: math
-intro: "A cylinder's volume is the area of its circular base times its height. It is the basis for tank, pipe and container capacity calculations. This free cylinder volume calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A cylinder holds the area of its circular base multiplied by its height, so doubling the radius gives four times the volume. This cylinder volume calculator returns the volume and total surface area from the radius and height, or solves either dimension backwards.\n\nPlant operators, plumbers, brewers and students use it to size round tanks, drums, pipes and moulds and to convert dip readings into litres or gallons."
 keywords: [cylinder volume, volume of cylinder, tank volume, πr²h, surface area, litres]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: r, label: Radius, family: length, unit: cm, imperialUnit: in, default: 10, min: 0 }
   - { id: h, label: Height, family: length, unit: cm, imperialUnit: in, default: 30, min: 0 }
@@ -26,6 +26,10 @@ faq:
     a: π × 0.5² × 1 = 0.785 m³, which is 785 litres.
   - q: How do I convert cubic inches to gallons?
     a: Divide by 231 for US gallons. The calculator shows US gallons automatically when you choose imperial units.
+  - q: "How much more does a cylinder hold if I double the radius?"
+    a: "Four times as much, because the volume depends on r². The default 10 cm by 30 cm cylinder holds 9.42 L; with a 20 cm radius and the same height it holds 37.70 L."
+  - q: "How many litres does each centimetre of depth add in a round tank?"
+    a: "Each centimetre adds π × r² ÷ 1,000 litres with r in cm. A tank 120 cm across gains 11.31 L per cm, so a dip of 85 cm means about 961 L."
 related: [engineering/horizontal-tank-volume, construction/rectangular-tank, engineering/vertical-tank-volume, math/circle]
 ---
 
@@ -91,3 +95,45 @@ Pipes are long cylinders. For the water in a pipe, use the **inner** diameter:
 ## Using diameter instead of radius
 
 Most pipes and tanks are specified by diameter. Divide by two before entering, or use the [circle calculator](/math/circle/) to convert first.
+
+## Worked example: the default cylinder
+
+With the default radius of 10 cm and height of 30 cm:
+
+- Base area = π × 10² = 314.16 cm²
+- Volume = 314.16 × 30 = **9,424.8 cm³**, which is **9.4248 litres**
+- Curved side = 2π × 10 × 30 = 1884.96 cm² and the two ends = 2 × 314.16 = 628.32 cm²
+- Total surface area = **2,513.27 cm²**
+
+## Litres per centimetre of depth
+
+For an upright round tank, each centimetre of liquid holds π × (D ÷ 2)² ÷ 1,000 litres. Multiply by the dip reading to get the contents.
+
+| Inside diameter | Litres per cm | Litres per metre |
+|---|---|---|
+| 30 cm | 0.707 L | 70.7 L |
+| 50 cm | 1.963 L | 196.3 L |
+| 60 cm | 2.827 L | 282.7 L |
+| 80 cm | 5.027 L | 502.7 L |
+| 100 cm | 7.854 L | 785.4 L |
+| 120 cm | 11.310 L | 1,131.0 L |
+| 150 cm | 17.671 L | 1,767.1 L |
+| 200 cm | 31.416 L | 3,141.6 L |
+| 250 cm | 49.087 L | 4,908.7 L |
+
+A 120 cm tank dipped at 85 cm holds 60² × π × 85 ÷ 1,000 = **961.3 L**.
+
+## Measuring a real tank or drum
+
+- **Use the inside diameter.** A tape round the outside of a tank gives the circumference; 377 cm divided by π is 120.0 cm outside diameter. Subtract twice the wall thickness before calculating capacity.
+- **Allow for wall and base thickness on small vessels.** A 10 cm × 30 cm container with 5 mm walls and a 5 mm base holds π × 9.5² × 29.5 = 8.364 L inside, not 9.425 L.
+- **Check the working volume.** Tanks are rarely filled to the brim. Overflow pipes and freeboard usually leave the top 5% to 10% empty.
+- **Lying tanks are different.** A cylinder on its side does not fill linearly with depth; use the [horizontal tank volume calculator](/engineering/horizontal-tank-volume/) for dip readings on it.
+
+## Common mistakes
+
+- **Entering the diameter as the radius.** Typing 20 cm for the default cylinder gives 37.70 L, four times the true 9.425 L.
+- **Mixing units between fields.** A radius in metres and a height in centimetres is fine only when each field shows its own unit. Typing both numbers into cm fields when one was measured in metres is off by a factor of 100.
+- **Using the total surface area for a tank lining.** An open tank has one end, so the area to coat is 2πrh + πr² = 2199.11 cm² for the default size, not 2513.27 cm².
+- **Forgetting that volume grows with the square of the radius.** Doubling the radius takes the default cylinder from 9.42 L to 37.70 L, while doubling the height only takes it to 18.85 L.
+- **Confusing US and imperial gallons.** 1 US gallon is 3.785 L but 1 UK gallon is 4.546 L, so the same tank reads about 20% more in US gallons.

@@ -2,10 +2,10 @@
 title: Capsule Volume Calculator (Cylinder with Hemisphere Ends)
 description: Calculate the volume, surface area and overall length of a capsule (stadium of revolution) — a cylinder with two hemispherical ends — from radius and length.
 category: math
-intro: "A capsule is a cylinder capped with a hemisphere at each end — the shape of a medicine capsule, a propane bullet tank or a pressure vessel with hemispherical heads. This capsule volume calculator gives the volume, surface area and overall length from the radius and the length of the straight cylindrical section."
+intro: "A capsule is a cylinder closed by a hemisphere at each end, like a medicine capsule, a gas bullet tank or a pressure vessel with hemispherical heads. This capsule volume calculator returns the volume, surface area and overall length from the radius and the straight cylinder length.\n\nEngineers use it to size vessels and storage tanks, packaging and product designers use it for pill and pod shapes, and students use it for composite solid problems."
 keywords: [capsule volume calculator, volume of a capsule, capsule surface area, cylinder with hemispherical ends volume, pill shape volume, tank with hemispherical heads volume, stadium of revolution]
 published: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-03
 variables:
   - { id: r, label: Radius, family: length, unit: cm, imperialUnit: in, default: 3, min: 0 }
   - { id: a, label: Length of cylindrical section, family: length, unit: cm, imperialUnit: in, default: 10, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: The calculator needs the straight cylindrical length a. If you measured the overall tip-to-tip length L, use a = L − 2r, or enter L and the radius and let it solve for a.
   - q: Does this work for tanks with dished (torispherical) heads?
     a: No — dished heads hold much less than hemispherical ones. Use this only for true hemispherical heads; for flat-ended tanks use the cylinder volume calculator.
+  - q: "What fraction of a capsule volume is in the rounded ends?"
+    a: "Divide (4/3)πr³ by the total. For r = 3 cm and a = 10 cm the ends hold 113.10 of 395.84 cm³, which is 28.6%. With no straight section the capsule is a sphere and the ends hold everything."
+  - q: "How do I find the cylinder length for a required capsule volume?"
+    a: "Use a = (V − (4/3)πr³) ÷ (πr²). For 500 cm³ and a 3 cm radius, a = 13.68 cm and the overall length is 19.68 cm."
 related: [math/hemisphere, math/cylinder-volume, math/sphere, engineering/horizontal-tank-volume]
 ---
 
@@ -66,3 +70,30 @@ The first row (a = 0) is a sphere of radius 1 cm.
 - Pressure vessels use hemispherical heads because they need only about half the wall thickness of the cylindrical shell for the same pressure.
 - For a horizontal capsule tank that is partly full, the liquid volume is not proportional to depth — use the [horizontal tank volume calculator](/engineering/horizontal-tank-volume/) for the cylindrical part.
 - With a = 0 the capsule becomes a [sphere](/math/sphere/).
+
+## How much of the volume sits in the ends
+
+For the default capsule the two hemispherical ends hold 113.10 cm³ of the 395.84 cm³ total, which is **28.6%**. The longer the straight section, the smaller that share. The table keeps the radius at 0.5 m and varies the cylinder length, as on a tank:
+
+| Cylinder length a | Overall length | Volume | Share in the ends |
+|---|---|---|---|
+| 0 m | 1 m | 524 L | 100.0% |
+| 0.5 m | 1.5 m | 916 L | 57.1% |
+| 1 m | 2 m | 1,309 L | 40.0% |
+| 2 m | 3 m | 2,094 L | 25.0% |
+| 4 m | 5 m | 3,665 L | 14.3% |
+| 8 m | 9 m | 6,807 L | 7.7% |
+
+## Sizing a tank with hemispherical heads
+
+A horizontal tank 4 m long overall with a 0.6 m radius has a straight shell of 4 − 2 × 0.6 = 2.8 m. Its volume is π × 0.6² × 2.8 + ⁴⁄₃ × π × 0.6³ = **4.072 m³**, or 4,072 litres of water capacity. Liquefied gas tanks are filled only to about 80% of that to leave room for expansion, which here is roughly 3,257 litres.
+
+To reach a target volume, rearrange for the straight length: a = (V − ⁴⁄₃πr³) ÷ πr². A 500 cm³ capsule with a 3 cm radius needs a = (500 − 113.10) ÷ 28.27 = **13.68 cm**.
+
+## Common mistakes
+
+- **Entering the overall length as the cylinder length.** Typing 16 cm for a in the default case counts the ends twice and gives 565.5 cm³ instead of 395.8 cm³.
+- **Using the diameter as the radius.** Every term grows by four or eight times; a 6 cm wide capsule has r = 3 cm.
+- **Adding the flat end circles to the area.** The cylinder's end discs are hidden inside the joints. Adding them gives 358.1 cm² instead of 301.6 cm².
+- **Treating dished heads as hemispheres.** Torispherical and ellipsoidal heads are much shallower and hold less, so this formula overstates such a tank.
+- **Ignoring wall thickness.** Capacity comes from the inside radius and inside length; outside dimensions overstate it.

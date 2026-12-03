@@ -2,10 +2,10 @@
 title: Percentage Change Calculator
 description: Calculate the percentage increase or decrease between two values, or find the new value after a percentage change.
 category: math
-intro: "Percentage change shows how much a value has gone up or down compared with where it started. It is used for prices, salaries, sales and almost any comparison over time."
+intro: "Percentage change measures how far a value has moved relative to where it started, as a rise or a fall in percent. This percentage change calculator gives the change and the difference from an original and a new value, or finds the new value from a percentage.\n\nShoppers, analysts, students and managers use it to compare prices, salaries, sales, test scores and readings over time on a fair, size-independent basis."
 keywords: [percentage change, percent increase, percent decrease, growth, difference, how much did it change]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: a, label: Original value, default: 80 }
   - { id: b, label: New value, default: 92 }
@@ -26,6 +26,10 @@ faq:
     a: "(new − old) ÷ old × 100. From 80 to 92: 12 ÷ 80 × 100 = 15%."
   - q: How do I find the original value before a percentage increase?
     a: Divide the new value by (1 + change). After a 15% rise to 92, the original was 92 ÷ 1.15 = 80.
+  - q: "How do I calculate percentage change when the original value is negative?"
+    a: "Divide the difference by the absolute value of the original: from −40 to −10 is 30 ÷ 40 = +75%, an improvement. The plain formula gives −75%, which reads as a fall, so always say which convention you used."
+  - q: "What is the total change after two percentage changes in a row?"
+    a: "Multiply the growth factors: a 20% rise followed by another 20% rise is 1.2 × 1.2 = 1.44, a total of +44%, not +40%. A 10% rise then a 10% fall gives 1.1 × 0.9 = 0.99, a net −1%."
 related: [math/percentage, finance/cagr, finance/discount]
 ---
 
@@ -99,3 +103,46 @@ This is why a stock that falls 50% must double to recover.
 ## Over several years
 
 For growth over several years, the yearly average is not the total change divided by the number of years. Use the [CAGR calculator](/finance/cagr/) for the compound annual rate.
+
+## Worked example with the default values
+
+The calculator opens with an original value of 80 and a new value of 92:
+
+- Difference d = 92 − 80 = **12**
+- Percentage change = 12 ÷ 80 × 100 = **15%** (an increase)
+- Working backwards, 80 × (1 + 0.15) = 92, which is how the calculator finds a new value when you enter a percentage instead.
+
+## Successive changes multiply, they do not add
+
+Two changes in a row combine as (1 + p₁) × (1 + p₂) − 1. Simply adding the two percentages is close only when both are small.
+
+| First change | Second change | Naive sum | Actual total |
+|---|---|---|---|
+| +10% | −10% | 0% | −1.00% |
+| +20% | +20% | +40% | +44.00% |
+| +50% | −50% | 0% | −25.00% |
+| −20% | +25% | +5% | +0.00% |
+| +15% | −13.04% | +1.96% | +0.00% |
+| +5% | +5% | +10% | +10.25% |
+
+The +15% then −13.04% row is the default example reversed: the fall from 92 back to 80 cancels the rise exactly.
+
+## Tracking month-on-month figures
+
+A shop records unit sales for four months. Each row is measured against the month before it:
+
+| Period | Start | End | Difference | Change |
+|---|---|---|---|---|
+| January to February | 1,250 | 1,180 | −70 | −5.60% |
+| February to March | 1,180 | 1,416 | +236 | +20.00% |
+| March to April | 1,416 | 1,487 | +71 | +5.01% |
+
+Over the whole quarter, January to April is (1,487 − 1,250) ÷ 1,250 = **18.96%**. The average of the three monthly changes is 6.47%, which is not the same thing, because each month uses a different base.
+
+## Common mistakes
+
+- **Dividing by the new value.** (92 − 80) ÷ 92 = 13.04%, not 15%. The divisor is always the starting value.
+- **Calling a move in a rate a percentage.** A loan rate going from 4% to 5% is a rise of 1 percentage point, but a 25% increase in the rate. State which one you mean.
+- **Undoing a change with the same percentage.** After +50% and then −50%, a value ends 25% below where it started, not back at the start.
+- **Using a negative starting value as the base.** A loss shrinking from −40 to −10 gives −75% with the plain formula even though the result improved. Divide by the absolute value of the start (+75%) and say so, or report the difference instead.
+- **Starting from zero.** Any change from 0 is an infinite percentage. Quote the new value or the absolute difference.

@@ -2,10 +2,10 @@
 title: Hemisphere Volume Calculator (Surface Area & Radius)
 description: Calculate the volume, curved surface area, base area and total surface area of a hemisphere from its radius or diameter — or find the radius from a volume.
 category: math
-intro: "A hemisphere is exactly half of a sphere, cut through its centre — the shape of a bowl, a dome or a tank head. This hemisphere volume calculator gives the volume, curved surface area, flat base area and total surface area from the radius, and works backwards from any of them to the radius."
+intro: "A hemisphere is half of a sphere cut through its centre, the shape of a bowl, a dome or a tank head. This hemisphere volume calculator finds the volume, curved surface area, flat base area and total surface area from the radius or diameter.\n\nStudents use it for mensuration exercises, while fabricators, potters, cooks and tank designers use it to size domes, bowls, moulds and vessel ends, or to work back from a volume to the radius."
 keywords: [hemisphere volume calculator, volume of a hemisphere, hemisphere surface area, curved surface area of hemisphere, total surface area hemisphere, dome volume calculator, bowl volume]
 published: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-03
 variables:
   - { id: r, label: Radius, family: length, unit: cm, imperialUnit: in, default: 5, min: 0 }
   - { id: d, label: Diameter, family: length, unit: cm, imperialUnit: in, min: 0 }
@@ -28,6 +28,10 @@ faq:
     a: r = ∛(3V ÷ 2π). Enter the volume in the calculator and it solves for the radius.
   - q: How much does a hemispherical bowl hold?
     a: Use the inner radius. A bowl with a 10 cm inner radius holds 2,094 cm³, about 2.1 litres, when filled to the brim.
+  - q: "How much does a hemispherical bowl hold when filled to half its depth?"
+    a: "Exactly 5/16 of its full capacity, or 31.25%. The cap volume πh²(3r − h) ÷ 3 with h = r ÷ 2 is 5πr³ ÷ 24, against ⅔πr³ when full."
+  - q: "How does a hemisphere compare with a cylinder of the same radius and height?"
+    a: "The hemisphere holds two thirds of the cylinder. With r = 5 cm the cylinder of height 5 cm holds 392.70 cm³ and the hemisphere 261.80 cm³."
 related: [math/sphere, math/cylinder-volume, math/cone, math/capsule]
 ---
 
@@ -68,3 +72,34 @@ A hemisphere with radius r = 5 cm:
 - **Domes and roofs** — paint or cladding covers only the curved area 2πr²; the base is the floor.
 - **Tank heads** — a hemispherical head adds ⅔πr³ to a cylindrical tank; two heads add a full sphere. See the [capsule calculator](/math/capsule/) for a cylinder with two hemispherical ends.
 - **Partly filled bowls** — the liquid forms a spherical cap of height h with volume πh²(3r − h)/3; at h = r this equals the hemisphere volume.
+
+## How much a part-filled bowl holds
+
+Liquid in a hemispherical bowl forms a spherical cap of depth h, with volume πh²(3r − h) ÷ 3. For a bowl with a 10 cm inner radius (full capacity 2,094.4 cm³):
+
+| Fill depth | Volume | Litres | Share of full |
+|---|---|---|---|
+| 2 cm | 117.3 cm³ | 0.117 L | 5.6% |
+| 4 cm | 435.6 cm³ | 0.436 L | 20.8% |
+| 5 cm | 654.5 cm³ | 0.654 L | 31.2% |
+| 6 cm | 904.8 cm³ | 0.905 L | 43.2% |
+| 8 cm | 1,474.5 cm³ | 1.474 L | 70.4% |
+| 10 cm | 2,094.4 cm³ | 2.094 L | 100.0% |
+
+Filling to half the depth gives only 31.25% of the capacity, because most of the volume sits in the wide upper part.
+
+## Mass of a solid or hollow hemisphere
+
+Multiply the volume by the material density. A solid steel hemisphere with the default 5 cm radius holds 261.80 cm³, and at 7.85 g/cm³ it weighs **2,055 g**. A hollow dome with a 5 cm outer and 4.5 cm inner radius has a shell volume of ⅔π(5³ − 4.5³) = 70.95 cm³, so it weighs 557 g, about 27% of the solid piece.
+
+## Comparing with related solids
+
+A hemisphere holds two thirds of a cylinder with the same radius and height r: for r = 5 cm the cylinder holds 392.70 cm³ against 261.80 cm³. A cone of the same size holds one third, 130.90 cm³. Use the [sphere calculator](/math/sphere/) for a full ball and the [spherical tank volume calculator](/engineering/spherical-tank-volume/) for a sphere filled to a level.
+
+## Common mistakes
+
+- **Using the diameter as the radius.** Entering 10 cm for a 10 cm wide bowl gives 2,094.4 cm³ instead of 261.8 cm³, eight times too much.
+- **Using the sphere formula.** (4/3)πr³ is the whole ball; for r = 5 cm it gives 523.6 cm³, twice the hemisphere.
+- **Painting the base.** A dome or roof needs only the curved area, 157.08 cm² here, not the total 235.62 cm².
+- **Outer size for capacity.** Measure the inside radius of a bowl or vessel; the outer radius includes the wall and overstates what it holds.
+- **Unit slips.** 1,000 cm³ is one litre, so 261.8 cm³ is 0.262 L, not 261.8 L.

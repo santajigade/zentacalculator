@@ -2,10 +2,10 @@
 title: Circle Through 3 Points Calculator (Centre, Radius, Equation)
 description: Find the circle through three points — its centre, radius, standard and general equations, circumference and area — with the circumcircle formulas.
 category: math
-intro: "Any three points that are not on one straight line lie on exactly one circle, the circumcircle of the triangle they form. This circle through 3 points calculator finds the centre (h, k) and radius r of that circle, writes its standard equation (x − h)² + (y − k)² = r² and its general form x² + y² + Dx + Ey + F = 0, and gives the circumference and area — handy for fitting an arc to three measured points."
+intro: "Any three points that are not on one straight line lie on exactly one circle, the circumcircle of their triangle. This circle through 3 points calculator finds the centre (h, k), the radius, the standard and general equations, the circumference and the area.\n\nMachinists, surveyors and students use it to fit an arc to three measured points, find the radius of a bend or curve, and check coordinate geometry homework."
 keywords: [circle through 3 points calculator, circle from three points, find center and radius of circle, equation of a circle calculator, circumcircle calculator, circle equation from points, three point circle]
 published: 2026-11-10
-updated: 2026-11-10
+updated: 2026-12-03
 variables:
   - { id: x1, label: Point 1 — x₁, default: 1 }
   - { id: y1, label: Point 1 — y₁, default: 1 }
@@ -41,6 +41,10 @@ faq:
     a: x² + y² + Dx + Ey + F = 0, with D = −2h, E = −2k and F = h² + k² − r². You can also find D, E and F directly by substituting the three points and solving the three linear equations.
   - q: How do I find the radius of an arc from three measured points?
     a: Measure the coordinates of three points on the arc — for example both ends and the middle — and enter them. For a chord of length c and height (sagitta) s the radius is also r = c² ÷ (8s) + s ÷ 2.
+  - q: "How do I check whether a fourth point lies on the same circle?"
+    a: "Measure its distance from the centre and compare it with r. For the default circle with centre (3, 2) and r = 2.236068, the point (5, 1) is exactly 2.236068 away, so it lies on the circle, while (4, 4) is 2.236068 away and does not."
+  - q: "How far apart should three measured points be?"
+    a: "As far apart as the arc allows. Over a 10 degree arc a 0.1 mm error on the middle point of a 100 mm radius shifts the fitted radius by about a fifth; over 120 degrees or more the same error changes it by about 0.1% or less."
 related: [math/circle, math/distance-midpoint, math/arc-length, math/system-of-3-equations]
 ---
 
@@ -86,3 +90,34 @@ For a right triangle the centre is the midpoint of the hypotenuse — the first 
 - The centre is the **circumcentre** of the triangle formed by the points — inside the triangle if it is acute, on the hypotenuse if it is right-angled and outside if it is obtuse.
 - To check a result, the distance from the centre to each point should equal r — use the [distance and midpoint calculator](/math/distance-midpoint/).
 - For more than three noisy points, a least-squares circle fit gives a better estimate than any single set of three.
+
+## How point spacing affects the radius
+
+Three points bunched together leave the radius poorly defined. The table takes a true arc of radius 100 mm, places three points symmetrically over the stated arc angle, and reads the middle point just 0.1 mm too high, a typical caliper or ruler error.
+
+| Arc angle covered | Chord | Sagitta | Fitted radius | Radius error |
+|---|---|---|---|---|
+| 10° | 17.4 mm | 0.38 mm | 79.28 mm | −20.72% |
+| 30° | 51.8 mm | 3.41 mm | 97.25 mm | −2.75% |
+| 60° | 100.0 mm | 13.40 mm | 99.36 mm | −0.64% |
+| 120° | 173.2 mm | 50.00 mm | 99.90 mm | −0.10% |
+| 180° | 200.0 mm | 100.00 mm | 100.00 mm | +0.00% |
+
+Over a 10° arc the 0.1 mm slip changes the radius by about a fifth; over a half circle it barely matters. Spread the points as widely as the part allows.
+
+## Checking a fourth point
+
+Once the centre is known, any other point lies on the same circle only if its distance from the centre equals r. For the default circle, centre (3, 2) and r = 2.236068:
+
+- (5, 1) is √[(5 − 3)² + (1 − 2)²] = 2.236068 from the centre, so it **is** on the circle.
+- (4, 4) is 2.236068 from the centre, so it is **not** on the circle.
+
+In the general form, a point on the circle makes x² + y² − 6x − 4y + 8 equal to zero: for (5, 1), 25 + 1 − 30 − 4 + 8 = 0.
+
+## Common mistakes
+
+- **Entering nearly collinear points.** When d is close to zero the centre flies off to a huge distance and small rounding errors swing the result. A d of −20 for the default points is comfortably clear of zero.
+- **Swapping x and y for one point.** Typing (4, 2) and (3, 5) instead of (2, 4) and (5, 3) gives a centre of (2.000, 3.000) and r = 2.236, a different circle.
+- **Mixing units between points.** All six coordinates must be in the same unit; one reading in inches among millimetres ruins the fit.
+- **Misreading the sign of F in the general form.** F = h² + k² − r² = 9 + 4 − 5 = 8 here; it is negative only when the origin lies inside the circle.
+- **Taking points from one end of an arc.** As the table shows, points spanning only a few degrees give a radius that can be badly wrong.

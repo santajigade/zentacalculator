@@ -2,10 +2,10 @@
 title: Specific Growth Rate Calculator (µ)
 description: Calculate the specific growth rate of a culture from two measurements, plus the doubling time.
 category: biology
-intro: "The specific growth rate (µ) measures how quickly a culture grows per unit of biomass. It is a key parameter in microbiology and bioprocess engineering."
+intro: "The specific growth rate µ is the increase in biomass per unit of biomass per hour, found from the natural log of two readings taken during exponential growth. This specific growth rate calculator turns two OD600 or biomass values and the time between them into µ and the doubling time.\n\nMicrobiologists, fermentation scientists and bioprocess engineers use it to compare strains and media, check culture health and set dilution rates for chemostats."
 keywords: [specific growth rate, mu, growth rate constant, microbial growth, od600, biomass growth]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: X1, label: Biomass / OD at time 1, default: 0.1, min: 0 }
   - { id: X2, label: Biomass / OD at time 2, default: 0.8, min: 0 }
@@ -22,6 +22,10 @@ faq:
     a: "Doubling time = ln 2 ÷ µ."
   - q: "Can I use optical density?"
     a: "Yes, OD600 readings in the linear range of the spectrophotometer are proportional to biomass."
+  - q: "Why does the formula use the natural log rather than log base 10?"
+    a: "Exponential growth follows X = X₀e^(µt), so taking the natural log gives a straight line with slope µ. With base 10 logs the slope is µ ÷ 2.303, so it must be multiplied by 2.303 to give µ."
+  - q: "How many generations does the default culture go through?"
+    a: "The OD rises eightfold, which is ln 8 ÷ ln 2 = 3 doublings in 6 hours, matching the 2 hour doubling time."
 related: [biology/exponential-population-growth, biology/cell-doubling-time, biology/bacterial-growth]
 ---
 
@@ -69,3 +73,43 @@ Growth rate depends on the limiting nutrient concentration S:
 <p class="formula">µ = µ<sub>max</sub> × S ÷ (K<sub>s</sub> + S)</p>
 
 K<sub>s</sub> is the nutrient level at which µ is half of µ<sub>max</sub>.
+
+## Worked example step by step
+
+With the default readings, OD600 rises from 0.1 to 0.8 in 6 hours:
+
+- Ratio X₂ ÷ X₁ = 8, and ln 8 = 2.0794
+- µ = 2.0794 ÷ 6 = **0.3466 per hour**
+- Doubling time = 0.6931 ÷ 0.3466 = **2.00 h**
+- Number of doublings in the interval = ln 8 ÷ ln 2 = 3
+
+If the culture stays exponential, two hours later the OD will be 0.8 × e<sup>0.3466 × 2</sup> = **1.60**.
+
+## Growth over a working day
+
+The table shows the fold increase in biomass after 4 and 8 hours of steady exponential growth, and the doublings per 24 hours, for a range of µ values.
+
+| µ (per hour) | Fold increase in 4 h | Fold increase in 8 h | Doublings per day |
+|---|---|---|---|
+| 0.1 | 1.49× | 2.2× | 3.5 |
+| 0.2 | 2.23× | 5.0× | 6.9 |
+| 0.3466 | 4.00× | 16.0× | 12.0 |
+| 0.5 | 7.39× | 54.6× | 17.3 |
+| 0.693 | 15.99× | 255.7× | 24.0 |
+| 1.0 | 54.60× | 2,981.0× | 34.6 |
+
+A fast bacterial culture can outgrow a flask overnight, while mammalian cells with µ near 0.03 per hour double only about once a day.
+
+## Using µ in practice
+
+- **Strain and media screening.** Growing several strains side by side and comparing µ shows which grows fastest on a given medium.
+- **Planning harvest time.** Knowing µ lets you work out when a culture will reach a target OD for induction or harvest.
+- **Chemostats.** At steady state µ equals the dilution rate D. Pumping 0.5 L/h through a 2 L vessel gives D = 0.25 per hour, so the cells grow at µ = 0.25 per hour with a doubling time of 2.77 h.
+
+## Common mistakes
+
+- **Using log base 10.** log₁₀ 8 ÷ 6 = 0.1505 per hour, which is 2.303 times too small. µ is defined with the natural log.
+- **Not subtracting the blank.** If both readings include a medium blank of 0.04, the true values are 0.06 and 0.76 and µ = 0.4232 per hour, not 0.3466.
+- **Taking points outside the exponential phase.** Readings in the lag phase or as the culture enters stationary phase both give a µ that is too low.
+- **Mixing up µ and the generation rate.** The number of generations per hour is µ ÷ ln 2 = 0.50, not µ itself.
+- **Reporting the wrong time unit.** 0.3466 per hour is 0.005776 per minute; state the unit every time you quote µ.

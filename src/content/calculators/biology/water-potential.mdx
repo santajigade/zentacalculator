@@ -2,10 +2,10 @@
 title: Water Potential Calculator
 description: Calculate solute potential and total water potential of plant cells or solutions (Ψ = Ψs + Ψp).
 category: biology
-intro: "Water potential describes how strongly water tends to move from one place to another — from soil to roots and from cell to cell. It combines the effects of dissolved solutes and pressure."
+intro: "Water potential (Ψ) measures how strongly water tends to move, from soil into roots, from cell to cell and out through leaves into the air. This water potential calculator finds the solute potential from concentration and temperature and adds the pressure potential to give the total.\n\nA level and university biology students use it for osmosis practicals, and plant physiologists and agronomists use it to explain wilting, turgor and drought stress in crops."
 keywords: [water potential, solute potential, pressure potential, osmosis plants, psi, plant cells]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: i, label: Ionisation constant (i), default: 1, min: 0, help: "1 for sucrose, about 2 for NaCl" }
   - { id: c, label: Molar concentration, suffix: mol/L, default: 0.3, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: "Pure water is defined as 0. Adding solutes lowers it, so solutions and cells have negative values."
   - q: "What is the pressure potential?"
     a: "The pressure exerted on water by the cell wall in plant cells. It is positive in turgid cells."
+  - q: "How do I convert water potential from MPa to kPa or bar?"
+    a: "1 MPa = 1,000 kPa = 10 bar. The default solute potential of −0.736 MPa is −736 kPa or −7.36 bar."
+  - q: "What is the water potential of a cell at incipient plasmolysis?"
+    a: "At incipient plasmolysis the membrane is just pulling away from the wall, so the pressure potential is zero and the total water potential equals the solute potential of the cell sap."
 related: [chemistry/osmotic-pressure, biology/serial-dilution]
 ---
 
@@ -80,3 +84,47 @@ Place potato cores in sucrose solutions of different molarities and measure the 
 | Air at 50% humidity | about −95 MPa |
 
 The steep drop from soil to air drives water up through plants.
+
+## Worked example: a turgid cell in a sucrose solution
+
+The default 0.3 M sucrose at 22 °C gives Ψs = −1 × 0.3 × 0.0083145 × 295.15 = **−0.736 MPa**. Suppose a plant cell has this solute potential and its wall pushes back with a pressure potential of +0.4 MPa. Its total water potential is −0.736 + 0.4 = **−0.336 MPa**.
+
+Placed in 0.2 M sucrose, which has Ψ = −0.491 MPa, the cell is at the higher (less negative) potential, so water leaves it until the turgor pressure falls and the two potentials match.
+
+## Solute potential at 22 °C for common solutes
+
+The ionisation constant counts the particles each formula unit gives in solution. Values use ideal i; real salt solutions behave as slightly smaller i.
+
+| Solute | i | Ψs at 0.1 M | Ψs at 0.3 M |
+|---|---|---|---|
+| Sucrose | 1 | −0.245 MPa | −0.736 MPa |
+| Glucose | 1 | −0.245 MPa | −0.736 MPa |
+| NaCl | 2 | −0.491 MPa | −1.472 MPa |
+| KCl | 2 | −0.491 MPa | −1.472 MPa |
+| CaCl₂ | 3 | −0.736 MPa | −2.209 MPa |
+
+## Effect of temperature on 0.3 M sucrose
+
+| Temperature | Kelvin | Ψs |
+|---|---|---|
+| 5 °C | 278.15 K | −0.694 MPa |
+| 15 °C | 288.15 K | −0.719 MPa |
+| 22 °C | 295.15 K | −0.736 MPa |
+| 30 °C | 303.15 K | −0.756 MPa |
+| 37 °C | 310.15 K | −0.774 MPa |
+
+Temperature changes Ψs only slowly because it enters in kelvin; going from 5 °C to 37 °C changes the value by about 11%.
+
+## How water potential is measured
+
+- **Pressure chamber.** A cut leaf is sealed in a chamber with the stem poking out, and gas pressure is raised until sap appears at the cut. That pressure is the negative of the leaf water potential, and growers use it to schedule irrigation.
+- **Psychrometers.** These read the humidity in equilibrium with a tissue or soil sample, which is set by its water potential.
+- **Mass change of tissue.** The potato core method finds the sucrose concentration where tissue neither gains nor loses mass.
+
+## Common mistakes
+
+- **Using °C in the formula.** Working by hand with T = 22 instead of 295.15 K gives −0.0549 MPa, more than 13 times too small. The calculator converts to kelvin for you.
+- **Dropping the minus sign.** Solute potential is always zero or negative; a positive Ψs means a sign was lost.
+- **Using i = 1 for salts.** NaCl gives about two particles per formula unit, so its solute potential is close to double that of sucrose at the same molarity.
+- **Forgetting pressure potential in turgid cells.** Ψp is zero only for an open solution or a flaccid cell; a turgid cell can have +0.3 to +1 MPa.
+- **Confusing percent with molarity.** 0.3 M sucrose is 102.7 g per litre, about 10.3% w/v. Entering 10.3 as the molarity gives a wildly wrong answer.

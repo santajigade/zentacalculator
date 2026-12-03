@@ -2,10 +2,10 @@
 title: Arc Length & Sector Area Calculator
 description: Calculate arc length, sector area and chord length of a circle from radius and central angle.
 category: math
-intro: "An arc is part of a circle's edge, and a sector is the slice between two radii. Both depend on the radius and the angle they span. This free arc length & sector area calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "An arc is a piece of a circle's edge, and a sector is the slice between two radii and that arc. This arc length calculator finds the arc, sector area and chord from the radius and central angle, or works backwards to the angle.\n\nFabricators bending pipe and plate, surveyors setting out curves, designers drawing pie charts and students studying radians all use it to turn an angle into a length or area."
 keywords: [arc length, sector area, chord length, central angle, radians, circle segment, pie slice]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: r, label: Radius, family: length, unit: cm, imperialUnit: in, default: 10, min: 0 }
   - { id: th, label: Central angle, family: angle, unit: deg, default: 60, min: 0, max: 6.2832 }
@@ -28,6 +28,8 @@ faq:
     a: If you know the chord c and radius r, the angle is θ = 2 × asin(c ÷ 2r). Then arc length = r × θ.
   - q: What is the arc length of a semicircle?
     a: "Half the circumference: π × r. For radius 10 it is about 31.42."
+  - q: "How accurate is it to measure a curve with short straight chords?"
+    a: "Very accurate for small angles. At 10° the chord is only 0.127% shorter than the arc, but at 60° the default chord of 10 cm is 4.51% shorter than the 10.47 cm arc."
 related: [math/angle-converter, math/polygon, math/circle, math/right-triangle-trig]
 ---
 
@@ -90,3 +92,35 @@ The last one is handy for measuring large curves, such as an arch or a curved wa
 - **Bending pipe or bar:** the arc length is the material needed for a curved section.
 - **Pie charts:** each slice is a sector — its angle is the share × 360°.
 - **Curved paths and tracks:** arc length gives the distance travelled around a bend.
+
+## Measuring a curve on site
+
+When the centre cannot be reached, stretch a line across the curve as a chord and measure the rise from its middle to the arc, the sagitta. For a 4 m chord with a 0.5 m sagitta:
+
+- r = (c² ÷ 4 + s²) ÷ 2s = (4 + 0.25) ÷ 1 = **4.25 m**
+- θ = 2 asin(c ÷ 2r) = 0.9799 rad = 56.14°
+- Arc length = r θ = **4.165 m**, the length of edging or handrail to cut
+
+For the default 10 cm radius and 60° the sagitta is 1.340 cm, so a 10 cm chord stands 1.34 cm off the curve.
+
+## How close is the chord to the arc?
+
+| Angle | Arc (r = 10) | Chord | Chord shorter by | Sagitta |
+|---|---|---|---|---|
+| 5° | 0.8727 | 0.8724 | 0.032% | 0.0095 |
+| 10° | 1.7453 | 1.7431 | 0.127% | 0.0381 |
+| 20° | 3.4907 | 3.4730 | 0.507% | 0.1519 |
+| 30° | 5.2360 | 5.1764 | 1.138% | 0.3407 |
+| 45° | 7.8540 | 7.6537 | 2.550% | 0.7612 |
+| 60° | 10.4720 | 10.0000 | 4.507% | 1.3397 |
+| 90° | 15.7080 | 14.1421 | 9.968% | 2.9289 |
+
+Below about 10° the chord is within 0.13% of the arc, which is why setting out a curve with short straight chords works well. Above 45° the gap grows quickly.
+
+## Common mistakes
+
+- **Putting degrees into L = r θ.** Using 60 instead of 1.0472 rad gives 600 cm for an arc that is really 10.47 cm.
+- **Using the diameter as r.** Arc length doubles and sector area quadruples. Measure from the centre to the edge.
+- **Mixing up sector and segment.** The default sector is 52.36 cm², but the area between the chord and arc is only 9.06 cm². A part-filled round channel or a window head is a segment.
+- **Forgetting the major arc.** The arc on the far side of a 60° chord spans 300° and is 52.36 cm long. Enter 300° if that is the arc you need.
+- **Cutting bent material to the outside radius.** For pipe or bar, use the radius to the centreline; the outer edge stretches and the inner edge compresses during bending.

@@ -2,10 +2,10 @@
 title: Right Triangle Calculator (Trigonometry)
 description: Solve a right triangle from an angle and one side — find all sides and angles with sin, cos and tan.
 category: math
-intro: "In a right-angled triangle, sine, cosine and tangent link the angles to the ratios of the sides. Knowing any two values lets you solve the whole triangle. This free right triangle calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Sine, cosine and tangent tie the two acute angles of a right-angled triangle to the ratios of its sides. This right triangle calculator solves the whole triangle from one angle and one side, or from two sides, and shows each step.\n\nStudents use it for SOH CAH TOA problems, while carpenters, surveyors and installers use it for ladder angles, ramp slopes, rafter lengths and the height of trees or buildings."
 keywords: [right triangle calculator, trigonometry, sin cos tan, soh cah toa, angle, hypotenuse, opposite, adjacent]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: A, label: Angle A, family: angle, unit: deg, default: 30, min: 0, max: 1.5708 }
   - { id: B, label: Angle B, family: angle, unit: deg, min: 0, max: 1.5708 }
@@ -28,6 +28,10 @@ faq:
     a: 0.5 exactly.
   - q: Should my calculator be in degrees or radians?
     a: For everyday triangles, degrees. The angle unit selector lets you switch.
+  - q: "From which distance should I measure the angle to a treetop?"
+    a: "Stand where the angle to the top is roughly 30° to 45°. At those angles a 1° reading error changes the height by about 3.6 to 4.1%, while at 75° the same error changes it by about 7.5%."
+  - q: "How do I find the hypotenuse if I know the two shorter sides?"
+    a: "Use c = √(a² + b²), or enter both sides here and leave the hypotenuse blank. Sides of 5 m and 8.660 m give a hypotenuse of 10 m and angles of 30° and 60°."
 related: [math/pythagorean-theorem, math/slope, math/triangle-area]
 ---
 
@@ -94,3 +98,35 @@ Stand a known distance away and measure the angle up to the top. Height = distan
 | 45° | 0.707 | 0.707 | 1 |
 | 60° | 0.866 | 0.5 | 1.732 |
 | 90° | 1 | 0 | undefined |
+
+## Solving from two sides
+
+The calculator also works backwards. Enter a = 5 m and b = 8.660 m and leave the angle blank: A = atan(5 ÷ 8.660) = **30°**, B = **60°** and the hypotenuse is √(5² + 8.660²) = **10 m**, the same triangle as the default example.
+
+## How angle errors affect a measured height
+
+When you find a height as distance × tan(angle), a small error in the angle matters more at steep angles. The table uses a 20 m baseline and shows what a 1° reading error does.
+
+| Measured angle | Height | Height at +1° | Change | Change in % |
+|---|---|---|---|---|
+| 20° | 7.28 m | 7.68 m | 0.40 m | 5.5% |
+| 35° | 14.00 m | 14.53 m | 0.53 m | 3.8% |
+| 45° | 20.00 m | 20.71 m | 0.71 m | 3.6% |
+| 60° | 34.64 m | 36.08 m | 1.44 m | 4.2% |
+| 75° | 74.64 m | 80.22 m | 5.57 m | 7.5% |
+
+Between 35° and 45° the error stays below 4%; at 75° the same 1° slip changes the answer by about 7.5%. Step back until the angle to the top is roughly 30° to 45° for the most reliable result.
+
+## Where right triangle trig is used
+
+- **Rafters and stairs.** The rafter length is the run ÷ cos(pitch angle); a stair stringer is the total run ÷ cos(stair angle).
+- **Cable and guy wires.** A guy wire anchored 4 m from a mast and fixed 9 m up is √(4² + 9²) = 9.85 m long and meets the ground at atan(9 ÷ 4) = 66.0°.
+- **Resolving forces.** A 10 kN pull at 30° to the horizontal has a horizontal part of 10 × cos 30° = 8.66 kN and a vertical part of 5 kN, the same numbers as the default triangle.
+
+## Common mistakes
+
+- **Naming sides from the wrong angle.** Opposite and adjacent depend on which acute angle you start from. Swapping them for the default triangle gives a = 8.66 m instead of 5 m.
+- **Degree and radian mix-ups.** sin 30 taken in radians makes the opposite side -9.88 m, which is impossible for a length. Check the angle unit first.
+- **Entering the right angle.** Angle A and angle B are the two acute angles; typing 90° for either one has no triangle.
+- **Using the slope length as the horizontal distance.** A tape laid up a hillside measures the hypotenuse, not the adjacent side; multiply by cos of the slope angle to get the plan distance.
+- **Rounding the angle before using it.** Rounding 26.57° to 27° on a 6 m rafter run changes the rafter length by about 26 mm.

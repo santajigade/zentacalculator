@@ -2,10 +2,10 @@
 title: Trapezoid Area Calculator
 description: Calculate the area of a trapezoid (trapezium) from its two parallel sides and height — or find a missing side.
 category: math
-intro: "A trapezoid (trapezium) has one pair of parallel sides. Its area is the average of those two sides multiplied by the height between them. This free trapezoid area calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A trapezoid, called a trapezium outside North America, has exactly one pair of parallel sides, and its area is their average times the perpendicular height. This trapezoid area calculator returns the area or solves for a missing side or height.\n\nSurveyors, civil engineers, builders and students use it for irregular plots, ditch and canal cross sections, embankments, wall panels and roof faces."
 keywords: [trapezoid area, trapezium area, parallel sides, area formula, land area, channel cross section]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: a, label: Parallel side a, family: length, unit: m, imperialUnit: ft, default: 6, min: 0 }
   - { id: b, label: Parallel side b, family: length, unit: m, imperialUnit: ft, default: 10, min: 0 }
@@ -24,6 +24,10 @@ faq:
     a: h = 2A ÷ (a + b). For an area of 32 with parallel sides 6 and 10, h = 4.
   - q: What is the area of a trapezoid with sides 5 and 7 and height 4?
     a: (5 + 7) ÷ 2 × 4 = 24.
+  - q: "What is the midsegment of a trapezoid?"
+    a: "It is the line joining the midpoints of the two sloping sides. Its length is the average of the parallel sides, (6 + 10) ÷ 2 = 8 m for the default shape, and the area is simply midsegment × height."
+  - q: "How do I find the area if I know the sloping side but not the height?"
+    a: "For an isosceles trapezoid, h = √(leg² − ((b − a) ÷ 2)²). A 4.472 m leg with parallel sides of 6 m and 10 m gives h = √(20 − 4) = 4 m, so the area is 32 m²."
 related: [math/rectangle, math/triangle-area]
 ---
 
@@ -76,3 +80,38 @@ This is how many calculators and spreadsheets estimate integrals and how enginee
 ## Check with a rectangle
 
 If both parallel sides are equal (a = b), the shape is a rectangle and the formula becomes a × h — the same as the [rectangle calculator](/math/rectangle/).
+
+## Checking the default answer
+
+Two ways to confirm the 32 m² for sides 6 m and 10 m with a 4 m height:
+
+- **Midsegment.** The line halfway between the parallel sides is (6 + 10) ÷ 2 = 8 m long, and area = midsegment × height = 8 × 4 = 32 m².
+- **Split it up.** A 6 × 4 rectangle (24 m²) plus two right triangles with 2 m bases and 4 m heights (8 m² together) gives 32 m².
+
+If the shape is isosceles, each sloping side is √(4² + 2²) = 4.472 m and the perimeter is 24.944 m.
+
+## Channel and ditch sections
+
+Drains and canals are dug with a flat bed and sloping sides. The table is for a 2 m bed and 1 m water depth with side slopes given as horizontal : vertical. The hydraulic radius (area ÷ wetted perimeter) is what flow formulas such as Manning's use.
+
+| Side slope | Top width | Area | Wetted perimeter | Hydraulic radius |
+|---|---|---|---|---|
+| 0 : 1 | 2.0 m | 2.00 m² | 4.000 m | 0.500 m |
+| 0.5 : 1 | 3.0 m | 2.50 m² | 4.236 m | 0.590 m |
+| 1 : 1 | 4.0 m | 3.00 m² | 4.828 m | 0.621 m |
+| 1.5 : 1 | 5.0 m | 3.50 m² | 5.606 m | 0.624 m |
+| 2 : 1 | 6.0 m | 4.00 m² | 6.472 m | 0.618 m |
+
+Flatter sides hold more water at the same depth but take more land and excavation.
+
+## Plots measured by offsets
+
+A surveyor walks a straight baseline and measures the distance to the boundary every 10 m: 12, 15.5, 17, 16, 13.5 m. Each strip is a trapezoid, so the area is 10 ÷ 2 × (12 + 2 × (15.5 + 17 + 16) + 13.5) = **612 m²**.
+
+## Common mistakes
+
+- **Using the sloping side as the height.** With the 4.472 m leg instead of the 4 m height the area comes out as 35.78 m², about 12% too big.
+- **Leaving out the half.** (6 + 10) × 4 = 64 m² is the area of two trapezoids joined into a parallelogram.
+- **Adding two sides that are not parallel.** Only the parallel pair is averaged; the sloping sides only matter for the perimeter.
+- **Mixing feet and metres.** Enter all three lengths in the same unit, or pick the unit for each box so the calculator converts them.
+- **Applying one trapezoid to a curved boundary.** Split the plot into strips of equal width as shown above; the narrower the strips, the closer the estimate.

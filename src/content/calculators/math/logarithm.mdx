@@ -2,10 +2,10 @@
 title: Logarithm Calculator (log, ln, log₂)
 description: Calculate logarithms in any base — log₁₀, natural log (ln), log₂ — or find the number from its logarithm.
 category: math
-intro: "A logarithm answers the question “what power do I need?” Logarithms turn multiplication into addition and appear in pH, decibels, earthquakes and compound growth."
+intro: "A logarithm answers the question of what power a base must be raised to in order to reach a number. This logarithm calculator works in any base, including the common log (base 10), the natural log (base e) and the binary log (base 2), and also returns antilogs.\n\nStudents, engineers and scientists use it for pH, decibels, earthquake magnitudes, doubling times and solving exponential equations."
 keywords: [logarithm, log calculator, natural log, ln, log base 2, log base 10, antilog]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: b, label: Base, default: 10, min: 0 }
   - { id: x, label: Number (x), default: 1000, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: 10, because 2¹⁰ = 1,024.
   - q: What is the natural log of e?
     a: 1, because e¹ = e.
+  - q: "Why is the logarithm of a number between 0 and 1 negative?"
+    a: "Because the base must be raised to a negative power to make a fraction: 10 to the power −2 is 0.01, so log₁₀ 0.01 = −2. Any number below 1 has a negative log in a base greater than 1."
+  - q: "How do I convert between ln and log₁₀?"
+    a: "ln x = 2.302585 × log₁₀ x, and log₁₀ x = 0.434294 × ln x. For 1000, ln 1000 = 2.302585 × 3 = 6.907755."
 related: [math/exponent]
 ---
 
@@ -88,9 +92,11 @@ Logs undo exponents. To solve 3<sup>x</sup> = 50, take the log of both sides: x 
 
 ## Common mistakes
 
-- log(a + b) is **not** log a + log b. The rule is log(a × b) = log a + log b.
-- Logs of zero and negative numbers are undefined for real numbers.
-- “log” means base 10 on most calculators but base e in many programming languages.
+- **Splitting the log of a sum.** log(a + b) is not log a + log b. The rule is log(a × b) = log a + log b, so log 2 + log 50 = log 100 = 2.
+- **Taking the log of zero or a negative number.** Neither has a real logarithm; check for a sign error before the log step.
+- **Mixing up the default base.** "log" means base 10 on most handheld calculators, but log() in Python, Excel's LN and most programming languages means base e. Excel's LOG with one argument is base 10.
+- **Using 10 log₁₀ for a voltage ratio.** Doubling a voltage is 20 log₁₀ 2 = 6.02 dB, not 3.01 dB.
+- **Dividing the logs the wrong way round.** log_b x = ln x ÷ ln b. Swapping them gives ln 10 ÷ ln 1000 = 0.3333, the reciprocal of the right answer.
 
 ## Where logs are used
 
@@ -98,3 +104,41 @@ Logs undo exponents. To solve 3<sup>x</sup> = 50, take the log of both sides: x 
 - **pH:** pH = −log₁₀[H⁺].
 - **Richter scale:** each step is 10× larger in amplitude.
 - **Doubling time:** years to double = ln 2 ÷ ln(1 + rate).
+
+## Worked example with the default values
+
+The calculator opens with base 10 and number 1000. It uses the change of base rule:
+
+- ln 1000 = 6.907755
+- ln 10 = 2.302585
+- log₁₀ 1000 = 6.907755 ÷ 2.302585 = **3**
+
+Check: 10³ = 1000. For a number that is not a neat power, split it into a power of ten and a mantissa: log₁₀ 4500 = log₁₀ 1000 + log₁₀ 4.5 = 3 + 0.6532 = **3.6532**.
+
+## Logarithms in signal and power measurement
+
+Engineers express ratios in decibels: 10 log₁₀ for power ratios and 20 log₁₀ for voltage or pressure ratios, because power goes with the square of the amplitude.
+
+| Ratio | As a power ratio | As a voltage ratio |
+|---|---|---|
+| 0.5 | −3.01 dB | −6.02 dB |
+| 2 | 3.01 dB | 6.02 dB |
+| 4 | 6.02 dB | 12.04 dB |
+| 10 | 10.00 dB | 20.00 dB |
+| 100 | 20.00 dB | 40.00 dB |
+| 1000 | 30.00 dB | 60.00 dB |
+
+Halving the power is about −3 dB, a figure that appears on every filter cut-off. The [decibel calculator](/physics/decibel/) does these conversions with reference levels.
+
+## pH from hydrogen ion concentration
+
+pH = −log₁₀[H⁺], so each tenfold change in concentration moves pH by one unit:
+
+| [H⁺] | pH |
+|---|---|
+| 1.0 × 10<sup>−2</sup> mol/L | 2.00 |
+| 3.2 × 10<sup>−4</sup> mol/L | 3.49 |
+| 1.0 × 10<sup>−7</sup> mol/L | 7.00 |
+| 2.5 × 10<sup>−9</sup> mol/L | 8.60 |
+
+For buffers and weak acids, use the [pH calculator](/chemistry/ph/).

@@ -2,10 +2,10 @@
 title: Magnification Calculator (Microscopy)
 description: Calculate magnification, image size or actual specimen size using image size ÷ actual size.
 category: biology
-intro: "Magnification is how much larger an image appears than the real object. In a compound microscope it is the eyepiece and objective magnifications multiplied together."
+intro: "Magnification is how many times larger an image is than the real object, found by dividing image size by actual size in the same unit. This magnification calculator also works backwards to give the real size of a specimen or the size its image should be.\n\nBiology students use it for micrograph and drawing questions, and lab technicians, histologists and microscopists use it to size cells, check scale bars and label images for reports."
 keywords: [magnification calculator, image size, actual size, microscope magnification, specimen size, i am formula]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: I, label: Image size (measured), family: length, unit: mm, default: 40, min: 0 }
   - { id: A, label: Actual size, family: length, unit: um, default: 100, min: 0 }
@@ -19,6 +19,10 @@ faq:
     a: "Divide the image size by the magnification. Press × on Actual size and type the magnification."
   - q: "How do I calculate total microscope magnification?"
     a: "Multiply eyepiece and objective magnifications — a 10× eyepiece with a 40× objective gives 400×."
+  - q: "What is the difference between magnification and resolution?"
+    a: "Magnification is how much bigger the image is; resolution is the smallest separation at which two points still look separate. A light microscope resolves about d = 0.61λ ÷ NA, which for green light of 550 nm and an oil objective with NA 1.25 is about 268 nm, however much the image is enlarged."
+  - q: "How do I calibrate an eyepiece graticule?"
+    a: "Line up the eyepiece scale with a stage micrometer and count how many eyepiece units match a known distance. If 10 units cover 25 µm, each unit is 2.5 µm at that objective. Repeat the calibration for each objective lens."
 related: [biology/field-of-view, conversion/mm-to-inches]
 ---
 
@@ -74,3 +78,34 @@ Micrographs often include a scale bar instead of a magnification figure. Measure
 ## Remember the units
 
 1 mm = 1,000 µm · 1 µm = 1,000 nm
+
+## Worked example with the default values
+
+The default image is 40 mm wide and the real cell is 100 µm across. Converting the image size to micrometres first gives 40 mm × 1,000 = 40,000 µm, so M = 40,000 ÷ 100 = **400×**. Dividing the raw numbers without converting, 40 ÷ 100, gives 0.4, which is meaningless.
+
+**From a scale bar.** A micrograph has a bar 20 mm long labelled 50 µm. The magnification is 20,000 µm ÷ 50 µm = **400×**. A cell on the same image measures 32 mm, so its real width is 32,000 µm ÷ 400 = **80 µm**.
+
+## Objective lenses and field of view
+
+With a 10× eyepiece of field number 18 mm, the diameter of the circle you see is 18 mm ÷ objective magnification. The last column shows how many 20 µm cells would fit across it.
+
+| Objective | Total magnification | Field of view | 20 µm cells across |
+|---|---|---|---|
+| 4× | 40× | 4.50 mm (4,500 µm) | 225 |
+| 10× | 100× | 1.80 mm (1,800 µm) | 90 |
+| 40× | 400× | 0.45 mm (450 µm) | 22 |
+| 100× | 1000× | 0.18 mm (180 µm) | 9 |
+
+Use the [field of view calculator](/biology/field-of-view/) to work out a field for your own eyepiece.
+
+## Measuring cells with an eyepiece graticule
+
+An eyepiece graticule is a scale in the eyepiece with arbitrary divisions. Calibrate it against a stage micrometer, a slide ruled in steps of 10 µm. If 10 eyepiece units line up with 25 µm on the stage micrometer at 400×, one eyepiece unit is 2.5 µm at that objective. A cell spanning 12 units is then 12 × 2.5 = 30 µm wide. The calibration must be repeated for each objective.
+
+## Common mistakes
+
+- **Leaving the units mixed.** Image sizes are usually in mm and specimens in µm or nm. Convert both to the same unit before dividing.
+- **Using the microscope magnification for a drawing.** A drawing or printed photo has its own magnification set by how large it was drawn, so measure the drawing and use its size.
+- **Measuring the scale bar label instead of the bar.** Measure the printed length of the bar with a ruler; the label only tells you what that length represents.
+- **Confusing magnification with resolution.** Beyond roughly 1,000 times the numerical aperture, extra magnification shows no new detail and the image just gets larger and blurrier.
+- **Rounding too early.** Measuring a 32 mm cell as 30 mm changes the answer by over 6%. Measure to the nearest 0.5 mm and round only the final size.

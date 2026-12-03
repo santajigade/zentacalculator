@@ -2,10 +2,10 @@
 title: Quadratic Equation Solver
 description: "Solve ax² + bx + c = 0 — get both roots and the discriminant with step-by-step working. Free online quadratic equation solver with formula and examples."
 category: math
-intro: "A quadratic equation has the form ax² + bx + c = 0. The quadratic formula gives its roots, and the discriminant tells you whether they are real or complex."
+intro: "A quadratic equation has the form ax² + bx + c = 0, and the quadratic formula gives its two roots. This quadratic equation calculator returns both roots and the discriminant, which shows whether the roots are real and different, repeated or complex.\n\nStudents use it to check algebra homework, and engineers and scientists use it for projectile times, areas, break-even points and any model with a squared term."
 keywords: [quadratic equation, quadratic formula, solve ax2+bx+c, roots, discriminant, quadratic solver]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: a, label: a (x² coefficient), default: 2 }
   - { id: b, label: b (x coefficient), default: -7 }
@@ -28,6 +28,10 @@ faq:
     a: a = 1, b = −5, c = 6. The discriminant is 1, so x = (5 ± 1) ÷ 2, giving 3 and 2.
   - q: What is the vertex form of a quadratic?
     a: y = a(x − h)² + k, where (h, k) is the vertex. It comes from completing the square.
+  - q: "How do I solve a quadratic that is not set equal to zero?"
+    a: "Move every term to one side first. For 2x² = 7x − 3, subtract 7x and add 3 to get 2x² − 7x + 3 = 0, so a = 2, b = −7 and c = 3, giving x = 3 and x = 0.5."
+  - q: "Why can the quadratic formula give an inaccurate small root?"
+    a: "When b² is much larger than 4ac, subtracting two almost equal numbers wipes out significant digits. Calculate the larger root with the formula and the smaller one from x₂ = c ÷ (a × x₁)."
 related: [math/exponent, math/slope]
 ---
 
@@ -91,3 +95,37 @@ When the discriminant is negative, the roots are complex: x = −b ÷ 2a ± i√
 ## Sum and product of roots
 
 For any quadratic, x₁ + x₂ = −b ÷ a and x₁ × x₂ = c ÷ a. In the example: 3 + 0.5 = 3.5 = 7/2 and 3 × 0.5 = 1.5 = 3/2.
+
+## Reference table of solved quadratics
+
+| Equation | Discriminant | Roots |
+|---|---|---|
+| x² − 5x + 6 = 0 | 1 | 3 and 2 |
+| x² + 2x + 1 = 0 | 0 | −1 (repeated) |
+| x² − 2 = 0 | 8 | 1.4142 and −1.4142 |
+| 3x² + 4x − 4 = 0 | 64 | 0.6667 and −2 |
+| x² + 2x + 5 = 0 | −16 | −1 ± 2i |
+| x² − 3x − 10 = 0 | 49 | 5 and −2 |
+
+## Projectile example
+
+A ball is thrown upward at 12 m/s from a hand 1.5 m above the ground. With g = 9.81 m/s² its height is h = −4.905t² + 12t + 1.5. Setting h = 0 gives a = −4.905, b = 12, c = 1.5:
+
+- Discriminant = 12² − 4 × (−4.905) × 1.5 = **173.430**
+- Roots: t = **2.566 s** and t = −0.119 s
+- The negative root is before the throw, so the ball lands after 2.566 s.
+- The vertex gives the top of the flight: t = 12 ÷ 9.81 = 1.223 s at a height of **8.839 m**.
+
+The [projectile motion calculator](/physics/projectile-motion/) handles angled launches.
+
+## When the formula loses precision
+
+If b² is much larger than 4ac, the −b and √D terms nearly cancel for one root and a computer loses most of its digits. For x² − 100,000,000x + 1 = 0 in double precision the textbook formula gives the small root as 7.451e-09, while the true value is 1e-08. The cure is to compute the larger root first and then use x₂ = c ÷ (a × x₁), which follows from the product of the roots.
+
+## Common mistakes
+
+- **Dropping the sign of b.** For 2x² − 7x + 3, b is −7. Entering b = 7 gives roots −0.50 and −3.0, the mirror images of the correct 0.5 and 3.
+- **Squaring a negative b on a calculator without brackets.** Typing −7² gives −49; you need (−7)² = 49.
+- **Dividing only the square root by 2a.** 7 + 5 ÷ 4 = 8.25, not 3. The whole numerator, −b ± √D, is divided by 2a.
+- **Not moving every term to one side first.** 2x² − 7x = −3 must become 2x² − 7x + 3 = 0 before reading off c = 3.
+- **Entering a = 0.** The equation is then linear, bx + c = 0, and the quadratic formula divides by zero.

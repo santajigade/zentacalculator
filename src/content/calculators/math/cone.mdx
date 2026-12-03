@@ -2,10 +2,10 @@
 title: Cone Calculator (Volume, Slant Height, Surface Area)
 description: Calculate a cone's volume, slant height and surface area from its radius and height.
 category: math
-intro: "A cone's volume is exactly one third of a cylinder with the same base and height. Cone measurements matter for hoppers, funnels, piles of material and tank bottoms."
+intro: "A right circular cone holds exactly one third of the cylinder that shares its base and height. This cone calculator finds the slant height, volume, side area and total surface area from the base radius and height, and can work backwards from a known volume.\n\nStudents use it for solid geometry, while engineers, builders and plant staff use it for hoppers, funnels, tank bottoms and heaps of sand or gravel."
 keywords: [cone volume, slant height, cone surface area, 1/3 pi r2 h, conical, hopper volume]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: r, label: Base radius, family: length, unit: cm, imperialUnit: in, default: 3, min: 0 }
   - { id: h, label: Height, family: length, unit: cm, imperialUnit: in, default: 4, min: 0 }
@@ -29,6 +29,10 @@ faq:
     a: h = √(s² − r²). With s = 5 and r = 3, h = 4.
   - q: How many litres does a cone hold?
     a: Work out the volume in cm³ and divide by 1,000. The calculator can show the volume in litres directly.
+  - q: "What fraction of a cone is full at half its depth?"
+    a: "One eighth, or 12.5%, when the cone stands point down. Volume grows with the cube of the depth, so at 75% of the depth it holds 42.2% and at 90% it holds 72.9%."
+  - q: "How do I find the apex angle of a cone?"
+    a: "The half-angle is atan(r ÷ h) and the apex angle is twice that. For r = 3 and h = 4 the half-angle is 36.87° and the apex angle 73.74°."
 related: [math/box-volume, math/cylinder-volume, math/sphere, math/pythagorean-theorem]
 ---
 
@@ -89,3 +93,41 @@ A loose pile forms a cone. Measure the base circumference and height, find r = C
 - **Silos and hoppers** have conical bottoms — add the cone volume to the cylinder above.
 - **Piles of sand or gravel** form cones. Measure the base circumference and height to estimate the volume.
 - **Funnels and paper cups** use the lateral area to work out how much material is needed.
+
+## Apex angle
+
+The default cone (r = 3 cm, h = 4 cm) has a half-angle of atan(3 ÷ 4) = **36.87°**, so the full apex angle is **73.74°**. Hopper designers quote the half-angle measured from the vertical, because it decides whether powder slides out or arches over the outlet.
+
+## Partly filled cone (point down)
+
+When a cone stands on its point and is filled to a fraction of its height, the liquid forms a smaller similar cone, so the volume scales with the cube of the depth ratio:
+
+| Depth filled | Share of full volume | Volume in the default cone |
+|---|---|---|
+| 25% | 1.6% | 0.59 cm³ |
+| 50% | 12.5% | 4.71 cm³ |
+| 75% | 42.2% | 15.90 cm³ |
+| 90% | 72.9% | 27.48 cm³ |
+
+Half the depth holds only one eighth of the volume. A conical hopper with a 1.5 m radius and 2 m depth holds 4.712 m³ when full, but just 0.589 m³ when the level gauge shows 1 m. For a tank with a cone below a cylinder, see the [cone bottom tank volume calculator](/engineering/cone-bottom-tank-volume/).
+
+## Stockpiles and the angle of repose
+
+A free-standing pile settles at its angle of repose, so for a pile height h the base radius is h ÷ tan(angle). For a 2 m high pile:
+
+| Material | Angle of repose | Base radius | Volume | Approximate mass |
+|---|---|---|---|---|
+| Dry sand | 30° | 3.46 m | 25.13 m³ | 40.2 t |
+| Crushed stone | 34° | 2.97 m | 18.41 m³ | 29.5 t |
+| Gravel | 37° | 2.65 m | 14.75 m³ | 25.1 t |
+| Coarse aggregate | 40° | 2.38 m | 11.90 m³ | 18.4 t |
+
+Masses use typical loose bulk densities between 1.55 and 1.7 t/m³; check the supplier's figure for real orders, or use the [gravel calculator](/construction/gravel/) for a spread layer.
+
+## Common mistakes
+
+- **Entering the diameter as the radius.** A 6 cm wide cone entered as r = 6 gives 150.8 cm³, four times the true 37.7 cm³.
+- **Using the slant height as the height.** With h = 5 instead of 4 the volume becomes 47.1 cm³. Measure height square to the base.
+- **Forgetting the one third.** πr²h alone is the cylinder, 113.1 cm³ for the default cone.
+- **Using the total surface area for an open funnel or cup.** These have no base, so only the lateral area (47.1 cm² here) needs material.
+- **Treating a truncated hopper as a full cone.** If the outlet is not a point, use the [frustum volume calculator](/math/frustum-volume/).

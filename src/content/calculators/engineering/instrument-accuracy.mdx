@@ -1,11 +1,11 @@
 ---
 title: Instrument Accuracy Calculator (% of Span vs % of Reading)
-description: Convert instrument accuracy between % of span, % of full scale and % of reading — and find the measurement error at any point in the range.
+description: "Instrument accuracy calculator: convert % of span, % of full scale and % of reading, and find the real error band at any reading in the range."
 category: engineering
 intro: "Instrument accuracy can be stated as a percentage of span, of full scale or of reading, and the difference matters most at low readings. This instrument accuracy calculator turns any % of span figure into the real error band in engineering units and as % of reading.\n\nInstrument engineers use it to select transmitters, set alarm margins and check that a meter is good enough for custody transfer or control. See [accuracy reading vs full scale](https://www.instrumentationblog.in/flow-meter-accuracy-reading-vs-full-scale/) and [pressure transmitter accuracy specifications](https://www.instrumentationblog.in/pressure-transmitter-accuracy-specifications/)."
 keywords: [instrument accuracy calculator, percent of span accuracy, percent of reading vs full scale, measurement error calculation, transmitter accuracy, accuracy specification]
 published: 2026-10-28
-updated: 2026-11-15
+updated: 2026-12-03
 variables:
   - { id: lo, label: Range low (LRV), default: 0 }
   - { id: hi, label: Range high (URV), default: 100 }
@@ -24,13 +24,15 @@ faq:
   - q: What is the difference between % of span and % of reading?
     a: Accuracy in % of span (or full scale) gives a fixed error in engineering units across the whole range. % of reading scales with the measured value, so it stays tight at low readings.
   - q: How do I convert % of span to % of reading?
-    a: Error (units) = % of span × span; then % of reading = error ÷ reading. ±0.5% of a 0–100 span at a reading of 25 is ±0.5 units, or ±2% of reading.
+    a: Error (units) = % of span × span; then % of reading = error ÷ reading. ±0.5% of a 0 to 100 span at a reading of 25 is ±0.5 units, or ±2% of reading.
   - q: Is accuracy the same as precision?
     a: No. Accuracy is closeness to the true value; precision is repeatability. See accuracy vs precision.
   - q: Does rangeability change accuracy?
-    a: Yes. Re-ranging a transmitter to a smaller span usually increases the error as a % of the new span — check the turndown effect in the datasheet.
+    a: Yes. Re-ranging a transmitter to a smaller span usually increases the error as a % of the new span, so check the turndown effect in the datasheet.
   - q: "What is total probable error?"
     a: "The combined error of an instrument loop under real operating conditions, found as the square root of the sum of the squares of the independent errors (reference accuracy, ambient temperature, static pressure, stability and input card). In the example on this page it is ±0.19% of span compared with ±0.065% reference accuracy."
+  - q: "Why does accuracy get worse when a transmitter is turned down?"
+    a: "Part of the specification is tied to the sensor upper range limit, which does not shrink with the span. With ±0.065% of span plus 0.01% of a 250 mbar URL, a 0 to 10 mbar range has an error of ±0.0315 mbar, or ±0.315% of span."
 related: [math/percent-error, engineering/turndown-ratio, engineering/4-20ma-scaling, statistics/standard-deviation]
 ---
 
@@ -52,7 +54,7 @@ A transmitter ranged 0 to 100 with an accuracy of ±0.5% of span reads 25:
 
 The same ±0.5 units at a reading of 100 would be only ±0.5% of reading, so the error relative to the value grows four times as the reading falls to a quarter of range.
 
-## ±1% of full scale vs ±1% of reading (0–100 range)
+## ±1% of full scale vs ±1% of reading (0 to 100 range)
 
 | Reading | Error at ±1% FS | as % of reading | Error at ±1% of reading |
 |---|---|---|---|
@@ -67,17 +69,17 @@ The same ±0.5 units at a reading of 100 would be only ±0.5% of reading, so the
 
 | Instrument | Typical accuracy |
 |---|---|
-| Smart pressure / DP transmitter | ±0.04–0.1% of span |
+| Smart pressure / DP transmitter | ±0.04 to 0.1% of span |
 | Industrial pressure gauge (class 1.0) | ±1% of full scale |
-| Electromagnetic flow meter | ±0.2–0.5% of reading |
+| Electromagnetic flow meter | ±0.2 to 0.5% of reading |
 | Coriolis flow meter | ±0.1% of reading |
-| Vortex flow meter | ±0.75–1% of reading |
-| Variable area meter | ±1–2% of full scale |
+| Vortex flow meter | ±0.75 to 1% of reading |
+| Variable area meter | ±1 to 2% of full scale |
 | Pt100 Class A | ±(0.15 + 0.002 × t) °C |
 
 ## Total probable error
 
-Several independent errors (transmitter, ambient temperature effect, static pressure effect, card) combine as the square root of the sum of squares — not a simple sum. For calibration checks see [calibration error calculation](https://www.instrumentationblog.in/calibration-error-calculation/) and [accuracy vs precision](https://www.instrumentationblog.in/difference-between-accuracy-and-precision/).
+Several independent errors (transmitter, ambient temperature effect, static pressure effect, card) combine as the square root of the sum of squares, not a simple sum. For calibration checks see [calibration error calculation](https://www.instrumentationblog.in/calibration-error-calculation/) and [accuracy vs precision](https://www.instrumentationblog.in/difference-between-accuracy-and-precision/).
 
 ## Accuracy of DP flow at low flow
 
@@ -120,3 +122,17 @@ During calibration the transmitter is compared with a reference standard at seve
 - **Forgetting the effect of re-ranging.** Many smart transmitters quote accuracy as a % of the calibrated span plus a term in % of URL, which grows when the span is turned down.
 - **Adding all errors linearly.** A straight sum gives the worst case (0.415% in the table above), which overstates the probable error of independent sources.
 - **Ignoring the reference standard.** A calibrator only as good as the device under test cannot prove that it meets its specification.
+
+## Turndown and the URL term
+
+Many smart DP transmitters quote accuracy as a % of the calibrated span plus a small % of the sensor's upper range limit (URL). The table uses ±0.065% of span + 0.01% of URL for a 250 mbar sensor:
+
+| Calibrated range | Turndown | Error band | As % of span |
+|---|---|---|---|
+| 0 to 250 mbar | 1:1 | ±0.1875 mbar | ±0.075% |
+| 0 to 100 mbar | 2:1 | ±0.0900 mbar | ±0.090% |
+| 0 to 50 mbar | 5:1 | ±0.0575 mbar | ±0.115% |
+| 0 to 25 mbar | 10:1 | ±0.0413 mbar | ±0.165% |
+| 0 to 10 mbar | 25:1 | ±0.0315 mbar | ±0.315% |
+
+At 25:1 the URL term dominates and the error is ±0.315% of span, about four times the headline figure. If a small span is needed for most of the life of the loop, a sensor with a lower URL gives better accuracy than a heavily turned-down one.

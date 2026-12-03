@@ -2,10 +2,10 @@
 title: Sphere Calculator (Volume & Surface Area)
 description: Calculate sphere volume and surface area from radius or diameter — or the radius from volume.
 category: math
-intro: "A sphere's volume and surface area depend only on its radius. Sphere formulas are used for balls, tanks, domes and planets."
+intro: "A sphere is fixed by one length: its radius sets the diameter, the volume and the surface area. This sphere calculator works from the radius, diameter, volume or surface area and returns the other three.\n\nStudents use it for solid geometry, while engineers and makers use it to size spherical tanks and floats, find the mass of balls and bearings, and estimate paint or plating for domes."
 keywords: [sphere volume, surface area of sphere, 4/3 pi r cubed, ball volume, radius, diameter]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: r, label: Radius, family: length, unit: cm, imperialUnit: in, default: 6, min: 0 }
   - { id: d, label: Diameter, family: length, unit: cm, imperialUnit: in, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: 4/3 × π ≈ 4.19 cubic units.
   - q: How many litres is a 30 cm diameter sphere?
     a: Radius 15 cm, so volume = 4/3 × π × 3,375 = 14,137 cm³ ≈ 14.1 litres.
+  - q: "How do I find the size of a ball from its circumference?"
+    a: "Divide the circumference by 2π to get the radius. A 69 cm circumference gives r = 10.98 cm, so the volume is about 5,547 cm³ and the surface area 1,515 cm²."
+  - q: "How heavy is a solid steel ball with a 6 cm radius?"
+    a: "Its volume is 904.8 cm³. At 7.85 g/cm³ for steel that is 7,103 g, or about 7.10 kg."
 related: [math/box-volume, math/circle, math/cylinder-volume, math/cone]
 ---
 
@@ -79,3 +83,41 @@ A sphere has the smallest surface area for a given volume. Surface tension pulls
 ## Hemisphere
 
 A hemisphere (half a sphere) has volume ⅔πr³ — half the result above. Its curved surface is 2πr², plus a flat base of πr².
+
+## Measuring a real sphere
+
+Few round objects come with a known radius. Two practical ways to get one:
+
+- **Tape round the widest part.** The circumference gives the radius directly, r = C ÷ 2π. A ball measuring 69 cm round has r = 10.98 cm and a volume of 5,547 cm³.
+- **Displacement.** Sink the object in a measuring jug and read the rise in volume, then type that volume to get the radius. This also works for slightly irregular shapes such as fruit.
+
+Calipers across the diameter are best for small parts like bearing balls; take two readings at right angles and average them.
+
+## Mass of a solid ball
+
+Multiply the volume by the density. The default 6 cm radius ball in steel (7.85 g/cm³) weighs 904.8 × 7.85 = **7.10 kg**. The same size in aluminium (2.70 g/cm³) is 2.44 kg.
+
+## Size and the area to volume ratio
+
+| Radius | Volume | Surface area | Area ÷ volume |
+|---|---|---|---|
+| 1 cm | 4.2 cm³ | 12.6 cm² | 3.000 per cm |
+| 2 cm | 33.5 cm³ | 50.3 cm² | 1.500 per cm |
+| 3 cm | 113.1 cm³ | 113.1 cm² | 1.000 per cm |
+| 6 cm | 904.8 cm³ | 452.4 cm² | 0.500 per cm |
+| 12 cm | 7,238.2 cm³ | 1,809.6 cm² | 0.250 per cm |
+| 24 cm | 57,905.8 cm³ | 7,238.2 cm² | 0.125 per cm |
+
+Area ÷ volume equals 3 ÷ r, so it halves every time the radius doubles. Small droplets dry and cool quickly for this reason, and large tanks lose little heat for what they hold.
+
+## Why tanks are spherical
+
+A spherical tank 10 m across holds 523.6 m³ with 314.2 m² of shell. A cylinder with height equal to its diameter holding the same volume needs 359.6 m², about 14.5% more steel. The sphere also spreads pressure evenly, which is why it is used for LPG and other pressurised gases.
+
+## Common mistakes
+
+- **Typing the diameter as the radius.** A 12 cm value in the radius box gives 7,238.2 cm³, eight times the correct 904.8 cm³ for a 12 cm ball.
+- **Using 3.14 for π.** The default volume becomes 904.3 cm³ instead of 904.8 cm³; the error is small here but grows with the radius cubed in large tanks.
+- **Converting cubic units like lengths.** 904.8 cm³ is 0.9048 L or 0.000905 m³; dividing by 100 because 1 m = 100 cm gives the wrong answer by a factor of 10,000.
+- **Measuring circumference off the widest line.** A tape that sits slightly off the equator reads short, and the volume error is about three times the percentage error in the tape reading.
+- **Applying the full sphere formula to a dome.** A dome or part-filled tank is a cap or hemisphere; use the cap formula above or the [hemisphere calculator](/math/hemisphere/).

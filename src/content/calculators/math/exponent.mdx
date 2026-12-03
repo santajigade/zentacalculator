@@ -2,10 +2,10 @@
 title: Exponent Calculator (Powers & Roots)
 description: Calculate x to the power n, find the nth root, or solve for the exponent — type in any two fields.
 category: math
-intro: "An exponent shows how many times a number is multiplied by itself. Powers and roots are the basis of compound growth, scientific notation and many formulas in science."
+intro: "An exponent says how many times a base is multiplied by itself, so 2 to the power 10 is ten 2s multiplied together. This exponent calculator raises any number to a power, takes the nth root, or finds the exponent that links a base to a result.\n\nStudents use it for algebra and scientific notation, and engineers, programmers and analysts use it for compound growth, decay, binary sizes and unit prefixes."
 keywords: [exponent, power, x to the power of n, nth root, square root, cube root, solve exponent]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-03
 variables:
   - { id: x, label: Base (x), default: 2 }
   - { id: n, label: Exponent (n), default: 10 }
@@ -24,6 +24,10 @@ faq:
     a: 1,024.
   - q: How do I find the exponent if I know the result?
     a: "Use logarithms: n = log(y) ÷ log(x). In the calculator, press × on Exponent and enter the result."
+  - q: "Why is 0 to the power 0 usually taken as 1?"
+    a: "Algebra, series and counting formulas work out consistently when 0⁰ = 1, and it matches the rule x⁰ = 1. In calculus it is treated as an indeterminate form when both parts approach zero, so limits are worked out case by case."
+  - q: "How many doublings does it take to grow 1,000 times?"
+    a: "Solve 2ⁿ = 1,000 with logarithms: n = log 1,000 ÷ log 2 = 9.97. So 10 doublings, since 2¹⁰ = 1,024 just passes 1,000."
 related: [math/logarithm, math/percentage-change]
 ---
 
@@ -86,7 +90,38 @@ Very large and small numbers are written as a × 10<sup>n</sup>, with 1 ≤ a < 
 - **−2² is −4**, not 4: the exponent applies before the minus sign. Write (−2)² for 4.
 - **(a + b)² is not a² + b²**. It is a² + 2ab + b².
 - **x<sup>0</sup> = 1** for any non-zero x.
+- **Swapping base and exponent.** 2¹⁰ is 1,024 but 10² is 100; powers are not interchangeable.
+- **Missing brackets on fractional powers.** Typing 16^1/2 is read as 16¹ ÷ 2 = 8. Write 16^(1/2) or 16^0.5 to get the square root 4.
+- **Negative bases with fractional exponents.** (−8)^(1/3) is −2 as a real cube root, but many calculators work through logarithms and return an error. Take the root of 8 and apply the sign yourself.
 
 ## Growth
 
 Anything that grows by a fixed percentage follows an exponent. Money growing 8% a year for 10 years is multiplied by 1.08¹⁰ = 2.16.
+
+## Worked example with the default values
+
+Base x = 2 and exponent n = 10:
+
+- Power: 2¹⁰ = 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = **1,024**
+- Back to the base: the 10th root of 1,024 is 1,024^(1 ÷ 10) = **2**
+- Back to the exponent: n = log(1,024) ÷ log 2 = 3.0103 ÷ 0.3010 = **10**
+
+## Growth and decay factors
+
+Repeated percentage change is an exponent. Each cell is the base raised to the number of periods at the top.
+
+| Base | n = 5 | n = 10 | n = 20 | n = 30 |
+|---|---|---|---|---|
+| 0.5 | 0.03125 | 9.77 × 10⁻⁴ | 9.54 × 10⁻⁷ | 9.31 × 10⁻¹⁰ |
+| 1.03 | 1.16 | 1.34 | 1.81 | 2.43 |
+| 1.05 | 1.28 | 1.63 | 2.65 | 4.32 |
+| 1.08 | 1.47 | 2.16 | 4.66 | 10.06 |
+| 2 | 32 | 1,024 | 1,048,576 | 1,073,741,824 |
+
+A base of 1.05 is 5% growth per period, 1.08 is 8% and 0.5 is halving. Over 30 periods 5% growth multiplies a quantity 4.32 times, while doubling 30 times gives more than a billion. Use the [compound interest calculator](/finance/compound-interest/) for money with deposits and the [logarithm calculator](/math/logarithm/) when the exponent is the unknown.
+
+## Where exponents show up in practice
+
+- **Half-life.** A drug or isotope with an 8 hour half-life leaves 0.5^(24 ÷ 8) = 0.125 of the dose after a day, so 12.5% remains.
+- **Binary sizes.** A 10 bit converter has 2¹⁰ = 1,024 steps and a 16 bit one 2¹⁶ = 65,536.
+- **Doubling time.** Growing by a factor of 1,000 takes log₂ 1,000 = 9.97, so 10 doublings.

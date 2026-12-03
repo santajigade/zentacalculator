@@ -2,10 +2,10 @@
 title: Box Volume Calculator (Rectangular Prism)
 description: "Calculate the volume, surface area and space diagonal of a box or rectangular prism in litres, cubic metres, cubic feet or gallons — plus volumetric weight."
 category: math
-intro: "A box, or rectangular prism, has a volume equal to length × width × height. It is the everyday calculation behind packing, shipping and storage. This free box volume calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A box, or rectangular prism, holds length × width × height of space, and its six faces and longest internal diagonal follow from the same three measurements. This box volume calculator returns the volume, surface area and space diagonal in metric or imperial units.\n\nPackers, couriers, warehouse planners and students use it to check carton capacity, price parcels by volumetric weight and see whether a long item will fit."
 keywords: [box volume calculator, volume of a box, rectangular prism volume, cuboid volume, cubic feet calculator, surface area of a box, cubic meters calculator]
 published: 2026-10-27
-updated: 2026-11-07
+updated: 2026-12-03
 variables:
   - { id: l, label: Length, family: length, unit: cm, imperialUnit: in, default: 60, min: 0 }
   - { id: w, label: Width, family: length, unit: cm, imperialUnit: in, default: 40, min: 0 }
@@ -26,6 +26,10 @@ faq:
     a: Measure in feet and multiply, or measure in inches, multiply and divide by 1,728.
   - q: What is the longest item that fits in a box?
     a: The space diagonal, √(l² + w² + h²). For a 60 × 40 × 30 cm box it is 78.1 cm.
+  - q: "How much space do the box walls take up?"
+    a: "Subtract twice the wall thickness from each outside dimension. With 5 mm board a 60 × 40 × 30 cm carton is 59 × 39 × 29 cm inside, which holds 66.73 L rather than 72 L."
+  - q: "How many 60 × 40 × 30 cm boxes fit on a pallet?"
+    a: "On a 120 × 80 cm Euro pallet, 4 boxes fit in each flat layer. With a 150 cm load height that is 5 layers, or 20 boxes totalling 1.44 m³."
 related: [math/cylinder-volume, math/rectangle, construction/rectangular-tank, other/aquarium-volume]
 ---
 
@@ -80,3 +84,31 @@ For a cube with side s: V = s³, S = 6s², d = s√3.
 - Measure **inside** dimensions for capacity and **outside** dimensions for shipping and shelf space — corrugated board walls are typically 3–7 mm thick.
 - 1 m³ = 1,000 L = 35.31 ft³; 1 ft³ = 28.32 L = 7.48 US gallons.
 - For irregular items, the packed volume is usually 20–30% larger than the sum of the items because of gaps and padding.
+
+## Inside versus outside size
+
+The calculator gives the volume of whatever dimensions you type. A 60 × 40 × 30 cm carton measured outside with 5 mm board walls is only 59 × 39 × 29 cm inside, which holds 66.73 L instead of 72 L, a loss of 7.3%. Couriers price the outside size; what fits inside depends on the inside size.
+
+## Sizes, diagonals and board area
+
+| Box (cm) | Volume | Space diagonal | Surface area | Volumetric weight (÷ 5,000) |
+|---|---|---|---|---|
+| 30 × 20 × 15 | 9.0 L | 39.1 cm | 0.270 m² | 1.8 kg |
+| 40 × 30 × 30 | 36.0 L | 58.3 cm | 0.660 m² | 7.2 kg |
+| 60 × 40 × 30 | 72.0 L | 78.1 cm | 1.080 m² | 14.4 kg |
+| 60 × 40 × 40 | 96.0 L | 82.5 cm | 1.280 m² | 19.2 kg |
+| 80 × 60 × 50 | 240.0 L | 111.8 cm | 2.360 m² | 48.0 kg |
+
+The surface area is the board needed for six flat faces. A regular slotted carton with full-overlap flaps uses more: for the default box the flat blank is about (2 × 60 + 2 × 40) × (30 + 40) cm = 1.40 m² before the glue tab.
+
+## Loading a pallet
+
+A Euro pallet deck is 120 × 80 cm. Default boxes laid flat fit 4 to a layer, and with a 150 cm load height you get 5 layers, so **20 boxes** holding 1.44 m³ in total. Turning the boxes on their side changes the count, so try each orientation before booking space.
+
+## Common mistakes
+
+- **Dividing by 1,000 to get cubic metres.** 72,000 cm³ is 72 L but only 0.072 m³; cubic centimetres go to cubic metres by dividing by 1,000,000.
+- **Using the wrong courier divisor.** At ÷ 5,000 the default box is charged as 14.4 kg; a road carrier using ÷ 6,000 charges 12.0 kg. Check which one your quote uses.
+- **Checking only the floor diagonal.** A 75 cm rod does not fit flat, because the base diagonal is 72.11 cm, but it fits tilted corner to corner, up to 78.10 cm.
+- **Rounding each side before multiplying.** Measuring 59.6 cm as 60 cm on all three sides adds about 2% to the volume, enough to reject a carton that is close to a size limit.
+- **Treating surface area as the cardboard to buy.** Flaps, overlaps and the glue tab make the blank larger than the six faces, as shown above.

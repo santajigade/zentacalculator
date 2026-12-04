@@ -2,10 +2,10 @@
 title: Solar Battery Storage Size Calculator
 description: Calculate the battery capacity needed for backup or off-grid solar from daily load, autonomy days and depth of discharge.
 category: ecology
-intro: "A home battery stores solar energy for use at night or during power cuts. Its size depends on how much energy you use and how deeply the battery can be discharged. This free solar battery storage size calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A home battery stores solar or grid energy so it can be used at night or during a power cut. This solar battery storage size calculator finds the capacity in kWh and amp-hours from your daily load, days of backup, usable depth of discharge and round-trip efficiency.\n\nHomeowners use it to compare battery quotes, while installers and off-grid builders use it to size LFP or lead-acid banks at 12, 24 or 48 V."
 keywords: [battery size calculator, solar battery storage, kwh battery needed, off grid battery, depth of discharge, inverter battery]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: load, label: Daily energy to cover, suffix: kWh, default: 6, min: 0 }
   - { id: days, label: Days of autonomy, default: 1, min: 0 }
@@ -26,6 +26,8 @@ faq:
     a: "Ah = kWh × 1,000 ÷ battery voltage."
   - q: "How many kWh battery do I need for my home?"
     a: "Divide your daily energy need by DoD × efficiency. For 6 kWh a day with LFP (80% DoD, 90% efficiency), about 8.3 kWh."
+  - q: "Why are larger battery banks usually 48 V?"
+    a: "Higher voltage means lower current for the same power. Delivering 3 kW takes 250 A at 12 V but only 62.5 A at 48 V, so cables can be thinner, losses are lower and fuses and connectors are easier to size."
 related: [ecology/solar-output, ecology/solar-system-size]
 ---
 
@@ -75,3 +77,39 @@ The inverter must handle the highest power drawn at once, not the daily energy. 
 ## Battery life in years
 
 Cycle life ÷ cycles per year gives a rough lifetime. An LFP battery rated for 6,000 cycles, used once a day, could last over 15 years, though calendar ageing also reduces capacity.
+
+## Second example: an off-grid cabin on lead-acid
+
+A cabin using 3 kWh a day that must ride through 3 cloudy days, on a 24 V lead-acid bank kept to 50% depth of discharge with 80% round-trip efficiency:
+
+- Capacity = 3 × 3 ÷ (0.50 × 0.80) = **22.5 kWh**
+- At 24 V = 22.5 × 1,000 ÷ 24 = **937.5 Ah**, so about 1,000 Ah of cells in practice
+
+That is three times the default home battery even though the daily load is half, because of the extra days and the shallow lead-acid discharge.
+
+## Days of autonomy and chemistry
+
+6 kWh a day, 48 V bank. LFP at 90% DoD and 90% efficiency; lead-acid at 50% DoD and 80% efficiency:
+
+| Days of autonomy | LFP capacity | Lead-acid capacity |
+|---|---|---|
+| 0.5 | 3.7 kWh | 7.5 kWh |
+| 1 | 7.4 kWh | 15.0 kWh |
+| 2 | 14.8 kWh | 30.0 kWh |
+| 3 | 22.2 kWh | 45.0 kWh |
+
+## Measuring your daily load
+
+The easiest source is a smart meter or monitoring app showing kWh used overnight or on an average day. Without one, list each appliance's power in watts and its hours of use, multiply, add the products and divide by 1,000. For backup sizing, include only the circuits the battery will actually feed. Check the inverter's own idle consumption too: it runs all day whether or not anything is switched on.
+
+## Power as well as energy
+
+Capacity in kWh says how long the battery lasts; its continuous power rating in kW says what it can run at once. A battery can have enough kWh and still trip when a pump, kettle and air conditioner start together, so check the battery and inverter kW ratings against your peak load.
+
+## Common mistakes
+
+- **Confusing kW and kWh.** A 5 kW inverter says nothing about storage, and a 10 kWh battery says nothing about how much it can power at once.
+- **Using nominal capacity as usable.** A 10 kWh lead-acid bank delivers about 5 kWh if you respect its 50% DoD limit.
+- **Quoting Ah at the wrong voltage.** The default 7.4 kWh is 154 Ah at 48 V but 617 Ah at 12 V. Always state the voltage with an Ah figure.
+- **Forgetting inverter standby.** A 30 W idle draw adds 0.72 kWh a day, raising the default requirement from 7.4 to 8.3 kWh.
+- **Ignoring cold and ageing.** Lead-acid loses noticeable capacity in the cold, and every battery fades over its life. Many designers add 10% to 20% margin.

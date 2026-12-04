@@ -2,10 +2,10 @@
 title: GC Content Calculator
 description: Calculate the GC content (percentage of guanine and cytosine) of a DNA or RNA sequence from base counts.
 category: biology
-intro: "GC content is the percentage of guanine and cytosine bases in a DNA sequence. It affects melting temperature, primer design and PCR success, and varies widely between organisms."
+intro: "GC content is the share of guanine and cytosine bases in a DNA or RNA sequence, expressed as a percentage of all bases. This GC content calculator adds the G, C, A and T (or U) counts to give the sequence length and the GC percentage.\n\nMolecular biologists check it when designing primers and probes, predicting melting temperature and sequencing difficulty, and comparing genomes, which range from under 20% to over 70% GC."
 keywords: [gc content, gc percentage, dna composition, guanine cytosine, sequence analysis]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: g, label: G count, default: 120, min: 0 }
   - { id: c, label: C count, default: 110, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: "40–60%."
   - q: "Does high GC content make DNA more stable?"
     a: "Yes. Higher GC content generally raises the melting temperature."
+  - q: "Does it matter which DNA strand I count for GC content?"
+    a: "No. Because G always pairs with C and A with T, both strands of a double-stranded molecule have the same GC percentage. The individual G and C counts swap between strands, which is what GC skew measures."
+  - q: "What is GC skew?"
+    a: "GC skew is (G − C) ÷ (G + C) on one strand. With G = 120 and C = 110 it is 0.043. Plotted along a bacterial chromosome it switches sign at the replication origin and terminus."
 related: [biology/dna-concentration, biology/primer-tm, biology/dna-copy-number]
 ---
 
@@ -70,3 +74,37 @@ For a 500 bp fragment with 46% GC: Tm ≈ 64.9 + 41 × (230 − 16.4) ÷ 500 = *
 ## Codon usage
 
 Organisms with high GC content tend to use G or C in the third position of codons. This affects how well a gene from one organism expresses in another, which is why genes are often codon-optimised.
+
+## Worked example: checking a primer
+
+Take the 20-base primer 5′-AGCGTTACCGATGGCTAACT-3′. Counting gives G = 5, C = 5, A = 5 and T = 5, so GC = (5 + 5) ÷ 20 = **50%**, inside the usual 40 to 60% window. The quick Wallace rule, Tm = 2 × (A + T) + 4 × (G + C), gives 2 × 10 + 4 × 10 = **60 °C**. It ends in T, so it has no 3′ GC clamp; moving the primer one or two bases along to end in G or C is often worth trying.
+
+## GC skew
+
+The counts also show which strand is richer in G. GC skew = (G − C) ÷ (G + C). For the default counts it is (120 − 110) ÷ 230 = **0.043**. In bacterial genomes the skew changes sign at the origin and terminus of replication, so plotting it in windows along a chromosome is a classic way to locate the origin.
+
+## Measuring GC content without a sequence
+
+Before sequencing was routine, GC content was measured physically, and these relationships are still used to check samples:
+
+- **Melting temperature** (Marmur and Doty, in 0.15 M NaCl plus 0.015 M sodium citrate): Tm = 69.3 + 0.41 × GC%. For 46% GC that is **88.2 °C**.
+- **Buoyant density in caesium chloride** (Schildkraut): ρ = 1.660 + 0.098 × GC fraction. For 46% GC, ρ = **1.705 g/cm³**.
+
+| GC content | Tm (Marmur and Doty) | Buoyant density in CsCl |
+|---|---|---|
+| 30% | 81.6 °C | 1.689 g/cm³ |
+| 40% | 85.7 °C | 1.699 g/cm³ |
+| 46% | 88.2 °C | 1.705 g/cm³ |
+| 50% | 89.8 °C | 1.709 g/cm³ |
+| 60% | 93.9 °C | 1.719 g/cm³ |
+| 70% | 98.0 °C | 1.729 g/cm³ |
+
+These formulas apply to long genomic DNA, not to short primers, whose Tm depends strongly on salt, primer concentration and nearest-neighbour stacking.
+
+## Common mistakes
+
+- **Counting ambiguous bases in the total.** Adding 20 N bases to the default 500 lowers GC to 44.2% although no real base changed. Enter only G, C, A and T counts.
+- **Counting both strands of double-stranded DNA.** Every G pairs with a C, so one strand gives the same GC percentage as the duplex. Doubling the counts does not change the answer but wastes effort.
+- **Judging a primer by whole-gene GC.** A gene of 50% GC can contain a 20-base stretch at 75%. Check the primer sequence itself.
+- **Forgetting local windows.** Overall GC can look normal while a 100 bp island near a promoter reaches 70% or more, which is what causes PCR dropouts and uneven sequencing coverage.
+- **Reporting a fraction as a percentage.** 0.46 is 46%, not 0.46%. The calculator's unit menu switches between the two.

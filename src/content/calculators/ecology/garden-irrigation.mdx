@@ -2,10 +2,10 @@
 title: Garden Watering Calculator
 description: Calculate how much water a lawn or garden needs per week and how long to run a sprinkler or hose.
 category: ecology
-intro: "Plants need a certain depth of water each week. Knowing your garden area and flow rate tells you how long to run sprinklers or hoses. This free garden watering calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Lawns and beds need a set depth of water each week, and every millimetre over one square metre is one litre. This garden watering calculator subtracts the week's rain from that need, multiplies by the area and divides by your hose or sprinkler flow to give litres and minutes.\n\nGardeners use it to stop guessing with the hose, allotment holders use it to plan watering rotas, and anyone on a metered supply uses it to keep the water bill down."
 keywords: [garden watering calculator, lawn water needs, irrigation calculator, how long to water, sprinkler time]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: A, label: Garden or lawn area, family: area, unit: m2, imperialUnit: ft2, default: 50, min: 0 }
   - { id: mm, label: Water needed per week, family: length, unit: mm, imperialUnit: in, default: 25, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: "Long enough to apply about 25 mm a week. A sprinkler applying 24 mm/hour needs about an hour a week, split into one or two sessions."
   - q: "How many litres is 1 mm of water on 100 m²?"
     a: "100 litres."
+  - q: "How do I measure my hose flow rate?"
+    a: "Time how long it takes to fill a bucket of known volume with the nozzle or sprinkler attached. A 10 litre bucket filled in 50 seconds is 12 litres per minute."
+  - q: "Should I water clay soil differently?"
+    a: "Yes. Clay absorbs water slowly, so apply the same weekly amount in two or three shorter sessions with time between them to soak in. Watering clay in one long run usually wastes water as runoff."
 related: [food/turkey-thawing, ecology/rainwater-harvesting, ecology/shower-water]
 ---
 
@@ -74,3 +78,41 @@ Place a few straight-sided containers (such as tuna cans) across the area, run t
 ## Rainwater
 
 Use collected rainwater to cut mains water use — see the [rainwater harvesting calculator](/ecology/rainwater-harvesting/).
+
+## How the default result is worked out
+
+The lawn needs 25 mm and the rain supplied 5 mm, so 20 mm must be added. On 50 m² that is 50 × 20 = **1,000 L**. At 12 L/min the hose takes 1,000 ÷ 12 = **83 minutes** a week. Spread over the whole lawn, 12 L/min is an application rate of 12 × 60 ÷ 50 = 14.4 mm per hour.
+
+## Second scenario: vegetable beds on drip
+
+20 m² of beds in hot weather need 35 mm a week and no rain has fallen. The drip system delivers 4 L/min in total.
+
+- Water needed = 20 × 35 = **700 L**, which the calculator returns as 175 minutes
+- Drip is about 90% efficient, so apply 700 ÷ 0.9 = 778 L, or about 194 minutes a week
+- Split into three runs of about 65 minutes so the soil stays evenly moist
+
+## Measuring your flow rate
+
+Time how long the hose or sprinkler takes to fill a bucket of known size. A 10 litre bucket filled in 50 seconds means 10 ÷ 50 × 60 = **12 L/min**. Measure with the sprinkler or nozzle attached and the tap at the setting you actually use, because an open hose flows far more than a sprinkler.
+
+## Watering time for a 50 m² lawn
+
+| Water to add (need − rain) | Volume | At 6 L/min | At 12 L/min | At 20 L/min |
+|---|---|---|---|---|
+| 5 mm | 250 L | 42 min | 21 min | 12 min |
+| 10 mm | 500 L | 83 min | 42 min | 25 min |
+| 15 mm | 750 L | 125 min | 62 min | 38 min |
+| 20 mm | 1,000 L | 167 min | 83 min | 50 min |
+| 30 mm | 1,500 L | 250 min | 125 min | 75 min |
+
+## Matching the soil
+
+Sandy soil takes water quickly but holds little, so it needs more frequent, shorter sessions. Clay holds water well but absorbs it slowly, often only a few millimetres per hour, so water runs off if the application rate is too high. On clay, split the weekly time into two or three sessions with a pause between, so the water soaks in rather than running onto paths.
+
+## Common mistakes
+
+- **Using the open hose flow for a sprinkler.** If an open hose gives 20 L/min but the sprinkler only passes 12, using 20 gives 50 minutes instead of 83, and the lawn is underwatered by 40%.
+- **Ignoring sprinkler losses.** Wind, evaporation and overspray waste water. At 70% efficiency the default lawn needs about 119 minutes, not 83.
+- **Guessing the rainfall.** Local forecasts can be well off for your garden; a simple rain gauge or a straight sided can gives the real figure.
+- **Watering a little every day.** Daily light watering keeps roots near the surface; one or two deep sessions a week grows a more drought tolerant lawn.
+- **Counting areas the sprinkler misses.** Use the area actually wetted, not the whole garden, and check corners with a few catch cans.

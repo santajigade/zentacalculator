@@ -2,10 +2,10 @@
 title: DNA Copy Number Calculator
 description: Calculate the number of DNA molecules (copies) from mass in ng and length in base pairs — for qPCR standards and cloning.
 category: biology
-intro: "Copy number is how many DNA molecules are in a sample — essential for qPCR standards, cloning and transfection. It comes from the DNA mass, its length in base pairs and Avogadro's number. This free DNA copy number calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "DNA copy number is the count of individual DNA molecules in a sample, worked out from its mass, its length in base pairs and Avogadro's number. This DNA copy number calculator converts nanograms to copies and to picomoles.\n\nMolecular biologists use it to set up qPCR and digital PCR standard curves, to dose plasmid for transfection and cloning, and to check how many genome copies a template input really contains."
 keywords: [dna copy number, copies per ul, qpcr standard, plasmid copy number, ng to copies, molecules of dna]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: m, label: DNA amount, suffix: ng, default: 10, min: 0 }
   - { id: bp, label: Length, suffix: bp, default: 5000, min: 1 }
@@ -25,6 +25,10 @@ faq:
     a: "About 3.1 × 10⁸ copies."
   - q: "What molecular weight per base pair should I use?"
     a: "650 g/mol for double-stranded DNA is the common value; some calculators use 660."
+  - q: "How do I convert pmol of DNA to copies?"
+    a: "Multiply by 6.022 × 10¹¹, the number of molecules in one picomole. The default 0.00308 pmol of a 5,000 bp plasmid is 1.85 × 10⁹ copies."
+  - q: "Should I linearise a plasmid before using it as a qPCR standard?"
+    a: "It is recommended. The copy number per ng is the same for circular and linear forms, but supercoiled plasmid can amplify less efficiently in early cycles, which shifts the standard curve and overestimates unknowns."
 related: [biology/dna-concentration, biology/ligation-ratio, biology/pcr-amplification]
 ---
 
@@ -70,3 +74,41 @@ copies = 10 × 6.022 × 10²³ ÷ (5,000 × 650 × 10⁹) = **1.85e+09**
 ## Human genome copies
 
 One haploid human genome weighs about 3.3 pg. So 10 ng of human genomic DNA contains roughly 3,000 haploid genome copies — a useful check for single-copy gene assays.
+
+## The picomole result
+
+The calculator also gives the amount in picomoles, pmol = ng × 1,000 ÷ (bp × 650). For the default 10 ng of a 5,000 bp plasmid that is **0.00308 pmol**. Multiplying by 6.022 × 10¹¹ molecules per pmol gives the same 1.85 × 10⁹ copies, so the two outputs are always consistent. Picomoles are the unit used for ligation and Gibson assembly ratios, while copies are the unit for qPCR.
+
+## Worked example: preparing a top qPCR standard
+
+A 3,000 bp plasmid stock measures 25 ng/µL. Treating 1 µL as 25 ng:
+
+- Copies per µL = 25 × 6.022 × 10²³ ÷ (3,000 × 650 × 10⁹) = **7.72 × 10⁹**
+- To reach a top standard of 10⁷ copies per µL the stock needs a 772-fold dilution
+- A practical route is 1:10 first, then 1:77.2 (for example 10 µL of the 1:10 dilution into 762 µL of buffer)
+
+From there, 10-fold steps give 10⁶, 10⁵ and so on down to about 10 copies per µL. Diluting in buffer that contains carrier, such as 10 ng/µL tRNA or yeast RNA, stops the lowest standards from sticking to the tube walls.
+
+## Same mass, different nucleic acid
+
+Copy number depends on the mass of one unit, so 10 ng of a 5,000 unit molecule gives quite different counts:
+
+| Molecule | Average mass used | Copies in 10 ng (5,000 units) |
+|---|---|---|
+| Double-stranded DNA | 650 g/mol per base pair | 1.85 × 10⁹ |
+| Single-stranded DNA | 330 g/mol per nucleotide | 3.65 × 10⁹ |
+| Single-stranded RNA | 340 g/mol per nucleotide | 3.54 × 10⁹ |
+
+Single strands weigh about half as much per unit, so the same mass holds roughly 2.0 times as many molecules.
+
+## How the input mass is measured
+
+The calculation is only as good as the mass you enter. UV absorbance (A260 = 1 corresponds to about 50 µg/mL of dsDNA) also counts RNA, free nucleotides and degraded primers, so it tends to overestimate plasmid preps. Fluorescent dye assays specific to dsDNA read lower but closer to the true template amount. One copy of the default 5,000 bp plasmid weighs only about 5.4 attograms, and a haploid human genome about 3.35 pg, so small mass errors become large copy errors.
+
+## Common mistakes
+
+- **Using the vector size for an insert assay.** Copies depend on the length of the whole molecule. If a 500 bp insert sits in a 5,000 bp vector, enter 5,500 bp.
+- **Entering ng/µL and reading the answer as total copies.** The result is copies in whatever volume the mass came from; 25 ng/µL gives copies per µL, not copies in the tube.
+- **Mixing up 650 and 660 g/mol.** Using 660 gives 1.82 × 10⁹ instead of 1.85 × 10⁹ for the default, a 1.5% difference. Pick one value and keep it for every standard in a series.
+- **Quantifying with absorbance after an RNA-rich miniprep.** Untreated RNA inflates A260, so the calculated copies can be several times too high. Treat with RNase or use a dsDNA dye assay.
+- **Using supercoiled plasmid as a standard.** The copy calculation is right, but supercoiled templates often amplify later in qPCR than linear targets. Linearising the plasmid before dilution gives a fairer curve.

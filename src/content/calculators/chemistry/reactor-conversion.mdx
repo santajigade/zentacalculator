@@ -1,11 +1,11 @@
 ---
 title: Reactor Conversion Calculator (CSTR and PFR, First Order)
-description: Find first order conversion in a CSTR and a PFR from reactor volume, feed flow and rate constant, with space time, Damköhler number and outlet concentrations.
+description: "Reactor conversion calculator for first order reactions: CSTR and PFR conversion from volume, feed flow and rate constant, with space time and Damköhler number."
 category: chemistry
 intro: "Conversion is the fraction of a reactant used up in a reactor. This reactor conversion calculator finds the space time, the Damköhler number and the first order conversion in a continuous stirred tank (CSTR) and in a plug flow reactor (PFR) of the same volume, with the outlet concentration for each.\n\nChemical engineering students use it for reactor design problems, and process engineers use it to estimate how far a throughput increase or a cooler reactor will cut conversion."
 keywords: [reactor conversion calculator, cstr conversion calculator, pfr conversion calculator, first order reaction conversion, space time reactor, damkohler number, cstr vs pfr volume]
 published: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-04
 variables:
   - { id: V, label: Reactor volume (reacting volume), family: volume, unit: m3, imperialUnit: galUS, default: 2, min: 0 }
   - { id: v0, label: Volumetric feed flow rate, family: flow, unit: m3h, imperialUnit: gpm, default: 4, min: 0 }
@@ -37,6 +37,8 @@ faq:
     a: "Only when the density does not change through the reactor, which is the case for most liquid phase reactions and is assumed here. For gas reactions that change the number of moles, or for large temperature changes, the actual mean residence time differs from V ÷ v₀ measured at feed conditions."
   - q: Why use several CSTRs in series?
     a: "Each tank works at a lower concentration than the one before, so a chain of tanks approaches plug flow. For 90% first order conversion, one CSTR needs Da = 9, two in series need a total of 4.32, and ten need 2.59, close to the PFR value of 2.303."
+  - q: "How does temperature change the conversion in a reactor?"
+    a: "Through the rate constant. With an activation energy of 60 kJ/mol, k rises about 1.88 times from 60 to 70 °C. In the default reactor with τ = 0.5 h and k = 1.5 h⁻¹ at 60 °C, that lifts CSTR conversion from 42.9% to 58.5% and PFR conversion from 52.8% to 75.6%."
 related: [engineering/residence-time, chemistry/integrated-rate-law, chemistry/arrhenius-equation, chemistry/half-life, chemistry/activation-energy, chemistry/percent-yield]
 ---
 
@@ -114,3 +116,24 @@ The ideal CSTR and PFR are the two limits of real mixing. A well agitated stirre
 - **Applying the first order formulas to other orders.** For a second order reaction, X depends on C<sub>A0</sub> as well as k τ, and these formulas no longer hold.
 - **Ignoring reversibility.** A reversible reaction cannot exceed its equilibrium conversion however long τ is; check the equilibrium constant first.
 - **Assuming isothermal operation.** An exothermic reaction heats the reactor and raises k; without cooling, the real conversion and the safety margin can differ greatly from the isothermal estimate.
+
+## Effect of reactor temperature
+
+The rate constant rises steeply with temperature, so a few degrees can matter more than a larger reactor. Taking the default reactor (2 m³, 4 m³/h, τ = 0.5 h) with k = 1.5 h⁻¹ at 60 °C and an activation energy of 60 kJ/mol, the [Arrhenius equation](/chemistry/arrhenius-equation/) gives:
+
+| Temperature | k (h⁻¹) | Da | CSTR conversion | PFR conversion |
+|---|---|---|---|---|
+| 40 °C | 0.376 | 0.188 | 15.8% | 17.1% |
+| 50 °C | 0.767 | 0.384 | 27.7% | 31.9% |
+| 60 °C | 1.500 | 0.750 | 42.9% | 52.8% |
+| 70 °C | 2.820 | 1.410 | 58.5% | 75.6% |
+| 80 °C | 5.115 | 2.558 | 71.9% | 92.3% |
+
+A 10 °C rise from 60 to 70 °C multiplies k by 1.88, lifting the CSTR from 42.9% to 58.5% conversion. Getting the same gain at 60 °C would need a CSTR 1.88 times larger, so temperature is often the cheaper lever, as long as selectivity, safety and cooling allow it.
+
+## Practical notes
+
+- Fit k from data taken at the reactor temperature, or correct it with a measured activation energy. Extrapolating a lab rate constant over 20 °C or more can be badly wrong.
+- A real stirred tank with poor mixing or short circuiting gives less conversion than the ideal CSTR; a residence time distribution test shows how far it is from ideal.
+- For exothermic reactions, check that the cooling can remove the heat at the higher conversion before raising the temperature.
+- When the target conversion is high, compare a train of CSTRs or a tubular reactor with one large tank; the volume saving grows quickly above 90%.

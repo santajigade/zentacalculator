@@ -2,10 +2,10 @@
 title: Excavation & Dirt Calculator
 description: Calculate excavation volume in m³ and cubic yards, including soil swell, and the number of truckloads needed.
 category: construction
-intro: "Excavation volume decides how many truckloads of soil must be removed. Loose soil takes up more space than it did in the ground, so the swell factor matters. This free excavation & dirt calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Soil is measured in the ground as bank volume, but once dug it loosens and fills more space in a truck. This excavation calculator takes the length, width and depth of a dig, applies a swell factor and returns the bank volume, loose volume, cubic yards and truckloads.\n\nBuilders and groundworkers use it to price muck-away, plant hire companies use it to plan haulage, and homeowners use it to check quotes for basements, pools and foundation trenches."
 keywords: [excavation calculator, dirt calculator, cubic yards of dirt, soil volume, truckloads, swell factor]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: L, label: Length, family: length, unit: m, imperialUnit: ft, default: 10, min: 0 }
   - { id: W, label: Width, family: length, unit: m, imperialUnit: ft, default: 8, min: 0 }
@@ -30,6 +30,8 @@ faq:
     a: "Common sizes carry about 6–15 m³ (8–20 yd³). Check with your haulier."
   - q: "How many truckloads to remove 120 m³ of soil?"
     a: "With 25% swell, 150 m³ loose. At 8 m³ per truck, that is 19 loads."
+  - q: "How do I calculate excavation on sloping ground?"
+    a: "Measure the depth at each corner or on a grid, average the depths and use the mean as the depth. Corner depths of 1.40, 1.60, 1.50, 1.70 m over a 10 × 8 m area average 1.55 m, giving 124 m³ in the ground."
 related: [construction/gravel, construction/concrete-slab]
 ---
 
@@ -78,3 +80,44 @@ Weight limits often control before volume does, especially with wet clay or rock
 ## Safety
 
 Trenches deeper than about 1.2–1.5 m generally need shoring, sloping or trench boxes. Check for underground services before digging and follow local regulations.
+
+## Second example: foundation trenches
+
+Strip footings for a small extension run 42 m in total, dug 0.6 m wide and 0.9 m deep in clay (35% swell), with 6 m³ tippers:
+
+- Bank volume = 42 × 0.6 × 0.9 = **22.68 m³**
+- Loose volume = 22.68 × 1.35 = **30.62 m³** (40.0 yd³)
+- Truckloads = ⌈30.62 ÷ 6⌉ = **6**
+
+Enter the total trench length as the length and the trench width as the width; the calculator treats the trench as one long box.
+
+## Uneven ground: averaging depths
+
+Sites are rarely level. Take the depth at each corner (and on a grid for larger areas) and average them. For the default 10 × 8 m dig with corner depths of 1.40, 1.60, 1.50, 1.70 m, the mean depth is 1.55 m and the bank volume is 10 × 8 × 1.55 = **124 m³**, 4 m³ more than assuming 1.5 m throughout. Surveyors refine this with a grid of spot levels before and after the dig.
+
+## How the swell factor changes the haul
+
+The default 120 m³ of bank soil with 10 m³ trucks:
+
+| Swell | Loose volume | Loose yd³ | Truckloads |
+|---|---|---|---|
+| 10% | 132 m³ | 172.6 yd³ | 14 |
+| 20% | 144 m³ | 188.3 yd³ | 15 |
+| 25% | 150 m³ | 196.2 yd³ | 15 |
+| 30% | 156 m³ | 204.0 yd³ | 16 |
+| 40% | 168 m³ | 219.7 yd³ | 17 |
+| 50% | 180 m³ | 235.4 yd³ | 18 |
+
+Picking 25% when the ground is really stiff clay at 40% means 2 extra lorries that were not priced.
+
+## Check the weight as well as the volume
+
+A truck can be full by weight before it is full by volume. If the soil weighs about 1.9 t/m³ in the ground and swells 25%, each loose cubic metre weighs 1.9 ÷ 1.25 = 1.52 t, so a 10 m³ load is about **15.2 t**. Compare that with the truck's rated payload, and allow more for wet clay or rock.
+
+## Common mistakes
+
+- **Using bank volume to book trucks.** Hauliers carry loose soil; ordering 120 m³ of capacity for the default dig leaves 30 m³ behind.
+- **Forgetting working space.** Basements and footings usually need extra width for formwork, drainage and safe access, often 0.3 to 0.6 m on each side.
+- **Ignoring sloped or battered sides.** A deep dig with sloped sides removes far more soil than the plan footprint suggests; use the trapezoid formula above.
+- **Using the loose volume for backfill.** Spoil kept on site for backfill is compacted again and can end up smaller than its bank volume, so plan fill quantities from bank volume with a shrinkage allowance, not from the swollen figure.
+- **Mixing cubic yards and cubic metres.** One cubic yard is 0.7646 m³; a 10 yd³ truck carries only 7.6 m³.

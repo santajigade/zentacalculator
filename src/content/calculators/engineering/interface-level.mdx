@@ -1,11 +1,11 @@
 ---
 title: Interface Level Calculator (DP Transmitter, Two Liquids)
-description: Calculate oil and water interface level from DP transmitter reading, or set the LRV, URV and span for interface measurement with remote seals.
+description: "Interface level calculator for DP transmitters: oil and water interface from the DP reading, with LRV, URV and span for remote seal interface measurement."
 category: engineering
 intro: "Interface level is the height of the boundary between two liquids that do not mix, such as oil floating on water in a separator. This interface level calculator gives the DP a transmitter sees, the LRV, URV and span, as explained in [interface level measurement](https://www.instrumentationblog.in/interface-level-measurement/).\n\nInstrument engineers use it to range transmitters on separators, decanters and desalters, and to check quickly whether the density difference is large enough for DP to work."
 keywords: [interface level calculator, dp interface level measurement, oil water interface level, interface level transmitter range, lrv urv interface level, interface level formula, separator interface level]
 published: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-04
 variables:
   - { id: H, label: Distance between the HP and LP taps, family: length, unit: mm, imperialUnit: in, default: 2000, min: 0 }
   - { id: s1, label: SG of the upper (light) liquid, default: 0.85, min: 0 }
@@ -34,6 +34,8 @@ faq:
     a: "Not with a single DP transmitter. If the upper tap is uncovered, the reading depends on both the total level and the interface position. You then need a second measurement of total level, or a technology that sees both surfaces such as guided wave radar."
   - q: Does the transmitter mounting height matter with remote seals?
     a: "For the span and LRV, no: the fill fluid in both capillaries from the transmitter up to the lower tap cancels out, and only the fill fluid column between the two taps remains. Mounting height still matters for the minimum allowed pressure on the seals in vacuum service."
+  - q: "How much does a change in water salinity affect a DP interface reading?"
+    a: "A lot when the density difference is small. In the default separator with oil SG 0.85 and a 2,000 mm tap distance, water of SG 1.05 instead of 1.00 makes a true 60% interface read about 80%, an error of 20% of range."
 related: [engineering/dp-level-range, engineering/hydrostatic-pressure, engineering/4-20ma-scaling, engineering/bubbler-level, physics/density, engineering/api-gravity]
 ---
 
@@ -97,3 +99,24 @@ Other technologies are common where DP is weak: **guided wave radar** sees both 
 - **Forgetting the fill fluid column.** Ranging the transmitter from 0 instead of the negative LRV puts the whole range out by the weight of the capillary fill.
 - **Ignoring the emulsion layer.** A DP transmitter reports one average interface; a thick rag layer between oil and water shifts the reading toward the middle of the band.
 - **Placing taps outside the interface band.** The interface must stay between the taps; outside them the output saturates at 0% or 100% and hides the real position.
+
+## How density errors shift the reading
+
+The transmitter is ranged with the design densities, so any change in the real densities shows up as a false interface movement. For the default separator (2,000 mm taps, oil SG 0.85 over water SG 1, span 29.42 mbar), the reading error in % of range is:
+
+| True interface | Oil SG 0.01 high | Water SG 0.01 high | Water SG 0.05 high (salty produced water) |
+|---|---|---|---|
+| 0% (0.0 m) | +6.7% | +0.0% | +0.0% |
+| 25% (0.5 m) | +5.0% | +1.7% | +8.3% |
+| 50% (1.0 m) | +3.3% | +3.3% | +16.7% |
+| 75% (1.5 m) | +1.7% | +5.0% | +25.0% |
+| 100% (2.0 m) | +0.0% | +6.7% | +33.3% |
+
+An oil density error matters most with the interface low, because the oil column is then tallest; a water density error matters most with the interface high. At the default 1,200 mm interface, produced water of SG 1.05 instead of 1.00 makes the transmitter read 80% instead of 60%.
+
+## Practical notes
+
+- Sample both liquids at operating temperature before ranging. Light oils lose about 0.0007 SG per °C, so a 20 °C change moves the oil SG by about 0.014.
+- If the water salinity changes with the field or the season, re-range the transmitter or compensate with a density measurement.
+- Check the reading with the vessel full and a known interface from try cocks, a sight glass or a sample. One check point near 50% catches most ranging mistakes.
+- Keep both seal capillaries at the same temperature and route them together, so the fill fluid columns stay equal.

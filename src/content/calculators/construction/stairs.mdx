@@ -2,10 +2,10 @@
 title: Stair Calculator (Risers & Treads)
 description: Calculate the number of steps, riser height, total run and stair angle from the floor-to-floor height.
 category: construction
-intro: "Comfortable stairs need the right number of risers and the right tread depth for the total height. Building codes set limits on both."
+intro: "A straight flight is set out from three numbers: the total rise between finished floors, the largest riser you will accept and the tread depth. This stair calculator divides the rise into equal risers and returns the riser count, actual riser height, total run and pitch angle.\n\nCarpenters and DIY builders use it to cut stringers, architects use it to size the stairwell opening, and inspectors use it to check risers and pitch against code limits."
 keywords: [stair calculator, stair rise and run, number of steps, riser height, tread depth, staircase design]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: H, label: Total rise (floor to floor), family: length, unit: m, imperialUnit: ft, default: 2.7, min: 0 }
   - { id: tr, label: Target max riser height, family: length, unit: mm, imperialUnit: in, default: 180, min: 0.01 }
@@ -30,6 +30,10 @@ faq:
     a: "With a 180 mm maximum riser, 17 risers of about 176 mm and 16 treads."
   - q: "What is a comfortable stair angle?"
     a: "About 30–37°. Steeper than 42° is not allowed for normal stairs in many codes."
+  - q: "How long does a stairwell opening need to be?"
+    a: "Roughly (headroom + floor thickness) ÷ (riser ÷ going). For 180 mm risers and 270 mm goings with 2.0 m headroom and a 250 mm thick floor, that is about 3.37 m."
+  - q: "Can I use the calculator for a stair with a landing?"
+    a: "Yes. Treat each flight separately: measure the rise from the lower floor to the landing and from the landing to the upper floor, keeping the same riser height in both flights. The landing depth is added to the total run by hand."
 related: [construction/roof-pitch, math/right-triangle-trig]
 ---
 
@@ -89,3 +93,41 @@ Codes vary — check your local building regulations.
 ## Treads vs risers
 
 A straight flight always has **one fewer tread than risers**, because the top step is the upper floor itself. The calculator's total run already accounts for this.
+
+## Measuring the total rise
+
+Measure from the **finished** surface of the lower floor to the **finished** surface of the upper floor, not from slab to joist. If the lower floor will get 15 mm of tile later and you ignore it, the bottom riser ends up 15 mm shorter than the others: 165 mm instead of 180 mm. Codes typically allow only about 5 to 10 mm of variation between risers in one flight, and an odd step is a known trip hazard.
+
+## Same rise, different riser counts
+
+The calculator picks the fewest risers that stay under your maximum. Adding risers makes the stair gentler but longer. For the default 2.7 m rise and 270 mm going:
+
+| Risers | Riser height | Treads | Total run | Angle | 2R + G |
+|---|---|---|---|---|---|
+| 15 | 180.0 mm | 14 | 3.78 m | 33.7° | 630 mm |
+| 16 | 168.8 mm | 15 | 4.05 m | 32.0° | 608 mm |
+| 17 | 158.8 mm | 16 | 4.32 m | 30.5° | 588 mm |
+
+Sixteen risers of 168.75 mm give a noticeably easier climb for an extra 0.27 m of floor space, which is often worth it on a main stair.
+
+## A second example in inches
+
+A US basement stair with a total rise of 9 ft 1 in (109 in), the IRC maximum riser of 7¾ in and 10 in treads:
+
+- Risers = ⌈109 ÷ 7.75⌉ = **15**, each 109 ÷ 15 = **7.27 in**
+- Treads = 14, total run = 14 × 10 = **140 in** (11.67 ft)
+- Angle = atan(7.27 ÷ 10) = **36.0°**
+
+Enter the same values in feet and inches and the calculator gives the same result.
+
+## Sizing the stairwell opening
+
+The hole in the upper floor must be long enough that a person walking up keeps the required headroom. A good first estimate is (headroom + floor thickness) ÷ (riser ÷ going). For the default stair, with 2.0 m headroom and a 250 mm floor build-up, the opening is about (2.0 + 0.25) ÷ (180 ÷ 270) = **3.37 m** measured back from the top nosing. Check the final figure on a scaled section drawing.
+
+## Common mistakes
+
+- **Counting treads as risers.** A flight with 15 risers has only 14 treads; ordering 15 treads wastes material and making the run 15 × going puts the bottom step in the wrong place.
+- **Measuring the rise to structure instead of finished floors.** Floor finishes, screed and carpet change the first and last risers.
+- **Ignoring the nosing.** Tread boards are usually wider than the going because the nosing overhangs the riser below by about 20 to 30 mm; the going in the calculator is nosing to nosing.
+- **Rounding the riser height before multiplying.** Mark stringers from the exact rise ÷ risers, or the error builds up over every step and the top riser comes out wrong.
+- **Forgetting landings.** Codes limit the rise of a single flight; the IRC, for example, requires a landing once the vertical rise reaches 12 ft 7 in (3.84 m).

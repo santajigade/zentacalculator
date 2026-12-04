@@ -2,10 +2,10 @@
 title: Electricity CO₂ Emissions Calculator
 description: Calculate the carbon emissions from your electricity use with your grid's emission factor.
 category: ecology
-intro: "Every unit of electricity carries a carbon footprint that depends on how it was generated. Coal-heavy grids emit far more CO₂ per kWh than grids with lots of renewables. This free electricity CO₂ emissions calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Every kWh you use carries a carbon footprint that depends on how your grid generates power, from coal to wind and nuclear. This electricity CO₂ emissions calculator multiplies your monthly use by the grid emission factor to give monthly and yearly CO₂.\n\nHouseholds use it to understand their footprint, small businesses use it for Scope 2 reporting, and anyone weighing solar panels, an electric car or a heat pump can use it to compare options."
 keywords: [electricity carbon footprint, kwh to co2, grid emission factor, carbon emissions electricity, home energy co2]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: kwh, label: Electricity used per month, suffix: kWh, default: 300, min: 0 }
   - { id: ef, label: Grid emission factor, suffix: kg CO₂/kWh, default: 0.7, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: "Solar electricity has very low operating emissions, so exported or self-used solar reduces your grid footprint."
   - q: "How much CO₂ does 1 kWh produce?"
     a: "Anywhere from under 0.05 kg in very clean grids to over 0.8 kg in coal-heavy grids."
+  - q: "What is the difference between location-based and market-based emissions?"
+    a: "Location-based uses the average emission factor of the grid you are connected to. Market-based uses the factor of the electricity you buy under contract, such as a renewable tariff backed by certificates. Corporate reports under the GHG Protocol usually show both."
+  - q: "Is charging an electric car on a coal-heavy grid still lower in CO₂?"
+    a: "Usually yes for running emissions. 1,200 km at 0.18 kWh/km plus 10% charging losses is 238 kWh, or 166 kg of CO₂ at 0.7 kg/kWh, against 192 kg from a petrol car emitting 160 g/km."
 related: [ecology/solar-output, ecology/led-savings, everyday-life/electricity-cost]
 ---
 
@@ -80,3 +84,32 @@ Grids rich in coal have factors around 0.7–0.9 kg/kWh, while grids dominated b
 | France | ~0.05 |
 
 Factors change every year as grids decarbonise — check your national energy agency for the latest value.
+
+## Second example: charging an electric car
+
+An electric car driven 1,200 km a month at 0.18 kWh/km, with about 10% lost in charging, draws 1,200 × 0.18 × 1.10 = **237.6 kWh** from the grid. On a 0.7 kg/kWh grid that is **166 kg of CO₂ a month**. A petrol car emitting 160 g/km at the tailpipe over the same distance releases 192 kg, so even on a coal-heavy grid the electric car is lower, and the gap widens quickly as the grid gets cleaner.
+
+## Same use on different grids
+
+| Grid factor (kg/kWh) | 300 kWh home, per month | Same home, per year | EV above, per month |
+|---|---|---|---|
+| 0.9 (very coal-heavy) | 270 kg | 3.24 t | 214 kg |
+| 0.7 (default) | 210 kg | 2.52 t | 166 kg |
+| 0.45 | 135 kg | 1.62 t | 107 kg |
+| 0.35 | 105 kg | 1.26 t | 83 kg |
+| 0.2 | 60 kg | 0.72 t | 48 kg |
+| 0.05 | 15 kg | 0.18 t | 12 kg |
+
+## Choosing the right factor
+
+National energy agencies and utilities publish an average factor every year. Corporate reporting under the GHG Protocol uses two methods: **location-based** (the average factor of the local grid) and **market-based** (the factor of the electricity actually contracted, such as a green tariff backed by certificates). Some published figures are per kWh generated and some per kWh consumed. The consumed figure is higher because of transmission and distribution losses: a generation factor of 0.62 with 12% losses becomes 0.62 ÷ 0.88 = 0.70 kg per kWh delivered.
+
+Your monthly kWh is on your bill or meter. Smart meters can also show hourly use, which matters if your grid publishes hourly factors.
+
+## Common mistakes
+
+- **Mixing grams and kilograms.** Factors are often quoted in g/kWh. Entering 700 instead of 0.7 gives 210,000 kg a month, a thousand times too high.
+- **Using an out-of-date factor.** Many grids have cut their factor sharply in a decade. Use the latest year available.
+- **Confusing average and marginal factors.** The average factor suits a footprint. The marginal factor, often gas or coal, is the better guide to the effect of adding or removing a load.
+- **Comparing CO₂ with CO₂e.** Some factors include methane and nitrous oxide as CO₂ equivalent; others are CO₂ only. Use the same basis for everything you compare.
+- **Counting rooftop solar twice.** Enter only the kWh bought from the grid. Solar you use yourself is already missing from that figure.

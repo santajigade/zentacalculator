@@ -2,10 +2,10 @@
 title: Rectangular Tank Volume Calculator
 description: Calculate the capacity of a rectangular or square water tank, sump or overhead tank in litres, m³ and gallons.
 category: construction
-intro: "The capacity of a rectangular tank or sump is its length × width × height. It is used for water tanks, septic tanks and storage pits. This free rectangular tank volume calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A rectangular tank holds length × width × water depth of liquid, and every cubic metre is 1,000 litres. This rectangular tank calculator returns the capacity in litres or gallons and the weight of the water, or works back to the depth for a target volume.\n\nPlumbers, builders and homeowners use it to size overhead tanks, sumps and septic pits, to read a dipstick as litres and to check that a slab or roof can carry a full tank."
 keywords: [tank volume calculator, rectangular tank capacity, water tank litres, sump capacity, overhead tank size]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: L, label: Inside length, family: length, unit: m, imperialUnit: ft, default: 2, min: 0 }
   - { id: W, label: Inside width, family: length, unit: m, imperialUnit: ft, default: 1.5, min: 0 }
@@ -18,14 +18,18 @@ equations:
 faq:
   - q: How do I calculate tank capacity in litres?
     a: Multiply length × width × height in metres to get m³, then multiply by 1,000.
-  - q: How much does the water weigh?
-    a: About 1 kg per litre — a 3,600-litre tank holds about 3.6 tonnes, so the base or roof slab must be designed for it.
+  - q: "How much does the water weigh?"
+    a: "About 1 kg per litre. A 3,600 litre tank holds about 3.6 tonnes, so the base or roof slab must be designed for it."
   - q: How do I size a tank for a household?
     a: Estimate daily use (often 100–150 litres per person) and multiply by the days of storage you want.
   - q: "How many litres is a 1 m × 1 m × 1 m tank?"
     a: "1,000 litres."
   - q: "How do I find the litres in a tank from cm?"
     a: "Multiply length × width × height in cm and divide by 1,000."
+  - q: "How many litres are in each centimetre of a rectangular tank?"
+    a: "Multiply inside length × width in metres by 10. A 2 × 1.5 m tank holds 30 litres per centimetre of water depth, so a 50 cm drop in level means 1,500 litres used."
+  - q: "What depth do I need for a given tank volume?"
+    a: "Divide the volume in cubic metres by the floor area. 1,350 litres on a 1.5 × 1.2 m floor needs 1.35 ÷ 1.80 = 0.75 m of water, plus freeboard."
 related: [engineering/horizontal-tank-volume, math/cylinder-volume, conversion/volume-converter]
 ---
 
@@ -79,3 +83,36 @@ Water weighs 1 kg per litre. A 2,000 L tank weighs 2 tonnes when full, plus the 
 ## Level sensors
 
 For automatic control, the level is directly proportional to volume in a rectangular tank, so a linear level sensor scaled to the tank height gives volume directly.
+
+## Litres per centimetre of depth
+
+Because the walls are vertical, every centimetre of water in a rectangular tank holds the same volume: length × width × 10 litres. The default 2 × 1.5 m tank holds **30 L per cm**, so a dipstick reading of 80 cm means 2,400 L. Mark a stick or calibrate a level sensor with this figure.
+
+| Inside plan (L × W) | Floor area | Per cm of depth | Per cm (US gal) | Per metre of depth |
+|---|---|---|---|---|
+| 1 × 1 m | 1 m² | 10 L | 2.6 US gal | 1,000 L |
+| 1.5 × 1 m | 1.5 m² | 15 L | 4.0 US gal | 1,500 L |
+| 2 × 1.5 m | 3 m² | 30 L | 7.9 US gal | 3,000 L |
+| 2 × 2 m | 4 m² | 40 L | 10.6 US gal | 4,000 L |
+| 3 × 2 m | 6 m² | 60 L | 15.9 US gal | 6,000 L |
+| 4 × 3 m | 12 m² | 120 L | 31.7 US gal | 12,000 L |
+
+## Sizing a tank for a household
+
+A family of 5 using 135 L each per day, with 2 days of storage, needs 5 × 135 × 2 = **1,350 L**. If the space allows a 1.5 × 1.2 m footprint, the water depth is 1,350 ÷ 1,000 ÷ (1.5 × 1.2) = **0.75 m**. Add about 200 mm of freeboard above the overflow and the outlet height below, so the inside height is close to 1.03 m. Enter the volume and two dimensions in the calculator to get the depth directly.
+
+## Usable capacity of the default tank
+
+If the outlet sits 75 mm above the floor and the overflow keeps the water at 1.2 m, the water you can actually draw is 2 × 1.5 × (1.2 − 0.075) × 1,000 = **3,375 L**, not 3,600 L. The bottom 225 L stays behind as sediment storage.
+
+## Load on the supporting slab
+
+The full default tank puts 3,600 kg of water on 3 m² of floor, which is 1,200 kg/m² or about **11.8 kPa**, before adding the weight of the tank walls. A typical residential floor is designed for 1.5 to 2 kPa of live load, so a tank like this on a roof needs its own beams or a slab checked by an engineer.
+
+## Common mistakes
+
+- **Measuring outside instead of inside.** With 150 mm concrete walls the outside is 2.3 × 1.8 m. Using those figures gives 4,968 L instead of 3,600 L, overstating capacity by 38%.
+- **Using the full wall height.** Water stops at the overflow, so measure depth from the floor (or outlet) to the overflow pipe, not to the rim.
+- **Mixing centimetres and metres.** 200 × 150 × 120 entered as metres instead of centimetres is a million times too large. In cm, divide the product by 1,000 to get litres.
+- **Confusing US and imperial gallons.** 3,600 L is 951 US gallons but 792 imperial gallons.
+- **Forgetting the weight.** A full tank weighs about 1 kg per litre, so even a modest 3,600 L tank is 3.6 tonnes.

@@ -2,10 +2,10 @@
 title: LED Bulb Savings Calculator
 description: "Calculate energy, money and CO₂ saved by replacing old bulbs with LEDs. Free online LED bulb Savings calculator with formula and examples."
 category: ecology
-intro: "LED bulbs use up to 85% less electricity than incandescent bulbs and last many times longer. Switching saves money and reduces emissions. This free LED bulb Savings calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Swapping old bulbs for LEDs cuts lighting electricity by roughly 80 to 90% for the same brightness. This LED savings calculator turns the old and new wattage, number of bulbs, daily hours and electricity price into kWh, money and CO₂ saved each year.\n\nHomeowners use it to decide whether a full relamp is worth it, landlords and facility managers use it to justify upgrades, and students use it for energy and emissions projects."
 keywords: [led savings calculator, led vs incandescent, light bulb energy savings, cfl vs led, lighting cost]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: ow, label: Old bulb power, family: power, unit: W, default: 60, min: 0 }
   - { id: nw, label: LED power, family: power, unit: W, default: 9, min: 0 }
@@ -29,6 +29,10 @@ faq:
     a: "Typically 15,000–25,000 hours, versus about 1,000 for incandescent bulbs."
   - q: "How much does switching to LED save?"
     a: "About 80–85% of lighting energy compared with incandescent bulbs."
+  - q: "Are LEDs worth it for lights used only an hour a day?"
+    a: "Usually yes, but more slowly. Ten 60 W bulbs replaced by 9 W LEDs for 1 hour a day save 186.15 kWh, or 27.92 a year at 0.15 per kWh, so each 3 unit LED pays back in about 1.1 years and still lasts far longer than the incandescent."
+  - q: "Does the heat from old bulbs reduce my heating bill?"
+    a: "A little. An incandescent bulb turns about 90% of its power into heat, so in a heated home some of the LED saving is offset in winter. In summer or with air conditioning the LED saves more, because the cooling system no longer removes that heat."
 related: [ecology/electricity-co2, everyday-life/electricity-cost]
 ---
 
@@ -41,7 +45,7 @@ Enter the **old** and **LED** wattages, **number of bulbs**, **hours per day**, 
 10 bulbs, 60 W → 9 W, 5 hours a day:
 
 - Energy saved = **931 kWh/year**
-- Money saved at 0.15/kWh = **139.62**
+- Money saved at 0.15/kWh = **139.61**
 - CO₂ avoided at 0.5 kg/kWh = **465 kg**
 
 ## Bulb equivalents
@@ -79,3 +83,53 @@ At 5 hours a day, a 25,000-hour LED lasts over 13 years.
 | 3,000 K | Soft white | Kitchens, dining |
 | 4,000 K | Neutral white | Offices, workspaces |
 | 5,000–6,500 K | Daylight | Workshops, task lighting |
+
+## How the default result is worked out
+
+Each bulb saves 60 − 9 = 51 W. Ten bulbs for 5 hours a day for 365 days:
+
+- Energy = 51 × 10 × 5 × 365 ÷ 1,000 = **930.75 kWh**, shown as 931 kWh
+- Money = 930.75 × 0.15 = **139.61** a year
+- CO₂ = 930.75 × 0.5 = **465.4 kg** a year
+
+One bulb on its own saves 93.08 kWh, or 13.96 a year, so an LED costing 3 pays back in about 2.6 months.
+
+## Savings by hours of use
+
+Ten bulbs, 60 W replaced by 9 W, at 0.15 per kWh and 0.5 kg CO₂ per kWh:
+
+| Hours on per day | Energy saved per year | Money saved | CO₂ avoided |
+|---|---|---|---|
+| 1 | 186 kWh | 27.92 | 93 kg |
+| 3 | 558 kWh | 83.77 | 279 kg |
+| 5 | 931 kWh | 139.61 | 465 kg |
+| 8 | 1,489 kWh | 223.38 | 745 kg |
+| 12 | 2,234 kWh | 335.07 | 1,117 kg |
+
+Savings scale directly with hours, so start with the lights that are on longest: kitchens, living rooms, hallways and outdoor security lights.
+
+## Lifetime cost of one light socket
+
+Over 25,000 hours (one typical LED life), assuming 1 per incandescent bulb, 3 per LED and 0.15 per kWh:
+
+| | 60 W incandescent | 9 W LED |
+|---|---|---|
+| Electricity used | 1,500 kWh | 225 kWh |
+| Electricity cost | 225.00 | 33.75 |
+| Bulbs needed | 25 | 1 |
+| Bulb cost | 25.00 | 3.00 |
+| **Total** | **250.00** | **36.75** |
+
+Electricity, not the bulb price, is almost all of the cost of lighting.
+
+## Measuring real wattage and hours
+
+The wattage printed on a bulb is close to its real draw for LEDs and incandescents. For fittings with built in drivers or several lamps, a plug in energy meter gives the true figure. For hours, check how long each room is lit on a few typical days and use the average; a smart meter or lighting circuit monitor gives the same answer more accurately.
+
+## Common mistakes
+
+- **Using the wrong old wattage.** Replacing a 14 W CFL with a 9 W LED saves only 91.25 kWh a year for ten bulbs, about a tenth of the incandescent figure. Replacing 42 W halogens saves 602 kWh.
+- **Choosing by watts instead of lumens.** A 9 W LED that gives 600 lumens will not replace a 60 W bulb; match the lumen output first, then compare watts.
+- **Overstating hours.** Lights that are on 5 hours in winter may be on 2 hours in summer; use a year round average.
+- **Ignoring dimmer compatibility.** Non dimmable LEDs on a dimmer flicker and fail early, wiping out the lifetime saving.
+- **Mixing up per bulb and total figures.** The calculator multiplies by the number of bulbs; enter the count, not the total wattage, in the bulb field.

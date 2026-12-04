@@ -5,7 +5,7 @@ category: ecology
 intro: "Population density tells you how many people, animals or plants share each unit of area. This population density calculator divides a count by its area and gives the result per square kilometre, per square mile and per hectare at once.\n\nGeography students compare cities and countries with it, planners use it for housing and services, and ecologists use it to compare species between habitats and survey plots."
 keywords: [population density, people per square km, density calculator, animals per hectare, density per area]
 published: 2026-10-27
-updated: 2026-11-18
+updated: 2026-12-04
 variables:
   - { id: n, label: Population (count), default: 1250000, min: 0 }
   - { id: A, label: Area, family: area, unit: km2, imperialUnit: acre, default: 450, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: "Divide the population by the area. 1.25 million people on 450 km² is about 2,778 per km²."
   - q: "How do I convert density per hectare to per km²?"
     a: "Multiply by 100, because one square kilometre holds 100 hectares. The default city has 27.78 people per hectare, which is 2,777.8 per km²."
+  - q: "How do I calculate density from a line transect?"
+    a: "Multiply the transect length by twice the counting width to get the area surveyed, then divide the count by it. 46 birds seen within 25 m either side of a 4 km line is 46 ÷ 0.2 km² = 230 per km²."
+  - q: "Why is the density per square mile bigger than per km²?"
+    a: "Because one square mile is 2.59 km², so it holds 2.59 times as many individuals at the same density. The default city has 2,777.8 per km² and 7,194.4 per square mile."
 related: [ecology/mark-recapture, conversion/area-converter, biology/exponential-population-growth, biology/logistic-growth]
 ---
 
@@ -117,3 +121,21 @@ Five 1 m² quadrats contain 12, 8, 15, 10, 9 plants. The mean is **10.8 per m²*
 - Use land area, not total area, for countries with large lakes or coastal waters; the two can differ by several percent.
 - City figures depend on where the boundary is drawn. A city proper and its wider metropolitan area can differ in density by a factor of five or more.
 - For mobile animals, density from a single count is a snapshot. Repeat surveys, or estimate the population with the mark and recapture method before dividing by area.
+
+## How density is measured in practice
+
+For people, the count comes from a census or a population register and the area from a land survey or GIS map, usually excluding inland water. For wildlife a full count is rarely possible, so ecologists sample:
+
+- **Quadrats** for plants and slow animals: count inside frames of known size and scale up.
+- **Line transects** for birds and large mammals: walk a line of known length and count everything seen within a fixed distance on either side.
+- **Mark and recapture** for animals that move or hide: estimate the total first, then divide by the area.
+
+Transect example: an observer walks 4 km and records 46 birds within 25 m of the line. The strip surveyed is 2 × 0.025 km × 4 km = 0.2 km², so density is 46 ÷ 0.2 = **230 birds per km²** (enter 46 and 0.2 km² in the calculator). Birds missed further from the line make this a minimum; distance sampling software corrects for that.
+
+## Common mistakes
+
+- **Converting in the wrong direction.** A square mile is bigger than a square kilometre, so density per square mile is the larger number. Dividing 2,777.8 by 2.59 gives 1,073, which is wrong; the correct figure is 7,194.4.
+- **Entering hectares as square kilometres.** 450 km² is 45,000 ha. Typing 45,000 in a km² box gives 27.8 per km² instead of 2,777.8, a hundredfold error.
+- **Averaging plot densities instead of pooling.** With 30 animals on 2 km² and 2 on 0.5 km², the mean of the two densities is 9.5 per km², but the true density over the whole 2.5 km² is 12.8. Divide total count by total area unless plots are the same size.
+- **Comparing areas with different boundaries.** City proper, urban area and metropolitan region give very different figures for the same city; compare like with like.
+- **Treating a single count as the population.** Animals move, hide and breed seasonally, so one survey is a snapshot; repeat counts in the same season before comparing sites.

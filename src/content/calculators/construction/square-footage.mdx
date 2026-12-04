@@ -2,10 +2,10 @@
 title: Square Footage & Cost Calculator
 description: Calculate the area of a room or space in ft² and m² and the total cost at a price per unit area.
 category: construction
-intro: "Square footage measures floor area for buying, renting, building and flooring. Multiplying it by a rate per square foot gives the total cost. This free square footage & cost calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Square footage is the floor area of a room or building in square feet, found by multiplying length by width. This square footage calculator gives the area in ft² or m² and multiplies it by a price per square foot to show the total cost.\n\nHomeowners, flooring and painting contractors, landlords and buyers use it to price materials, compare quotes and check listed floor areas against their own tape measurements."
 keywords: [square footage calculator, sq ft calculator, area cost, price per square foot, room area, carpet cost]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: L, label: Length, family: length, unit: ft, default: 12, min: 0 }
   - { id: W, label: Width, family: length, unit: ft, default: 15, min: 0 }
@@ -26,6 +26,8 @@ faq:
     a: "144 sq ft."
   - q: "How do I calculate square footage of an irregular room?"
     a: "Split it into rectangles and triangles, calculate each area and add them."
+  - q: "How do I convert a price per square metre to a price per square foot?"
+    a: "Divide the price per m² by 10.764, because one square metre is 10.764 square feet. For example, 37.67 per m² is 3.50 per ft². To go the other way, multiply by 10.764."
 related: [conversion/sq-ft-to-sq-m, construction/flooring, construction/tile-calculator]
 ---
 
@@ -72,3 +74,38 @@ Total cost = area × price per sq ft. For materials, add 5–15% for waste. For 
 ## Tip
 
 Add 5–15% to material quantities for cutting waste, depending on the material and layout.
+
+## Worked example: an L-shaped room with waste
+
+An L-shaped living area is a 12 × 15 ft main space with a 6 × 8 ft alcove. Split it into two rectangles:
+
+- 12 × 15 = 180 ft² and 6 × 8 = 48 ft², so the floor is **228 ft²** (21.2 m²)
+- Add 10% for cutting waste: 228 × 1.10 = **250.8 ft²** to buy
+- At 4.25 per ft² the material costs 250.8 × 4.25 = **1,065.90**
+
+To check it in the calculator, enter 12 and 19 ft (a 12 × 19 ft rectangle has the same 228 ft²) with the price, then add the waste to the result.
+
+## How floor area is measured
+
+Measure wall to wall at floor level, to the nearest inch, and record each rectangle separately. For flooring include closets and the area under appliances that will sit on the new floor. For a house, the ANSI Z765 standard used by many US appraisers counts finished, heated area measured to the outside of exterior walls; it excludes garages, reports below-grade space separately and only counts sloped-ceiling areas where the ceiling is at least 5 ft high. Listing figures and your tape measure can therefore differ by several percent.
+
+## Price per square foot and per square metre
+
+The default rate of 3.50 per ft² equals 37.67 per m², because 1 m² is 10.764 ft².
+
+| Price per ft² | Price per m² |
+|---|---|
+| 1.00 | 10.76 |
+| 2.50 | 26.91 |
+| 3.50 | 37.67 |
+| 5.00 | 53.82 |
+| 10.00 | 107.64 |
+| 25.00 | 269.10 |
+
+## Common mistakes
+
+- **Mixing feet and inches.** 12 ft 6 in is 12.5 ft, not 12.6. A 12 ft 6 in × 10 ft 3 in room entered as 12.6 × 10.3 gives 129.8 ft² instead of 128.1 ft².
+- **Converting area with the length factor.** Divide square feet by 10.764 to get m², not by 3.281. Dividing 180 ft² by 3.281 gives 54.9, a meaningless figure.
+- **Adding instead of multiplying.** Length plus width gives half the perimeter, which is what you need for baseboard, not flooring.
+- **Pricing net area only.** Flooring, tile and carpet need 5 to 15% extra for cuts and pattern matching.
+- **Comparing different area definitions.** Carpet, built-up and super built-up areas differ, so a price per square foot is only comparable on the same basis.

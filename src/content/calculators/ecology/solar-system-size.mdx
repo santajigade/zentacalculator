@@ -2,10 +2,10 @@
 title: Solar System Size Calculator
 description: Work out the solar PV system size (kWp) and number of panels needed to cover your electricity use.
 category: ecology
-intro: "The right solar system size depends on how much electricity you use and how much sun your location gets. See this detailed [solar PV system sizing calculation](https://www.instrumentationblog.in/solar-pv-system-sizing-calculation/) for the full method."
+intro: "A rooftop solar array has to be big enough to make the energy you use, after allowing for local sunshine and real-world losses. This solar system size calculator turns monthly kWh into the kWp of panels, the panel count and the roof area needed.\n\nHomeowners use it before asking installers for quotes, and installers use it for quick first estimates. See this detailed [solar PV system sizing calculation](https://www.instrumentationblog.in/solar-pv-system-sizing-calculation/) for the full method."
 keywords: [solar system size, how many solar panels, solar sizing, kw solar needed, rooftop solar calculator]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: use, label: Monthly electricity use, suffix: kWh, default: 400, min: 0 }
   - { id: psh, label: Peak sun hours per day, suffix: hours, default: 5, min: 0.1 }
@@ -29,6 +29,10 @@ faq:
     a: "With 5 peak sun hours and a 0.75 performance ratio, about 3.6 kWp."
   - q: "How much roof space does 1 kW of solar need?"
     a: "About 5–6 m² of panels, or 8–10 m² of shadow-free area including spacing."
+  - q: "What performance ratio should I use?"
+    a: "About 75% is a safe default. Well-ventilated systems in mild climates with a modern inverter can reach 80% to 85%, while hot, dusty or partly shaded roofs may be closer to 70%."
+  - q: "Does a higher panel wattage reduce the system size?"
+    a: "No. The kWp needed stays the same; only the panel count changes. For 400 kWh a month at 5 sun hours and 75% PR you need 3.56 kWp either way, which is 8 panels of 450 W or 7 panels of 550 W."
 related: [ecology/solar-output, ecology/battery-storage]
 ---
 
@@ -76,3 +80,42 @@ Allow about **8–10 m² of shadow-free roof per kWp** including spacing and wal
 ## Payback
 
 Payback years ≈ installed cost ÷ yearly savings. Use the energy per year from the [solar output calculator](/ecology/solar-output/) × your electricity price to estimate savings.
+
+## What the rounded panel count really delivers
+
+The panel count is rounded up, so the installed array is a little larger than the calculated size. For the default inputs, 8 panels × 450 W = **3.6 kWp**, which at 5 peak sun hours and a 75% performance ratio makes about 3.6 × 5 × 0.75 × 30 = **405 kWh a month**, just above the 400 kWh target.
+
+## Second example: a bigger home in a less sunny place
+
+A household using 650 kWh a month, in a location with 4 peak sun hours and a well-ventilated system with an 80% performance ratio, choosing 550 W panels:
+
+- Daily use = 650 ÷ 30 = 21.67 kWh
+- System size = 21.67 ÷ (4 × 0.80) = **6.77 kWp**
+- Panels = 6,771 ÷ 550 rounded up = **13** (installed 7.15 kWp)
+- Panel area ≈ 13 × 2.2 = **28.6 m²**
+
+## Effect of peak sun hours
+
+400 kWh a month, performance ratio 75%, 450 W panels:
+
+| Peak sun hours | System size | Panels | Panel area |
+|---|---|---|---|
+| 3 h | 5.93 kWp | 14 | 30.8 m² |
+| 3.5 h | 5.08 kWp | 12 | 26.4 m² |
+| 4 h | 4.44 kWp | 10 | 22.0 m² |
+| 4.5 h | 3.95 kWp | 9 | 19.8 m² |
+| 5 h | 3.56 kWp | 8 | 17.6 m² |
+| 5.5 h | 3.23 kWp | 8 | 17.6 m² |
+| 6 h | 2.96 kWp | 7 | 15.4 m² |
+
+## Finding peak sun hours and performance ratio
+
+Peak sun hours are the daily solar irradiation on the panel plane in kWh/m², because 1 kWh/m² equals one hour of the 1,000 W/m² test-condition sunlight. Free tools such as PVGIS and NREL PVWatts give the yearly average for any location, tilt and orientation. The performance ratio bundles every loss between the panel label and the meter: heat, inverter conversion, wiring, dust and mismatch. Most well-built rooftop systems fall between about 75% and 85%; hot climates and shaded or dusty roofs sit at the low end.
+
+## Common mistakes
+
+- **Using daylight hours.** Entering 12 hours of daylight instead of 5 peak sun hours gives only 1.48 kWp (4 panels), less than half the array actually needed.
+- **Sizing from summer sunshine.** Use the yearly average unless the system must cover winter on its own. Sizing for 3 winter sun hours instead of a 5 hour average needs 5.93 kWp (14 panels).
+- **Thinking a bigger panel rating means a smaller system.** The kWp needed depends only on use, sunshine and losses; higher-wattage panels just reduce the panel count.
+- **Taking 2.2 m² per panel as the roof needed.** That is panel area only. Edge setbacks, walkways and row spacing on flat roofs add a lot, as the shadow-free guide above shows.
+- **Using one month's bill.** Air conditioning or heating makes use swing by season. Average twelve months of bills before entering the monthly figure.

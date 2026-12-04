@@ -2,10 +2,10 @@
 title: Concrete Column & Footing Calculator (Round)
 description: "Calculate concrete volume for round columns, piers, post holes and sonotubes. Free online concrete column & footing calculator with formula and examples."
 category: construction
-intro: "Round columns and footings need an exact volume of concrete to order the right number of bags or cubic metres. The volume comes from the diameter and height. This free concrete column & footing calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Round columns, piers and post-hole footings are cylinders, so their concrete volume is π × radius² × height for each one. This concrete column calculator multiplies that by the number of columns and converts the total into 40 kg pre-mix bags with 5% extra.\n\nDeck and porch builders use it to plan sonotube footings, fencers use it for post holes, and site engineers use it to check a ready-mix order for a row of piers."
 keywords: [concrete column calculator, round column, pier, post hole concrete, sonotube, cylinder concrete]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: d, label: Diameter, family: length, unit: mm, imperialUnit: in, default: 300, min: 0 }
   - { id: h, label: Height / depth, family: length, unit: m, imperialUnit: ft, default: 1.2, min: 0 }
@@ -26,6 +26,8 @@ faq:
     a: "π × 0.15² × 3 = 0.212 m³."
   - q: "How many bags for a 200 mm post hole 1 m deep?"
     a: "About 0.031 m³, or 2 bags of 40 kg pre-mix (plus waste)."
+  - q: "Should I use bags or ready-mix for column footings?"
+    a: "Bags are practical up to roughly half a cubic metre. The default six piers need 0.509 m³, or 30 bags of 40 kg, which is about the point where a small ready-mix load or a mixer becomes worth pricing."
 related: [construction/concrete-slab, math/cylinder-volume]
 ---
 
@@ -76,3 +78,38 @@ Structural columns need steel reinforcement designed by an engineer. Check minim
 ## Square columns
 
 For square or rectangular columns, use width × depth × height instead.
+
+## Second example: deck footings
+
+A deck sits on 12 sonotubes, each 250 mm in diameter and 0.9 m from the base of the hole to the top of the tube.
+
+- V = π × 0.125² × 0.9 × 12 = **0.530 m³**
+- Bags = 0.530 × 1.05 ÷ 0.018 = 30.9, rounded up to **31 bags**
+- That is 1,240 kg of dry mix to carry to site
+
+At this size, a small ready-mix load or a site mixer may be easier than 31 individual bags. Ready-mix suppliers usually add a short-load charge for small orders, so compare both prices.
+
+## Weight of the poured concrete
+
+Normal concrete weighs about 2,400 kg/m³. The default six piers hold 0.509 m³, or roughly **1,221 kg** of wet concrete. That load is what the cardboard form and its bracing must resist while the concrete is fluid, so brace tall tubes at two levels.
+
+## Sonotube volume per foot of height
+
+| Tube diameter | Volume per foot | Cubic yards per foot | Height of tube per yd³ |
+|---|---|---|---|
+| 8 in | 0.349 ft³ | 0.0129 yd³ | 77.3 ft |
+| 10 in | 0.545 ft³ | 0.0202 yd³ | 49.5 ft |
+| 12 in | 0.785 ft³ | 0.0291 yd³ | 34.4 ft |
+| 16 in | 1.396 ft³ | 0.0517 yd³ | 19.3 ft |
+| 18 in | 1.767 ft³ | 0.0654 yd³ | 15.3 ft |
+| 24 in | 3.142 ft³ | 0.1164 yd³ | 8.6 ft |
+
+A 12 in tube holds 0.785 ft³ per foot, so a 4 ft deep 12 in footing is 3.14 ft³.
+
+## Common mistakes
+
+- **Using the diameter as the radius.** Squaring 300 mm instead of 150 mm gives four times too much concrete.
+- **Ignoring an oversized hole.** Augered holes are rarely exactly tube size. If the default holes are dug 350 mm wide and filled without a form, the volume rises to 0.693 m³ and 41 bags, 11 more than planned.
+- **Mixing units.** Diameter is in mm and height in m on this page; typing 1200 into the height box makes the column a kilometre tall.
+- **Forgetting the spread footing.** A bell or square pad at the bottom of a pier is extra volume and must be added separately.
+- **Assuming one bag size.** The calculator counts 40 kg bags yielding about 0.018 m³. For 20 kg or 25 kg bags, scale the count up in proportion to the bag weight.

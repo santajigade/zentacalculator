@@ -2,10 +2,10 @@
 title: Exponential Population Growth Calculator
 description: Calculate future population with continuous exponential growth from an initial size, growth rate and time.
 category: biology
-intro: "When resources are unlimited, populations grow by a fixed percentage each period, so their numbers rise faster and faster. The exponential model describes early growth of bacteria, invasive species and even investments. This free exponential population growth calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Exponential growth happens when a population increases in proportion to its current size, so it doubles at a steady interval. This exponential population growth calculator uses N = N₀ × e^(rt) to give the future population and the doubling time.\n\nEcologists use it to project early growth of introduced or recovering species, microbiologists to model cultures, and students to understand why unchecked growth quickly becomes enormous."
 keywords: [exponential growth, population growth calculator, n = n0 e^rt, growth rate, population projection]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: N0, label: Initial population, default: 500, min: 0 }
   - { id: r, label: Growth rate per year, family: percent, unit: '%', default: 5 }
@@ -27,6 +27,10 @@ faq:
     a: "About 34.7 years (ln 2 ÷ 0.02)."
   - q: "Can r be negative?"
     a: "Yes. A negative r means the population is shrinking; the calculator then gives the half-life instead of a doubling time."
+  - q: "How do I convert an annual percentage increase into the growth rate r?"
+    a: "Use r = ln(1 + annual increase). A population that rises by 5% every year has r = ln 1.05 = 0.0488, or 4.88% per year in this calculator."
+  - q: "What is the finite rate of increase lambda?"
+    a: "Lambda is the factor by which the population multiplies each time unit, λ = e^r. For r = 5% per year, λ = 1.0513. Lambda above 1 means growth, below 1 means decline."
 related: [biology/logistic-growth, biology/bacterial-growth, finance/doubling-time]
 ---
 
@@ -74,3 +78,39 @@ Exponential growth cannot continue forever. Food, space and disease eventually s
 ## Human population
 
 The world population took until about 1804 to reach 1 billion, but only about 12 years to go from 7 to 8 billion (2011–2022). The growth rate has since fallen below 1% a year, so doubling now takes much longer than in the 1960s, when the rate peaked above 2%.
+
+## Projection for the default population
+
+With N₀ = 500 and r = 5% per year the calculator's chart runs from 0 to 50 years:
+
+| Year | Population | Multiple of N₀ |
+|---|---|---|
+| 0 | 500 | 1.00× |
+| 10 | 824 | 1.65× |
+| 20 | 1,359 | 2.72× |
+| 30 | 2,241 | 4.48× |
+| 40 | 3,695 | 7.39× |
+| 50 | 6,091 | 12.18× |
+
+Each 13.9 years the population doubles, so after 50 years, about 3.6 doubling times, it has grown to 6,091, more than twelve times the start.
+
+## Worked example: how long until an invasive species reaches 10,000
+
+Forty animals are released on an island with no predators, and counts suggest r = 0.25 per year. Rearranging N = N₀ × e<sup>rt</sup> for time:
+
+- t = ln(N ÷ N₀) ÷ r = ln(10,000 ÷ 40) ÷ 0.25 = **22.1 years**
+- Doubling time = ln 2 ÷ 0.25 = **2.77 years**
+
+So eight or nine doublings take a small founding group into the thousands within about two decades, which is why early control of invasive species is far cheaper than later control.
+
+## Where r comes from
+
+The intrinsic rate of increase is the per capita birth rate minus the per capita death rate. A population with 12 births and 7 deaths per 100 individuals per year has r = 5% per year, the default. Field ecologists estimate r from repeated censuses or mark and recapture surveys by fitting a straight line to ln(N) against time; the slope of that line is r. The finite rate of increase, λ = e<sup>r</sup>, is the multiplier per year: for the default λ = 1.0513, a 5.13% increase each year.
+
+## Common mistakes
+
+- **Treating an annual percentage increase as r.** A population that grows by 5% each year has r = ln(1.05) = 4.88%, not 5%. Use r only for continuous growth.
+- **Typing 5 as a fraction.** With the unit set to fraction, r = 5 means 500% per year, and 10 years gives 2.59 × 10²⁴ animals instead of 824.
+- **Mixing time units.** An r measured per month must be used with time in months, or converted (multiply by 12 for a yearly rate) before entering years.
+- **Projecting far beyond the data.** A rate fitted over 5 years says little about year 50, when food, space or disease will have slowed growth.
+- **Applying it to very small populations.** With only a few individuals, chance births and deaths dominate, so the smooth exponential curve can be badly wrong.

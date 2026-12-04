@@ -2,10 +2,10 @@
 title: Serial Dilution Calculator
 description: Calculate the final concentration after a series of dilution steps, and the total dilution factor.
 category: biology
-intro: "A serial dilution reduces a concentration step by step by the same factor — for example tenfold each time. It is used to count bacteria, prepare standard curves and reach very low concentrations accurately."
+intro: "A serial dilution lowers a concentration in equal steps, each one diluting the previous tube by the same factor, such as 1:10. This serial dilution calculator gives the total dilution factor and the final concentration from the starting concentration, step factor and number of steps.\n\nMicrobiologists use it to bring cultures into a countable range, and lab staff use it to build standard curves for qPCR, ELISA and MIC tests."
 keywords: [serial dilution, dilution series, 10 fold dilution, dilution factor, colony counting, cfu]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: C0, label: Starting concentration, default: 100000000, min: 0 }
   - { id: f, label: "Dilution factor per step (e.g. 10 for 1:10)", default: 10, min: 1 }
@@ -26,6 +26,10 @@ faq:
     a: "Each step dilutes the previous one tenfold, for example 100 µL into 900 µL."
   - q: "What is the total dilution after 6 tenfold steps?"
     a: "10⁶, or one million-fold."
+  - q: "How many dilution steps do I need to reach a target concentration?"
+    a: "Divide the starting concentration by the target, take the logarithm to the base of the step factor and round up. Going from 2.5 × 10⁹ to below 1,000 per mL with 10-fold steps needs log₁₀(2.5 × 10⁶) = 6.40, so 7 steps."
+  - q: "How accurate is a serial dilution?"
+    a: "Each step adds its own pipetting error. A consistent 2% over-delivery per step builds to about 12.6% after six steps, while random 2% errors add to roughly 4.9%. Calibrated pipettes and replicate plates keep this small."
 related: [chemistry/dilution, biology/hemocytometer]
 ---
 
@@ -80,3 +84,38 @@ For a 1:10 step with a final volume of 1 mL, transfer 100 µL into 900 µL of di
 ## Error build-up
 
 Small pipetting errors multiply across steps. Use calibrated pipettes and, for critical work, make the dilution in fewer, larger steps.
+
+## Worked example: how many steps to reach a target
+
+An overnight culture holds about 2.5 × 10⁹ CFU/mL and you want a tube below 1,000 per mL for plating. With 10-fold steps:
+
+- Steps needed = log₁₀(2.5 × 10⁹ ÷ 1,000) = 6.40, so round up to **7 steps**
+- Final concentration = 2.5 × 10⁹ ÷ 10⁷ = **250 per mL**, giving about 25 colonies from 0.1 mL
+
+With 1:5 steps the same target needs 10 steps and ends at 256 per mL. Larger steps use fewer tubes; smaller steps give finer coverage of a concentration range, which suits standard curves.
+
+## Transfer volumes for a 1 mL final volume
+
+| Step | Sample transferred | Diluent | Total dilution after 6 steps |
+|---|---|---|---|
+| 1:2 | 500.0 µL | 500.0 µL | 64 |
+| 1:3 | 333.3 µL | 666.7 µL | 729 |
+| 1:4 | 250.0 µL | 750.0 µL | 4,096 |
+| 1:5 | 200.0 µL | 800.0 µL | 15,625 |
+| 1:10 | 100.0 µL | 900.0 µL | 1,000,000 |
+| 1:20 | 50.0 µL | 950.0 µL | 64,000,000 |
+| 1:100 | 10.0 µL | 990.0 µL | 1,000,000,000,000 |
+
+Very large steps such as 1:100 mean pipetting 10 µL, where a small volume error matters more. For those, 20 µL into 1,980 µL is more reliable than 10 µL into 990 µL.
+
+## How accurate is a long series?
+
+Errors compound. If a pipette consistently delivers 2% too much sample at each 1:10 step, the final tube of the default six-step series is 12.6% more concentrated than calculated (1.02⁶). Random errors of 2% per step partly cancel and add to about √6 × 2% = 4.9%. Plating replicates and using two consecutive dilutions that both fall in the countable range is the usual check.
+
+## Common mistakes
+
+- **Reading 1:10 as 1 part plus 10 parts.** Adding 100 µL to 1,000 µL is a 1:11 step. Over six steps that gives 1,771,561-fold instead of 10⁶, and a true final concentration of 56 per mL instead of 100.
+- **Forgetting the plated volume.** Colonies from 0.1 mL must be divided by 0.1 as well as by the dilution, or the result is ten times too low.
+- **Sign errors in the exponent.** A 10⁻⁶ dilution means the sample is one millionth as concentrated; the original is the count multiplied by 10⁶, not divided.
+- **Not mixing before the next transfer.** Cells settle quickly, and an unmixed tube carries forward a sample that is too dilute or too rich.
+- **Counting the diluent volume as the step factor.** In a 1:5 step with 200 µL sample and 800 µL diluent, the factor is 1,000 ÷ 200 = 5, not 800 ÷ 200 = 4.

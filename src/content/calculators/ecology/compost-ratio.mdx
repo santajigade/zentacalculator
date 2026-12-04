@@ -2,10 +2,10 @@
 title: Compost C:N Ratio Calculator
 description: Calculate the carbon-to-nitrogen ratio of a mix of two compost materials — greens and browns.
 category: ecology
-intro: "Good compost needs the right balance of carbon-rich “browns” and nitrogen-rich “greens” — a C:N ratio of about 25–30:1. This free compost C:N ratio calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The carbon to nitrogen (C:N) ratio tells you whether a compost pile has enough carbon-rich browns to balance its nitrogen-rich greens. This compost C:N ratio calculator combines the weight, carbon content and nitrogen content of two materials into the ratio of the whole mix.\n\nHome gardeners, allotment holders and community composting sites use it to plan a pile that heats up quickly, breaks down evenly and does not smell of ammonia."
 keywords: [compost calculator, carbon nitrogen ratio, c:n ratio, greens and browns, compost mix]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: m1, label: Brown material weight (e.g. dry leaves), family: mass, unit: kg, imperialUnit: lb, default: 10, min: 0 }
   - { id: c1, label: Brown carbon content, family: percent, unit: '%', default: 50, min: 0, max: 1 }
@@ -27,6 +27,10 @@ faq:
     a: "About 25–30 parts carbon to 1 part nitrogen."
   - q: "Are coffee grounds green or brown?"
     a: "Green — they are rich in nitrogen despite their colour."
+  - q: "How much brown material do I need for my kitchen scraps?"
+    a: "Use m₁ = m₂ (C₂ − R·N₂) ÷ (R·N₁ − C₁). For 15 kg of food scraps and dry leaves at 50% C and 0.8% N, a 30 : 1 pile needs about 20 kg of leaves."
+  - q: "Should I enter wet or dry weights?"
+    a: "Carbon and nitrogen percentages in published tables are normally on a dry-weight basis, so dry weights give the most accurate ratio. If you only know wet weights, estimate the water content of each material and remove it first."
 related: [ecology/garden-irrigation]
 ---
 
@@ -75,3 +79,37 @@ Compost should feel like a wrung-out sponge — about 40–60% moisture. Turning
 ## Volume rule of thumb
 
 Because browns are bulky and light, a ratio of roughly **2–3 buckets of browns to 1 bucket of greens** by volume often gives a good C:N balance.
+
+## Working out how many browns to add
+
+The calculator gives the ratio of a mix, but it can also be turned around to find the brown weight that hits a target ratio R:
+
+<p class="formula">m₁ = m₂ (C₂ − R·N₂) ÷ (R·N₁ − C₁)</p>
+
+With the same 15 kg of food scraps (40% C, 2.5% N) and dry leaves at 50% C and 0.8% N, a target of 30 : 1 needs 15 × (0.40 − 0.75) ÷ (0.24 − 0.50) = **20.2 kg of leaves**, about double the default 10 kg.
+
+Effect of the brown weight on the default mix:
+
+| Dry leaves | Food scraps | Mix C:N |
+|---|---|---|
+| 0 kg | 15 kg | 16.0 : 1 |
+| 5 kg | 15 kg | 20.5 : 1 |
+| 10 kg | 15 kg | 24.2 : 1 |
+| 15 kg | 15 kg | 27.3 : 1 |
+| 20 kg | 15 kg | 29.9 : 1 |
+| 25 kg | 15 kg | 32.2 : 1 |
+| 30 kg | 15 kg | 34.1 : 1 |
+
+A second scenario: 20 kg of fresh grass clippings (45% C, 2.5% N, about 18 : 1) balanced with shredded cardboard (45% C, 0.13% N, about 350 : 1). Reaching 30 : 1 takes only **14.6 kg of cardboard**, because cardboard is so carbon-rich that a small amount shifts the ratio a long way.
+
+## Where the carbon and nitrogen figures come from
+
+Laboratory figures come from drying a sample and analysing it by combustion, so published carbon and nitrogen percentages are almost always on a **dry-weight basis**. Most tables quote only the C:N ratio of each material. If that is all you have, assume about 45 to 50% carbon for plant material and set nitrogen to carbon ÷ ratio, for example 50% ÷ 62.5 = 0.8% for the default leaves.
+
+## Common mistakes
+
+- **Mixing wet weights with dry-basis percentages.** Food scraps are often around 80% water. If the 15 kg of scraps is really only 3 kg of dry matter, the true ratio is 40.0 : 1, not 24.2 : 1. Use dry weights, or make the same moisture allowance for both materials.
+- **Averaging the two ratios.** The leaves are 62.5 : 1 and the scraps 16 : 1, but the mix is not their average of 39.2, nor the weight-averaged 34.6. Carbon and nitrogen must be totalled separately, which is what the formula does, giving 24.2 : 1.
+- **Measuring by volume.** A bucket of dry leaves weighs a fraction of a bucket of food scraps, so equal volumes are very different masses. Weigh a typical bucket of each once and convert.
+- **Treating all carbon as equal.** Wood chips and sawdust hold much of their carbon in lignin, which breaks down slowly, so a mix with woody browns behaves as if its ratio were lower than the calculated figure.
+- **Ignoring moisture and air.** A pile at the ideal ratio still stalls if it is dry or packed solid. The ratio sets the food supply; water and turning keep the microbes working.

@@ -2,10 +2,10 @@
 title: Water Leak (Dripping Tap) Calculator
 description: "Estimate how much water a dripping tap or leak wastes per day and per year. Free online water leak calculator with formula and examples."
 category: ecology
-intro: "A dripping tap wastes far more water than it seems — thousands of litres a year. Fixing leaks is one of the easiest ways to save water. This free water leak calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A dripping tap wastes far more water than it looks like it should, often thousands of litres a year from a single worn washer. This water leak calculator multiplies the drips per minute by the volume of each drip to give the water lost per day and per year.\n\nHouseholders use it to decide whether a repair is urgent, landlords and schools use it to prioritise maintenance, and teachers use it for water saving lessons."
 keywords: [dripping tap water waste, water leak calculator, drips per minute, leaking faucet, water wastage]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: dpm, label: Drips per minute, default: 30, min: 0 }
   - { id: ml, label: Volume per drip, suffix: ml, default: 0.25, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: "Most drips are caused by a worn washer or cartridge, which is an inexpensive fix."
   - q: "How much water is in one drip?"
     a: "About 0.25 mL is a common estimate, though it varies with the tap."
+  - q: "Does a dripping hot tap cost more than a cold one?"
+    a: "Yes. As well as the water, you pay to heat it. The default leak of 3,942 litres a year heated by 35 °C uses about 160 kWh of energy."
+  - q: "How do I measure the size of a drip?"
+    a: "Count the drips in one minute, then catch them in a measuring jug for 10 minutes and divide the volume by the number of drips. 75 ml from 300 drips is 0.25 ml per drip."
 related: [ecology/shower-water, ecology/rainwater-harvesting]
 ---
 
@@ -63,3 +67,38 @@ Figures are rough; toilet leaks in particular vary from a trickle to hundreds of
 | Pipe joint | Tighten or replace fitting |
 
 Most of these are cheap and quick, and save both water and money.
+
+## How the default result is worked out
+
+There are 1,440 minutes in a day. At 30 drips a minute and 0.25 ml a drip:
+
+- Per day = 30 × 0.25 × 1,440 ÷ 1,000 = **10.8 L**
+- Per year = 10.8 × 365 = **3,942 L**, which is 3.94 m³ or about 26 full baths of 150 L
+
+## Measuring your own drip
+
+The drip volume of 0.25 ml is only an estimate; a tap with a larger spout can produce drips twice that size. To measure it, count drips for a full minute, then put a measuring jug under the tap for 10 minutes. At 30 drips a minute and 0.25 ml a drip, the jug collects 75 ml. Divide what you collect by the number of drips (30 × 10 = 300) to get the real drip size and enter it in the calculator. For faster leaks, time how long it takes to fill a 100 ml measure.
+
+## Water lost by drip rate
+
+At 0.25 ml per drip:
+
+| Drips per minute | Per day | Per year | Per year (m³) | Baths of 150 L |
+|---|---|---|---|---|
+| 5 | 1.8 L | 657 L | 0.66 m³ | 4 |
+| 10 | 3.6 L | 1,314 L | 1.31 m³ | 9 |
+| 30 | 10.8 L | 3,942 L | 3.94 m³ | 26 |
+| 60 | 21.6 L | 7,884 L | 7.88 m³ | 53 |
+| 120 | 43.2 L | 15,768 L | 15.77 m³ | 105 |
+
+## What the leak costs
+
+Many water suppliers charge for water in and sewage out by the cubic metre. At a combined 3 per m³, the default leak costs 3.942 × 3 = **11.83 a year**. If it is a hot tap, the water has also been heated: raising 3,942 L by 35 °C takes 3,942 × 4.186 × 35 ÷ 3,600 = **160 kWh** a year. At 0.15 per kWh of electricity that is 24.06, more than the water charge.
+
+## Common mistakes
+
+- **Counting for only ten seconds.** Drips are irregular; 4 to 6 drips in ten seconds scales to anywhere from 24 to 36 a minute. Count for a full minute, or two.
+- **Assuming every drip is 0.25 ml.** A 0.5 ml drip doubles the result to 7,884 L a year at 30 drips a minute. Measure with a jug when the number matters.
+- **Ignoring the energy in a hot tap.** With an electric water heater, the heating cost of a dripping hot tap is often larger than the water charge.
+- **Running the meter test with appliances on.** A dishwasher, washing machine, ice maker or water softener refilling will move the meter and look like a leak.
+- **Treating a thin stream as drips.** Once the drips join into a stream the loss jumps to hundreds of litres a day; time how long it takes to fill a jug instead of counting.

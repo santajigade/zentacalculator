@@ -2,10 +2,10 @@
 title: Flooring Calculator (Laminate & Wood)
 description: Calculate how many boxes of laminate, vinyl or wood flooring you need — with waste and total cost.
 category: construction
-intro: "Laminate and wood flooring are sold in packs that cover a fixed area. Adding a waste allowance for cuts ensures you buy enough to finish the room."
+intro: "Laminate, vinyl plank and engineered wood are sold in boxes that cover a fixed area, so you cannot buy exactly the floor area. This flooring calculator adds a waste allowance, divides by the coverage per box, rounds up to whole boxes and gives the total cost.\n\nHomeowners use it before a store visit, fitters use it to quote jobs, and landlords use it to compare products by the real price per square metre rather than the price per box."
 keywords: [flooring calculator, laminate flooring, how many boxes, wood flooring, vinyl plank, flooring cost]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: A, label: Floor area, family: area, unit: m2, imperialUnit: ft2, default: 20, min: 0 }
   - { id: wst, label: Waste allowance, family: percent, unit: '%', default: 8, min: 0, max: 1 }
@@ -25,6 +25,8 @@ faq:
     a: "Laminate and many vinyl floors need underlay unless it is pre-attached. Buy it for the same area."
   - q: "How many boxes of laminate for 20 m²?"
     a: "With 2.2 m² per box and 8% waste, 21.6 ÷ 2.2 = 10 boxes."
+  - q: "Why does the cost not equal the price per m² times my floor area?"
+    a: "Because you must buy whole boxes. For 20 m² with 8% waste, 10 boxes of 2.2 m² cover 22 m², so the cost of 350 works out at 17.50 per m² of floor, including the waste and the part box."
 related: [construction/tile-calculator, construction/square-footage]
 ---
 
@@ -71,3 +73,39 @@ Many boxes list coverage in square feet. 1 m² = 10.764 ft². Use the [area conv
 - Split L-shaped rooms into rectangles and add the areas.
 - Include closets and spaces under doors.
 - Let flooring acclimatise in the room for 24–48 hours before laying.
+
+## Second example in square feet
+
+A 14 × 16 ft bedroom (224 ft²) is laid with planks sold in 23.4 ft² boxes at 52 per box, with 10% waste for a room with a closet and two doorways:
+
+- Boxes = 224 × 1.10 ÷ 23.4 = 10.53, rounded up to **11 boxes**
+- Cost = 11 × 52 = **572**
+
+Switch the area and coverage fields to ft² and the result is the same; the calculator converts both to the same unit.
+
+## The real price per square metre
+
+Rounding up to whole boxes means you pay for more than the floor area. In the default example 10 boxes cover 22 m² against the 21.6 m² needed, leaving 0.4 m² spare, and the effective price is 350 ÷ 20 = **17.50 per m²** of floor. Compare products using this figure rather than the shelf price, and add underlay, trims and door bars.
+
+## Boxes needed for common areas (2.2 m² per box)
+
+| Floor area | 5% waste | 8% waste | 15% waste |
+|---|---|---|---|
+| 10 m² | 5 | 5 | 6 |
+| 15 m² | 8 | 8 | 8 |
+| 20 m² | 10 | 10 | 11 |
+| 30 m² | 15 | 15 | 16 |
+| 40 m² | 20 | 20 | 21 |
+| 50 m² | 24 | 25 | 27 |
+
+## Measuring an L-shaped room
+
+Split the room into rectangles. A 5 × 4 m living room with a 2.5 × 2 m dining alcove is 20 + 5 = **25 m²**. With 10% waste and 2.2 m² boxes that needs 13 boxes. For skirting or scotia, measure the perimeter and subtract doorways: a 5 × 4 m room with one 0.8 m door needs 17.2 m of trim before cutting waste.
+
+## Common mistakes
+
+- **Measuring wall to wall but forgetting door recesses and closets.** Flooring usually runs under the door to the threshold strip, and those small areas add up.
+- **Applying waste twice.** If the area you enter already includes a margin, a further 10% overbuys a box or two.
+- **Mixing coverage units.** A box labelled 23.4 ft² covers only 2.17 m²; entering 23.4 in a m² field makes the count ten times too small.
+- **Using too little waste for patterns.** Herringbone and diagonal layouts need 15% or more, because every row starts and ends with an angled cut.
+- **Buying boxes from different batches.** Colour and finish can vary between production runs; check the batch code and buy one spare box for repairs.

@@ -2,10 +2,10 @@
 title: Bacterial Growth Calculator
 description: Predict bacterial population after a given time from the starting count and generation (doubling) time.
 category: biology
-intro: "Bacteria multiply by dividing in two, so a population can double every 20 minutes in ideal conditions. Exponential growth turns a few cells into millions within hours, which matters for food safety, fermentation and lab cultures. This free bacterial growth calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Bacteria reproduce by binary fission, so during exponential growth the population doubles once every generation time. This bacterial growth calculator uses N = N₀ × 2^(t ÷ generation time) to give the number of generations and the final cell count.\n\nMicrobiology students, food safety staff and fermentation scientists use it to predict how fast a culture or a contamination will grow and when it will cross a critical count."
 keywords: [bacterial growth calculator, generation time, exponential growth bacteria, bacteria population, microbiology]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: N0, label: Starting population, default: 1000, min: 0 }
   - { id: td, label: Generation (doubling) time, family: time, unit: min, default: 20, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: "In theory, 72 doublings at 20 minutes — about 4.7 × 10²¹ cells from one. In reality, growth stops at the stationary phase, often around 10⁹ cells per mL."
   - q: "What is generation time?"
     a: "The time it takes for a bacterial population to double during exponential growth."
+  - q: "How do I calculate generation time from two plate counts?"
+    a: "Divide the time between samples by log₂ of the ratio of counts. A rise from 2 × 10⁴ to 3.2 × 10⁵ CFU/mL in 120 minutes is 4 doublings, so the generation time is 30 minutes."
+  - q: "What is the difference between generation time and specific growth rate?"
+    a: "Generation time is how long one doubling takes; the specific growth rate µ = ln 2 ÷ generation time is the continuous rate. A 20-minute generation time equals µ = 2.079 per hour."
 related: [biology/cell-doubling-time, biology/logistic-growth]
 ---
 
@@ -84,3 +88,43 @@ The “danger zone” for food is roughly 5–60 °C, where many bacteria multip
 ## Measuring growth
 
 Labs track growth by optical density (OD600), colony counts (CFU/mL) or cell counters. Use the [specific growth rate calculator](/biology/specific-growth-rate/) to get µ and doubling time from OD readings.
+
+## Worked example: time to reach a threshold
+
+A chilled food is contaminated with 100 cells and then left warm, where the organism has a 30-minute generation time. How long until it reaches 10⁶ cells?
+
+- Generations needed = log₂(1,000,000 ÷ 100) = **13.29**
+- Time = 13.29 × 30 min = **6.64 hours**
+
+In the calculator, enter the starting and final population and the generation time and leave time blank. In practice a lag phase of an hour or more comes first, so the real time is longer, but the exponential estimate is the cautious one.
+
+## Growth rate constants
+
+Generation time can be expressed as a rate. The growth rate constant k = 1 ÷ generation time is the number of doublings per hour: 3 per hour for 20 minutes. The specific growth rate used in bioprocess models is µ = ln 2 ÷ generation time = **2.079 per hour** for the same culture. Both describe the same curve, so check which one a paper or datasheet quotes before comparing.
+
+## Effect of generation time over 4 hours
+
+Starting from the default 1,000 cells:
+
+| Generation time | Generations in 4 h | Cells after 4 h |
+|---|---|---|
+| 15 min | 16.0 | 65,536,000 |
+| 20 min | 12.0 | 4,096,000 |
+| 30 min | 8.0 | 256,000 |
+| 45 min | 5.3 | 40,317 |
+| 60 min | 4.0 | 16,000 |
+| 90 min | 2.7 | 6,350 |
+
+A change from 30 to 20 minutes, a typical gain from warmer incubation, multiplies the 4-hour count by 16.
+
+## Finding generation time from two counts
+
+Rearranged, generation time = elapsed time ÷ log₂(N ÷ N₀). If a culture rises from 2.0 × 10⁴ to 3.2 × 10⁵ CFU/mL in 2 hours, that is log₂ 16 = 4 generations, so the generation time is **30 minutes**. Take both samples well inside the log phase, and for optical density stay below about 0.4 to 0.5 at 600 nm, where OD is still roughly proportional to cell number.
+
+## Common mistakes
+
+- **Ignoring the lag phase.** If the default culture needs 1 hour to adapt, only 3 hours of doubling remain and it reaches 512,000 cells, one eighth of the 4,096,000 predicted.
+- **Mixing minutes and hours by hand.** 4 hours ÷ 20 minutes is 12 generations, not 0.2. The unit menus handle this, but hand calculations often go wrong here.
+- **Confusing generation time with µ.** A specific growth rate of 2.08 per hour is a 20-minute generation time, not 2.08 hours.
+- **Reading OD outside its linear range.** Above about OD 0.5 the reading underestimates cell number and the culture appears to slow down early.
+- **Counting chains or clumps as single cells.** Streptococci and staphylococci form groups, so a colony count (CFU) can be several times lower than the true cell count.

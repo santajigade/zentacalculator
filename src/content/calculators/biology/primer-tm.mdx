@@ -2,10 +2,10 @@
 title: "Primer Tm Calculator – DNA Melting Temperature for PCR"
 description: "Free primer Tm calculator: DNA primer melting temperature by the Wallace rule and the basic GC formula, GC content and a suggested PCR annealing temperature."
 category: biology
-intro: "A primer's melting temperature (Tm) is where half of it is bound to its target DNA, and the PCR annealing temperature is set from it. This primer Tm calculator gives two estimates — the Wallace rule for short primers and the basic GC formula for longer oligos — plus GC content and a starting annealing temperature."
+intro: "A primer's melting temperature (Tm) is the temperature at which half of the primer is bound to its target DNA. This primer Tm calculator gives the Wallace rule and basic GC formula estimates from the base counts, plus GC content and a starting annealing temperature.\n\nMolecular biologists, students and core lab staff use it to check new primers, match forward and reverse pairs and choose the first annealing temperature for a PCR or a gradient run."
 keywords: [primer tm calculator, tm calculator, melting temperature calculator, primer melting temperature, wallace rule, annealing temperature calculator, pcr primer tm, oligo tm]
 published: 2026-10-27
-updated: 2026-11-06
+updated: 2026-12-04
 variables:
   - { id: a, label: Number of A, default: 5, min: 0 }
   - { id: t, label: Number of T, default: 5, min: 0 }
@@ -35,6 +35,10 @@ faq:
     a: "They use different formulas (Wallace, GC%, nearest-neighbor) and different assumptions about salt, magnesium and primer concentrations."
   - q: "What is a PCR gradient?"
     a: "A run where each column of the block uses a different annealing temperature, so you can find the best temperature for a new primer pair in one experiment."
+  - q: "Should I include the restriction site tail when calculating primer Tm?"
+    a: "Not for choosing the first annealing temperature. Only the part that matches the template binds in the early cycles, so calculate Tm from that portion. After a few cycles the whole primer matches the product, which is why some protocols raise the annealing temperature after 3 to 5 cycles."
+  - q: "Why does my longer primer show a much higher Wallace Tm?"
+    a: "The Wallace rule adds 2 °C per A or T and 4 °C per G or C with no correction for length, so every extra base raises it. A 24-mer and a 20-mer can look 8 °C apart by that rule yet only 1.8 °C apart by the basic GC formula."
 related: [biology/gc-content, biology/pcr-amplification, biology/dna-concentration, biology/dna-copy-number]
 ---
 
@@ -100,3 +104,44 @@ For the best results:
 - **Self-dimers and hairpins**: primers binding to themselves.
 - **Primer-dimers**: forward and reverse primers binding each other at the 3′ ends.
 - **Off-target binding**: check specificity against the genome with a sequence search tool.
+
+## Worked example: matching a primer pair
+
+Suppose the forward primer is a 24-mer with 6 A, 7 T, 5 G and 6 C, and the reverse primer is a 20-mer with 4 A, 5 T, 6 G and 5 C.
+
+| | Forward (24 nt) | Reverse (20 nt) |
+|---|---|---|
+| GC content | 45.8% | 55.0% |
+| Wallace rule Tm | 70 °C | 62 °C |
+| Basic GC formula Tm | 55.7 °C | 53.8 °C |
+
+By the Wallace rule the pair looks badly mismatched, 8 °C apart, because that rule adds 2 or 4 °C for every base and so rewards the longer primer heavily. The basic GC formula, which divides by length, puts them only 1.8 °C apart. A better match on the Wallace numbers would come from trimming about two bases from the 5′ end of the forward primer, but for a 24-mer the length-corrected estimate is the more realistic one. Either way, start the gradient a few degrees below the lower Tm of the pair.
+
+## Why the two formulas drift apart with length
+
+For primers with exactly 50% GC the gap between the two estimates grows steadily with length:
+
+| Length (nt) | Wallace rule | Basic GC formula | Difference |
+|---|---|---|---|
+| 14 | 42 °C | 37.4 °C | 4.6 °C |
+| 16 | 48 °C | 43.4 °C | 4.6 °C |
+| 18 | 54 °C | 48.0 °C | 6.0 °C |
+| 20 | 60 °C | 51.8 °C | 8.2 °C |
+| 22 | 66 °C | 54.8 °C | 11.2 °C |
+| 24 | 72 °C | 57.4 °C | 14.6 °C |
+| 26 | 78 °C | 59.5 °C | 18.5 °C |
+| 30 | 90 °C | 63.0 °C | 27.0 °C |
+
+At 14 bases the two agree within 4.6 °C, but at 30 bases the Wallace rule is 27.0 °C higher. The Wallace rule was worked out for short oligonucleotide probes hybridised in high salt (about 0.9 M NaCl), while the basic GC formula assumes roughly 50 mM Na⁺ and 50 nM primer, which is closer to a PCR buffer. Above about 20 bases, trust the basic GC or a nearest-neighbour value more.
+
+## Primers with a 5′ tail
+
+Cloning primers often carry a restriction site or adapter on the 5′ end. Only the template-matching part binds in the first cycles, so calculate Tm from that part alone. Adding an 8-base tail with 2 of each base to the 20-mer above raises its Wallace Tm from 62 °C to 86 °C and its basic GC Tm from 53.8 °C to 62.9 °C, figures that only apply once the tail has been copied into the product. A common approach is a few cycles at the lower annealing temperature, then the rest at a higher one.
+
+## Common mistakes
+
+- **Adding both primers together.** Enter one primer at a time. Summing the bases of a pair gives a meaningless Tm far above either primer.
+- **Counting the tail.** Restriction sites, tags and adapters do not bind the template in cycle one, so including them overstates the useful Tm.
+- **Using the Wallace rule on long oligos.** For 30-mers it runs about 27 °C above the basic GC estimate, which can push the annealing step so high that nothing amplifies.
+- **Ignoring degenerate bases.** An R, Y or N position is not a fixed base. Count it as the weaker option (A or T) for a cautious estimate.
+- **Treating the result as exact.** Mg²⁺, dNTP and primer concentrations, and the polymerase buffer, all shift the real Tm, so confirm with a gradient.

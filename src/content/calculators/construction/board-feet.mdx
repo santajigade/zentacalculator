@@ -2,10 +2,10 @@
 title: Board Feet Calculator (Lumber)
 description: Calculate board feet of lumber from thickness, width and length — plus total cost.
 category: construction
-intro: "Lumber in the US and Canada is sold by the board foot — a volume of 12 × 12 × 1 inches. Counting board feet lets you price and order timber accurately."
+intro: "A board foot is a volume of wood 1 inch thick, 12 inches wide and 1 foot long, the standard unit for pricing lumber in the US and Canada. This board feet calculator multiplies thickness, width, length and piece count, then applies a price per board foot.\n\nWoodworkers, furniture makers, framers and lumber yard staff use it to price hardwood orders, compare quotes and plan how much stock a project needs."
 keywords: [board feet calculator, lumber calculator, board foot, timber volume, hardwood pricing, bf]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: t, label: Thickness, suffix: in, default: 2, min: 0 }
   - { id: w, label: Width, suffix: in, default: 6, min: 0 }
@@ -26,6 +26,8 @@ faq:
     a: "About 423.8 board feet."
   - q: "How many board feet is a 2×4×8?"
     a: "2 × 4 × 8 ÷ 12 = 5.33 board feet (nominal)."
+  - q: "How do I estimate board feet in a log?"
+    a: "Log volume is estimated with a log rule such as Doyle, Scribner or International 1/4 inch, which use the small-end diameter and length to predict sawn yield. The rules give different answers, and Doyle is known to underestimate small logs, so ask which rule a buyer or sawmill uses."
 related: [construction/rectangular-tank, construction/fence, conversion/volume-converter]
 ---
 
@@ -75,3 +77,35 @@ Some yards sell dimensional lumber by the **linear foot** (length only) and hard
 ## Add for waste
 
 Allow 10–15% extra for defects, knots and offcuts, more for high-grade furniture projects where you need clear stock.
+
+## Worked example: hardwood for a tabletop
+
+A tabletop needs six boards of 4/4 cherry, each 7.5 in wide and 7 ft long, at 9.25 per board foot:
+
+- Board feet = 1 × 7.5 × 7 ÷ 12 × 6 = **26.25**
+- Cost = 26.25 × 9.25 = **242.81**
+
+Rough hardwood is charged on its rough thickness. After planing to 3/4 in the same boards hold only 19.69 board feet of finished wood, but you still pay for 26.25. If only about 70% of rough stock ends up as clear, usable wood after removing checks, knots and snipe, buy about 37.5 board feet for this top.
+
+## Board feet per 8 ft hardwood board
+
+| Thickness | 4 in wide | 6 in wide | 8 in wide | 10 in wide |
+|---|---|---|---|---|
+| 4/4 (1 in) | 2.67 | 4.00 | 5.33 | 6.67 |
+| 5/4 (1.25 in) | 3.33 | 5.00 | 6.67 | 8.33 |
+| 6/4 (1.5 in) | 4.00 | 6.00 | 8.00 | 10.00 |
+| 8/4 (2 in) | 5.33 | 8.00 | 10.67 | 13.33 |
+
+## How lumber is tallied in practice
+
+Hardwood usually arrives in random widths and lengths, so dealers measure each board and add up the results on a tally sheet rather than counting identical pieces. Width is generally taken to the nearest inch and length in whole feet, so a tally can differ slightly from your own exact measurements. Softwood framing is priced on nominal sizes, so a 2 × 6 counts as 2 × 6 even though it measures about 1½ × 5½ in.
+
+When a yard quotes per linear foot, convert to compare: a 2 × 6 at 3.00 per linear foot is 3.00 ÷ (2 × 6 ÷ 12) = **3.00 per board foot**. In metric, one board foot is 2.360 litres, so one cubic metre is 423.8 board feet.
+
+## Common mistakes
+
+- **Entering length in inches.** Length goes in feet. A 96 in board entered as 96 gives twelve times too many board feet; enter 8.
+- **Using planed thickness for rough stock.** A 4/4 board is billed as 1 in thick even if it is sold surfaced to about 13/16 in.
+- **Forgetting the piece count.** The formula gives board feet per board until multiplied by the number of pieces.
+- **Comparing linear-foot and board-foot prices directly.** Convert one to the other first, using the nominal thickness and width.
+- **Ordering the exact net amount.** Furniture work often loses 30% or more to defects and offcuts; framing typically needs 10 to 15% extra.

@@ -2,10 +2,10 @@
 title: Tile Calculator (Floor & Wall)
 description: Calculate how many tiles you need for a floor or wall from the area and tile size — with grout gap and waste.
 category: construction
-intro: "The number of tiles depends on the floor or wall area and the tile size. Adding wastage for cuts and breakages avoids running short."
+intro: "The tile count for a floor or wall comes from the area, the tile size, the grout joint around each tile and an allowance for cuts and breakage. This tile calculator combines them and rounds up to whole tiles.\n\nHomeowners use it before buying tiles for a bathroom or kitchen, tilers use it to quote materials, and shop staff use it to turn a customer's room size into a box count."
 keywords: [tile calculator, how many tiles, floor tiles, wall tiles, tiles per square metre, bathroom tiles]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: L, label: Area length, family: length, unit: m, imperialUnit: ft, default: 4, min: 0 }
   - { id: W, label: Area width, family: length, unit: m, imperialUnit: ft, default: 3, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: "Yes — round up to whole boxes, and buy from the same batch so the colour matches."
   - q: "How many 600 × 600 tiles in 1 m²?"
     a: "About 2.75 tiles with 3 mm joints, before waste."
+  - q: "How many boxes of tiles do I need?"
+    a: "Divide the tile count by the number of tiles per box and round up. The shower example needs 40 tiles, which is 7 boxes of 6. Check the box label, because tiles per box depend on the size and maker."
+  - q: "Does a wider grout joint mean fewer tiles?"
+    a: "Yes, slightly. For 300 × 300 mm tiles, a 10 mm joint gives 10.41 tiles per m² against 11.11 with no joint. For 600 mm tiles the difference is very small."
 related: [construction/flooring, construction/square-footage, math/rectangle]
 ---
 
@@ -86,3 +90,39 @@ For walls, calculate each wall separately: width × height minus windows and doo
 | 600 × 300 mm | 5.5 |
 | 600 × 600 mm | 2.8 |
 | 800 × 800 mm | 1.55 |
+
+## Second example: a shower enclosure
+
+A walk-in shower has walls of 0.9 m, 0.9 m and 1.2 m, tiled to 2.1 m high with 300 × 600 mm wall tiles, 2 mm joints and 15% waste because of the cuts around the valve and niche.
+
+- Wall area = (3.0 m total length) × 2.1 m = **6.3 m²** (enter length 3.0 m and width 2.1 m)
+- Tiles = 6.3 ÷ (0.602 × 0.302) × 1.15 = 39.9, rounded up to **40 tiles**
+- In boxes of 6, that is **7 boxes** (42 tiles)
+
+Work out each wall from its own width and height and add the areas when walls differ in height.
+
+## How much the joint width matters
+
+The joint is added to each tile edge, so it reduces the count only slightly for large tiles but noticeably for small ones. 300 × 300 mm tiles on the default 12 m² floor with 10% waste:
+
+| Joint | Tiles per m² | Tiles for 12 m² + 10% |
+|---|---|---|
+| 0 mm | 11.11 | 147 |
+| 2 mm | 10.96 | 145 |
+| 3 mm | 10.89 | 144 |
+| 5 mm | 10.75 | 142 |
+| 10 mm | 10.41 | 138 |
+
+A rustic 10 mm joint cuts the count by about 6% compared with butt-jointed tiles, but it uses much more grout.
+
+## Choosing the waste allowance
+
+Straight-lay floors in a plain rectangle lose a few tiles to edge cuts; 10% covers that plus breakage. A diagonal or herringbone pattern cuts more tiles at every wall, so 15% is safer: the default floor then needs **38 tiles** instead of 37. Large-format tiles over 600 mm also justify extra, because one broken tile is a big part of a box and lippage problems often mean rejecting a few.
+
+## Common mistakes
+
+- **Entering the tile size in metres or centimetres under the mm field.** A 600 mm tile typed as 60 makes the tile ten times smaller and the count a hundred times larger.
+- **Leaving the joint at zero.** Even rectified tiles need a joint of at least about 1.5 to 2 mm, and the joint changes the count for small tiles.
+- **Not deducting fixed units.** Subtract the area under a bath, shower tray or kitchen units that will not be tiled, but keep the area of small openings such as pipe holes.
+- **Buying the exact count.** Round up to whole boxes and keep a few spare tiles from the same batch; matching shade later is often impossible.
+- **Using floor area for skirting tiles.** Skirting or upstand tiles are counted from the perimeter length divided by the tile length, not from an area.

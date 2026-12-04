@@ -2,10 +2,10 @@
 title: Fence Calculator (Posts & Panels)
 description: Calculate the number of fence posts, panels or rails and the concrete needed for any fence length.
 category: construction
-intro: "The number of fence posts and panels depends on the fence length and post spacing. Planning it correctly avoids extra trips to the supplier."
+intro: "A straight fence run is a row of equal bays between posts, so its materials follow from the length and the post spacing. This fence calculator rounds the bays up to whole panels, adds the end post and multiplies out the rails.\n\nHomeowners use it to plan a garden boundary, fencing contractors use it to load the van and price a job, and farmers use it to estimate posts and rails for paddock fencing."
 keywords: [fence calculator, fence posts, fence panels, how many posts, fencing materials, post spacing]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-04
 variables:
   - { id: L, label: Fence length, family: length, unit: m, imperialUnit: ft, default: 30, min: 0 }
   - { id: sp, label: Post spacing (panel width), family: length, unit: m, imperialUnit: ft, default: 1.83, min: 0.01 }
@@ -28,6 +28,8 @@ faq:
     a: "With 1.8 m panels, 17 panels and 18 posts, plus extras for corners and gates."
   - q: "How far apart should fence posts be?"
     a: "Usually 1.8–2.4 m (6–8 ft), depending on panel size and wind exposure."
+  - q: "How many posts for an L-shaped fence?"
+    a: "Calculate each straight side separately and subtract one post for each shared corner. A 12 m and 18 m fence at 2.4 m spacing needs 6 + 9 − 1 = 14 posts."
 related: [construction/concrete-column, construction/board-feet]
 ---
 
@@ -82,3 +84,39 @@ For a picket fence, also count pickets:
 ## Concrete for posts
 
 A post hole of 300 mm diameter and 600 mm deep takes about 0.04 m³ of concrete. Use the [column calculator](/construction/concrete-column/) for exact amounts.
+
+## The last panel is usually a cut panel
+
+In the default 30 m run, 16 full 1.83 m bays cover 29.28 m, so the 17th bay is only **0.72 m** wide. Panels can be cut down, but plan where the short bay goes: at a corner or behind a shed it is less visible than in the middle of the run.
+
+## Spacing should include the post
+
+The post spacing is measured centre to centre. With 1.83 m panels fixed between 100 mm posts, the true spacing is 1.93 m, and the same 30 m needs **16 panels and 17 posts**, one fewer of each than entering the panel width alone. Panels fixed to the face of the posts use the panel width directly.
+
+## Second example: an L-shaped post-and-rail fence
+
+A paddock fence runs 12 m along one side and 18 m along the other, with posts at 2.4 m and 2 rails per bay. Work out each straight run separately:
+
+- 12 m side: 5 bays, 6 posts, 10 rails
+- 18 m side: 8 bays, 9 posts, 16 rails
+- The corner post is shared, so the total is 6 + 9 − 1 = **14 posts** and **26 rails**
+
+## Effect of post spacing on a 30 m run
+
+| Spacing | Bays | Posts | Rails (3 per bay) | Rails (2 per bay) |
+|---|---|---|---|---|
+| 1.8 m | 17 | 18 | 51 | 34 |
+| 2.0 m | 15 | 16 | 45 | 30 |
+| 2.4 m | 13 | 14 | 39 | 26 |
+| 2.7 m | 12 | 13 | 36 | 24 |
+| 3.0 m | 10 | 11 | 30 | 20 |
+
+Wider spacing saves posts and holes but needs stiffer rails, and close-boarded panels catch more wind, so they rarely go beyond about 1.8 to 2 m.
+
+## Common mistakes
+
+- **Adding corner posts to a single run total.** Each straight run already has a post at both ends; when runs meet, subtract one post per shared corner instead of adding one.
+- **Forgetting gate posts.** Gates need heavier posts on both sides; take the gate width out of the run length and add the gate posts separately.
+- **Using panel width when posts sit between panels.** Add the post width to get the centre spacing, as shown above.
+- **Rounding the bay count down.** A run of 30 m at 1.83 m is 16.4 bays; the fraction still needs a panel and a post.
+- **Ignoring slopes.** On sloping ground, panels are stepped, and the length along the ground is longer than the plan length; measure along the ground for rails and in plan for stepped panels.

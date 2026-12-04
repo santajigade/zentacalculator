@@ -1,11 +1,11 @@
 ---
 title: Soft Starter Current Calculator (Current Limit & Torque)
-description: Calculate soft starter starting current, motor voltage and starting torque from the current limit setting, and the minimum current limit for the load.
+description: "Soft starter current calculator: starting current, motor voltage and starting torque from the current limit setting, plus the minimum limit for the load."
 category: electrical
 intro: "A soft starter lowers motor voltage during starting, which cuts inrush current but also starting torque. This soft starter current calculator turns a current limit setting and the locked rotor data into starting current, motor voltage and starting torque, as explained in [how a soft starter works](https://www.instrumentationblog.in/soft-starter-working-principle/).\n\nElectrical engineers use it to set current limits, check that a generator or weak supply can start the motor, and confirm the load will still accelerate."
 keywords: [soft starter current calculator, soft starter current limit setting, soft starter starting torque, soft starter inrush current, reduced voltage starting torque, soft start current limit calculation]
 published: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-04
 variables:
   - { id: FLC, label: Motor full-load current, family: current, unit: A, default: 100, min: 0 }
   - { id: k, label: Locked rotor current (× FLC), default: 6.5, min: 1, help: 'From the motor datasheet (IA/IN), typically 5.5 to 8 for IE2 and IE3 motors.' }
@@ -36,6 +36,8 @@ faq:
     a: "A soft starter only lowers voltage at fixed 50 or 60 Hz, so current and torque fall together. A VFD lowers voltage and frequency together and can produce full rated torque at about rated current. Use a VFD when the load needs high starting torque from a weak supply."
   - q: Does starting with a soft starter heat the motor less?
     a: "Not necessarily. The rotor heat in a start is roughly equal to the kinetic energy given to the load, and a longer, lower torque start can add more heating. Check the allowed starts per hour of both the motor and the soft starter for long or frequent starts."
+  - q: "How much does a soft starter reduce the starting kVA?"
+    a: "In proportion to the current. A 100 A motor with 6.5 × FLC locked rotor current draws about 450 kVA direct on line at 400 V. With a 3.5 × FLC current limit it draws about 242 kVA, 46% less, but the starting torque falls to 46.4% of full-load torque."
 related: [electrical/motor-starting-current, electrical/motor-starting-voltage-dip, electrical/three-phase-motor-power, electrical/generator-size, electrical/induction-motor-slip, engineering/torque-power-speed]
 ---
 
@@ -99,3 +101,25 @@ Most soft starters offer a **voltage ramp** with an initial voltage, a ramp time
 - **Ignoring the locked rotor data.** Using a generic 6 × FLC for a motor with 7.5 × FLC locked rotor current gives the wrong voltage and torque.
 - **Sizing a generator on running current.** The supply must deliver the soft starter current limit for the whole start, which can be four times the running current.
 - **Expecting a soft starter to replace a VFD.** It cannot give full torque at low current; heavy loads on weak supplies need a VFD.
+
+## Supply current and kVA during the start
+
+The supply, and any generator feeding it, must carry the current limit for the whole start. For the default 100 A motor on a 400 V supply, with locked rotor current 6.5 × FLC, locked rotor torque 160% and a 30% load:
+
+| Current limit | Line current | Starting kVA (√3 × V × I) | Starting torque | Torque ÷ load torque |
+|---|---|---|---|---|
+| 2.5 × FLC | 250 A | 173 kVA | 23.7% | 0.79 |
+| 3.0 × FLC | 300 A | 208 kVA | 34.1% | 1.14 |
+| 3.5 × FLC | 350 A | 242 kVA | 46.4% | 1.55 |
+| 4.0 × FLC | 400 A | 277 kVA | 60.6% | 2.02 |
+| 4.5 × FLC | 450 A | 312 kVA | 76.7% | 2.56 |
+| Direct on line | 650 A | 450 kVA | 160.0% | 5.33 |
+
+At the default 3.5 × FLC the start draws about 242 kVA instead of 450 kVA, a cut of 46%, while the torque margin of 1.55 still starts the pump. Dropping to 2.5 × FLC would cut the kVA further but leave a margin below 1, so the motor would stall at the limit.
+
+## Practical notes
+
+- Read the locked rotor current and torque from the actual motor datasheet. IE3 and IE4 motors often have 7 to 8 × FLC locked rotor current, which lowers the voltage, and the torque, at a given current limit.
+- The torque margin at breakaway is not the whole story. Check the load curve near 70 to 80% speed as well, where some motors have a pull-up torque dip.
+- On a generator, compare the starting kVA with the generator's motor starting kVA rating for the allowed voltage dip, not its continuous rating.
+- If the start time at the chosen limit is long, check the soft starter's starts per hour and its thermal rating for that start time.

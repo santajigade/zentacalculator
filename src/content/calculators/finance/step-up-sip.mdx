@@ -2,10 +2,10 @@
 title: Step-Up SIP Calculator (Top-Up SIP)
 description: See how increasing your SIP amount every year boosts your corpus. Compare step-up SIP vs regular SIP with total invested and returns.
 category: finance
-intro: "A step-up SIP raises your monthly investment by a fixed percentage every year, in line with salary growth. It builds a much larger corpus than a flat SIP."
+intro: "A step-up SIP raises the monthly mutual fund instalment by a fixed percentage every year. This step-up SIP calculator shows the final corpus, the total invested, the estimated returns and the monthly amount you will be paying in the last year.\n\nSalaried investors use it to tie their SIP to expected pay rises, and planners use it to see how much a yearly top-up adds over a flat SIP for retirement or a child's education goal."
 keywords: [step up sip calculator, top up sip calculator, sip with annual increase, incremental sip, step-up sip vs sip, sip step up]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: M, label: Starting monthly SIP, family: currency, prefix: '₹', default: 10000, min: 0, decimals: 0 }
   - { id: s, label: Annual step-up, family: percent, unit: '%', default: 10, min: 0.0001, max: 1 }
@@ -30,6 +30,10 @@ faq:
     a: Match it to your expected salary growth — 5–10% is common. Even 5% makes a big difference over 15–20 years.
   - q: How is the step-up SIP corpus calculated?
     a: Each year's 12 monthly instalments are valued like a normal SIP, then grown to the end of the period. Adding up all years gives a geometric series, which the calculator sums exactly.
+  - q: "Is a step-up SIP better than starting with a bigger flat SIP?"
+    a: "Not in return per rupee, since earlier money compounds longer. A flat SIP of about ₹19,906 a month reaches the same 20 year corpus as the default step-up plan, but the step-up plan starts at ₹10,000 and is easier to afford early on."
+  - q: "What is the step-up corpus worth in today's money?"
+    a: "Divide by (1 + inflation) to the power of the years. The default ₹1,98,88,715 after 20 years at 6% inflation is worth about ₹62,01,396 today."
 related: [finance/sip, finance/lumpsum, finance/swp, finance/retirement-corpus, finance/inflation]
 ---
 
@@ -54,6 +58,7 @@ Start at ₹10,000 a month, step up 10% a year, 12% return, 20 years:
 - Final-year SIP = 10,000 × 1.1<sup>19</sup> = **₹61,159** a month
 - Total invested = **₹68,73,000**
 - Corpus = **₹1,98,88,715**
+- Estimated returns = corpus minus the ₹68,73,000 invested = **₹1,30,15,716** (before rounding the total invested is ₹68,72,999.94, which is why this is 1 rupee more than the difference of the rounded figures)
 
 A flat ₹10,000 SIP for the same 20 years gives only **₹99,91,479** from ₹24,00,000 invested.
 
@@ -63,7 +68,7 @@ A flat ₹10,000 SIP for the same 20 years gives only **₹99,91,479** from ₹2
 
 | Annual step-up | Total invested | Corpus |
 |---|---|---|
-| 0% | ₹24,02,281 | ₹99,97,340 |
+| 0% (flat SIP) | ₹24,00,000 | ₹99,91,479 |
 | 5% | ₹39,67,914 | ₹1,37,37,623 |
 | 10% | ₹68,73,000 | ₹1,98,88,715 |
 | 15% | ₹1,22,93,230 | ₹3,02,55,942 |
@@ -79,3 +84,32 @@ A flat ₹10,000 SIP for the same 20 years gives only **₹99,91,479** from ₹2
 - Most fund houses let you set an automatic top-up when you start the SIP, by amount or percentage.
 - Returns are not guaranteed. Use a conservative return such as 10–12% for equity funds.
 - Adjust your goal for inflation with the [inflation calculator](/finance/inflation/).
+
+## Corpus by investment period
+
+₹10,000 starting SIP, 10% yearly step-up, 12% expected return:
+
+| Years | Total invested (step-up) | Corpus (step-up) | Corpus (flat ₹10,000) |
+|---|---|---|---|
+| 10 | ₹19,12,491 | ₹33,74,326 | ₹23,23,391 |
+| 15 | ₹38,12,698 | ₹86,83,849 | ₹50,45,760 |
+| 20 | ₹68,73,000 | ₹1,98,88,715 | ₹99,91,479 |
+| 25 | ₹1,18,01,647 | ₹4,27,55,461 | ₹1,89,76,351 |
+
+The gap widens with time because the larger later instalments still have years left to compound.
+
+## Worked example: the flat SIP that would match
+
+To reach the same ₹1,98,88,715 with a flat SIP over 20 years at 12%, you would need about **₹19,906 a month from the very first month**. The step-up route starts at half that and grows with income. In today's money, with 6% yearly inflation, the step-up corpus is worth about ₹62,01,396, which is the figure to compare with a goal priced at today's costs.
+
+## How top-ups are set up in practice
+
+Most fund houses and platforms let you add a top-up when you register the SIP, as a fixed rupee amount or a percentage, applied once a year from the SIP anniversary. Some also allow half-yearly top-ups and a cap after which the instalment stops rising. If your platform only supports a fixed rupee top-up, a ₹1,000 yearly increase on ₹10,000 matches 10% only in the first year; after that it falls behind a percentage step-up.
+
+## Common mistakes
+
+- **Choosing a step-up faster than your income grows.** By year 20 the default plan needs ₹61,159 a month. If that is not affordable, the SIP gets cut and the projection never happens.
+- **Comparing corpus without comparing money put in.** The step-up plan invests ₹68,73,000 against ₹24,00,000 for the flat SIP. Its corpus is 2.89 times what went in, against 4.16 times for the flat SIP.
+- **Using an optimistic return.** At 10% instead of 12% the default corpus drops noticeably; test a lower rate before setting a goal.
+- **Ignoring tax and exit loads.** The corpus shown is before tax on capital gains, so the amount you actually receive will be lower.
+- **Forgetting inflation.** A corpus of nearly ₹2 crore in 20 years buys roughly what ₹62,01,396 buys today at 6% inflation.

@@ -2,10 +2,10 @@
 title: Annuity Payout Calculator
 description: Find the monthly income a lump sum can pay for a fixed number of years — or the lump sum needed for a target monthly payout.
 category: finance
-intro: "An annuity turns a lump sum into regular payments for a set period. The payout depends on the amount invested, the interest rate and the term. This free annuity payout calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "An annuity payout is the level monthly income a lump sum can provide for a fixed number of years before it runs out. This annuity payout calculator finds that income, or the lump sum needed for a target income.\n\nRetirees, people taking a pension commutation or selling a property, and financial planners use it to turn a corpus into a realistic monthly budget and to test how the rate and term change it."
 keywords: [annuity calculator, annuity payout, monthly income from lump sum, pension calculator, present value of annuity, retirement income, how much will my annuity pay]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: PV, label: Lump sum invested, family: currency, default: 5000000, min: 0, decimals: 0 }
   - { id: r, label: Annual interest rate, family: percent, unit: '%', default: 7, min: 0.0001, max: 0.5 }
@@ -26,6 +26,10 @@ faq:
     a: Press × on Lump sum and type the monthly payout you want.
   - q: Does the payout rise with inflation?
     a: Not in this calculation. To keep up with inflation, start lower and increase withdrawals over time, or use a growing annuity.
+  - q: "How much of each annuity payment is interest?"
+    a: "It changes every month. For ₹50 lakh at 7% over 20 years the first payment of ₹38,765 contains ₹29,167 of interest and ₹9,598 of capital. By the last year almost all of it is capital."
+  - q: "Can the payout rise with inflation?"
+    a: "Yes, if you start lower. At 7% the same ₹50 lakh can pay about ₹26,217 a month in year 1 and increase it 5% every year for 20 years, compared with a flat ₹38,765."
 related: [finance/dividend-yield, finance/swp, finance/retirement-corpus, finance/nps, finance/present-value]
 ---
 
@@ -69,3 +73,50 @@ A [systematic withdrawal plan](/finance/swp/) from mutual funds works similarly 
 ## Taxes
 
 Annuity and interest income are usually taxable at your slab rate. Only the interest part of each payment is income; the rest is return of your own capital.
+
+## Worked example: ₹50 lakh over 20 years at 7%
+
+- Monthly rate i = 7% ÷ 12 = 0.5833%
+- Number of payments n = 20 × 12 = 240
+- Monthly payout = 50,00,000 × 0.005833 ÷ (1 − (1 + 0.005833)^−240) = **₹38,765**
+- Total received = **₹93,03,587**, of which **₹43,03,587** is interest
+
+In the first month, interest on the full balance is ₹29,167, so only ₹9,598 of the payout comes from capital. The split reverses over time.
+
+## How the balance runs down
+
+| Year | Balance at start | Interest earned in year | Capital used in year | Balance at end |
+|---|---|---|---|---|
+| 1 | ₹50,00,000 | ₹3,46,232 | ₹1,18,948 | ₹48,81,052 |
+| 5 | ₹44,70,086 | ₹3,07,924 | ₹1,57,255 | ₹43,12,831 |
+| 10 | ₹35,61,612 | ₹2,42,251 | ₹2,22,929 | ₹33,38,684 |
+| 15 | ₹22,73,736 | ₹1,49,150 | ₹3,16,029 | ₹19,57,707 |
+| 19 | ₹8,65,819 | ₹47,372 | ₹4,17,808 | ₹4,48,011 |
+
+The balance falls slowly at first and quickly near the end, reaching zero after the last payment of year 20. This matters for tax, because the taxable interest part is largest in the early years.
+
+## Lump sum needed for ₹10,000 a month
+
+| Rate | 10 years | 20 years | 30 years |
+|---|---|---|---|
+| 6% | ₹9,00,735 | ₹13,95,808 | ₹16,67,916 |
+| 7% | ₹8,61,264 | ₹12,89,825 | ₹15,03,076 |
+| 8% | ₹8,24,215 | ₹11,95,543 | ₹13,62,835 |
+
+Stretching the term from 20 to 30 years needs much less extra money than going from 10 to 20, because the later payments are heavily discounted.
+
+## Inflation and a rising payout
+
+A flat ₹38,765 a month buys less each year. At 5% inflation it is worth about ₹23,798 in today's money after 10 years and ₹14,610 after 20 years. If the payout must rise 5% every year instead, the same ₹50 lakh at 7% supports a starting income of about **₹26,217** a month in year 1, rising each year until the money runs out at year 20.
+
+## Where the payout comes from in practice
+
+A fixed-term payout like this can be built from a debt mutual fund with a systematic withdrawal plan, a ladder of bank FDs, or a bond portfolio. Insurer annuities quote rates differently because they pay for life and use mortality tables, so their quoted rate is not the same as the interest rate entered here.
+
+## Common mistakes
+
+- **Using the yearly rate as the monthly rate.** Entering 7% per month instead of 7% a year gives an absurd payout. The formula divides the yearly rate by 12.
+- **Comparing with an insurer's annuity rate directly.** A life annuity quoting 7% returns no capital at the end; this calculation also runs the capital down, but over a fixed term.
+- **Assuming the whole payout is taxable.** Only the interest part is income. In year 1 that is about ₹29,167 of each ₹38,765 payment.
+- **Ignoring inflation over long terms.** A flat payout loses more than half its buying power in 20 years at 5% inflation.
+- **Planning to the last rupee.** Returns can fall short. Leaving a buffer or choosing a slightly longer term protects against running out early.

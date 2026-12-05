@@ -2,10 +2,10 @@
 title: P/E Ratio Calculator (Price to Earnings)
 description: Calculate the price-to-earnings ratio, earnings yield and PEG ratio of a stock from its share price, EPS and growth rate.
 category: finance
-intro: "The price-to-earnings ratio compares a company's share price with its earnings per share. It shows how much investors pay for each rupee or dollar of profit. This free P/E ratio calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The price-to-earnings ratio divides a company's share price by its earnings per share, so it shows how much the market pays for one unit of yearly profit. This P/E ratio calculator also gives the earnings yield and the PEG ratio.\n\nRetail investors, analysts and students use it to compare a stock with its own history and its sector, and to judge whether the price already assumes fast growth."
 keywords: [pe ratio calculator, price to earnings ratio, p/e ratio, earnings yield, peg ratio, eps calculator, stock valuation]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: P, label: Share price, family: currency, default: 1500, min: 0, decimals: 2 }
   - { id: eps, label: "Earnings per share (EPS, last 12 months)", family: currency, default: 60, min: 0.0001, decimals: 2 }
@@ -26,6 +26,10 @@ faq:
     a: P/E divided by the expected earnings growth rate (in %). A PEG near 1 is often seen as fair value; below 1 may suggest the stock is cheap relative to its growth.
   - q: What is a negative P/E?
     a: When a company has losses, EPS is negative and P/E is not meaningful. Analysts usually show it as “n/a”.
+  - q: "How do I find the share price at a target P/E?"
+    a: "Multiply the target P/E by EPS. At a P/E of 20 and EPS of 60 the price is 1,200. In the calculator, type the P/E and press × on Share price."
+  - q: "What is the difference between trailing and forward P/E?"
+    a: "Trailing P/E uses the last 12 months of reported EPS; forward P/E uses estimated EPS for the next 12 months. With 15% growth, the default stock moves from 25× trailing to 21.74× forward at the same price."
 related: [finance/dividend-yield, finance/stock-average, finance/cagr, finance/roi]
 ---
 
@@ -68,3 +72,47 @@ Earnings yield (the inverse of P/E) lets you compare stocks with bonds and depos
 ## Limits
 
 P/E ignores debt, cash, cyclicality and one-off gains or losses. Compare it with other measures such as price-to-book, EV/EBITDA and [dividend yield](/finance/dividend-yield/).
+
+## Worked example: trailing, forward and growth-adjusted P/E
+
+Take the calculator's default stock: price 1,500, trailing EPS 60 and expected EPS growth of 15%.
+
+- Trailing P/E = 1,500 ÷ 60 = **25×**
+- Earnings yield = 60 ÷ 1,500 = **4.0%**
+- PEG = 25 ÷ 15 = **1.67**
+- If EPS grows 15% next year to 69, the forward P/E at today's price is 1,500 ÷ 69 = **21.74×**
+
+Another way to read the same numbers: if earnings stayed flat, the company would need 25 years of profit to equal the share price. With 15% yearly growth, the cumulative earnings pass 1,500 in year 11.
+
+## Cleaning up EPS before you trust the ratio
+
+Suppose 12 of the 60 EPS came from selling a building. Core EPS is then 48, and the P/E on core earnings is 1,500 ÷ 48 = **31.25×**, not 25×. Annual reports list exceptional items separately, so subtract them before calculating. Use consolidated EPS (which includes subsidiaries) when the group earns most of its profit outside the parent company, and use diluted EPS when the company has large stock option or convertible bond programmes.
+
+## P/E, earnings yield and PEG at a glance
+
+The table uses the default EPS of 60 and 15% growth to show what each P/E level implies:
+
+| P/E | Earnings yield | PEG at 15% growth | Price at EPS 60 |
+|---|---|---|---|
+| 8× | 12.50% | 0.53 | 480 |
+| 10× | 10.00% | 0.67 | 600 |
+| 15× | 6.67% | 1.00 | 900 |
+| 20× | 5.00% | 1.33 | 1,200 |
+| 25× | 4.00% | 1.67 | 1,500 |
+| 30× | 3.33% | 2.00 | 1,800 |
+| 40× | 2.50% | 2.67 | 2,400 |
+| 60× | 1.67% | 4.00 | 3,600 |
+
+A stock on 40× earns a yield of only 2.5% on its current profit, so most of the expected return has to come from growth.
+
+## Where to find the inputs
+
+Stock exchange filings and company results give quarterly EPS; add the last four quarters to get trailing twelve month EPS. Forward EPS comes from analyst consensus estimates, which are forecasts and change often. Growth rates for the PEG should cover several years, such as a 3 to 5 year expected EPS CAGR, not a single quarter's jump.
+
+## Common mistakes
+
+- **Comparing P/E across unrelated sectors.** Banks, utilities and software companies trade on very different multiples because their growth and risk differ. Compare a stock with its peers and its own 5 to 10 year range.
+- **Using a single quarter's EPS.** One quarter's EPS gives a P/E four times too high. Annualise by adding four quarters.
+- **Entering growth as a decimal in the PEG.** The PEG divides P/E by growth in percent: 25 ÷ 15, not 25 ÷ 0.15.
+- **Ignoring cyclical peaks.** A steel or cement company often looks cheapest on P/E at the top of its cycle, when earnings are at a peak and about to fall.
+- **Treating a low P/E as a bargain without checking debt.** P/E ignores borrowing. Two companies with the same P/E can carry very different debt; EV/EBITDA captures this.

@@ -2,10 +2,10 @@
 title: Savings Goal Calculator
 description: Find how much to save each month to reach a savings goal — or how long it will take — with interest included.
 category: finance
-intro: "A savings goal calculator shows how much to put aside each month to reach a target amount by a chosen date."
+intro: "A savings goal is a target amount you want by a set date, such as a deposit for a home, a car or an emergency fund. This savings goal calculator works out the monthly saving needed after counting what you already have and the interest it earns.\n\nHouseholds, young earners and parents use it to turn a vague wish into a monthly number, and to see how much a longer timeline or a better rate reduces the effort."
 keywords: [savings goal, monthly savings, how much to save, savings plan, save for house, emergency fund, savings calculator]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: FV, label: Savings goal, family: currency, default: 50000, min: 0, decimals: 2 }
   - { id: P0, label: Current savings, family: currency, default: 5000, min: 0, decimals: 2 }
@@ -26,6 +26,10 @@ faq:
     a: Pay off high-interest debt such as credit cards first, while keeping a small emergency fund. Low-interest debt like a home loan can be paid alongside saving.
   - q: What if I can only save irregularly?
     a: Use the monthly figure as your target and top up when you can. Even partial progress compounds.
+  - q: "Does saving at the start of each month change the amount needed?"
+    a: "A little. Deposits at the start earn one extra month of interest, so the default goal needs 595.91 a month instead of 599.39."
+  - q: "Should I enter my goal in today's prices or future prices?"
+    a: "Use the future price for goals more than a year or two away. 50,000 today becomes 66,911 after 5 years of 6% inflation."
 related: [finance/sip, finance/compound-interest, finance/inflation]
 ---
 
@@ -96,3 +100,45 @@ Before saving for a holiday or a car, build an emergency fund of 3–6 months of
 - Automate the transfer on payday so saving happens first.
 - Increase the monthly amount whenever your income rises.
 - For goals more than 5 years away, consider an [SIP](/finance/sip/) in diversified funds.
+
+## Where the default answer comes from
+
+For a goal of 50,000 in 5 years with 5,000 already saved at 7%:
+
+- Monthly rate i = 0.07 ÷ 12 = 0.005833, and n = 60 months
+- Current savings grow to 5,000 × (1 + i)^60 = 7,088.13
+- The gap of 42,911.87 is met by monthly deposits of 42,911.87 × i ÷ ((1 + i)^60 − 1) = **599.39**
+- You pay in 35,963 in total, and interest supplies the other 9,037
+
+## Worked example: how long at a fixed saving?
+
+If you can save 800 a month instead, the months needed are ln((Goal × i + M) ÷ (P₀ × i + M)) ÷ ln(1 + i) = **47.3 months**, about 3.9 years. Press × on Time to goal and type 800 as the monthly saving to see the same result.
+
+## How the interest rate changes the monthly amount
+
+Same goal, same 5,000 start and 5 years:
+
+| Annual rate | Monthly saving | Total deposits | Interest earned |
+|---|---|---|---|
+| 0% | 750.00 | 45,000 | 0 |
+| 4% | 662.08 | 39,725 | 5,275 |
+| 7% | 599.39 | 35,963 | 9,037 |
+| 10% | 539.45 | 32,367 | 12,633 |
+
+Over a 5 year horizon the rate matters less than the amount saved. The gap widens on longer goals.
+
+## Goals set in today's money
+
+Prices rise while you save. A goal that costs 50,000 today costs 66,911 in 5 years at 6% inflation. Saving for that figure needs **835.60** a month, not 599.39. The [inflation calculator](/finance/inflation/) gives the future cost to enter as the goal.
+
+## Interest after tax
+
+If the interest is taxed at 30% each year, the effective rate falls to 4.9% and the monthly saving rises to 642.98. Use your after-tax rate for savings accounts and deposits.
+
+## Common mistakes
+
+- **Entering the monthly rate as the annual rate.** Type the yearly rate; the calculator divides by 12.
+- **Planning for the price today.** Long goals need the inflated future cost, as shown above.
+- **Assuming equity returns for a goal two years away.** A market fall just before the date cannot be recovered in time, so use a deposit rate for short goals.
+- **Forgetting the timing of deposits.** The formula assumes deposits at the end of each month. Saving on payday at the start of the month needs slightly less: 595.91 instead of 599.39.
+- **Counting the emergency fund toward the goal.** Money that must stay available for emergencies should not be spent on the car or holiday.

@@ -2,10 +2,10 @@
 title: Flight Carbon Emissions Calculator
 description: Estimate CO₂ emissions per passenger for a flight from distance, cabin class and non-CO₂ effects.
 category: ecology
-intro: "Flying is one of the most carbon-intensive ways to travel. Emissions depend on distance, cabin class and the type of aircraft. This free flight carbon emissions calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A flight's carbon footprint per passenger is distance times an emission factor, scaled for cabin class and, optionally, for warming from contrails. This flight carbon emissions calculator gives tonnes of CO₂ for a single trip or a year of flying.\n\nTravellers use it to see the climate cost of a holiday and to buy offsets, and companies use it to report business travel emissions and set travel policies."
 keywords: [flight emissions calculator, flight carbon footprint, co2 per flight, air travel emissions, radiative forcing]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: d, label: Flight distance (one way), family: length, unit: km, imperialUnit: mi, default: 6000, min: 0 }
   - { id: trips, label: Number of one-way flights, default: 2, min: 0 }
@@ -38,6 +38,10 @@ faq:
     a: "About 6,700 km, so roughly 0.6–0.8 tonnes per economy passenger one way, before non-CO₂ effects."
   - q: "Is flying worse than driving?"
     a: "Per passenger-km they are similar for a solo driver, but flights cover much longer distances, so total emissions per trip are usually far higher."
+  - q: "Should I add the non-CO₂ multiplier when offsetting a flight?"
+    a: "Many offset buyers do, because contrails and nitrogen oxides add real warming. For the example return trip it raises the total from 1.80 t to 3.42 t, so check which figure your offset provider expects."
+  - q: "Why do some calculators give a higher figure for the same flight?"
+    a: "They may add a routing uplift of about 8%, use a higher short-haul factor, apply a non-CO₂ multiplier or count cargo differently. Check the method before comparing two results."
 related: [ecology/tree-offset, ecology/carbon-offset-cost]
 ---
 
@@ -89,3 +93,42 @@ Contrails and nitrogen oxides at altitude add warming beyond CO₂. Some calcula
 | Petrol car (1 person) | 150–200 |
 | Bus | 30–100 |
 | Train (electric) | 5–40 |
+
+## Worked example: a long-haul return trip
+
+A 6,000 km flight each way (2 one-way flights) at 0.15 kg CO₂ per passenger-km:
+
+- Economy, CO₂ only: 6,000 × 2 × 0.15 = 1,800 kg = **1.80 t**
+- Economy with the 1.9 non-CO₂ multiplier: 1.80 × 1.9 = **3.42 t**
+- Business (×2.9): 1.80 × 2.9 = 5.22 t, or 9.92 t with non-CO₂ effects
+
+A mature tree absorbs very roughly 22 kg of CO₂ a year, so the economy return trip equals about 82 tree-years of uptake.
+
+## One-way 6,000 km flight by cabin class
+
+| Cabin class | CO₂ only | With ×1.9 multiplier |
+|---|---|---|
+| Economy | 0.90 t | 1.71 t |
+| Premium economy | 1.44 t | 2.74 t |
+| Business | 2.61 t | 4.96 t |
+| First | 3.60 t | 6.84 t |
+
+## Distance: great circle or flown
+
+The shortest route between two airports is the great-circle distance. Aircraft rarely fly it exactly because of airways, weather and holding, so many reporting methods add about 8%. For the example trip that turns 1.80 t into 1.94 t. Enter the uplifted distance if you want to match such a method.
+
+## Comparing with rail for a domestic trip
+
+For a 1,200 km journey, economy flying at 0.15 kg/pkm gives about 180 kg of CO₂ per passenger. An electric train at about 0.035 kg/pkm gives around 42 kg, roughly 4 times less. On short routes, flying also uses more fuel per km because take-off and climb make up a larger share of the trip.
+
+## Where emission factors come from
+
+Factors are built from fuel burn per flight, divided among passengers and cargo using seat area and load factor. Government conversion factors are published each year and split by short-haul and long-haul. Low-cost carriers with dense seating and high load factors usually emit less per passenger than older aircraft on lightly loaded routes.
+
+## Common mistakes
+
+- **Entering return distance as one way.** The distance box is one way; use the trips box for the return leg, or the result doubles twice.
+- **Mixing factors that already include non-CO₂ effects.** Some published factors already include radiative forcing. Applying the ×1.9 option again overstates emissions.
+- **Using one factor for every flight length.** Short flights have higher per-km factors than long-haul flights. Use 0.2 or more for short domestic hops.
+- **Ignoring cabin class.** A business seat on a long-haul flight can carry nearly three times the footprint of economy.
+- **Comparing with a car at full occupancy.** A car's per-passenger figure halves with two people, so compare like with like.

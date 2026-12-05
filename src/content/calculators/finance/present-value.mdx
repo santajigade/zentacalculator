@@ -2,10 +2,10 @@
 title: Present Value Calculator
 description: Find what a future amount is worth today (present value) at a given discount rate — or the future value of money today.
 category: finance
-intro: "Present value shows what a future amount of money is worth today, given a discount rate. It is the basis of investment and loan valuation."
+intro: "Present value is what an amount due in the future is worth today, once it is discounted at a chosen rate for the years you wait. This present value calculator discounts a single future sum, or grows today's money forward to a future value.\n\nInvestors, students, lawyers comparing settlements and anyone weighing a lump sum against a later payment use it to put future money in today's terms."
 keywords: [present value, pv calculator, discount rate, time value of money, future value, discounting]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: FV, label: Future amount, family: currency, default: 10000, min: 0, decimals: 2 }
   - { id: r, label: Discount rate (annual), family: percent, unit: '%', default: 8, min: -0.5, max: 2 }
@@ -25,6 +25,10 @@ faq:
     a: Compare the lump sum with the present value of the payments at a realistic discount rate. If the lump sum is higher, take it.
   - q: What is the difference between discount rate and interest rate?
     a: They use the same maths in opposite directions. An interest rate grows money forward in time; a discount rate brings future money back to today.
+  - q: "How does compounding frequency change present value?"
+    a: "More frequent compounding means stronger discounting. 10,000 in 10 years at 8% is worth 4,631.93 with yearly compounding but 4,505.23 with monthly compounding."
+  - q: "Can the discount rate be negative?"
+    a: "Yes. With a negative rate the present value is higher than the future amount. At −1% a year, 10,000 in 10 years is worth 11,057.27 today. The calculator accepts rates down to −50%."
 related: [finance/compound-interest, finance/inflation, finance/roi]
 ---
 
@@ -87,3 +91,42 @@ Example: spend 20,000 today to receive 6,000 a year for 5 years, discount rate 1
 - Comparing a lump sum today with payments later (lottery, settlements, pensions).
 - Valuing bonds and business projects (net present value).
 - Deciding whether to pay a bill early for a discount.
+
+## Worked example: take the money now or later?
+
+A settlement offers 20,000 today or 25,000 in 3 years. With a safe 7% return available elsewhere:
+
+- PV of the later payment = 25,000 ÷ 1.07³ = **20,407.45**
+- That is 407.45 more than the cash offered today, so waiting is worth it at 7%.
+
+At a higher rate the answer flips; press × on the rate to find the break-even rate where both choices are equal.
+
+## Discount factors
+
+Multiply any future amount by the factor to get its present value. The last column is the number of years for the value to halve.
+
+| Rate | 1 year | 3 years | 5 years | 10 years | 15 years | Years to halve |
+|---|---|---|---|---|---|---|
+| 4% | 0.9615 | 0.8890 | 0.8219 | 0.6756 | 0.5553 | 17.7 |
+| 6% | 0.9434 | 0.8396 | 0.7473 | 0.5584 | 0.4173 | 11.9 |
+| 8% | 0.9259 | 0.7938 | 0.6806 | 0.4632 | 0.3152 | 9.0 |
+| 10% | 0.9091 | 0.7513 | 0.6209 | 0.3855 | 0.2394 | 7.3 |
+| 12% | 0.8929 | 0.7118 | 0.5674 | 0.3220 | 0.1827 | 6.1 |
+
+For the default, 10,000 × 0.4632 = 4,631.93.
+
+## Compounding frequency
+
+The calculator discounts once a year. If the rate is a nominal 8% compounded monthly, PV = 10,000 ÷ (1 + 0.08 ÷ 12)¹²⁰ = **4,505.23**, about 126.70 less than the yearly figure. To use the calculator for monthly compounding, enter the effective annual rate, (1 + 0.08 ÷ 12)¹² − 1 = 8.30%.
+
+## How analysts choose the rate in practice
+
+For a guaranteed payment, analysts use the yield on a government bond of the same term. For corporate cash flows they use the weighted average cost of capital, and for a single risky project they add a premium on top. Small changes matter: over 10 years, moving from 8% to 10% cuts the present value of 10,000 from 4,631.93 to 3,855.43.
+
+## Common mistakes
+
+- **Mixing periods.** A monthly payment needs a monthly rate and the number of months, not a yearly rate with months.
+- **Mixing real and nominal figures.** Discount future amounts that include inflation with a nominal rate, and amounts in today's prices with a real rate.
+- **Ignoring compounding frequency.** Quoted rates that compound monthly or quarterly give a lower present value than the same rate compounded yearly.
+- **Using the loan rate for an investment choice.** The right rate is the return you give up, which is often different from what you borrow at.
+- **Forgetting that a negative rate raises the value.** At −1% a year, 10,000 in 10 years is worth 11,057.27 today.

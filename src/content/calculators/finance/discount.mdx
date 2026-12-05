@@ -2,10 +2,10 @@
 title: Discount Calculator
 description: Find the sale price and how much you save from a percentage discount — or work out the discount from the sale price.
 category: finance
-intro: "A discount calculator shows the sale price and how much you save, including multiple discounts applied one after another."
+intro: "A discount is a reduction from the original price, usually given as a percentage off. This discount calculator shows the sale price and how much you save, and works backwards to the real percentage off or the original price.\n\nShoppers use it to compare offers and stacked coupons, while shop owners use it to set sale prices and check what a promotion costs before it goes live."
 keywords: [discount, sale price, percent off, savings, price after discount, shopping]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: p, label: Original price, family: currency, default: 80, min: 0, decimals: 2 }
   - { id: d, label: Discount, family: percent, unit: '%', default: 25, min: 0, max: 1 }
@@ -25,6 +25,10 @@ faq:
     a: Divide the sale price by (1 − discount). An item selling for 60 after 25% off was originally 60 ÷ 0.75 = 80. In the calculator, press × on Original price and type the sale price.
   - q: Is 30% off better than a 25-off coupon?
     a: It depends on the price. On items above about 83, 30% off saves more; below that the fixed 25 saves more.
+  - q: "How do I compare a percentage discount with a cashback offer?"
+    a: "Work out the cashback actually received after its cap and divide by the price. On 2,000, 10% cashback capped at 150 is 7.5%, so a flat 10% instant discount is better."
+  - q: "If a price drops 25%, what increase brings it back?"
+    a: "33.3%. The rise is measured on the lower price, so it must be bigger than the cut. In general, rise = discount ÷ (1 − discount)."
 related: [finance/gst, finance/pe-ratio, math/percentage, finance/profit-margin]
 ---
 
@@ -96,3 +100,45 @@ Use the [sales tax calculator](/finance/sales-tax-vat/) for the second step.
 ## Discount vs markup
 
 A 25% discount on 80 gives 60, but marking 60 back up by 25% only gives 75. Use the [profit margin calculator](/finance/profit-margin/) for markups.
+
+## Worked example: finding the real percentage off
+
+A pair of shoes was 65 and is now 52. The discount is (65 − 52) ÷ 65 = **20%**. In the calculator, enter 65 as the original price, press × on Discount and type 52 as the price after discount.
+
+## Worked example: an extra discount at the till
+
+The default jacket is 80 with 25% off, so 60. An extra 10% at checkout applies to 60, not 80: 60 × 0.90 = **54.00**. The total saving is 26.00, which is 32.5% off the original, not 35%.
+
+## Percentage off or a fixed coupon?
+
+A fixed coupon beats a percentage only on cheaper items. The table gives the price above which the percentage saves more:
+
+| Coupon value | vs 10% off | vs 15% off | vs 20% off | vs 25% off |
+|---|---|---|---|---|
+| 100 | 1,000 | 667 | 500 | 400 |
+| 200 | 2,000 | 1,333 | 1,000 | 800 |
+| 500 | 5,000 | 3,333 | 2,500 | 2,000 |
+
+## A price fall needs a bigger rise to recover
+
+| Price cut | Rise needed to get back to the original |
+|---|---|
+| 10% | 11.1% |
+| 20% | 25.0% |
+| 25% | 33.3% |
+| 40% | 66.7% |
+| 50% | 100.0% |
+
+This is why a shop that cuts a price by 25% and later raises it by 25% ends up below where it started.
+
+## Discounts in Indian retail
+
+Printed MRP already includes GST, so a percentage off MRP is the final saving; no tax is added at the till. Bank card offers often appear as instant discounts with a maximum amount, while cashback arrives later and is capped. On a 2,000 purchase, 10% cashback up to 150 is only 7.5% in effect.
+
+## Common mistakes
+
+- **Adding stacked discounts.** 25% plus an extra 10% is 32.5%, not 35%.
+- **Ignoring caps on offers.** "10% off up to 150" stops growing once the saving reaches 150.
+- **Trusting the struck-out price.** The original price may never have been charged; compare final prices across shops.
+- **Assuming a rise of the same percentage reverses a discount.** A 25% rise on the sale price of 60 gives 75, not the original 80.
+- **Counting cashback as an instant saving.** It is paid later, may come as wallet credit and can expire.

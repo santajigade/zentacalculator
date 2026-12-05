@@ -2,10 +2,10 @@
 title: Wind Turbine Power Calculator
 description: Calculate wind turbine power from rotor diameter, wind speed, air density and power coefficient.
 category: ecology
-intro: "The power a wind turbine produces rises with the cube of wind speed, so a small increase in wind gives much more energy. Rotor size and efficiency matter too. This free wind turbine power calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A wind turbine turns the kinetic energy of moving air into electricity, and its output rises with the cube of wind speed and the square of rotor diameter. This wind turbine power calculator applies P = ½ ρ A v³ Cp to any rotor, wind and air density.\n\nEngineers, students and homeowners use it to compare turbine sizes, check manufacturer claims and estimate whether a site has enough wind before buying."
 keywords: [wind turbine power, wind power calculator, p = 1/2 rho a v3, betz limit, wind energy, rotor diameter]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: D, label: Rotor diameter, family: length, unit: m, imperialUnit: ft, default: 80, min: 0 }
   - { id: v, label: Wind speed, family: velocity, unit: ms, imperialUnit: mph, default: 8, min: 0 }
@@ -24,6 +24,10 @@ faq:
     a: "Doubling the wind speed gives eight times the power, which is why turbine siting is crucial."
   - q: "How much power does a wind turbine produce?"
     a: "P = ½ × ρ × A × v³ × Cp. A 2 m rotor in 6 m/s wind produces about 170 W at Cp 0.4."
+  - q: "How do I estimate yearly energy from a wind turbine?"
+    a: "Multiply the average power by 8,760 hours. Because output follows v³, use the average of the cube of wind speed, about 1.91 times the cube of the mean speed for typical sites, then apply the turbine power curve limits."
+  - q: "Does air density really change wind turbine output?"
+    a: "Yes, power is directly proportional to density. Air at 1,000 m and 15 °C is about 1.087 kg/m³, roughly 11% less than at sea level, so output drops by the same share."
 related: [ecology/solar-output, physics/kinetic-energy]
 ---
 
@@ -79,3 +83,62 @@ A turbine rarely runs at full power. Capacity factor = actual yearly energy ÷ (
 - Mount the turbine well above obstacles — ideally 10 m higher than anything within 100 m.
 - Average wind speed of at least 5 m/s is usually needed for a worthwhile output.
 - Rooftop turbines in towns often produce far less than expected because of turbulence.
+
+## Worked example: where the 631 kW comes from
+
+For the default 80 m rotor in 8 m/s wind:
+
+- Swept area A = π × (80 ÷ 2)² = **5,027 m²**
+- Power in the wind = 0.5 × 1.225 × 5,027 × 8³ = 1,576 kW
+- Betz maximum (59.3%) = 934 kW
+- With Cp = 0.4: P = 1,576 × 0.4 = **631 kW**
+
+The turbine extracts 40% of the kinetic power passing through the rotor disc. The rest stays in the slowed air downstream.
+
+## Worked example: a small farm turbine
+
+A 3 m rotor with Cp 0.35 at a site with a 5.5 m/s mean wind speed:
+
+- Swept area = 7.07 m², power at the mean speed = **252 W**
+- Wind speed varies, and because power follows v³ the average of the cube is larger than the cube of the average. For a Rayleigh wind distribution the factor is 6/π = 1.91.
+- Average power ≈ 252 × 1.91 = 481 W, or about **4,218 kWh a year** before cut-in, rated-power and inverter limits
+
+In practice the turbine produces nothing below its cut-in speed and is capped at rated power, so a manufacturer's power curve combined with measured wind data gives the most reliable annual estimate.
+
+## Swept area and power at 8 m/s (Cp 0.4)
+
+| Rotor diameter | Swept area | Power |
+|---|---|---|
+| 2 m | 3 m² | 0.4 kW |
+| 5 m | 20 m² | 2.5 kW |
+| 10 m | 79 m² | 9.9 kW |
+| 40 m | 1,257 m² | 158 kW |
+| 80 m | 5,027 m² | 631 kW |
+| 120 m | 11,310 m² | 1,419 kW |
+| 160 m | 20,106 m² | 2,522 kW |
+
+## Air density, altitude and temperature
+
+Thinner air carries less energy. For the default 80 m rotor at 8 m/s:
+
+| Altitude | Air temperature | Density | Power |
+|---|---|---|---|
+| 0 m | 15 °C | 1.225 kg/m³ | 631 kW |
+| 0 m | 35 °C | 1.146 kg/m³ | 590 kW |
+| 500 m | 15 °C | 1.154 kg/m³ | 594 kW |
+| 1,000 m | 15 °C | 1.087 kg/m³ | 559 kW |
+| 2,000 m | 10 °C | 0.978 kg/m³ | 503 kW |
+
+A hill site at 1,000 m loses about a tenth of its output compared with sea level at the same wind speed.
+
+## Hub height matters
+
+Wind speed increases with height above ground. Using a typical shear exponent of 0.14, a 4.5 m/s wind at 10 m becomes 5.25 m/s at 30 m. That is only 17% faster, but the power is 1.59 times higher because of the cube law.
+
+## Common mistakes
+
+- **Using the average wind speed in the cube.** The calculator gives the power at one speed. Annual energy needs the distribution of speeds, which is why the average of v³ is used rather than the cube of the average.
+- **Entering radius as diameter.** The formula halves D internally. Entering a 40 m blade length as the diameter gives a quarter of the true power.
+- **Assuming Cp stays constant.** Cp peaks near one tip speed ratio and falls at low and high winds. A Cp of 0.4 is typical at the best point, not across the range.
+- **Forgetting rated power.** Above the rated wind speed the turbine pitches its blades to hold output steady, so the cube law stops applying.
+- **Using a weather station reading at 10 m for a 100 m hub.** Correct the speed for height first, or the result will be far too low.

@@ -2,10 +2,10 @@
 title: Profit Margin Calculator
 description: Calculate profit, profit margin and markup from cost and selling price — or find the price for a target margin.
 category: finance
-intro: "Profit margin is profit as a percentage of revenue. It shows how much of each sale a business keeps after costs."
+intro: "Profit margin is the share of the selling price that a business keeps as profit once the cost of the item is paid. This profit margin calculator works out profit, margin and markup from cost and price, or the price needed for a target margin.\n\nShop owners, resellers, freelancers and students use it to set prices, to check that a sale or coupon does not wipe out profit, and to stop margin and markup being confused when quoting."
 keywords: [profit margin, markup, gross margin, selling price, cost price, profit percentage]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: c, label: Cost, family: currency, default: 60, min: 0, decimals: 2 }
   - { id: v, label: Selling price (revenue), family: currency, default: 100, min: 0, decimals: 2 }
@@ -28,6 +28,10 @@ faq:
     a: It varies widely by industry. As a rough guide, a net margin of 10% is healthy for many small businesses, 20% is high, and under 5% is thin.
   - q: How do I convert markup to margin?
     a: Margin = markup ÷ (1 + markup). A 50% markup gives a margin of 0.5 ÷ 1.5 = 33.3%.
+  - q: "How much extra must I sell to cover a discount?"
+    a: "Divide the normal profit per unit by the profit per unit at the sale price. With a cost of 60 and price of 100, a 20% discount leaves 20 profit instead of 40, so you need 2 times the sales to earn the same."
+  - q: "Is contribution margin the same as gross margin?"
+    a: "Not quite. Gross margin subtracts the cost of goods sold. Contribution margin subtracts all variable costs, such as card fees, commissions and delivery, so it is usually a little lower and is the better figure for break-even work."
 related: [finance/discount, math/percentage]
 ---
 
@@ -92,7 +96,41 @@ Calculate margin on prices **before** tax. Sales tax is collected for the govern
 - **Pricing with margin but thinking in markup.** A 50% markup is only a 33% margin.
 - **Forgetting discounts and returns.** A 10% sale cuts a 30% margin to about 22%.
 - **Leaving out shipping and payment fees** from cost, which can quietly erase thin margins.
+- **Taking margin on the price including GST or VAT.** Tax is not revenue, so the margin looks higher than it is.
+- **Averaging percentages across products.** A 50% margin on a 10 item and a 20% margin on a 200 item do not average to 35%; add the profits and divide by total revenue instead.
 
 ## Gross vs net margin
 
 This calculator gives **gross** margin — selling price minus the direct cost of the item. **Net** margin also subtracts overheads such as rent, salaries, marketing and tax. To estimate net margin, include those costs in the Cost field.
+
+## How much a discount costs in margin
+
+Starting from the default cost of 60 and price of 100, each discount comes straight out of profit, so the margin falls faster than the discount suggests. The last column is how many units you must sell at the sale price to earn the same profit as one unit at full price.
+
+| Discount | Sale price | Profit per unit | Margin | Units to match full price profit |
+|---|---|---|---|---|
+| 5% | 95.00 | 35.00 | 36.8% | 1.14× |
+| 10% | 90.00 | 30.00 | 33.3% | 1.33× |
+| 15% | 85.00 | 25.00 | 29.4% | 1.60× |
+| 20% | 80.00 | 20.00 | 25.0% | 2.00× |
+| 25% | 75.00 | 15.00 | 20.0% | 2.67× |
+
+A 25% discount cuts profit per unit from 40 to 15, so unit sales must rise by 167% just to stand still.
+
+## Worked example: pricing a cup of coffee
+
+A café counts the direct cost of one milk coffee:
+
+| Item | Cost |
+|---|---|
+| Coffee beans (18 g) | 0.27 |
+| Milk (200 mL) | 0.22 |
+| Cup, lid and sleeve | 0.18 |
+| Card fee (1.75% of 3.80) | 0.067 |
+| **Total direct cost** | **0.737** |
+
+Selling at 3.80, the gross margin is (3.80 − 0.737) ÷ 3.80 = **80.6%** and the markup is **416%**. Gross margins this high are normal in cafés because rent, wages and equipment are not in the cost; they still have to be paid from that margin. For an 85% target margin the price would be 0.737 ÷ 0.15 = 4.91.
+
+## Where margin figures come from in practice
+
+In accounts, gross margin is revenue minus cost of goods sold, divided by revenue, taken from the profit and loss statement for a month or year. Cost of goods sold includes purchase price, inward freight and direct packaging, but not rent or salaries. Retailers usually track margin per product line, while service businesses track it per job, counting the hours worked at the cost of the staff who did them. Checking margin per line shows which products carry the business and which only add volume.

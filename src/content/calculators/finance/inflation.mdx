@@ -2,10 +2,10 @@
 title: Inflation Calculator
 description: See what today's money will cost in the future, or what a future amount is worth today, at any inflation rate.
 category: finance
-intro: "Inflation reduces what money can buy over time. It shows what past prices are worth today and how much you will need in future."
+intro: "Inflation is the general rise in prices over time, which means the same amount of money buys less each year. This inflation calculator shows what something will cost in future and what today's money will be worth in today's terms.\n\nSavers, retirees and financial planners use it to set realistic targets for goals such as education and retirement, and to check whether a salary rise or an investment return is really keeping up with prices."
 keywords: [inflation calculator, future value of money, purchasing power, cost of living, real value, inflation rate]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: C, label: Amount today, family: currency, default: 100, min: 0, decimals: 2 }
   - { id: inf, label: Annual inflation rate, family: percent, unit: '%', default: 6, min: -0.5, max: 2 }
@@ -27,6 +27,10 @@ faq:
     a: CPI (Consumer Price Index) tracks prices that households pay. WPI (Wholesale Price Index) tracks prices at the wholesale level. For personal planning, CPI is the relevant measure.
   - q: Can inflation be negative?
     a: Yes, that is deflation, when average prices fall. Enter a negative rate, for example −1%, to model it.
+  - q: "How do I find the average inflation rate between two years?"
+    a: "Divide the later index or price by the earlier one, raise it to 1 ÷ years and subtract 1. An index going from 100 to 150 in 8 years averages 5.20% a year."
+  - q: "What is the rule of 70 for inflation?"
+    a: "Divide 70 by the inflation rate in percent to estimate the years for prices to double. At 6% it gives about 11.7 years, close to the exact 11.9 years."
 related: [finance/ad-metrics, finance/future-value, finance/sip, finance/retirement-corpus, finance/present-value]
 ---
 
@@ -96,3 +100,41 @@ For long-term goals like a child's education, many planners use 8–10% rather t
 - **Savings** must earn more than inflation to grow in real terms.
 - **Retirement plans** must allow for much higher expenses in the future — see the [retirement corpus calculator](/finance/retirement-corpus/).
 - **Salary increases** below inflation are a pay cut in real terms.
+
+## Why the rates compound
+
+Inflation of 6% a year for 10 years is not a 60% rise. Each year's increase applies to the already higher price, so 100 becomes 100 × 1.06¹⁰ = **179.08**, a 79.08% rise. Simple addition would give only 160, which underestimates the future cost by 19.08.
+
+## Worked example: a future education cost
+
+A course costs 20,000 today and education costs rise about 8% a year. In 15 years it will cost 20,000 × 1.08¹⁵ = **63,443**, more than three times today's price. That is the figure to plan for, and the [savings goal calculator](/finance/savings-goal/) turns it into a monthly saving.
+
+## Worked example: average inflation between two years
+
+If a price index stood at 100 and 8 years later at 150, the average yearly inflation is (150 ÷ 100)^(1/8) − 1 = **5.20%**. Enter that rate here to project the same trend forward.
+
+## How fast prices double
+
+The exact doubling time is ln 2 ÷ ln(1 + rate). The rule of 70 is a quick mental shortcut:
+
+| Inflation | Prices double in | Rule of 70 | Buying power lost in 10 years |
+|---|---|---|---|
+| 2% | 35.0 years | 35.0 years | 18.0% |
+| 3% | 23.4 years | 23.3 years | 25.6% |
+| 4% | 17.7 years | 17.5 years | 32.4% |
+| 5% | 14.2 years | 14.0 years | 38.6% |
+| 6% | 11.9 years | 11.7 years | 44.2% |
+| 8% | 9.0 years | 8.8 years | 53.7% |
+| 10% | 7.3 years | 7.0 years | 61.4% |
+
+## How inflation is measured
+
+National statistics offices price a fixed basket of goods and services each month, weight each item by how much households spend on it and compare the total with a base year. The year-on-year change in that consumer price index is the headline inflation rate. Because the basket is an average, your own rate depends on what you buy: a renter with school fees may face a higher rate than a homeowner whose spending is mostly food.
+
+## Common mistakes
+
+- **Multiplying the rate by the years.** 6% for 10 years is 79.08%, not 60%.
+- **Finding purchasing power with (1 − rate)ⁿ.** The correct division gives 55.84; using 0.94¹⁰ gives 53.86, which overstates the loss.
+- **Using one high month as a long-run rate.** A single year-on-year figure can spike. For 10 to 30 year plans, use a multi-year average.
+- **Comparing nominal returns with prices.** A 7% deposit at 6% inflation grows buying power by under 1% a year before tax.
+- **Applying one country's inflation to costs in another currency.** Overseas education should use inflation in that country plus currency movements.

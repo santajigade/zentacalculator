@@ -2,10 +2,10 @@
 title: NSC Calculator (National Savings Certificate)
 description: Calculate NSC maturity value and interest at the current 7.7% rate for the 5-year post office National Savings Certificate.
 category: finance
-intro: "The National Savings Certificate is a five-year post office savings scheme with interest compounded yearly and paid at maturity. This free NSC calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The National Savings Certificate is a five-year post office savings scheme that compounds interest yearly and pays it all at maturity. This NSC calculator works out the maturity value and interest for any deposit and rate.\n\nSalaried taxpayers in the old regime use it to plan Section 80C investments, and conservative savers use it to compare NSC with tax-saving FDs, KVP and PPF before locking money away."
 keywords: [nsc calculator, national savings certificate calculator, nsc interest rate, nsc maturity, post office nsc, nsc 7.7, nsc tax benefit]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: P, label: Investment amount, family: currency, prefix: '₹', default: 100000, min: 0, decimals: 0 }
   - { id: r, label: Interest rate, family: percent, unit: '%', default: 7.7, min: 0.0001, max: 0.3 }
@@ -24,6 +24,10 @@ faq:
     a: Yes, at maturity it is taxed at your slab rate. Under the old regime, the yearly accrued interest for the first 4 years counts as reinvested and qualifies for 80C.
   - q: Can I withdraw NSC early?
     a: Only on the holder’s death, a court order or forfeiture by a pledgee. Otherwise it is locked for 5 years.
+  - q: "Do I have to show NSC interest every year in my tax return?"
+    a: "Yes, under accrual. Each year's interest is income in that year. Under the old regime the interest for years 1 to 4 can also be claimed under 80C, which cancels the tax as long as the limit is free. For ₹1 lakh at 7.7% the year 1 interest is ₹7,700."
+  - q: "Is NSC worth it in the new tax regime?"
+    a: "Only as a guaranteed savings product. Without the 80C deduction a ₹1 lakh certificate taxed at 30% returns about 5.62% a year after tax, which is close to a bank FD."
 related: [finance/rd, finance/fd, finance/ppf, finance/post-office-mis, finance/compound-interest, finance/sukanya-samriddhi]
 ---
 
@@ -70,3 +74,53 @@ Maturity = **₹1,44,903**, interest = **₹44,903**.
 ## Keep in mind
 
 NSC suits people in the old regime who want a guaranteed return with a 5-year lock-in. In the new regime, the 80C benefit does not apply.
+
+## Interest that counts for 80C each year
+
+Under the old regime, the interest that accrues in years 1 to 4 is treated as reinvested, so it can be claimed again under Section 80C. For the default ₹1,00,000 at 7.7%:
+
+| Year | Accrued interest | Claimable under 80C |
+|---|---|---|
+| 1 | ₹7,700 | Yes |
+| 2 | ₹8,293 | Yes |
+| 3 | ₹8,931 | Yes |
+| 4 | ₹9,619 | Yes |
+| 5 | ₹10,360 | No, taxed in the year of maturity |
+
+Over the first four years that is ₹34,544 of deemed reinvestment, which also has to be shown as interest income in the same years.
+
+## Worked example: a ₹1.5 lakh 80C purchase
+
+A taxpayer in the 30% slab buys ₹1,50,000 of NSC at 7.7% and has no other 80C investments.
+
+- Tax saved in the year of purchase = ₹1,50,000 × 30% = **₹45,000** (before cess)
+- Maturity after 5 years = ₹1,50,000 × 1.077⁵ = **₹2,17,355**
+- Total interest = **₹67,355**
+- Interest accrued in year 1 = ₹11,550. Declared as income and claimed under 80C in the next year, it is tax neutral as long as the 80C limit is not already used up.
+
+In the new regime there is no deduction, and the whole ₹44,903 interest on a ₹1 lakh certificate is taxed. At 30% that leaves ₹1,31,432 at maturity, an after-tax yearly return of about **5.62%**.
+
+## Maturity of ₹10,000 at different rates
+
+The rate is fixed on the day of purchase, so certificates bought in different quarters mature at different values:
+
+| Rate | Maturity of ₹10,000 | Interest | Total growth in 5 years |
+|---|---|---|---|
+| 6.8% | ₹13,895 | ₹3,895 | 38.9% |
+| 7.0% | ₹14,026 | ₹4,026 | 40.3% |
+| 7.2% | ₹14,157 | ₹4,157 | 41.6% |
+| 7.5% | ₹14,356 | ₹4,356 | 43.6% |
+| 7.7% | ₹14,490 | ₹4,490 | 44.9% |
+| 8.0% | ₹14,693 | ₹4,693 | 46.9% |
+
+## How NSC is bought and held in practice
+
+NSC is bought at a post office or through India Post internet banking, and is now issued in electronic form or as a passbook rather than paper certificates. It can be held singly or jointly by up to three adults, bought for a minor by a guardian, and pledged as security for a bank loan. A nomination can be added at purchase. The certificate matures exactly five years after the purchase date, and the money is credited to the linked post office savings account.
+
+## Common mistakes
+
+- **Treating NSC like a cumulative FD with TDS.** No TDS is deducted, so the yearly accrued interest has to be declared by you. Many people miss it until maturity.
+- **Forgetting that only years 1 to 4 get the 80C rollover.** The fifth year's interest is not reinvested and is simply taxable.
+- **Using today's rate for an older certificate.** A certificate bought at 6.8% keeps 6.8% for its whole term even if the current rate is 7.7%.
+- **Buying NSC for 80C after the limit is already full.** EPF and life insurance premiums often fill the ₹1.5 lakh limit, and extra NSC then gives no tax benefit.
+- **Expecting easy early withdrawal.** Apart from death of the holder, a court order or forfeiture by a pledgee, the money stays locked for 5 years.

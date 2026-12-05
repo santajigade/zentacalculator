@@ -2,10 +2,10 @@
 title: Customer Lifetime Value Calculator (CLV and LTV:CAC)
 description: Calculate customer lifetime value from order value, purchase frequency, margin and retention — and compare it with acquisition cost (LTV:CAC).
 category: finance
-intro: "Customer lifetime value estimates the total profit a customer brings over their relationship with a business. Comparing it with acquisition cost shows whether marketing pays off."
+intro: "Customer lifetime value is the gross profit an average customer brings in over the whole time they keep buying from you. This customer lifetime value calculator also compares it with acquisition cost to give the LTV:CAC ratio and the payback period.\n\nFounders, marketers and finance teams use it to decide how much they can safely spend to win a customer, and to see whether retention or acquisition deserves the next budget."
 keywords: [customer lifetime value calculator, clv calculator, ltv calculator, ltv cac ratio, lifetime value, churn rate, customer value, cac payback]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: aov, label: Average order value, family: currency, default: 60, min: 0, decimals: 2 }
   - { id: fq, label: Purchases per year, default: 4, min: 0 }
@@ -30,6 +30,10 @@ faq:
     a: Profit (gross margin) is better for comparing with acquisition cost. Revenue-based LTV overstates what you can afford to spend.
   - q: What is CAC payback?
     a: How long it takes for gross profit from a customer to repay the cost of acquiring them. Under 12 months is generally considered healthy.
+  - q: "How do I convert monthly churn to annual churn?"
+    a: "Annual churn = 1 − (1 − monthly churn)^12. A 4% monthly churn keeps 0.96^12 = 61% of customers after a year, so annual churn is about 39%, not 48%."
+  - q: "What is discounted customer lifetime value?"
+    a: "It values future profit at today's money using a discount rate. With 96 profit a year, 30% churn and a 10% discount rate it is 96 × 1.1 ÷ 0.4 = 264, compared with 320 undiscounted."
 related: [finance/roas, finance/ad-metrics, finance/profit-margin, finance/break-even]
 ---
 
@@ -75,3 +79,53 @@ For subscriptions, use monthly figures: monthly revenue per user × margin ÷ mo
 - **Raise CLV**: upsells, loyalty programmes, better onboarding, lower churn.
 - **Lower CAC**: improve conversion rates, focus on efficient channels, referrals.
 - Track CAC by channel with the [ad metrics calculator](/finance/ad-metrics/).
+
+## How much of the value arrives each year
+
+With 30% churn, only part of a starting cohort is still buying in later years. Taking 100% as active in year 1:
+
+| Year | Share still active | Gross profit per starting customer | Cumulative |
+|---|---|---|---|
+| 1 | 100% | 96.00 | 96.00 |
+| 2 | 70% | 67.20 | 163.20 |
+| 3 | 49% | 47.04 | 210.24 |
+| 4 | 34% | 32.93 | 243.17 |
+| 5 | 24% | 23.05 | 266.22 |
+
+The cumulative profit climbs toward the 320 lifetime value but never quite reaches it in a few years, because a small tail of loyal customers keeps buying for a long time. Most of the value (over 80%) arrives in the first five years.
+
+## Worked example: discounting future profit
+
+Money received in year 4 is worth less than money received now. Applying a 10% discount rate with profit received at the start of each year:
+
+- Discounted CLV = 96 × (1 + 0.10) ÷ (0.10 + 0.30) = **264.00**
+- Discounted LTV:CAC = 264.00 ÷ 80 = **3.3 : 1**
+
+The simple calculator figure of 320 is about 18% higher. For a business with long customer lifespans the gap is larger, so investors often ask for the discounted figure.
+
+## CLV for different margins and churn rates
+
+AOV 60 and 4 orders a year, lifetime gross profit per customer:
+
+| Gross margin | 15% churn | 30% churn | 50% churn |
+|---|---|---|---|
+| 20% | 320 | 160 | 96 |
+| 30% | 480 | 240 | 144 |
+| 40% | 640 | 320 | 192 |
+| 60% | 960 | 480 | 288 |
+
+Halving churn doubles CLV, which is why retention work usually pays back faster than squeezing a few points of margin.
+
+## Getting the inputs from real data
+
+Average order value and purchase frequency come from order history, ideally for customers acquired at least a year ago so their buying pattern is complete. Churn is best measured by cohort: take everyone who bought in a given quarter and count how many buy again in the following 12 months. Gross margin should subtract product cost, shipping, payment fees and returns, not just the supplier price. CAC is total sales and marketing spend in a period divided by new customers won in that period.
+
+At the default figures, the most you could pay per customer and still hold a 3:1 ratio is **106.67**.
+
+## Common mistakes
+
+- **Using revenue instead of gross profit.** A 320 profit CLV becomes 800 if revenue is used, which would justify a CAC that loses money.
+- **Calculating churn from all customers at once.** New customers churn much faster than old ones, so a blended rate hides the real early drop off. Measure by cohort.
+- **Counting only paid media in CAC.** Agency fees, sales salaries, discounts and free trials are part of the cost of winning a customer.
+- **Mixing monthly and yearly figures.** Monthly churn of 4% is not 4% a year; it is about 39% a year. Keep every input on the same period.
+- **Trusting CLV for a brand new business.** With only a few months of data, lifespan is a guess. Treat the result as a range and update it each quarter.

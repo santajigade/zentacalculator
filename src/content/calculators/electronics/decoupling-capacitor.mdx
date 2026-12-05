@@ -5,7 +5,7 @@ category: electronics
 intro: "A decoupling capacitor supplies sudden load current locally so the supply rail does not dip while the regulator catches up. This decoupling capacitor calculator finds the capacitance for a current step, droop limit and hold time, the target impedance, and a capacitor's self resonant frequency, as explained in [how decoupling capacitors work](https://www.instrumentationblog.in/how-decoupling-capacitors-work/).\n\nHardware and PCB designers use it to size bulk and local capacitors for microcontrollers, FPGAs and ADCs, and to check that the capacitors chosen still act as capacitors at the frequencies that matter."
 keywords: [decoupling capacitor calculator, decoupling capacitor value, bypass capacitor calculator, bulk capacitor calculation, target impedance pdn, capacitor self resonant frequency, esl capacitor, decoupling capacitance formula]
 published: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-05
 variables:
   - { id: dI, label: Load current step (ΔI), family: current, unit: A, default: 0.5, min: 0 }
   - { id: dV, label: Allowed voltage droop (ΔV), family: voltage, unit: mV, default: 33, min: 0, help: 'Often 1 to 5% of the rail voltage, from the device datasheet.' }
@@ -34,6 +34,8 @@ faq:
     a: "Mixing values spreads the resonances, but parallel resonance peaks can appear between them. Many designers now prefer several capacitors of the same small package and value, which lowers the total ESL without creating anti resonances, plus bulk capacitance near the regulator."
   - q: Does DC bias reduce decoupling capacitance?
     a: "Yes, for class II ceramics such as X5R and X7R. A 10 µF 6.3 V capacitor in 0603 can lose half or more of its capacitance at 3.3 V, so check the manufacturer's DC bias curve and size the effective capacitance, not the marked value."
+  - q: "How much ESR can the bulk capacitor have?"
+    a: "Its ESR alone must not use up the droop budget, so it has to be well below the target impedance. With the default 66 mΩ target, an electrolytic with 100 mΩ ESR drops 50 mV on a 0.5 A step before any capacitance is used. Polymer or ceramic bulk capacitors, or several electrolytics in parallel, keep the ESR low enough."
 related: [electronics/resonant-frequency, electronics/reactance, electronics/capacitors-series-parallel, electronics/capacitor-energy, electronics/buck-converter, electronics/lm317]
 ---
 
@@ -96,3 +98,18 @@ Layout decides how well the local capacitors work. The loop from the capacitor t
 - **Forgetting ESR on bulk capacitors.** An electrolytic with 100 mΩ ESR already drops 50 mV at a 0.5 A step, more than the 33 mV budget in this example, before any capacitance is used.
 - **Taking Δt too short.** If the regulator responds in 10 µs but Δt is entered as 1 µs, the bulk capacitance comes out ten times too small.
 - **Placing all capacitors far from the load.** Bulk capacitance near the regulator does nothing for the fast edges at the IC pins.
+
+## How many ceramic capacitors in parallel
+
+Identical capacitors in parallel divide the mounted ESL by their number, so the count needed to keep the network below the target impedance up to a frequency f is n = 2π × f × ESL ÷ Z<sub>t</sub>, rounded up. With 0.5 nH mounted parts:
+
+| Highest frequency to cover | Z<sub>t</sub> 500 mΩ | Z<sub>t</sub> 66 mΩ | Z<sub>t</sub> 20 mΩ | Z<sub>t</sub> 10 mΩ |
+|---|---|---|---|---|
+| 25 MHz | 1 | 2 | 4 | 8 |
+| 50 MHz | 1 | 3 | 8 | 16 |
+| 100 MHz | 1 | 5 | 16 | 32 |
+| 200 MHz | 2 | 10 | 32 | 63 |
+
+The table shows why low voltage, high current rails are hard to decouple: each halving of the target impedance doubles the count, and above about 100 MHz the numbers become impractical on the board. At that point the plane capacitance and the capacitors inside the IC package take over, and the board designer's job is to keep the via and plane inductance low so they can work. Every capacitor also needs its own pair of vias; sharing vias between capacitors adds their currents through the same inductance and undoes much of the gain.
+
+The count is a guide, not a rule. Real parts have ESR that damps the resonances, the capacitance values add as well as the inductances divide, and spreading the capacitors around the IC lowers the inductance of the current paths. A PDN simulation or an impedance measurement with a network analyser settles the final number.

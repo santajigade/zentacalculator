@@ -5,7 +5,7 @@ category: engineering
 intro: "A belt conveyor carries a strip of bulk material whose cross section moves at belt speed. This conveyor belt capacity calculator finds the belt speed from the drive pulley diameter and rpm, then the volume and tonnes per hour, the load per metre and the travel time.\n\nMechanical, process and instrument engineers use it to check a conveyor against plant throughput, to set the speed of a variable speed drive and to range belt scales and speed sensors."
 keywords: [conveyor belt capacity calculator, conveyor belt speed calculator, conveyor capacity formula, belt conveyor tph calculation, conveyor belt speed formula, conveyor load per metre, belt conveyor capacity in tonnes per hour]
 published: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-05
 variables:
   - { id: D, label: Drive pulley diameter (over the belt), family: length, unit: mm, imperialUnit: in, default: 500, min: 0, help: 'For belt speed use the diameter to the middle of the belt: pulley plus lagging plus belt thickness.' }
   - { id: N, label: Drive pulley speed, suffix: rpm, default: 60, min: 0 }
@@ -34,6 +34,8 @@ faq:
     a: "Load per metre, q = A × ρ, is the weight the idlers and belt carry on each metre of conveyor. It is needed for idler selection and belt tension, and a belt scale measures it directly: the scale reads kg/m, a speed sensor reads m/s, and their product is the flow rate in kg/s."
   - q: Why is the measured capacity lower than the design capacity?
     a: "The design area assumes the belt is loaded full and evenly across its width. In practice feed varies, material slumps on inclines, and the belt is rarely filled to the full surcharge, so many conveyors run at 70 to 90% of their theoretical capacity. Size with a margin and check with a belt scale."
+  - q: "How do I find the pulley rpm from the motor speed?"
+    a: "Divide the motor speed by the total reduction ratio of the gearbox and any belt or chain drive. A 1480 rpm motor through a 24.67:1 gearbox turns the pulley at 60 rpm, which on a 500 mm pulley gives a belt speed of 1.571 m/s."
 related: [engineering/pulley-speed, engineering/belt-tension, engineering/gear-ratio, engineering/torque-power-speed, engineering/mass-flow-rate, physics/density]
 ---
 
@@ -101,3 +103,21 @@ Plants measure the actual flow with a **belt weigher**: load cells under one or 
 - **Using particle density instead of bulk density.** Bulk density includes the voids between lumps and is often half the solid density or less.
 - **Treating the theoretical capacity as the rating.** Uneven feed, inclines and spillage keep real capacity below A × v × ρ; leave a margin.
 - **Mixing units.** A in m² times v in m/s gives m³/s, not m³/h; forgetting the factor of 3,600 makes capacity look tiny.
+
+## Pulley speed for a target capacity
+
+When a variable speed drive sets the capacity, the question is turned round: what pulley speed gives the tonnage the plant needs? For the example belt (0.06 m² load area, coal at 850 kg/m³, so 51.0 kg on every metre) and the 500 mm pulley:
+
+| Target capacity | Belt speed needed | Pulley speed | Travel time over 100 m |
+|---|---|---|---|
+| 150 t/h | 0.82 m/s | 31.2 rpm | 122 s |
+| 200 t/h | 1.09 m/s | 41.6 rpm | 92 s |
+| 250 t/h | 1.36 m/s | 52.0 rpm | 73 s |
+| 300 t/h | 1.63 m/s | 62.4 rpm | 61 s |
+| 350 t/h | 1.91 m/s | 72.8 rpm | 52 s |
+| 400 t/h | 2.18 m/s | 83.2 rpm | 46 s |
+| 500 t/h | 2.72 m/s | 104.0 rpm | 37 s |
+
+Speed rises in direct proportion to the tonnage only while the belt stays fully loaded. If the feeder cannot keep up, a faster belt simply carries a thinner layer, the load per metre drops and the t/h does not change. For that reason a conveyor that must run at reduced throughput is often slowed down rather than underloaded, which keeps the load profile steady for the belt scale and reduces wear at the transfer chutes.
+
+With a 4 pole motor at 1480 rpm and a gearbox of 24.67:1 the pulley turns at 60 rpm. Reaching 400 t/h on the same belt would need the motor at about 2053 rpm, so a drive running above its 50 Hz speed, which should be checked against the motor and gearbox ratings before it is relied on.

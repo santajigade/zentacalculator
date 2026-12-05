@@ -2,10 +2,10 @@
 title: Credit Card Payoff Calculator
 description: Find how long it takes to pay off a credit card balance with fixed monthly payments — and the total interest you will pay.
 category: finance
-intro: "Credit card interest is high, so paying only the minimum can keep you in debt for years. A payoff plan shows how long it will take and how much interest you will pay. This free credit card payoff calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Credit card debt carries a high interest rate, so a balance paid off slowly can cost far more than the original purchases. This credit card payoff calculator shows how many months a fixed payment takes to clear the balance and the total interest.\n\nAnyone carrying a card balance, and people comparing a balance transfer or a debt plan, use it to choose a monthly payment and a realistic debt-free date."
 keywords: [credit card payoff, debt payoff, credit card interest, months to pay off, apr, minimum payment]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: B, label: Card balance, family: currency, default: 5000, min: 0, decimals: 2 }
   - { id: apr, label: APR (annual interest rate), family: percent, unit: '%', default: 20, min: 0.0001, max: 1 }
@@ -27,6 +27,10 @@ faq:
     a: Usually pay the card first. Card interest of 20% or more is far higher than savings rates. Keep a small emergency fund so you do not need the card again.
   - q: Does paying twice a month help?
     a: Slightly. Interest is often charged on the average daily balance, so paying earlier in the month reduces it. The bigger win is paying more in total.
+  - q: "How much of my first payment goes to interest?"
+    a: "Multiply the balance by APR ÷ 12. On 5,000 at 20% APR, 83.33 of the first payment is interest, so a 200 payment reduces the balance by only 116.67."
+  - q: "What is the effective annual rate of a 20% APR card?"
+    a: "Because interest compounds monthly, 20% APR works out to about 21.94% a year if the balance is not paid down."
 related: [finance/gratuity, finance/loan-payment, finance/savings-goal]
 ---
 
@@ -94,3 +98,45 @@ A 0% balance transfer can save a lot of interest, but check:
 - You use one card to pay another.
 
 If this sounds familiar, speak to a not-for-profit debt advice service before taking on new credit.
+
+## What happens in the first month
+
+At 20% APR the monthly rate is 1.667%. On the default 5,000 balance:
+
+- Interest in month one = 5,000 × 0.01667 = **83.33**
+- Of the 200 payment, only **116.67** reduces the balance
+- Over 32.6 months the payments total 6,522, of which 1,522 is interest
+
+As the balance falls, less of each payment goes to interest, which is why the last months clear the debt faster than the first.
+
+## Worked example: the minimum payment trap
+
+Suppose the minimum is the monthly interest plus 1% of the balance, with a floor of 25. On the same 5,000 at 20%, paying only that minimum takes **226 months** (about 18.8 years) and costs **7,317** in interest. The fixed 200 payment clears it in 32.6 months for 1,522.
+
+## Payment needed for a debt-free date
+
+For 5,000 at 20% APR:
+
+| Pay off within | Monthly payment | Total interest |
+|---|---|---|
+| 12 months | 463.17 | 558 |
+| 18 months | 323.82 | 829 |
+| 24 months | 254.48 | 1,107 |
+| 36 months | 185.82 | 1,689 |
+| 48 months | 152.15 | 2,303 |
+
+## Worked example: a balance transfer
+
+Moving the 5,000 to a card with 0% for 12 months and a 3% fee adds 150. Clearing 5,150 in 12 months needs 429.17 a month, so the total cost is the 150 fee. Paying the same 429.17 on the original card takes 13.1 months and costs 605 in interest, so the transfer saves about 455, but only if the balance is cleared before the offer ends.
+
+## When the APR is much higher
+
+Many cards, including most Indian cards that charge around 3.5% a month, have an APR near 42%. At that rate the same 5,000 balance with 200 payments takes 60.4 months and costs 7,089 in interest, more than double the 20% case.
+
+## Common mistakes
+
+- **Still using the card for new purchases.** New spending is added to the balance, and the payoff date moves further away.
+- **Reading APR as the yearly cost.** Interest is charged monthly, so 20% APR is an effective 21.94% a year.
+- **Paying off the card with the emergency fund, then using the card again.** Keep a small cash buffer so the next surprise bill does not go back on the card.
+- **Ignoring the balance transfer fee and the rate after the offer.** Any balance left when the 0% period ends goes back to the full rate.
+- **Missing a payment date.** A late fee and, on many cards, a penalty rate can wipe out months of progress.

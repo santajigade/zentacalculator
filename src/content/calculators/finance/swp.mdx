@@ -2,10 +2,10 @@
 title: SWP Calculator (Systematic Withdrawal Plan)
 description: Plan monthly withdrawals from a mutual fund corpus — see the balance left, total withdrawn and how long your money will last.
 category: finance
-intro: "A Systematic Withdrawal Plan pays out a fixed amount from a mutual fund every month while the rest stays invested. This free SWP calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A systematic withdrawal plan pays a fixed amount from a mutual fund corpus every month while the remaining units stay invested and keep earning. This SWP calculator shows the balance left at the end and the total withdrawn.\n\nRetirees and people living on savings use it to test whether a corpus can fund a monthly income, and to find how long the money lasts at a given return."
 keywords: [swp calculator, systematic withdrawal plan, swp mutual fund, monthly income from mutual fund, retirement withdrawal, how long will my money last]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: P, label: Total investment (corpus), family: currency, prefix: '₹', default: 5000000, min: 0, decimals: 0 }
   - { id: W, label: Monthly withdrawal, family: currency, prefix: '₹', default: 30000, min: 0, decimals: 0 }
@@ -26,6 +26,10 @@ faq:
     a: If you withdraw less than the monthly return, the corpus never runs out. At 8% that is about 0.64% of the corpus a month — ₹32,000 on ₹50 lakh — though returns vary.
   - q: How is SWP taxed?
     a: Each withdrawal is partly your own capital and partly gains. Only the gain portion is taxed as capital gains, which often makes SWP more tax-efficient than FD interest.
+  - q: "What monthly withdrawal makes ₹50 lakh last exactly 20 years?"
+    a: "At 8% a year, about ₹41,822 a month. Set Balance at the end to 0, the period to 20 years and press × on Monthly withdrawal."
+  - q: "Does the SWP calculator assume withdrawals at the start or end of the month?"
+    a: "At the end of each month. Withdrawing at the start instead loses one month of growth on every payment, so the default case would leave about ₹60,84,253 rather than ₹61,53,461."
 related: [finance/doubling-time, finance/sip, finance/step-up-sip, finance/retirement-corpus, finance/post-office-mis, finance/lumpsum]
 ---
 
@@ -78,3 +82,46 @@ Because ₹30,000 is less than the monthly return on ₹50 lakh at 8% (about ₹
 - Market returns are not steady. A fall in the early years of withdrawal hurts more than a fall later. Keep 1–2 years of withdrawals in a liquid or debt fund.
 - Raise the withdrawal only gradually for inflation.
 - Exit loads may apply to withdrawals made soon after investing.
+
+## Worked example step by step
+
+With the defaults, ₹50,00,000 at 8% a year and ₹30,000 withdrawn at the end of each month for 15 years:
+
+- Monthly rate i = 0.08 ÷ 12 = 0.6667%, and n = 180 months
+- Corpus with no withdrawals = 50,00,000 × (1.006667)¹⁸⁰ = ₹1,65,34,607
+- Future value of the withdrawals = ₹1,03,81,147
+- Balance at the end = **₹61,53,461**, after withdrawing **₹54,00,000** in total
+
+The corpus earns about ₹33,333 in the first month, more than the ₹30,000 taken out, so the balance keeps rising.
+
+## Second example: when does the money run out?
+
+Raise the withdrawal to ₹45,000. Set Balance at the end to 0 and press × on Time period:
+
+n = minus ln(1 minus P × i ÷ W) ÷ ln(1 + i) = 203 months, or **16.9 years**.
+
+## Withdrawal that uses up ₹50 lakh exactly
+
+Monthly amounts that bring the balance to zero at 8%:
+
+| Lasts for | Monthly withdrawal | Total withdrawn | Yearly withdrawal rate |
+|---|---|---|---|
+| 10 years | ₹60,664 | ₹72,79,656 | 14.56% |
+| 15 years | ₹47,783 | ₹86,00,869 | 11.47% |
+| 20 years | ₹41,822 | ₹1,00,37,281 | 10.04% |
+| 25 years | ₹38,591 | ₹1,15,77,243 | 9.26% |
+| 30 years | ₹36,688 | ₹1,32,07,762 | 8.81% |
+
+Stretching the plan from 20 to 30 years cuts the monthly income by only a modest amount, because the later years are funded mostly by returns.
+
+## Practical points for running an SWP
+
+Withdrawals are made by redeeming units at that day's NAV, so the number of units falls a little faster when markets are down. Many retirees keep one to two years of withdrawals in a liquid or short duration debt fund and run the SWP from there, refilling it from the equity fund after good years. The calculator assumes withdrawals at the end of each month; withdrawing at the start of each month instead leaves ₹60,84,253 after 15 years.
+
+## Common mistakes
+
+- **Ignoring inflation.** A fixed ₹30,000 buys only about ₹12,518 worth of today's goods after 15 years at 6% inflation. Plan to raise withdrawals over time.
+- **Using an equity return for the whole corpus.** If half the money sits in debt funds, the blended return is lower than the equity figure.
+- **Forgetting sequence risk.** A market fall in the first years of withdrawals does far more damage than the same fall later.
+- **Starting an SWP inside the exit load period.** Redemptions within the first year often carry a 1% exit load.
+- **Treating the full withdrawal as taxable income.** Only the gain part of each redemption is taxed as capital gains; the rest is your own capital coming back.

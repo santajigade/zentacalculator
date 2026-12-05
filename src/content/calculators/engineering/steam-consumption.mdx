@@ -5,7 +5,7 @@ category: engineering
 intro: "Steam heats a product by condensing and giving up its latent heat. This steam consumption calculator finds the heat duty to warm a flowing liquid and the steam flow in kg/h needed to supply it at your steam pressure, including an allowance for losses.\n\nProcess, utility and instrument engineers use it to size steam control valves, steam traps and flow meters, to check boiler load and to compare heating options before a heat exchanger is specified."
 keywords: [steam consumption calculator, steam consumption formula, steam required to heat water, kg of steam per hour, steam flow calculation heat exchanger, latent heat of steam, steam load calculation]
 published: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-05
 variables:
   - { id: m, label: Product mass flow, family: massflow, unit: kgh, imperialUnit: lbh, default: 5000, min: 0 }
   - { id: cp, label: Product specific heat (cp), suffix: kJ/kg·K, default: 4.19, min: 0, help: 'Water 4.19 · Milk about 3.9 · Light oil about 2.0 · Air 1.005' }
@@ -33,6 +33,8 @@ faq:
     a: "Not per kilogram. Latent heat falls as pressure rises, from 2,257 kJ/kg at atmospheric pressure to 1,999 kJ/kg at 10 bar(g), so low pressure steam carries more usable heat per kg. Higher pressure gives a hotter steam temperature and a smaller heat exchanger, and lets steam be distributed in smaller pipes."
   - q: How does steam consumption relate to boiler capacity?
     a: "Add the consumption of all users that run at the same time, then add distribution losses and a margin. A boiler rated 'from and at 100 °C' produces less steam when the feedwater is colder or the pressure is higher, so convert the rating before comparing it with the steam demand."
+  - q: "How do I calculate steam for heating a batch tank?"
+    a: "Work out the heat for the whole batch, mass × cp × temperature rise, and divide it by hfg × heat utilisation. Heating 2,000 kg of water by 60 K with 3 bar(g) steam needs about 248 kg of steam; spread over 30 minutes that is an average of 496 kg/h."
 related: [engineering/heat-duty, engineering/tank-heater-sizing, engineering/boiler-efficiency, engineering/pipe-heat-loss, engineering/lmtd, engineering/mass-flow-rate]
 ---
 
@@ -101,3 +103,16 @@ When the condensate returns to an atmospheric tank, part of it flashes back to s
 - **Mixing kJ and kW without hours.** kW is kJ/s; a duty in kW divided by kJ/kg gives kg/s, which must be multiplied by 3,600 for kg/h.
 - **Ignoring heat losses and the vessel.** Open tanks lose heat from the surface, and batch heating also warms the vessel steel; a 100% utilisation figure is never reached.
 - **Sizing for running load only.** Cold start-up and stalled condensate drainage can multiply the load, and an undersized trap waterlogs the heater.
+
+## Batch heating: steam to warm a tank
+
+The calculator works with flows, but a batch can be handled the same way. A jacketed tank holds **2,000 kg** of water to be heated from 20 °C to 80 °C in **30 minutes** with 3 bar(g) steam:
+
+- Heat needed = 2,000 × 4.19 × 60 = **502,800 kJ**
+- Average heat duty = 502,800 ÷ 1,800 s = **279.3 kW**
+- Steam for the batch = 502,800 ÷ (2,133 × 0.95) = **248.1 kg**
+- Average steam flow = 248.1 ÷ 0.5 h = **496.3 kg/h**
+
+To get these figures from the calculator, enter the batch mass divided by the heating time in hours as the product flow (4,000 kg/h). The vessel heats up too: 600 kg of stainless steel at about 0.5 kJ/kg·K takes another 18,000 kJ, or 8.9 kg of steam, 3.6% on top of the water.
+
+The average hides the shape of the load. At the start the jacket sees cold water and condenses steam much faster than the average; near the end the temperature difference is small and the flow falls away. Size the control valve and the trap for the start of the batch, not the average.

@@ -2,10 +2,10 @@
 title: Gratuity Calculator
 description: Calculate gratuity from last drawn basic + DA and years of service using the 15/26 formula — with the ₹20 lakh tax-exempt limit.
 category: finance
-intro: "Gratuity is a lump sum paid by an employer when an employee leaves after five or more years of service. In India, it is calculated under the Payment of Gratuity Act."
+intro: "Gratuity is a lump sum an employer in India pays when you leave after at least five years of continuous service, under the Payment of Gratuity Act. This gratuity calculator applies the 15/26 or 15/30 formula and shows the tax-free and taxable parts.\n\nEmployees use it before resigning or retiring to check the payout, and HR and payroll teams use it for full and final settlements."
 keywords: [gratuity calculator, gratuity formula, 15/26 formula, gratuity calculation india, gratuity tax exemption, payment of gratuity act, gratuity eligibility, gratuity 5 years]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: S, label: Last drawn monthly basic + DA, family: currency, prefix: '₹', default: 50000, min: 0, decimals: 0 }
   - { id: y, label: Years of service, family: none, suffix: years, default: 10.67, min: 0, help: 'Use decimals for months, for example 10 years 8 months = 10.67.' }
@@ -33,6 +33,10 @@ faq:
     a: Permanent employees after 5 years of continuous service. Under the new labour codes, fixed-term employees become eligible after 1 year. There is no minimum on death or disability.
   - q: Is gratuity taxable?
     a: For private employees gratuity is tax-free up to ₹20 lakh over your whole career. Government employees get up to ₹25 lakh. Anything above is taxed at your slab rate.
+  - q: "Do HRA, bonus or special allowance count in gratuity salary?"
+    a: "No. Only the last drawn basic pay plus dearness allowance is used. Allowances, bonus, overtime and reimbursements are left out of the formula."
+  - q: "Can an employer pay more gratuity than the formula gives?"
+    a: "Yes. An employer can pay more under its own scheme or your contract, but the tax exemption is still capped at ₹20 lakh for private sector employees, and anything above is taxed at your slab rate."
 related: [finance/epf, finance/income-tax-india, finance/retirement-corpus, finance/hra-exemption]
 ---
 
@@ -91,3 +95,38 @@ The labour codes require basic pay plus DA to be at least **50% of total pay**. 
 ## Keep in mind
 
 Employers must pay gratuity within 30 days of it becoming due, or pay interest on the delay. Check your appointment letter for any gratuity scheme more generous than the law.
+
+## How service is counted
+
+With ₹50,000 of basic plus DA, each counted year adds 15 × 50,000 ÷ 26 = ₹28,846. A final part-year counts only if it is more than 6 months:
+
+| Service | Years counted | Gratuity (covered employer) |
+|---|---|---|
+| 4 years 11 months | 5 | ₹1,44,231 |
+| 5 years 0 months | 5 | ₹1,44,231 |
+| 7 years 5 months | 7 | ₹2,01,923 |
+| 7 years 7 months | 8 | ₹2,30,769 |
+| 12 years 6 months | 12 | ₹3,46,154 |
+| 19 years 9 months | 20 | ₹5,76,923 |
+
+The 4 years 11 months row shows the formula value, but no gratuity is payable on resignation before 5 years of continuous service except on death or disability.
+
+## Worked example: employer not covered by the Act
+
+The same ₹50,000 and 10 years 8 months with an employer outside the Act: only completed years count and the divisor is 30, so gratuity = 15 × 50,000 × 10 ÷ 30 = **₹2,50,000**, against ₹3,17,308 under the Act.
+
+## Worked example: when part becomes taxable
+
+A senior employee with ₹2,00,000 basic plus DA retires after 30 years. Gratuity = 15 × 2,00,000 × 30 ÷ 26 = **₹34,61,538**. The first ₹20,00,000 is exempt and **₹14,61,538** is added to taxable income for the year.
+
+## What counts as salary for gratuity
+
+Only basic pay and dearness allowance count, as the last drawn monthly figure. HRA, conveyance, special allowance, bonus, overtime and employer PF contributions are left out. That is why gratuity on a ₹1 lakh CTC with a ₹40,000 basic is far smaller than many people expect. Commission that is a fixed percentage of turnover can count as wages in some cases, so check your salary slip and the employer's policy.
+
+## Common mistakes
+
+- **Using gross salary or CTC.** Enter basic plus DA only.
+- **Rounding exactly 6 months up.** The final part-year must be more than 6 months; 12 years 6 months counts as 12.
+- **Treating the ₹20 lakh exemption as per employer.** It is a lifetime limit across all the gratuity you receive as a private sector employee.
+- **Using 26 for a non-covered employer.** Employers outside the Act use 30 and completed years only.
+- **Assuming the 5 year rule applies on death or disability.** Gratuity is payable to the employee or nominee with no minimum service in those cases.

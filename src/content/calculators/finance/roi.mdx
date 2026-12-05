@@ -2,10 +2,10 @@
 title: ROI Calculator (Return on Investment)
 description: Calculate return on investment (ROI), gain and annualized return from the amount invested and the final value.
 category: finance
-intro: "Return on investment compares the gain from an investment with its cost. It is the simplest way to judge whether something was worth it. This free ROI calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Return on investment compares the gain from an investment with what it cost, as a percentage of the amount put in. This ROI calculator gives the net gain, the total ROI and the annualized ROI from the cost, final value and holding period.\n\nInvestors, business owners and marketers use it to judge whether a share, property, campaign or equipment purchase paid off, and to compare options that lasted different lengths of time."
 keywords: [roi calculator, return on investment, roi formula, investment return, annualized roi, profit percentage]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: I, label: Amount invested, family: currency, default: 10000, min: 0, decimals: 2 }
   - { id: F, label: Final value (returned), family: currency, default: 15000, min: 0, decimals: 2 }
@@ -28,6 +28,10 @@ faq:
     a: It depends on the risk and time. A safe deposit might give 5–7% a year, while equities have averaged around 10–12% over long periods. Riskier investments should offer a higher expected ROI.
   - q: Can ROI be negative?
     a: Yes. If the final value is less than what you invested, ROI is negative, showing a loss.
+  - q: "Is annualized ROI the same as CAGR?"
+    a: "Yes, when there is one amount invested at the start and one value at the end. Both are (final ÷ invested)^(1/years) − 1. With several deposits or withdrawals, use XIRR instead."
+  - q: "How do I include dividends or rent in ROI?"
+    a: "Add the income received to the final value before calculating. 10,000 that grows to 15,000 and also pays 1,200 has a total ROI of 62%."
 related: [finance/cagr, finance/break-even, math/percentage-change]
 ---
 
@@ -84,8 +88,41 @@ Rental yield (yearly rent ÷ price) gives the income part. Add expected price gr
 - Ignoring **fees, taxes and inflation**, which can turn a positive ROI into a loss in real terms.
 - Comparing ROI over **different time periods** without annualizing.
 - Counting **revenue instead of profit** for business decisions.
+- **Leaving out income received during the period**, such as dividends, interest or rent, which understates the return.
+- **Averaging yearly returns instead of compounding.** Returns of +50% and then −50% average 0%, but 100 becomes 150 and then 75, a 25% loss.
 
 ## Limits
 
 - ROI ignores risk — a high ROI may come with high chance of loss.
 - It ignores the timing of cash flows within the period. For projects with many cash flows, use NPV or IRR.
+
+## Worked example: costs and tax included
+
+The default example ignores costs. Suppose buying and selling each cost 1% and gains are taxed at 10%:
+
+- Total cost = 10,000 + 100 fee = 10,100
+- Net proceeds = 15,000 − 150 fee = 14,850
+- Gain before tax = 4,750, an ROI of **47.03%**
+- Tax at 10% = 475, leaving 4,275, an ROI of **42.33%**
+- Annualized over 3 years = **12.49%** a year instead of 14.47%
+
+To check it in the calculator, enter 10,100 as the amount invested and 14,375 as the final value.
+
+## Worked example: income received during the holding period
+
+If the same investment also paid 1,200 of dividends or rent over the 3 years, add it to the final value: (15,000 + 1,200 − 10,000) ÷ 10,000 = **62%** total, or 17.45% a year. This treats the income as if it were received at the end, which slightly understates the true return because earlier income could have been reinvested.
+
+## Total ROI to annualized ROI
+
+The same total ROI means very different yearly returns depending on how long it took:
+
+| Total ROI | 1 year | 3 years | 5 years | 10 years |
+|---|---|---|---|---|
+| 25% | 25.00% | 7.72% | 4.56% | 2.26% |
+| 50% | 50.00% | 14.47% | 8.45% | 4.14% |
+| 100% | 100.00% | 25.99% | 14.87% | 7.18% |
+| 200% | 200.00% | 44.22% | 24.57% | 11.61% |
+
+## Adjusting for inflation
+
+At 6% inflation, the default 14.47% a year is a real return of 1.1447 ÷ 1.06 − 1 = **7.99%**. The [real rate of return calculator](/finance/real-return/) handles tax and inflation together.

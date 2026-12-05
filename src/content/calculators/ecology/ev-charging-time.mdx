@@ -2,10 +2,10 @@
 title: EV Charging Time Calculator
 description: Work out how long it takes to charge an electric car from your current level to a target — at home, on a wallbox or at a fast charger.
 category: ecology
-intro: "How long an electric vehicle takes to charge depends on its battery size, how much charge it needs and the power of the charger. Charging slows down as the battery fills. This free EV charging time calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Charging time for an electric car is the energy the battery needs, divided by the charger power after losses. This EV charging time calculator works out the hours, the kWh drawn from the grid and the cost of a charge from any start and target level.\n\nEV owners use it to plan overnight charging and road trips, and fleet managers and installers use it to choose between a 7.4 kW, 11 kW or 22 kW charger for a site."
 keywords: [ev charging time calculator, electric car charging time, how long to charge ev, ev charger kw, fast charging time, 7.4 kw charger time]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: B, label: Battery capacity (usable), suffix: kWh, default: 60, min: 0 }
   - { id: st, label: Current charge level, family: percent, unit: '%', default: 20, min: 0, max: 1 }
@@ -27,6 +27,10 @@ faq:
     a: To protect the battery, the car reduces charging power as it fills. The last 20% can take as long as the first 60%.
   - q: What charger power can my car accept?
     a: Check the car’s maximum AC charging rate (often 7–11 kW, some 22 kW) and maximum DC rate. The car charges at the lower of the charger’s and the car’s limit.
+  - q: "How many km of range does an hour on a 7.4 kW charger add?"
+    a: "About 42 km for a car using 0.16 kWh/km, after 90% charging efficiency. A less efficient SUV adds less."
+  - q: "Why does my car charge at 7 kW on a 22 kW public charger?"
+    a: "On AC the car converts the power itself, and many onboard chargers are limited to 7.4 kW or 11 kW. The car always charges at the lower of its own limit and the charger rating."
 related: [ecology/solar-system-size, electronics/battery-charge-time, ecology/ev-vs-petrol, ecology/battery-storage, ecology/solar-output, everyday-life/fuel-cost]
 ---
 
@@ -70,3 +74,58 @@ Many manufacturers recommend charging to about 80% for daily driving and to 100%
 ## Cost per km
 
 Divide the cost of a charge by the range added. If 40 kWh costs 6.00 and adds 250 km, that is 2.4 per 100 km. Compare with fuel using the [EV vs petrol calculator](/ecology/ev-vs-petrol/).
+
+## Worked example: the default home charge
+
+A 60 kWh usable battery from 20% to 80% on a 7.4 kW wallbox at 90% efficiency:
+
+- Energy into the battery = 60 × (0.80 − 0.20) = 36 kWh
+- Energy from the grid = 36 ÷ 0.9 = **40.0 kWh**
+- Time = 40.0 ÷ 7.4 = 5.41 h, or **5 h 24 min**
+- Cost at 0.15 per kWh = **6.00**
+
+At a consumption of 0.16 kWh/km that charge adds about 225 km of range.
+
+## Worked example: a DC fast-charging stop
+
+A car with a 77 kWh battery plugs into a 150 kW charger at 10%. Its charging curve averages about 100 kW from 10% to 50% and 60 kW from 50% to 80% (95% efficiency on DC):
+
+- 10% to 50%: 77 × 0.40 ÷ 0.95 ÷ 100 = 19 min
+- 50% to 80%: 77 × 0.30 ÷ 0.95 ÷ 60 = 24 min
+- Total 10% to 80%: about **44 minutes**
+
+If the driver stays to 100% at an average of 20 kW, the last 20% alone adds 49 minutes. That is why the calculator gives realistic DC times only when you enter the car's average power over the range, not the charger's label.
+
+## Range added per hour of charging
+
+At 0.16 kWh/km and 90% efficiency:
+
+| Charger | Range added per hour |
+|---|---|
+| 2.3 kW socket | 13 km |
+| 3.3 kW socket | 19 km |
+| 7.4 kW wallbox | 42 km |
+| 11 kW wallbox | 62 km |
+| 22 kW AC | 124 km |
+| 50 kW DC | 281 km |
+
+## Cost of the default 20% to 80% charge
+
+| Where you charge | Price per kWh | Cost of 40.0 kWh | Cost per km |
+|---|---|---|---|
+| Off-peak home tariff | 0.08 | 3.20 | 1.42 |
+| Standard home tariff | 0.15 | 6.00 | 2.67 |
+| Workplace or AC public | 0.30 | 12.00 | 5.33 |
+| DC rapid charger | 0.55 | 22.00 | 9.78 |
+
+## The car's limit sets the speed
+
+On AC, the charger inside the car does the conversion, so a car with a 7.4 kW onboard charger takes 5 h 24 min on a 22 kW post, not the 1 h 49 min the post rating suggests. Enter the lower of the car's AC limit and the charger power. On DC the car's battery management sets the power curve.
+
+## Common mistakes
+
+- **Using gross battery capacity.** Cars keep a hidden buffer. Enter the usable kWh from the specification, which can be 5% to 10% lower than the headline figure.
+- **Forgetting charging losses.** Without efficiency, a home charge looks about 10% shorter and cheaper than it really is. Cold weather and low-power sockets have the highest losses.
+- **Assuming full power to 100%.** Fast charging tapers sharply above about 80%, so time per percent rises toward the end.
+- **Ignoring single-phase supply.** An 11 kW or 22 kW wallbox needs a three-phase supply. On a single-phase home the same unit delivers at most about 7.4 kW.
+- **Entering the charge as kWh instead of percent.** Start and target are battery percentages; the calculator multiplies them by the usable capacity.

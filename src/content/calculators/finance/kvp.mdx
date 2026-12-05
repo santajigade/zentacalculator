@@ -2,10 +2,10 @@
 title: KVP Calculator (Kisan Vikas Patra)
 description: Calculate Kisan Vikas Patra maturity — your money doubles in 115 months at the current 7.5% rate. See the maturity value for any amount.
 category: finance
-intro: "Kisan Vikas Patra is a government savings certificate that doubles your money over a fixed period. The doubling time depends on the current interest rate. This free KVP calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Kisan Vikas Patra is a post office savings certificate that doubles the amount invested over a fixed number of months set by the interest rate. This KVP calculator shows the months to double and the maturity value for any deposit.\n\nConservative savers, retirees and parents use it to compare KVP with NSC, bank FDs and PPF, and to plan when a lump sum will double for a known future need."
 keywords: [kvp calculator, kisan vikas patra calculator, kvp interest rate, kvp maturity, kvp 115 months, post office kvp, money double scheme]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: P, label: Investment amount, family: currency, prefix: '₹', default: 100000, min: 1000, decimals: 0 }
   - { id: r, label: Interest rate (compounded yearly), family: percent, unit: '%', default: 7.5, min: 0.0001, max: 0.3 }
@@ -23,6 +23,10 @@ faq:
     a: Yes. Interest is taxable at your slab rate, either yearly on an accrual basis or at maturity. KVP has no 80C benefit.
   - q: Can I withdraw KVP early?
     a: After 2 years and 6 months, with a reduced rate. Earlier withdrawal is allowed only in special cases such as the holder’s death.
+  - q: "What annual return does KVP really give?"
+    a: "At the current 7.5% the money doubles in 115 months, an effective yearly return of 7.50%. After 30% tax at maturity the yearly return is about 5.69%."
+  - q: "Does a new KVP rate change the period for certificates I already hold?"
+    a: "No. The rate and doubling period on the date of purchase stay fixed for that certificate until it matures."
 related: [finance/post-office-mis, finance/present-value, finance/rd, finance/nsc, finance/doubling-time, finance/fd, finance/ppf]
 ---
 
@@ -71,3 +75,44 @@ At 7.5% compounded yearly, that is 115 months.
 ## Who KVP suits
 
 KVP suits conservative savers who want a guaranteed, government-backed return and do not need the money for about 10 years. For tax savings, [NSC](/finance/nsc/) or [PPF](/finance/ppf/) may be better.
+
+## Worked example: ₹1,00,000 at 7.5%
+
+- Months to double = ln 2 ÷ ln(1.075) × 12 = 115.01, rounded to **115 months** (9 years 7 months)
+- Maturity value = 2 × ₹1,00,000 = **₹2,00,000**
+- Interest earned = ₹1,00,000
+
+The rule of 72 gives a quick check: 72 ÷ 7.5 = 9.6 years, or 115 months, the same answer.
+
+## What doubling in 115 months means as a yearly return
+
+Doubling in 115 months is an effective annual return of 2^(12 ÷ 115) − 1 = **7.50%**, which matches the stated rate. This is the figure to use when comparing KVP with an FD or a debt fund.
+
+## After tax and after inflation
+
+KVP interest is fully taxable. If the ₹1,00,000 gain is taxed at 30% at maturity, the investor keeps ₹1,70,000, an after-tax yearly return of about **5.69%**. With 5% average inflation over the term, the ₹2,00,000 maturity is worth about ₹1,25,304 in today's money. Use the [real rate of return calculator](/finance/real-return/) to check this for your own tax slab.
+
+## Interest rate and doubling period
+
+The government sets the rate each quarter, and the doubling period follows from the formula:
+
+| Rate (compounded yearly) | Exact months | Rounded period |
+|---|---|---|
+| 6.5% | 132.1 | 132 months (11 y 0 m) |
+| 7.0% | 122.9 | 123 months (10 y 3 m) |
+| 7.2% | 119.6 | 120 months (10 y 0 m) |
+| 7.5% | 115.0 | 115 months (9 y 7 m) |
+| 7.8% | 110.7 | 111 months (9 y 3 m) |
+| 8.0% | 108.1 | 108 months (9 y 0 m) |
+
+## How KVP is bought and held
+
+KVP certificates are bought at any post office or through some banks, in denominations from ₹1,000 with no upper limit. They can be held singly or jointly, transferred between post offices and pledged as security for a loan. The rate locked in on the purchase date applies until maturity, even if later rates change.
+
+## Common mistakes
+
+- **Expecting regular interest payouts.** KVP pays nothing until maturity. For monthly income, the [Post Office MIS calculator](/finance/post-office-mis/) fits better.
+- **Comparing the doubling period with a simple interest rate.** Doubling in 115 months is compounding, not 100% ÷ 9.6 years of simple interest.
+- **Claiming 80C on KVP.** KVP gives no deduction under Section 80C. NSC and PPF do, under the old regime.
+- **Assuming early encashment returns the full rate.** After 2 years and 6 months the certificate can be encashed, but at a reduced value set by the post office table, not 2 × deposit.
+- **Forgetting the rate lock.** A certificate bought at an older rate keeps that rate and period, so its maturity date may differ from one bought today.

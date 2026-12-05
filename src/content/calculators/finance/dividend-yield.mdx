@@ -2,10 +2,10 @@
 title: Dividend Yield Calculator
 description: Calculate dividend yield from annual dividend and share price — and the yearly income from your investment.
 category: finance
-intro: "Dividend yield is the annual dividend as a percentage of the share price. It shows how much income a stock pays relative to its cost."
+intro: "Dividend yield is the yearly dividend a company pays per share, expressed as a percentage of the current share price. This dividend yield calculator also turns the yield into the yearly income an investment would pay.\n\nIncome investors, retirees and anyone building a dividend portfolio use it to compare shares, funds and REITs, and to estimate how much capital is needed for a target passive income."
 keywords: [dividend yield, dividend income, stock yield, dividend calculator, passive income, annual dividend]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: D, label: Annual dividend per share, family: currency, default: 2.4, min: 0, decimals: 4 }
   - { id: P, label: Share price, family: currency, default: 60, min: 0, decimals: 2 }
@@ -26,6 +26,10 @@ faq:
     a: Trailing yield uses dividends paid over the last 12 months. Forward yield uses the expected dividends for the next 12 months. Use the same type when comparing shares.
   - q: Why did my dividend yield change when the dividend did not?
     a: Because yield is dividend ÷ price. When the share price rises the yield falls, and when the price falls the yield rises.
+  - q: "How much do I need to invest to earn a set dividend income?"
+    a: "Divide the yearly income you want by the dividend yield. At a 4% yield, 30,000 a year needs 750,000 invested."
+  - q: "Does the share price fall when a dividend is paid?"
+    a: "Usually yes. On the ex-dividend date the price tends to drop by roughly the dividend amount, because new buyers no longer receive that payment. Market moves on the day can hide the effect."
 related: [finance/roi, finance/compound-interest]
 ---
 
@@ -90,3 +94,59 @@ Dividends are usually taxable as income in the year you receive them. Rates and 
 - **Payout ratio** — the share of profits paid as dividends. Very high ratios may not be sustainable.
 - **Dividend history** — consistent growth is a good sign.
 - **Taxes** — dividends are often taxed, and foreign shares may have withholding tax.
+
+## Worked example: income from the default inputs
+
+A share pays 2.40 a year and trades at 60. With 10,000 invested:
+
+- Yield = 2.40 ÷ 60 = **4%**
+- Shares bought = 10,000 ÷ 60 = 166.7
+- Annual dividend income = 10,000 × 0.04 = **400**, or 33.33 a month
+
+## Worked example: capital for a target income
+
+To receive 30,000 a year from shares yielding 4%, divide the income by the yield: 30,000 ÷ 0.04 = **750,000**. In the calculator, press × on Amount invested and type the income you want. At a 3% yield the same income would need 1,000,000, which shows how sensitive income planning is to the yield you assume.
+
+## Same dividend, different prices
+
+The dividend stays at 2.40, but the yield moves with the share price. Here is what 10,000 buys at each price:
+
+| Share price | Yield | Shares bought | Yearly income |
+|---|---|---|---|
+| 30 | 8.0% | 333.3 | 800.00 |
+| 40 | 6.0% | 250.0 | 600.00 |
+| 48 | 5.0% | 208.3 | 500.00 |
+| 60 | 4.0% | 166.7 | 400.00 |
+| 80 | 3.0% | 125.0 | 300.00 |
+| 120 | 2.0% | 83.3 | 200.00 |
+
+Buying when the price is low locks in a higher income for the same money, provided the dividend itself holds up.
+
+## Income after withholding tax
+
+Dividends from foreign shares often have tax withheld at source before they reach you. On the default 400 of income:
+
+| Withholding rate | Income received | Effective yield |
+|---|---|---|
+| 0% | 400.00 | 4.00% |
+| 10% | 360.00 | 3.60% |
+| 15% | 340.00 | 3.40% |
+| 25% | 300.00 | 3.00% |
+
+Some of this can often be credited against tax at home under a tax treaty, but the cash you actually receive is the lower figure.
+
+## Checking whether the dividend is safe
+
+If the company earns 4.00 per share, the payout ratio is 2.40 ÷ 4.00 = 60%, which leaves room to keep paying in a weaker year. Also look at free cash flow, debt levels and whether the dividend has been held or raised through past downturns. A dividend paid out of borrowing is a warning sign even when the yield looks attractive.
+
+## Growth versus a higher starting yield
+
+A 2% yield growing 10% a year overtakes a flat 4% yield in year 8 (2 × 1.1ⁿ = 4 gives n = 7.3). Over 15 years the flat payer delivers 60 per 100 invested, against 63.5 from the grower, so the cumulative total takes longer to catch up than the yearly payment does.
+
+## Common mistakes
+
+- **Annualising a one-off special dividend.** A special payout inflates the trailing yield for a year. Use only the regular dividend.
+- **Buying just before the ex-dividend date for the payment.** The price usually drops by about the dividend on the ex-date, so a 0.60 quarterly payment is offset by a similar price fall, and it may be taxed.
+- **Comparing a trailing yield with a forward yield.** Use the same basis for every share you compare.
+- **Ignoring the payout ratio.** A yield of 8% with a payout ratio above 100% is often cut within a year or two.
+- **Forgetting fund expenses.** A dividend fund showing a 4% portfolio yield pays less to you after its expense ratio.

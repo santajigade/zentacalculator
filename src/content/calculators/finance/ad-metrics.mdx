@@ -2,10 +2,10 @@
 title: CPM, CPC, CTR and CPA Calculator
 description: Calculate CPM, CPC, CTR, conversion rate and cost per acquisition from ad spend, impressions, clicks and conversions — all in one place.
 category: finance
-intro: "CPM, CPC, CTR and CPA are the basic metrics of digital advertising. They show how much your ads cost and how well they turn impressions into clicks and customers."
+intro: "CPM, CPC, CTR, conversion rate and CPA are the core measures of paid advertising, linking spend to impressions, clicks and customers. This CPM CPC CTR calculator works out all five at once from four numbers in any ad report.\n\nMedia buyers, small business owners and agencies use it to compare campaigns across platforms, plan budgets for a target number of conversions, and see which step of the funnel is costing the most."
 keywords: [cpm calculator, cpc calculator, ctr calculator, cpa calculator, conversion rate calculator, cost per click, cost per thousand impressions, ad metrics]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: sp, label: Ad spend, family: currency, default: 500, min: 0, decimals: 2 }
   - { id: im, label: Impressions, default: 100000, min: 1, decimals: 0 }
@@ -31,6 +31,10 @@ faq:
     a: CPC = CPM ÷ (CTR × 1,000). A 5 CPM with a 1.5% CTR gives a CPC of about 0.33.
   - q: What is the difference between CPA and CAC?
     a: CPA is the ad cost per conversion (which may be a lead or a sale). CAC includes all sales and marketing costs to win a paying customer.
+  - q: "How do I work out the budget for a target number of conversions?"
+    a: "Multiply the number of conversions by your CPA. At the default CPA of 11.11, 100 conversions need about 1,111 of spend, and roughly 222,222 impressions at a 1.5% CTR and 3% conversion rate."
+  - q: "What is the highest CPC I can afford?"
+    a: "Profit per sale × conversion rate. If a sale leaves 14.00 of gross profit and 3% of clicks buy, the break-even CPC is 0.42."
 related: [finance/roas, finance/customer-lifetime-value, math/percentage, finance/break-even]
 ---
 
@@ -77,3 +81,42 @@ Benchmarks vary widely by industry, country and offer — compare against your o
 ## From CPA to profit
 
 A campaign is profitable when CPA is below the profit from each conversion. Use the [ROAS calculator](/finance/roas/) for revenue-based campaigns and the [customer lifetime value calculator](/finance/customer-lifetime-value/) when customers buy repeatedly.
+
+## Worked example: planning a budget for 100 conversions
+
+The default campaign spent 500 for 45 conversions. To get 100 conversions at the same rates:
+
+- Budget = 100 × CPA 11.11 = **1,111.11**
+- Clicks needed = 100 ÷ 3% = **3,333**
+- Impressions needed = 3,333 ÷ 1.5% = **222,222**
+
+If the audience is too small to deliver that many impressions, frequency rises and CTR usually falls, so the real CPA for a scaled campaign is often higher than the test figure.
+
+## What CPC you get from a CPM and CTR
+
+CPC = CPM ÷ (CTR × 1,000). The same CPM can give very different click costs:
+
+| CPM | CTR 0.5% | CTR 1% | CTR 2% | CTR 4% |
+|---|---|---|---|---|
+| 2 | 0.40 | 0.20 | 0.10 | 0.05 |
+| 5 | 1.00 | 0.50 | 0.25 | 0.12 |
+| 10 | 2.00 | 1.00 | 0.50 | 0.25 |
+| 20 | 4.00 | 2.00 | 1.00 | 0.50 |
+
+A creative that doubles CTR halves the cost per click without any change in what the platform charges for impressions.
+
+## Break-even CPA and maximum CPC
+
+A product sells for 40 with a 35% gross margin, so each sale leaves 14.00 before advertising. That is the highest CPA that does not lose money. At a 3% conversion rate the highest CPC you can afford is 14.00 × 0.03 = **0.42**. Bidding above that loses money on every first order unless customers come back, which is where the [customer lifetime value calculator](/finance/customer-lifetime-value/) helps.
+
+## Where the numbers come from
+
+Impressions and clicks come from the ad platform. Conversions are better taken from your own analytics or order system, because platforms count conversions with their own attribution windows (for example 7 days after a click or 1 day after a view) and each platform may claim the same sale. When the platform report and the shop report disagree, use the shop figure for CPA and note the difference.
+
+## Common mistakes
+
+- **Comparing CTR across placements.** A 0.4% CTR is normal for a display banner but poor for a search ad. Compare against the same placement and audience.
+- **Writing CTR as a decimal and a percentage in the same sheet.** 0.015 and 1.5% are the same; 1.5 entered as a fraction would mean 150%.
+- **Reading CPM as cost per million.** The M is the Roman numeral for 1,000, so CPM is the cost of 1,000 impressions.
+- **Judging a campaign on CPC alone.** Cheap clicks that never convert give a high CPA. The final test is CPA against profit per sale.
+- **Adding up conversions from several platforms.** Overlapping attribution can count one sale two or three times, making blended CPA look better than it is.

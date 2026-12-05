@@ -2,10 +2,10 @@
 title: Rule of 72 — Doubling Time Calculator
 description: Find how many years it takes for money to double at any interest rate — exact result plus the Rule of 72 estimate.
 category: finance
-intro: "The rule of 72 estimates how long money takes to double: divide 72 by the annual interest rate. At 8%, money doubles in about 9 years. This free doubling time calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Doubling time is how long an investment, a debt or a price level takes to grow to twice its size at a steady yearly rate. This doubling time calculator gives the exact figure from logarithms next to the quick rule of 72 estimate.\n\nSavers, students and planners use it to compare returns, to see how fast a loan balance or inflation grows, and to check rough mental maths before a decision."
 keywords: [rule of 72, doubling time, how long to double money, investment doubling, compound growth]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: r, label: Annual return, family: percent, unit: '%', default: 8, min: 0.0001, max: 5 }
   - { id: t, label: Exact years to double, family: time, unit: yr, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: Exactly 10.24 years with yearly compounding. The rule of 72 gives 72 ÷ 7 ≈ 10.3 years.
   - q: What return do I need to double my money in 5 years?
     a: About 14.87% a year. The rule of 72 gives 72 ÷ 5 = 14.4%.
+  - q: "Does monthly compounding make money double faster?"
+    a: "Slightly. At 8% a year, yearly compounding doubles money in 9.01 years, monthly compounding in 8.69 years and continuous compounding in 8.66 years."
+  - q: "How long does it take for buying power to double?"
+    a: "Use the real return, (1 + return) ÷ (1 + inflation) minus 1. An 8% return with 5% inflation is a 2.86% real return, so buying power doubles in about 24.6 years."
 related: [finance/compound-interest, finance/cagr, finance/inflation]
 ---
 
@@ -80,3 +84,45 @@ At 6% inflation, prices double in about 12 years, which means your money's buyin
 ## Doubling again and again
 
 At 8%, 10,000 becomes 20,000 in 9 years, 40,000 in 18 years and 80,000 in 27 years. Each extra 9 years doubles it again — the essence of compounding.
+
+## Worked example at the default 8%
+
+- Exact: t = ln 2 ÷ ln(1.08) = 0.6931 ÷ 0.07696 = **9.01 years**
+- Rule of 72: 72 ÷ 8 = **9.00 years**
+- The estimate is off by only 0.08 months
+
+Compounding frequency changes the answer a little. At 8% compounded monthly the money doubles in 8.69 years, and with continuous compounding in 8.66 years (69.3 ÷ 8). The calculator assumes yearly compounding, which matches how most fund returns and CAGR figures are quoted.
+
+## How accurate are the rules of 72 and 70?
+
+Computed with yearly compounding:
+
+| Rate | Exact years | Rule of 72 | Rule of 70 | Rule of 72 error |
+|---|---|---|---|---|
+| 2% | 35.00 | 36.00 | 35.00 | +2.8% |
+| 4% | 17.67 | 18.00 | 17.50 | +1.9% |
+| 6% | 11.90 | 12.00 | 11.67 | +0.9% |
+| 8% | 9.01 | 9.00 | 8.75 | -0.1% |
+| 10% | 7.27 | 7.20 | 7.00 | -1.0% |
+| 12% | 6.12 | 6.00 | 5.83 | -1.9% |
+| 15% | 4.96 | 4.80 | 4.67 | -3.2% |
+| 20% | 3.80 | 3.60 | 3.50 | -5.3% |
+| 25% | 3.11 | 2.88 | 2.80 | -7.3% |
+
+The rule of 72 is almost exact near 8%. Below about 4% the rule of 70 is closer, and at 20% or more both rules underestimate, so use the exact figure.
+
+## Doubling after fees, tax and inflation
+
+What matters is the rate you actually keep. A fund earning 8% before a 1.5% yearly cost compounds at about 6.5%, which stretches the doubling time from 9.0 to 11.0 years. In buying power terms, an 8% return with 5% inflation is a real return of 1.08 ÷ 1.05 minus 1 = 2.86%, so purchasing power doubles only after **24.6 years**.
+
+## Debt doubles too
+
+An unpaid credit card balance at 36% a year compounded yearly doubles in 2.25 years; charged monthly at 3% a month it doubles in 1.95 years. The rule of 72 (72 ÷ 36 = 2) gives the right order of magnitude, but the exact formula shows how quickly a balance runs away when only minimum payments are made.
+
+## Common mistakes
+
+- **Applying the rule of 72 at very high rates.** At 25% the rule gives 2.88 years against an exact 3.11 years, an error of more than 7%.
+- **Mixing up percentage and decimal.** In the rule, divide 72 by 8, not by 0.08. The calculator's percent field takes 8 for 8%.
+- **Using a gross return.** Fund expenses, brokerage and tax all lower the compounding rate, and the doubling time grows faster than you might expect.
+- **Treating a nominal doubling as doubled wealth.** If prices also rise, the money buys much less than twice as much. Use the real return to judge buying power.
+- **Assuming a volatile asset doubles on schedule.** The formula assumes a steady rate. Shares that average 12% can take far longer to double if a crash comes early.

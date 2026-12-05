@@ -2,10 +2,10 @@
 title: Payback Period Calculator
 description: Calculate how long an investment takes to pay for itself from yearly savings or cash flow — simple and discounted payback.
 category: finance
-intro: "The payback period is how long an investment takes to earn back its cost. It is a quick way to compare projects and equipment purchases."
+intro: "The payback period is the time an investment takes to earn back its cost from the savings or cash it produces. This payback period calculator gives both the simple payback and the discounted payback at your chosen rate.\n\nBusiness owners, plant engineers and homeowners use it to screen equipment upgrades, solar panels and energy-saving projects quickly, and to rank several options before a fuller return analysis."
 keywords: [payback period calculator, payback period, discounted payback, break even time, solar payback, investment payback, roi years]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: C, label: Initial investment, family: currency, default: 300000, min: 0, decimals: 2 }
   - { id: A, label: Yearly savings or cash flow, family: currency, default: 60000, min: 0.01, decimals: 2 }
@@ -24,6 +24,10 @@ faq:
     a: Many businesses look for 2–5 years. Home solar systems commonly pay back in 4–8 years depending on sunshine and tariffs.
   - q: Why does discounted payback show no result?
     a: If yearly savings never exceed the interest on the investment (C × r ≥ A), the project never pays back in present-value terms.
+  - q: "Why is discounted payback longer than simple payback?"
+    a: "Each future saving is worth less today, so it takes more years of savings to recover the cost. At 8%, 60,000 a year recovers 3,00,000 in 6.64 years instead of 5."
+  - q: "How do I find payback when savings change every year?"
+    a: "Subtract each year's saving from the investment until the balance turns positive, then interpolate inside that year. Savings of 45,000 rising to 76,000 a year pay back a 3,00,000 system in about 5.1 years."
 related: [finance/roi, finance/present-value, ecology/solar-system-size, ecology/led-savings]
 ---
 
@@ -72,3 +76,50 @@ Payback ignores everything **after** the payback point. A project that pays back
 ## Uneven cash flows
 
 If savings vary year to year, subtract each year's cash flow from the investment until it reaches zero. The year in which the running balance turns positive is the payback year.
+
+## Worked example: year by year discounting
+
+An investment of 3,00,000 saves 60,000 a year and the discount rate is 8%. Simple payback is 3,00,000 ÷ 60,000 = **5 years**. Discounting each year's saving to today:
+
+| Year | Saving in today's money | Cumulative | Still to recover |
+|---|---|---|---|
+| 1 | 55,556 | 55,556 | -2,44,444 |
+| 2 | 51,440 | 1,06,996 | -1,93,004 |
+| 3 | 47,630 | 1,54,626 | -1,45,374 |
+| 4 | 44,102 | 1,98,728 | -1,01,272 |
+| 5 | 40,835 | 2,39,563 | -,60,437 |
+| 6 | 37,810 | 2,77,373 | -,22,627 |
+| 7 | 35,009 | 3,12,382 | 12,382 |
+
+The cumulative discounted saving passes 3,00,000 during year 7. Interpolating inside that year gives 6.65 years. The calculator solves the annuity formula for a fractional number of years and gives **6.64 years**. The small gap comes from straight line interpolation inside year 7; either figure is fine for ranking projects.
+
+## Worked example: uneven savings
+
+A 3,00,000 rooftop solar system saves more each year as tariffs rise:
+
+| Year | Saving | Running balance |
+|---|---|---|
+| 1 | 45,000 | −2,55,000 |
+| 2 | 52,000 | −2,03,000 |
+| 3 | 58,000 | −1,45,000 |
+| 4 | 64,000 | −81,000 |
+| 5 | 70,000 | −11,000 |
+| 6 | 76,000 | 65,000 |
+
+The balance turns positive during year 6, at about **5.1 years**. The calculator's single yearly figure would need an average of 58,312 a year to give the same result.
+
+## Payback and what comes after
+
+Payback does not say how much the project earns once it has paid back. Over a 10 year life, the default project has a net present value at 8% of **1,02,605**, so it creates value even though the discounted payback is 6.6 years. A project with a 3 year payback but only a 4 year life could have a lower NPV. Check longer-lived projects with the [present value calculator](/finance/present-value/) or [ROI calculator](/finance/roi/).
+
+## How the savings figure is measured
+
+For energy projects, yearly savings come from metered consumption before and after the change, multiplied by the tariff, minus any extra maintenance. For a machine purchase they come from labour saved, scrap reduced or extra output sold, less running costs. Using a vendor's best case figure instead of a measured baseline is the most common reason real payback turns out longer than planned.
+
+## Common mistakes
+
+- **Using gross savings instead of net cash flow.** Maintenance, insurance, financing cost and tax on extra profit all reduce the yearly figure.
+- **Ignoring subsidies and salvage value.** A capital subsidy cuts the investment entered; resale value at the end shortens effective payback.
+- **Choosing a discount rate below the cost of borrowing.** If the project is funded by a 10% loan, an 8% discount rate makes it look better than it is.
+- **Comparing payback across projects with very different lives.** Rank them with NPV or ROI as well, not payback alone.
+- **Assuming flat savings when prices change.** Rising electricity tariffs shorten solar payback; falling product prices lengthen machine payback.

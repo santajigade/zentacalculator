@@ -2,10 +2,10 @@
 title: Real Rate of Return Calculator (Inflation-Adjusted)
 description: Calculate your real return after inflation (and tax) from a nominal interest rate or investment return — see if your money is really growing.
 category: finance
-intro: "The real rate of return is what your investment earns after inflation. It shows whether your money is actually growing in buying power."
+intro: "The real rate of return is what an investment earns after inflation, and after tax if you include it, so it measures the growth in buying power. This real rate of return calculator uses the exact Fisher equation rather than simple subtraction.\n\nSavers, retirees and financial planners use it to check whether FDs, bonds or equity are beating inflation, and to choose a realistic return for long-term goal planning."
 keywords: [real rate of return, inflation adjusted return, real return calculator, fisher equation, real interest rate, after tax return, nominal vs real]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: n, label: Nominal return, family: percent, unit: '%', default: 7, min: -0.99 }
   - { id: tx, label: Tax on returns, family: percent, unit: '%', default: 0, min: 0, max: 1 }
@@ -24,6 +24,10 @@ faq:
     a: Yes. If inflation is higher than your after-tax return, your money is losing purchasing power even though the balance grows.
   - q: How does tax affect the real return?
     a: Tax reduces the nominal return first. A 7% FD taxed at 30% gives 4.9% after tax; with 5% inflation the real return is slightly negative.
+  - q: "What real return should I assume for a long-term plan?"
+    a: "Many planners use about 1% to 2% real for fixed deposits and bonds and 4% to 6% real for a diversified equity portfolio over long periods. Treat these as planning assumptions, not guarantees."
+  - q: "Is a negative real return always a bad investment?"
+    a: "Not always. An emergency fund in a savings account often earns a small negative real return, but it buys safety and instant access. A negative real return becomes a problem for long-term money that should be growing."
 related: [finance/inflation, finance/fd, finance/compound-interest, finance/cagr]
 ---
 
@@ -66,3 +70,49 @@ A goal planned in today's money needs a real return to reach it. Saving for some
 ## Real vs nominal growth over time
 
 At a 2% real return, money doubles in purchasing power in about 35 years. At 5% real, it doubles in about 14 years.
+
+## Worked example: the default inputs
+
+A 7% nominal return, no tax and 5% inflation:
+
+- After-tax return = 7% × (1 − 0) = 7%
+- Real return = 1.07 ÷ 1.05 − 1 = **1.90%**
+- Simple subtraction would give 2%, slightly too high
+
+Over 10 years, ₹1,00,000 grows to ₹1,96,715 in rupees, but its buying power grows only to the equivalent of **₹1,20,766** in today's prices.
+
+## Worked example: a taxed fixed deposit
+
+An FD pays 7.25%. The saver is in the 20% slab, which with 4% cess is 20.8%. Inflation is 5.5%.
+
+- After-tax return = 7.25% × (1 − 0.208) = **5.74%**
+- Real return = 1.0574 ÷ 1.055 − 1 = **0.23%**
+
+The deposit grows in rupees but loses buying power every year. Enter your own slab including cess to see the true picture.
+
+## Nominal growth versus real growth of ₹1,00,000
+
+At the default 7% nominal and 1.90% real:
+
+| Period | Value in rupees | Value in today's money |
+|---|---|---|
+| 5 years | ₹1,40,255 | ₹1,09,894 |
+| 10 years | ₹1,96,715 | ₹1,20,766 |
+| 20 years | ₹3,86,968 | ₹1,45,844 |
+| 30 years | ₹7,61,226 | ₹1,76,130 |
+
+## When the shortcut fails
+
+Subtracting inflation from the return works only when both are small. At a 30% return with 25% inflation the shortcut says 5%, but the exact real return is 4.00%. In high-inflation economies and for long horizons, always use the Fisher form.
+
+## Which inflation rate to use
+
+Consumer price inflation is the usual benchmark, but your own spending may inflate faster. Education and healthcare costs often rise faster than the headline index, so a goal for a child's college fees may need a higher inflation input than retirement living costs. The [inflation calculator](/finance/inflation/) shows how a cost grows at any rate.
+
+## Common mistakes
+
+- **Subtracting tax from the real return instead of the nominal one.** Tax is charged on the full nominal return, so apply it first, then adjust for inflation.
+- **Leaving out cess and surcharge.** A 30% slab is 31.2% with cess, which lowers the after-tax return a little more.
+- **Comparing a pre-tax FD with a tax-free PPF.** Set the tax box to 0 only for genuinely tax-free returns.
+- **Using last year's inflation for a 20-year plan.** Use a long-run average, not one unusual year.
+- **Forgetting that equity returns vary.** A 12% long-run average does not mean 12% each year, so the real return in any single year can be negative.

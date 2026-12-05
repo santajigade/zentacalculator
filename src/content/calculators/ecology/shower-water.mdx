@@ -2,10 +2,10 @@
 title: Shower Water & Energy Calculator
 description: Calculate how much water and energy your showers use — and what a low-flow head or shorter shower saves.
 category: ecology
-intro: "Showers use water and the energy to heat it. Shorter showers and low-flow heads cut both bills and emissions. This free shower water & energy calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Every shower uses a volume of water set by flow rate and minutes, plus the energy needed to heat it. This shower water calculator turns shower length, flow rate and showers per week into litres per shower, cubic metres per year and heating kWh.\n\nHouseholds use it to see what a low-flow head or a shorter shower would save, and sustainability teams use it to size hot water demand in homes, hostels and gyms."
 keywords: [shower water usage, litres per shower, water saving, low flow shower head, shower energy cost]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: t, label: Shower length, suffix: minutes, default: 8, min: 0 }
   - { id: f, label: Flow rate, family: flow, unit: Lmin, imperialUnit: gpm, default: 10, min: 0 }
@@ -26,6 +26,10 @@ faq:
     a: "Time how long it takes to fill a 5-litre bucket. 30 seconds means 10 L/min."
   - q: "How much water does a 10-minute shower use?"
     a: "About 60–120 litres, depending on the shower head flow rate."
+  - q: "Does a low-flow shower head save energy as well as water?"
+    a: "Yes, in the same proportion, because the energy is used to heat every litre. Moving from 10 to 7 L/min cuts both water and heating energy by 30%."
+  - q: "How much energy does one minute of showering use?"
+    a: "At 10 L/min and a 25 °C rise, one minute uses 10 L and about 0.29 kWh of heat, so each minute saved matters."
 related: [ecology/water-leak, everyday-life/electricity-cost, chemistry/specific-heat]
 ---
 
@@ -39,7 +43,7 @@ Enter the **shower length**, **flow rate** and **showers per week**. Water per s
 
 - **80 L** per shower
 - **87 m³** per year
-- About **2,530 kWh** a year to heat (25 °C rise)
+- About **2,540 kWh** a year to heat (25 °C rise)
 
 Switching to a 7 L/min head cuts water and heating energy by 30%.
 
@@ -69,3 +73,50 @@ A typical bath uses about 80–150 L. A short shower with a low-flow head uses a
 ## Heating energy
 
 Heating water takes about 4.186 kJ per litre per °C. Warming 80 L by 25 °C uses about 2.3 kWh. With an electric heater at 0.15 per kWh, that is about 0.35 per shower.
+
+## Worked example: low-flow head plus a shorter shower
+
+Start from the default household: 8-minute showers at 10 L/min, 21 showers a week.
+
+- Water per shower = 10 × 8 = **80 L**
+- Water per year = 80 × 21 × 52 = 87,360 L = **87.36 m³**
+- Heating energy = 87.36 m³ × 1,000 kg × 4.186 kJ/kg°C × 25 °C ÷ 3,600 = **2,540 kWh**
+
+Fitting a 7 L/min head alone saves 26.21 m³ a year. Cutting each shower to 6 minutes as well drops use to 45.86 m³, a saving of 41.50 m³ or **47.5%**. Because heating energy is proportional to volume, the kWh fall by the same 47.5%, about 1,206 kWh a year.
+
+## Temperature rise and energy
+
+The calculator assumes the water is warmed by 25 °C, for example from 15 °C mains to 40 °C at the head. Cold winter mains or a hotter shower raise the figure:
+
+| Temperature rise | Energy per 80 L shower | Energy per year (default household) |
+|---|---|---|
+| 15 °C | 1.40 kWh | 1,524 kWh |
+| 20 °C | 1.86 kWh | 2,032 kWh |
+| 25 °C | 2.33 kWh | 2,540 kWh |
+| 30 °C | 2.79 kWh | 3,047 kWh |
+| 35 °C | 3.26 kWh | 3,555 kWh |
+
+## Energy you actually buy
+
+The kWh result is the heat delivered to the water. What you pay for depends on the heater:
+
+| Water heater | Energy bought per year for 2,540 kWh of hot water |
+|---|---|
+| Electric storage or instant heater | 2,673 kWh |
+| Gas boiler (condensing) | 2,886 kWh |
+| Heat pump water heater (COP 3) | 847 kWh |
+| Solar thermal with electric backup (60% solar) | 1,069 kWh |
+
+Storage tanks and long pipe runs add standing losses on top of these figures, often 10% to 20% for a cylinder.
+
+## How to measure flow rate at home
+
+Hold a bucket marked at 5 litres under the shower at your normal setting and time it. At 10 L/min it fills in 30 seconds; at 7 L/min it takes 43 seconds. Measure at the mixer position you really use, because many valves deliver less than the rated flow at a comfortable temperature.
+
+## Common mistakes
+
+- **Using the rated flow on the box.** Rated flow is quoted at a fixed pressure. Low pressure homes often get much less, high pressure homes more, so the bucket test is more reliable.
+- **Entering showers per person instead of per household.** The default of 21 is three people showering daily. A single person showering daily is 7.
+- **Counting only the water bill.** For most homes the heating energy costs more than the water itself, so a low-flow head pays back mainly through the energy line.
+- **Ignoring the warm-up wait.** Water run while waiting for heat is still used. Several litres per shower can be lost on a long pipe run.
+- **Applying the 25 °C rise everywhere.** Winter mains water in cold climates can be 5 °C, which pushes the rise toward 35 °C and the energy up by about 40%.

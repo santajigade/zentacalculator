@@ -2,10 +2,10 @@
 title: Simple Interest Calculator
 description: Calculate simple interest and total amount from principal, rate and time — or find the rate or time you need.
 category: finance
-intro: "Simple interest is charged or earned only on the original amount. It is used for some loans, deposits and short-term borrowing."
+intro: "Simple interest is interest worked out only on the original principal, never on interest already earned. This simple interest calculator finds the interest and total amount from principal, rate and time, or solves for the rate, time or principal.\n\nStudents use it for exam problems, and borrowers and savers use it to check gold loans, short deposits, invoice late fees and flat-rate loan quotes before signing."
 keywords: [simple interest, interest, principal, rate, time, SI, PRT]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: P, label: Principal, family: currency, default: 50000, min: 0, decimals: 2 }
   - { id: r, label: Annual interest rate, family: percent, unit: '%', default: 6, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: Divide the yearly interest by 12. 50,000 at 6% earns 3,000 a year, or 250 a month.
   - q: Is simple interest better for borrowers?
     a: Yes. On the same rate and term, simple interest costs less than compound interest because interest is never charged on interest.
+  - q: "Is a flat interest rate the same as simple interest?"
+    a: "The arithmetic is the same, but because you repay the loan in instalments the effective cost is much higher. 10% flat over 3 years equals about 17.9% on a reducing balance."
+  - q: "Do banks use 360 or 365 days for simple interest?"
+    a: "Most Indian and UK banks use 365 days. Many US and money market loans use 360, which makes 90 days of interest on 50,000 at 6% equal 750.00 instead of 739.73."
 related: [finance/present-value, finance/compound-interest, finance/loan-payment]
 ---
 
@@ -102,3 +106,42 @@ Questions often ask how long money takes to double at simple interest. Since dou
 - Certain bonds and treasury bills
 - Late-payment interest on invoices
 - Quick estimates before using a more detailed model
+
+## Worked example: a 9 month gold loan
+
+A lender charges 12% a year simple interest on ₹1,20,000 for 9 months. Time must be in years, so 9 months is 0.75 years:
+
+- I = 120,000 × 0.12 × 0.75 = **10,800**
+- Amount to repay = 120,000 + 10,800 = **130,800**
+
+In the calculator, set the Time unit to months and type 9; the conversion is done for you.
+
+## Worked example: the rate you need
+
+To earn 9,000 on 50,000 in 2 years instead of 3, the rate must be 9,000 ÷ (50,000 × 2) = **9%**. Press × on the rate, fill in principal, time and interest, and the calculator returns the same figure.
+
+## Flat rate loans are not cheap simple interest
+
+Some personal and vehicle loans quote a flat rate: interest is simple interest on the full amount for the whole term, even though you repay part of it every month. On ₹1,00,000 at 10% flat for 3 years the interest is ₹30,000 and the EMI is 3,611.11. The same EMI on a normal reducing balance loan corresponds to about **17.9%** a year. Compare flat quotes with the [loan payment calculator](/finance/loan-payment/) before accepting.
+
+## Time to double: simple vs compound
+
+| Rate | Simple interest (1 ÷ r) | Compound yearly |
+|---|---|---|
+| 4% | 25.0 years | 17.7 years |
+| 6% | 16.7 years | 11.9 years |
+| 8% | 12.5 years | 9.0 years |
+| 10% | 10.0 years | 7.3 years |
+| 12% | 8.3 years | 6.1 years |
+
+## Day count conventions
+
+For 90 days at 6% on 50,000, the actual/365 convention gives 739.73 while actual/360 gives 750.00. Indian banks generally use 365 days, while many money market and US commercial loans use 360, which raises the effective cost slightly. Check which basis your agreement uses before comparing quotes.
+
+## Common mistakes
+
+- **Typing months into a years field.** 9 months entered as 9 years gives twelve times the interest. Change the unit or use 0.75.
+- **Treating a monthly rate as yearly.** A gold loan at 1% a month is 12% a year; entering 1% understates the interest twelve times.
+- **Reading a flat rate as the true cost.** As shown above, 10% flat is close to 18% on a reducing balance.
+- **Confusing interest with total amount.** I is only the interest; A adds back the principal you get or pay back.
+- **Using simple interest for long deposits that compound.** Cumulative deposits add interest every quarter, so use the [compound interest calculator](/finance/compound-interest/) for them.

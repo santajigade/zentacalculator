@@ -2,10 +2,10 @@
 title: Post Office Monthly Income Scheme Calculator (POMIS)
 description: Calculate monthly income from the Post Office MIS at the current 7.4% rate, plus total interest over 5 years.
 category: finance
-intro: "The Post Office Monthly Income Scheme pays fixed interest every month on a lump sum deposit for five years."
+intro: "The Post Office Monthly Income Scheme pays fixed simple interest every month on a lump sum deposit for five years, then returns the deposit. This Post Office Monthly Income Scheme calculator shows the monthly, yearly and total interest for any amount.\n\nRetirees, families wanting a steady top up to household income, and people parking a lump sum safely use it to decide how much to deposit and whether a single or joint account is needed."
 keywords: [post office mis calculator, pomis calculator, monthly income scheme, post office monthly income, mis interest rate, mis 7.4, post office scheme]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: P, label: Deposit amount, family: currency, prefix: '₹', default: 900000, min: 0, max: 1500000, decimals: 0, help: 'Up to ₹9 lakh in a single account or ₹15 lakh in a joint account.' }
   - { id: r, label: Interest rate, family: percent, unit: '%', default: 7.4, min: 0.0001, max: 0.3 }
@@ -27,6 +27,10 @@ faq:
     a: Yes, at your slab rate. There is no TDS, so include it in your tax return.
   - q: Can I close MIS early?
     a: After 1 year. Closing between 1 and 3 years costs 2% of the deposit; between 3 and 5 years, 1%.
+  - q: "How much do I need to deposit to get ₹5,000 a month?"
+    a: "At 7.4% the deposit is 5,000 × 12 ÷ 0.074 = ₹8,10,811, which fits in a single account."
+  - q: "What happens if I close POMIS after 2 years?"
+    a: "You keep the interest already paid but 2% of the deposit is deducted. On ₹9 lakh that is ₹18,000, against ₹1,33,200 of interest received, leaving a net gain of ₹1,15,200."
 related: [finance/fd, finance/swp, finance/nsc, finance/rd, finance/simple-interest]
 ---
 
@@ -75,3 +79,51 @@ Senior citizens usually earn more in SCSS. POMIS suits younger people who want a
 
 - The monthly payout does not rise with inflation.
 - Reinvesting the payouts into an [RD](/finance/rd/) turns POMIS into a compounding investment.
+
+## Worked example: ₹9 lakh single account
+
+- Monthly income = 9,00,000 × 7.4% ÷ 12 = **₹5,550**
+- Yearly income = **₹66,600**
+- Total interest over 5 years = **₹3,33,000**, and the ₹9,00,000 deposit is repaid at maturity
+
+A joint account with the ₹15 lakh maximum pays ₹9,250 a month.
+
+## Deposit needed for a target monthly income
+
+| Monthly income wanted | Deposit at 7.4% | Account type needed |
+|---|---|---|
+| ₹2,000 | ₹3,24,324 | Single |
+| ₹3,000 | ₹4,86,486 | Single |
+| ₹5,000 | ₹8,10,811 | Single |
+| ₹9,250 | ₹15,00,000 | Joint |
+
+## Income after tax
+
+POMIS interest is added to your income and taxed at your slab. For the ₹9 lakh default:
+
+| Tax slab | Monthly income after tax | Yearly tax |
+|---|---|---|
+| 0% | ₹5,550 | ₹0 |
+| 5% | ₹5,272 | ₹3,330 |
+| 20% | ₹4,440 | ₹13,320 |
+| 30% | ₹3,885 | ₹19,980 |
+
+## Closing early
+
+The account can be closed after one year. Closing before 3 years deducts 2% of the deposit, and closing between 3 and 5 years deducts 1%. For ₹9 lakh closed after 2 years, the investor has received ₹1,33,200 of interest but loses ₹18,000 as penalty, so the net gain is ₹1,15,200. Closing after 3 years and 6 months costs ₹9,000.
+
+## Reinvesting the monthly payout
+
+POMIS itself pays simple interest. If every payout were reinvested at the same 7.4% compounded monthly, total interest over 5 years would grow to about ₹4,01,482 instead of ₹3,33,000, an effective yearly rate of 7.66%. In practice the reinvestment rate depends on where the money goes, such as a recurring deposit, so the gain is usually somewhat smaller.
+
+## Opening and running the account
+
+The account is opened at a post office that holds your savings account, with KYC documents, a photograph and the deposit by cheque or transfer. Interest is credited to the linked savings account on the same date each month starting one month after opening. A person can hold more than one POMIS account, but the combined balance across accounts must stay within ₹9 lakh single or ₹15 lakh joint.
+
+## Common mistakes
+
+- **Expecting interest to compound inside the scheme.** It does not. Unclaimed monthly interest earns nothing extra.
+- **Assuming no tax because there is no TDS.** No TDS is deducted, but the interest is still taxable and must be shown in the return.
+- **Splitting a big deposit into many single accounts.** The ₹9 lakh limit applies across all your POMIS accounts, not per account.
+- **Treating the payout as inflation proof.** The ₹5,550 a month stays the same for all 5 years.
+- **Closing in the first three years to chase a better rate.** The 2% penalty usually wipes out most of the gain from switching.

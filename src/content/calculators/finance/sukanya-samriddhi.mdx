@@ -2,10 +2,10 @@
 title: Sukanya Samriddhi Yojana Calculator (SSY)
 description: Calculate Sukanya Samriddhi maturity at the current 8.2% rate — 15 years of deposits, maturity at 21 years, fully tax-free.
 category: finance
-intro: "Sukanya Samriddhi Yojana is a government savings scheme for a girl child's education and marriage, with a high, tax-free interest rate."
+intro: "Sukanya Samriddhi Yojana is a government small savings scheme for a girl child, with deposits for 15 years, tax-free interest and maturity 21 years after opening. This Sukanya Samriddhi Yojana calculator shows the maturity value, total deposits and interest.\n\nParents and guardians use it to decide how much to deposit each year and to see what will be available for a daughter's higher education or marriage."
 keywords: [sukanya samriddhi calculator, ssy calculator, sukanya samriddhi yojana, ssy interest rate, ssy maturity, girl child savings scheme, post office ssy]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-05
 variables:
   - { id: P, label: Yearly deposit, family: currency, prefix: '₹', default: 150000, min: 0, decimals: 0, help: '₹250 to ₹1,50,000 per financial year.' }
   - { id: r, label: Interest rate, family: percent, unit: '%', default: 8.2, min: 0.0001, max: 0.3 }
@@ -30,6 +30,10 @@ faq:
     a: A parent or legal guardian, for a girl child below 10 years. One account per girl and up to two per family (three for twins or triplets).
   - q: Can I withdraw before maturity?
     a: Up to 50% of the balance after the girl turns 18, for higher education. The account can be closed early for her marriage after 18.
+  - q: "Is the SSY interest rate fixed when I open the account?"
+    a: "No. The government reviews the rate every quarter and the new rate applies to the entire balance, not only to new deposits. The calculator result is an estimate based on the rate you enter."
+  - q: "How much less do I get if I deposit at the end of the year instead of in April?"
+    a: "For ₹1,50,000 a year at 8.2%, depositing at the end of each financial year gives about ₹66,37,818 instead of ₹71,82,119, roughly ₹5,44,301 less, because each deposit loses one year of compounding."
 related: [finance/ppf, finance/sip, finance/savings-goal, finance/nsc, finance/inflation]
 ---
 
@@ -87,3 +91,56 @@ SSY pays more than PPF, so it is usually the better choice when saving for a dau
 ## Keep in mind
 
 The rate can change every quarter, so the actual maturity may differ. Deposit early in the financial year to earn the most interest.
+
+## How the balance builds year by year
+
+With ₹1,50,000 deposited at the start of every financial year at 8.2%, the deposits stop after year 15 but interest keeps compounding:
+
+| End of year | Total deposited | Balance |
+|---|---|---|
+| 1 | ₹1,50,000 | ₹1,62,300 |
+| 5 | ₹7,50,000 | ₹9,55,954 |
+| 10 | ₹15,00,000 | ₹23,73,618 |
+| 15 | ₹22,50,000 | ₹44,75,989 |
+| 18 | ₹22,50,000 | ₹56,69,840 |
+| 21 | ₹22,50,000 | ₹71,82,119 |
+
+More than a third of the final value is added in the last six years, when no money is going in at all. That is why closing the account early for marriage at 18 costs a lot of interest.
+
+## Second example: smaller deposits, later start
+
+A parent opens the account when the daughter is 4 and deposits ₹50,000 every April at 8.2%:
+
+- Total deposited = 50,000 × 15 = **₹7,50,000**
+- Maturity at age 25 = **₹23,94,040**
+- Tax-free interest = **₹16,44,040**
+
+The maturity scales directly with the yearly deposit, so a third of the default deposit gives a third of the default maturity.
+
+## Effect of the interest rate
+
+The rate is announced every quarter and applies to the whole balance, so the real outcome will drift. Maturity for ₹1,50,000 a year at different average rates:
+
+| Average rate | Maturity | Interest | Maturity ÷ deposits |
+|---|---|---|---|
+| 7.6% | ₹65,93,071 | ₹43,43,071 | 2.93× |
+| 8.0% | ₹69,80,093 | ₹47,30,093 | 3.10× |
+| 8.2% | ₹71,82,119 | ₹49,32,119 | 3.19× |
+| 8.5% | ₹74,96,270 | ₹52,46,270 | 3.33× |
+| 9.0% | ₹80,50,936 | ₹58,00,936 | 3.58× |
+
+## Deposit timing matters
+
+Interest for each month is paid on the lowest balance between the 5th and the end of the month. The calculator assumes each deposit is made by 5 April. If the same ₹1,50,000 is paid at the end of each financial year instead, maturity falls to ₹66,37,818, about **₹5,44,301 less**. Paying in early April, or as early in the year as possible, is the simplest way to earn more.
+
+## SSY next to PPF
+
+Depositing the same ₹1,50,000 a year in PPF at 7.1% gives about ₹40,68,209 after 15 years, against ₹44,75,989 in SSY at the same point, and SSY then keeps compounding for six more years without further deposits.
+
+## Common mistakes
+
+- **Depositing after the 5th of the month.** Money paid on the 6th earns no interest for that month. Repeated late deposits add up over 15 years.
+- **Assuming deposits run for 21 years.** Deposits are needed only for the first 15 years. The last six years are pure compounding.
+- **Missing the yearly minimum.** If less than ₹250 goes in during a financial year, the account becomes irregular and a ₹50 penalty per missed year applies to revive it.
+- **Treating today's rate as locked.** Unlike a KVP or NSC certificate, the SSY rate is reset each quarter for the whole balance, so the maturity is an estimate.
+- **Exceeding ₹1,50,000 in a year.** Anything above the limit earns no interest and must be refunded, so plan top ups across financial years.

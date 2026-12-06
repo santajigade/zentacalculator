@@ -2,10 +2,10 @@
 title: Alcohol Units Calculator
 description: Calculate UK alcohol units and US standard drinks in any drink from its volume and ABV.
 category: health
-intro: "Alcohol units measure how much pure alcohol a drink contains. They help track intake against health guidelines."
+intro: "A UK alcohol unit is 10 mL (8 g) of pure alcohol, and a US standard drink is about 14 g. This alcohol units calculator works out both from a drink's volume and its ABV printed on the label.\n\nDrinkers use it to keep a weekly total against the UK guideline of 14 units, and doctors, pharmacists and health workers use it to turn a patient's description of their drinking into a clear figure."
 keywords: [alcohol units, standard drinks, abv calculator, units in a pint, units in wine, alcohol intake]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: v, label: Drink volume, family: volume, unit: mL, imperialUnit: galUS, default: 500, min: 0 }
   - { id: abv, label: Alcohol strength (ABV), family: percent, unit: '%', default: 5, min: 0, max: 1 }
@@ -25,6 +25,10 @@ faq:
     a: A 250 mL glass of 13% wine has about 3.3 UK units, almost a quarter of the UK weekly guideline of 14 units.
   - q: Does a shot of spirits have less alcohol than a beer?
     a: A 25 mL shot of 40% spirit has 1 unit, while a pint of 4.5% beer has about 2.6 units. Size matters as much as strength.
+  - q: "How many units are in a 700 mL bottle of spirits?"
+    a: "A 700 mL bottle at 40% ABV holds 700 × 40 ÷ 1,000 = 28 units, which is twice the UK weekly guideline."
+  - q: "How do I convert proof to ABV?"
+    a: "In the US, divide proof by 2, so 80 proof is 40% ABV. Enter the ABV, not the proof, in the calculator."
 related: [health/calories-burned, health/water-intake]
 ---
 
@@ -97,3 +101,46 @@ The liver clears roughly **one UK unit (8 g) per hour**, but this varies with bo
 - Track units for a week with this calculator — most people underestimate what they drink.
 
 The World Health Organization notes that no level of drinking is completely free of health risk.
+
+## Worked example: adding up a night out
+
+The default drink, a 500 mL bottle of 5% beer, holds 500 × 5 ÷ 1,000 = **2.5 units**, or 1.41 US standard drinks. Now add up a typical evening:
+
+| Drinks | UK units |
+|---|---|
+| 2 pints (568 mL) of 4.5% beer | 5.11 |
+| 1 glass (175 mL) of 13% wine | 2.27 |
+| 2 single shots (25 mL) of 40% spirit | 2.00 |
+| **Total** | **9.39** |
+
+That single evening is 67% of the 14 unit weekly guideline. At roughly one unit cleared per hour, it takes about 10 hours from the first drink for this amount to leave the body, so someone who stops at midnight may still have alcohol in their blood well into the morning.
+
+## Why a US standard drink is the same for beer, wine and spirits
+
+US guidance picks the usual serving sizes so that each holds close to 14 g (17.7 mL) of alcohol:
+
+| Serving | Volume | Pure alcohol | US standard drinks | UK units |
+|---|---|---|---|---|
+| Beer, 12 fl oz at 5% | 355 mL | 17.7 mL | 1.00 | 1.77 |
+| Wine, 5 fl oz at 12% | 148 mL | 17.7 mL | 1.00 | 1.77 |
+| Spirit, 1.5 fl oz at 40% | 44 mL | 17.7 mL | 1.00 | 1.77 |
+
+Each of these is about 1.8 UK units, which is why one "drink" in an American study counts for almost two units in British advice.
+
+## How many drinks reach 14 units a week
+
+| Drink | Units each | Drinks to reach 14 units |
+|---|---|---|
+| 500 mL bottles of 5% beer | 2.50 | 5.6 |
+| 175 mL glasses of 13% wine | 2.27 | 6.2 |
+| 25 mL shots of 40% spirit | 1.00 | 14.0 |
+| 60 mL pegs of 42.8% spirit | 2.57 | 5.5 |
+| 568 mL pints of 4% beer | 2.27 | 6.2 |
+
+## Common mistakes
+
+- **Counting one glass of wine as one unit.** That was roughly true for small 125 mL glasses of 8% wine. A modern 175 mL glass at 13% is over 2 units.
+- **Confusing proof with ABV.** US proof is twice the ABV, so 80 proof whisky is 40%. Entering 80 gives double the true units.
+- **Forgetting home pours.** Drinks poured at home are often larger than pub measures. Measure a usual pour once with a measuring jug.
+- **Mixing up definitions between countries.** A guideline from Australia, the US or Japan uses a different gram value per drink, so check before comparing.
+- **Saving units for the weekend.** The 14 unit guideline assumes drinking spread over three or more days; drinking it in one or two sessions raises the risk of harm.

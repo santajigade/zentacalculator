@@ -2,10 +2,10 @@
 title: Pack-Year Calculator (Smoking History)
 description: Calculate smoking pack-years from cigarettes per day and years smoked — used to assess lung cancer screening eligibility.
 category: health
-intro: "Pack-years measure lifetime smoking exposure — packs per day multiplied by years smoked. Doctors use it to assess lung cancer risk and screening."
+intro: "Pack-years turn a smoking history into one number: packs smoked per day multiplied by the years smoked at that level. This pack-year calculator does the multiplication from cigarettes per day and years, so a history of 10 a day for 20 years reads as 10 pack-years.\n\nDoctors, nurses and screening programmes use the figure to judge lung cancer and COPD risk and to check eligibility for low-dose CT lung screening."
 keywords: [pack years, pack year calculator, smoking history, lung cancer screening, cigarettes per day]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: cpd, label: Cigarettes per day, default: 20, min: 0 }
   - { id: yrs, label: Years smoked, suffix: years, default: 20, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: It is the threshold the US Preventive Services Task Force uses to recommend annual lung cancer screening for people aged 50–80 who smoke or quit within the last 15 years.
   - q: Do e-cigarettes count towards pack-years?
     a: No. Pack-years measure cigarette smoking. Tell your doctor about vaping separately.
+  - q: "Does my pack-year total go down after I quit?"
+    a: "No. Pack-years record past exposure, so the number stays the same. Your risk does fall year by year after quitting, which is why screening rules also ask how long ago you stopped."
+  - q: "How do I count hand-rolled cigarettes?"
+    a: "Count each hand-rolled cigarette as one cigarette. They are not standardised and often deliver as much or more tar, so this is a conservative way to record them."
 related: [health/heart-rate-zones, health/mean-arterial-pressure]
 ---
 
@@ -77,3 +81,38 @@ Health benefits start soon after the last cigarette and keep growing:
 | 10 years | Risk of dying from lung cancer is about half that of a smoker |
 
 Stop-smoking services, nicotine replacement and prescription medicines can double or triple your chance of quitting.
+
+## Worked example: a history that changed over time
+
+The default inputs, 20 cigarettes a day for 20 years, give **20.0 pack-years**. Real histories are rarely that steady. Take someone who started at 18, smoked in three phases and stopped at 47:
+
+- 8 a day for 6 years = 2.4 pack-years
+- 25 a day for 14 years = 17.5 pack-years
+- 12 a day for 9 years = 5.4 pack-years
+
+Total = **25.3 pack-years** over 29 years, the same exposure as a steady 17.4 cigarettes a day. Now aged 58, this person quit 11 years ago. Under the 2021 US Preventive Services Task Force criteria (age 50 to 80, at least 20 pack-years, still smoking or quit within 15 years) they qualify for yearly low-dose CT screening until about age 62, when the 15-year window closes. A rough guess of "about 15 a day" would have given 15 × 29 ÷ 20 = 21.75, understating exposure by 3.55 pack-years because it hides the heavy middle period.
+
+## How long it takes to reach a screening threshold
+
+| Cigarettes a day | Packs a day | Years to 20 pack-years | Years to 30 pack-years |
+|---|---|---|---|
+| 5 | 0.25 | 80.0 years | 120.0 years |
+| 10 | 0.50 | 40.0 years | 60.0 years |
+| 15 | 0.75 | 26.7 years | 40.0 years |
+| 20 | 1.00 | 20.0 years | 30.0 years |
+| 30 | 1.50 | 13.3 years | 20.0 years |
+| 40 | 2.00 | 10.0 years | 15.0 years |
+
+Lighter smokers reach the threshold more slowly, but even 5 a day for 30 years is 7.5 pack-years and carries a clearly raised risk of lung cancer and heart disease compared with never smoking.
+
+## How the number is used in practice
+
+Clinicians record pack-years when taking a history, usually by asking for each phase of smoking separately. The total feeds into lung screening invitations (the US uses 20 pack-years; England's targeted lung health checks invite people aged 55 to 74 who have ever smoked and then apply risk models), COPD assessment and some surgical risk scores. It measures exposure only: it does not include second-hand smoke, vaping or how deeply someone inhaled.
+
+## Common mistakes
+
+- **Counting packs as 20 when the local pack is different.** The definition always uses 20 cigarettes, even where packs of 10 or 25 are sold. Enter cigarettes per day, not packs.
+- **Leaving out years with lighter smoking.** "Only social smoking" at 3 a day for 10 years still adds 1.5 pack-years.
+- **Subtracting quit attempts that did not last.** Count every period actually smoked; short breaks of a few weeks make little difference, but long gaps should be left out.
+- **Treating pack-years as falling after quitting.** The total never goes down. What changes after quitting is the time since the last cigarette, which screening rules count separately.
+- **Ignoring other tobacco.** Bidis, cigars and pipes are not in the formula, but they still matter to your doctor.

@@ -1,11 +1,11 @@
 ---
 title: Inclined Plane Calculator (Forces, Friction & Acceleration)
-description: Calculate the forces on an inclined plane — parallel and normal components, friction, acceleration down the slope and the push needed to move up.
+description: "Calculate the forces on an inclined plane: parallel and normal components, friction, acceleration down the slope and the push needed to move a load up."
 category: physics
 intro: "An inclined plane is a flat surface set at an angle, where gravity splits into a pull along the slope and a push into the surface. This inclined plane calculator resolves those forces, adds friction, and gives the sliding acceleration and the push needed to move a load up at steady speed.\n\nPhysics students use it for homework and exam checks, while engineers and riggers use it to size ramps, conveyors and winches for moving loads up a slope."
 keywords: [inclined plane calculator, incline force calculator, ramp force calculator, acceleration down incline, friction on inclined plane, force parallel to incline]
 published: 2026-10-29
-updated: 2026-11-24
+updated: 2026-12-06
 variables:
   - { id: m, label: Mass, family: mass, unit: kg, imperialUnit: lb, default: 10, min: 0 }
   - { id: th, label: Angle of incline, family: angle, unit: deg, default: 30, min: 0 }
@@ -22,18 +22,20 @@ equations:
   - a = g0 * (sin(th) - mu * cos(th))
   - Fu = m * g0 * (sin(th) + mu * cos(th))
 faq:
-  - q: What is the acceleration down an inclined plane?
-    a: a = g (sin θ − μ cos θ). Without friction it is simply g sin θ — about 4.9 m/s² on a 30° slope.
+  - q: "What is the acceleration down an inclined plane?"
+    a: "a = g (sin θ − μ cos θ). Without friction it is simply g sin θ, about 4.9 m/s² on a 30° slope."
   - q: What does a negative acceleration mean?
     a: Friction is larger than the pull down the slope, so a block at rest will not start sliding (if μ is the static coefficient) and a sliding block slows down.
-  - q: At what angle will an object start to slide?
-    a: When tan θ exceeds the static coefficient of friction — the angle of repose θ = arctan μs. For μs = 0.5 that is about 26.6°.
+  - q: "At what angle will an object start to slide?"
+    a: "When tan θ exceeds the static coefficient of friction. The angle of repose is θ = arctan μs, so for μs = 0.5 it is about 26.6°."
   - q: How much force is needed to push a load up a ramp?
     a: F = m g (sin θ + μ cos θ) at steady speed, ignoring acceleration. A shallower ramp needs less force but a longer distance.
   - q: "How long will it take an object to slide down a ramp?"
     a: "From rest, t = √(2 L ÷ a) with a = g (sin θ − μ cos θ). A block on a 30° slope with μ = 0.2 takes 1.12 s to slide 2 m and reaches 3.58 m/s."
   - q: "Does a ramp reduce the work needed to lift a load?"
     a: "No. It reduces the force, but friction adds work. Raising 10 kg by 0.5 m takes 49.0 J straight up but more along any ramp with friction, for example 66.0 J on a 30° ramp with μ = 0.2."
+  - q: "What force is needed to hold a load still on a ramp?"
+    a: "Any force between m g (sin θ − μs cos θ) and m g (sin θ + μs cos θ) keeps it still, because static friction can act either way. For 10 kg on a 30° slope with μs = 0.3 that range is 23.6 N to 74.5 N; below it the load slides down, above it the load moves up."
 related: [physics/friction-force, physics/force, physics/weight, physics/acceleration]
 ---
 
@@ -98,3 +100,34 @@ Put the block on a board and raise one end slowly until it just starts to slide.
 - **Reading a negative acceleration as motion uphill.** It means friction would stop the block; a block at rest simply stays put.
 - **Entering the slope as a percentage grade.** A 30% grade is arctan 0.30 = 16.7°, not 30°.
 - **Forgetting the friction direction when pushing up.** Friction always opposes the motion, so it adds to the push uphill and reduces the pull when lowering.
+
+## Holding a load still on the slope
+
+Static friction can act up or down the slope, so a load at rest can be held by any force inside a band rather than one exact value. With a static coefficient μ<sub>s</sub> = 0.3 and the same 10 kg load:
+
+| Angle | Smallest holding force m g (sin θ − μ<sub>s</sub> cos θ) | Largest before it moves up m g (sin θ + μ<sub>s</sub> cos θ) |
+|---|---|---|
+| 10° | 0 N (holds itself) | 46.0 N |
+| 15° | 0 N (holds itself) | 53.8 N |
+| 20° | 5.9 N | 61.2 N |
+| 30° | 23.6 N | 74.5 N |
+| 45° | 48.5 N | 90.1 N |
+
+Below the angle of repose, arctan 0.3 = 16.7°, the load holds itself and needs no force at all. Above it, a brake, chock or winch must supply at least the lower figure.
+
+## Worked example: sizing a winch for a loading ramp
+
+A 250 kg crate on timber skids (μ = 0.3) is pulled 6 m up a 20° ramp at 0.2 m/s:
+
+- Pull at steady speed: F = 250 × 9.807 × (sin 20° + 0.3 × cos 20°) = **1,530 N**
+- Power at the rope: P = F v = 1,530 × 0.2 = **306 W**, before drum and gearbox losses
+- Height gained: 6 × sin 20° = 2.05 m, so the lift work is 5,031 J and friction adds 4,147 J
+- Time for the pull: 6 ÷ 0.2 = 30 s
+
+With a safety factor of 1.5 for starting friction and rough skids, choose a winch and rope rated for at least **2,294 N** (about 234 kgf). Static friction is higher than the sliding value, so the peak pull comes at the moment the crate breaks free.
+
+## Practical notes
+
+- **Grades and angles.** Road and ramp gradients are quoted as rise over run. A 15% grade is arctan 0.15 = 8.5°, and a 1 in 12 wheelchair ramp is 4.8°.
+- **Wheels change the friction model.** A trolley on a ramp is resisted by rolling resistance, often 0.01 to 0.03, so use that value for μ instead of a sliding coefficient.
+- **Lowering is the risky direction.** Going down, gravity pulls with m g (sin θ − μ cos θ), and if that is positive the load runs away unless a brake holds it.

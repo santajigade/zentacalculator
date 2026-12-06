@@ -2,10 +2,10 @@
 title: Ideal Weight Calculator
 description: Estimate ideal body weight from height using the Devine formula, plus the healthy BMI weight range for your height.
 category: health
-intro: "Ideal weight formulas estimate a healthy body weight from height and sex. They are a starting point rather than a strict target."
+intro: "Ideal body weight formulas give a single reference weight for an adult of a given height and sex. This ideal weight calculator uses the Devine formula and adds the healthy weight range for BMI 18.5 to 24.9.\n\nDoctors, pharmacists and dietitians use ideal body weight to dose some medicines and plan nutrition, while adults use the healthy range to pick a realistic weight goal for their height."
 keywords: [ideal weight, ideal body weight, healthy weight, devine formula, weight for height, ibw]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - id: base
     label: Sex
@@ -33,6 +33,10 @@ faq:
     a: About 73 kg (161 lb) by the Devine formula. The healthy BMI range for that height is about 58–79 kg.
   - q: What is the ideal weight for a 5′4″ woman?
     a: About 55 kg (121 lb) by the Devine formula, with a healthy BMI range of about 49–66 kg.
+  - q: "What is predicted body weight on a ventilator?"
+    a: "It is a height based weight used to set breath size in intensive care: 50 + 0.91 × (height in cm − 152.4) for men and 45.5 + 0.91 × (height in cm − 152.4) for women. It is almost the same as the Devine formula."
+  - q: "Can the ideal weight calculator be used for children?"
+    a: "No. The Devine formula is for adults of 5 feet and over. A child's weight is judged on growth charts and BMI-for-age percentiles by a health professional."
 related: [health/bmi, health/bmr]
 ---
 
@@ -48,10 +52,10 @@ The healthy range comes from the BMI formula, weight = BMI × height (m)².
 
 ## Worked example
 
-A man 180 cm tall (70.87 inches):
+A man 175 cm tall (68.90 inches, the default):
 
-- Devine ideal weight = 50 + 2.3 × 10.87 = **75.0 kg** (165 lb)
-- Healthy BMI range = 18.5 × 1.8² to 24.9 × 1.8² = **59.9 – 80.7 kg**
+- Devine ideal weight = 50 + 2.3 × 8.90 = **70.5 kg** (155 lb)
+- Healthy BMI range = 18.5 × 1.75² to 24.9 × 1.75² = **56.7 to 76.3 kg**
 
 A woman 165 cm tall: Devine ideal weight = **56.9 kg**.
 
@@ -93,6 +97,32 @@ For a man 175 cm (ideal 70.5 kg) weighing 100 kg, adjusted weight = 82.3 kg.
 ## Frame size
 
 Some charts adjust ideal weight for small, medium or large frames, often by about ±10%. Wrist circumference is a simple way to estimate frame: a smaller wrist for your height suggests a smaller frame.
+
+## How ideal body weight is used in hospitals
+
+The Devine formula was written for drug dosing, and that is still its main clinical use. Some antibiotics and other medicines are dosed on ideal rather than actual weight in people with obesity, because the drug does not spread into fat tissue. In intensive care, ventilator settings are based on predicted body weight, which uses the same idea in centimetres: 50 + 0.91 × (height in cm − 152.4) for men. For the default man of 175 cm that gives 70.6 kg, so a lung protective tidal volume of 6 to 8 mL/kg is about **423 to 565 mL**. Dosing decisions always rest with the prescriber.
+
+## Ideal weight by height in feet and inches
+
+| Height | Devine (men) | Devine (women) | Healthy BMI range |
+|---|---|---|---|
+| 5 ft 0 in | 110 lb | 100 lb | 95 to 127 lb |
+| 5 ft 2 in | 120 lb | 110 lb | 101 to 136 lb |
+| 5 ft 4 in | 131 lb | 121 lb | 108 to 145 lb |
+| 5 ft 6 in | 141 lb | 131 lb | 115 to 154 lb |
+| 5 ft 8 in | 151 lb | 141 lb | 122 to 164 lb |
+| 5 ft 10 in | 161 lb | 151 lb | 129 to 174 lb |
+| 6 ft 0 in | 171 lb | 161 lb | 136 to 184 lb |
+| 6 ft 2 in | 181 lb | 171 lb | 144 to 194 lb |
+| 6 ft 4 in | 191 lb | 181 lb | 152 to 205 lb |
+
+## Common mistakes
+
+- **Using it below 5 feet.** The formula subtracts weight for each inch under 60, so results for shorter adults are too low. Use the BMI range instead.
+- **Treating the number as a personal goal.** A muscular person can be healthy well above the Devine figure; the range is a better guide than one value.
+- **Measuring height in shoes.** Two or three centimetres of heel adds over 2 kg to the Devine result.
+- **Confusing ideal and adjusted body weight.** Adjusted weight sits between ideal and actual weight and is a separate dosing value.
+- **Applying it to children.** These formulas are for adults. Children are assessed with growth charts and BMI-for-age percentiles.
 
 ## Important
 

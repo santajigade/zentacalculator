@@ -2,10 +2,10 @@
 title: Mean Arterial Pressure (MAP) Calculator
 description: Calculate mean arterial pressure from systolic and diastolic blood pressure readings.
 category: health
-intro: "Mean arterial pressure is the average pressure in the arteries during one heartbeat. It shows how well blood is reaching the organs."
+intro: "Mean arterial pressure (MAP) is the average pressure in the arteries across one whole heartbeat, weighted toward diastole. This mean arterial pressure calculator works out MAP and pulse pressure from a systolic and diastolic reading.\n\nNurses, paramedics and intensive care teams track MAP because it reflects how well the brain, kidneys and heart are perfused, and students use it to check textbook blood pressure problems."
 keywords: [mean arterial pressure, map calculator, blood pressure, systolic, diastolic, pulse pressure]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: sbp, label: Systolic pressure (top number), suffix: mmHg, default: 120, min: 0 }
   - { id: dbp, label: Diastolic pressure (bottom number), suffix: mmHg, default: 80, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: It is an estimate. At rest the heart spends about two-thirds of each beat in diastole, which is why diastolic pressure counts twice. At fast heart rates the estimate is less accurate.
   - q: What MAP is too low?
     a: A MAP below about 60–65 mmHg may not supply enough blood to the organs. Seek medical help if low readings come with dizziness or fainting.
+  - q: "Does my home blood pressure monitor measure MAP?"
+    a: "Most automatic cuffs find MAP first, as the point of maximum oscillation, and calculate systolic and diastolic from it. Some models show MAP on screen; if yours does not, enter the two numbers here."
+  - q: "Is 65 mmHg the right MAP target for everyone?"
+    a: "No. A target of at least 65 mmHg is common in intensive care, for example in septic shock, but doctors set targets for each patient. People with long-standing high blood pressure may need a higher MAP to perfuse their organs."
 related: [health/heart-rate-zones, health/body-surface-area]
 ---
 
@@ -86,3 +90,35 @@ Pulse pressure is the difference between the top and bottom numbers. In older ad
 - Rest your arm at heart level. Use the correct cuff size.
 - Take 2–3 readings a minute apart and average them.
 - Avoid caffeine, exercise and smoking for 30 minutes beforehand.
+
+## Worked example: why MAP is not the plain average
+
+For 120/80 mmHg the pulse pressure is 40 mmHg and MAP = 80 + 40 ÷ 3 = **93.3 mmHg**. The plain average, (120 + 80) ÷ 2 = 100 mmHg, overstates it by 6.7 mmHg because at rest the heart spends roughly two thirds of each cycle in diastole. Some studies suggest a factor near 0.41 fits measured values better than one third; with it, 80 + 0.412 × 40 = 96.5 mmHg.
+
+MAP alone also hides the shape of a reading. A reading of 150/70 has pulse pressure 80 and MAP **96.7**, while 130/90 has pulse pressure 40 and MAP **103.3**. The first suggests stiff arteries, the second a raised diastolic pressure, so MAP is read alongside both numbers and never in place of them.
+
+## MAP grid by systolic and diastolic pressure (mmHg)
+
+| SBP \ DBP | 50 | 60 | 70 | 80 | 90 | 100 |
+|---|---|---|---|---|---|---|
+| 90 | 63 | 70 | 77 | 83 | n/a | n/a |
+| 100 | 67 | 73 | 80 | 87 | 93 | n/a |
+| 110 | 70 | 77 | 83 | 90 | 97 | 103 |
+| 120 | 73 | 80 | 87 | 93 | 100 | 107 |
+| 130 | 77 | 83 | 90 | 97 | 103 | 110 |
+| 140 | 80 | 87 | 93 | 100 | 107 | 113 |
+| 160 | 87 | 93 | 100 | 107 | 113 | 120 |
+
+Only 90/50 falls below 65 mmHg in this grid, at 63.3 mmHg, a reminder that a low diastolic pressure pulls MAP down quickly.
+
+## How MAP is measured in practice
+
+Automated oscillometric cuffs detect the point of maximum cuff oscillation, which corresponds closely to MAP, and then derive systolic and diastolic values from it, so many monitors display MAP directly. In intensive care an arterial line measures pressure continuously and the monitor averages the whole waveform, which is more accurate than the one third formula. The formula is mostly used to estimate MAP from a manual reading or a home monitor that does not show it.
+
+## Common mistakes
+
+- **Taking the simple average.** (SBP + DBP) ÷ 2 overestimates MAP, by about 7 mmHg at 120/80.
+- **Swapping the two numbers.** Entering 80 as systolic and 120 as diastolic gives a negative pulse pressure and a nonsense MAP.
+- **Using a cuff that is too small.** A narrow cuff on a large arm reads high, which pushes MAP up as well.
+- **Arm hanging below heart level.** The extra column of blood raises the reading; rest the arm on a table at chest height.
+- **Judging from one reading.** Blood pressure varies minute to minute, so average two or three readings before working out MAP.

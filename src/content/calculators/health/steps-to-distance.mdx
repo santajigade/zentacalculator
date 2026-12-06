@@ -2,10 +2,10 @@
 title: Steps to Distance Calculator
 description: Convert steps to kilometres or miles using your height — plus an estimate of calories burned walking.
 category: health
-intro: "Converting steps to distance depends on stride length, which is linked to your height."
+intro: "Distance walked equals steps multiplied by step length, and step length is roughly 41% of height. This steps to distance calculator turns a step count, height and weight into step length, kilometres or miles, and an approximate calorie burn.\n\nWalkers use it to see what their daily pedometer total means, and people training for charity walks use it to convert a distance goal into a daily step target."
 keywords: [steps to km, steps to miles, 10000 steps, step length, stride length, walking distance, pedometer]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: n, label: Steps, default: 10000, min: 0 }
   - { id: h, label: Height, family: length, unit: cm, imperialUnit: in, default: 175, min: 0.5, max: 2.5 }
@@ -28,6 +28,10 @@ faq:
     a: About 2,000–2,500 walking steps for most adults, depending on height and pace.
   - q: How many steps are in a kilometre?
     a: About 1,300–1,500 walking steps for most adults.
+  - q: "What is the difference between a step and a stride?"
+    a: "A step is the distance from one foot to the other. A stride is a full gait cycle, from one heel strike to the next strike of the same foot, so it is two steps long."
+  - q: "How many steps is a 30-minute walk?"
+    a: "At a brisk pace of about 100 steps a minute, roughly 3,000 steps. For a 175 cm adult that is about 2.2 km."
 related: [health/calories-burned, health/heart-rate-zones]
 ---
 
@@ -90,3 +94,32 @@ Large studies, including a 2022 meta-analysis in *The Lancet Public Health*, fou
 ## Is 10,000 steps a day necessary?
 
 Research published in *The Lancet Public Health* (2022) found that health benefits rise steadily up to about 6,000–8,000 steps a day for adults over 60 and 8,000–10,000 for younger adults. Any increase helps.
+
+## Worked example: estimated versus measured step length
+
+With the defaults (10,000 steps, 175 cm, 70 kg) the estimate is a step of 72.4 cm, a distance of **7.24 km** and about **399 kcal**. Suppose you walk a measured 10 m at your normal pace and take 13 steps. Your real step is 10 ÷ 13 = 76.9 cm, and the same 10,000 steps cover 7.69 km, 6% more than the height estimate. Typing your measured step length into the calculator removes that error.
+
+Working the other way, a 5 km charity walk at the default step length takes 5,000 ÷ 0.7245 ≈ **6,901 steps**. A brisk 30-minute walk at about 100 steps a minute adds roughly 3,000 steps, or 2.2 km.
+
+## Steps needed for common distances
+
+| Distance | 155 cm | 165 cm | 175 cm | 185 cm |
+|---|---|---|---|---|
+| 1 km | 1,558 | 1,464 | 1,380 | 1,306 |
+| 1 mile | 2,508 | 2,356 | 2,221 | 2,101 |
+| 5 km | 7,792 | 7,320 | 6,901 | 6,528 |
+| 10 km | 15,584 | 14,639 | 13,803 | 13,057 |
+
+Figures use the 0.414 × height estimate for normal walking. Fast walking lengthens the step and uphill walking shortens it.
+
+## How step counts are measured
+
+Phones and fitness bands count steps with an accelerometer that looks for the regular bump of each heel strike. They are usually within a few percent on steady walks but miss steps when the arm is still, such as pushing a pram or holding a shopping trolley, and can add steps on bumpy bus rides. Distance on a watch may come from GPS instead of steps, which is why the two numbers rarely match exactly.
+
+## Common mistakes
+
+- **Using running steps with a walking step length.** Running strides are much longer, so the distance comes out too short.
+- **Confusing stride and step.** A stride is two steps (left plus right); entering a stride as step length doubles the distance.
+- **Measuring step length over a few metres.** Count over at least 10 m, or better 20 m, at your usual pace.
+- **Reading the calorie figure as extra food allowance.** It is a gross estimate that includes the energy you would burn anyway.
+- **Entering height in the wrong unit.** 175 typed while the unit is set to inches produces an impossible step length.

@@ -2,10 +2,10 @@
 title: Heart Rate Zone Calculator
 description: Find your maximum heart rate and target heart rate for any training intensity using the Karvonen method.
 category: health
-intro: "Heart rate zones divide exercise intensity into ranges based on your maximum heart rate. Training in the right zone targets endurance, fat burning or performance."
+intro: "Training zones split effort into bands between resting and maximum heart rate. This heart rate zone calculator estimates maximum heart rate with the Tanaka formula (208 minus 0.7 times age) and sets the target for any intensity with the Karvonen heart rate reserve method.\n\nRunners, cyclists and people starting a fitness plan use it to keep easy days easy and hard sessions hard, and to set alarms on a watch or chest strap."
 keywords: [heart rate zones, target heart rate, max heart rate, karvonen, fat burning zone, cardio zone, training zones]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: age, label: Age, suffix: years, default: 40, min: 10, max: 100 }
   - { id: rhr, label: Resting heart rate, suffix: bpm, default: 60, min: 30, max: 120 }
@@ -27,6 +27,10 @@ faq:
     a: Age formulas are averages with a spread of about ±10 beats per minute. A supervised exercise test gives your true maximum.
   - q: Do beta-blockers affect heart rate zones?
     a: Yes. They lower heart rate, so zones based on age will be too high. Use perceived effort and ask your doctor.
+  - q: "Why does my heart rate keep rising during a steady run?"
+    a: "This is called cardiac drift. As you warm up, sweat and lose fluid, the heart beats faster to keep output steady even at the same pace. It is stronger in hot weather, and easing off slightly keeps you in the intended zone."
+  - q: "Should I use a chest strap or a wrist watch?"
+    a: "A chest strap is more accurate for intervals and changing efforts. A wrist sensor is usually fine for steady easy runs and walking if it is worn snugly above the wrist bone."
 related: [health/calories-burned, health/vo2-max]
 ---
 
@@ -94,3 +98,31 @@ The WHO recommends adults do at least **150–300 minutes of moderate** or **75�
 ## Safety
 
 Formulas are estimates — individual maximum heart rates can differ by 10–15 bpm. Some medicines (such as beta-blockers) lower heart rate. If you have a heart condition, ask your doctor before starting intense exercise.
+
+## Worked example: Karvonen versus percent of maximum
+
+With the default inputs (age 40, resting 60 bpm, 70% intensity) the Karvonen target is **144 bpm**. The simpler percent-of-maximum method takes 70% of 180 = **126 bpm**, 18 beats lower. The difference comes from the resting heart rate: Karvonen applies the percentage only to the reserve of 120 beats above rest. That is why 70% of reserve feels like a steady aerobic effort while 70% of maximum feels very easy. Plans written for one method should be followed with the same method.
+
+If training lowers resting heart rate to 52 bpm a year later, the 70% target moves to 142 bpm, so recalculate zones every few months.
+
+## Zones for different resting heart rates (age 40, max 180 bpm)
+
+| Resting HR | Reserve | Zone 2 (60 to 70%) | 70% target | Zone 4 (80 to 90%) |
+|---|---|---|---|---|
+| 45 bpm | 135 | 126 to 140 | 140 | 153 to 166 |
+| 50 bpm | 130 | 128 to 141 | 141 | 154 to 167 |
+| 60 bpm | 120 | 132 to 144 | 144 | 156 to 168 |
+| 70 bpm | 110 | 136 to 147 | 147 | 158 to 169 |
+| 80 bpm | 100 | 140 to 150 | 150 | 160 to 170 |
+
+## Using the zones with a monitor
+
+A chest strap reads the heart's electrical signal and tracks quick changes well. Wrist sensors use light and can lag or lock onto running cadence during intervals, so they suit steady efforts better. Heart rate also takes one to two minutes to settle after the pace changes, so judge short repeats by effort or pace and use heart rate for longer steady work. In heat, or late in a long session, heart rate drifts upward at the same pace; slowing down to stay in zone is normal.
+
+## Common mistakes
+
+- **Mixing methods.** A zone 2 of 60 to 70% means different numbers under Karvonen and percent of maximum; check which one your plan uses.
+- **Measuring resting heart rate after coffee or a walk.** Take it lying down on waking, over several mornings.
+- **Treating the age formula as exact.** Real maximums can sit 10 bpm or more either side; a hard field test or lab test gives a better anchor.
+- **Using running zones on a bike.** Maximum heart rate on a bike is often several beats lower, so cycling zones may need lowering.
+- **Chasing a number while ill or under-slept.** A raised resting heart rate is a sign to train easier, not to push harder.

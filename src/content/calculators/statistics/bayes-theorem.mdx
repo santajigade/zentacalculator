@@ -5,7 +5,7 @@ category: statistics
 intro: "Bayes' theorem updates a prior belief with new evidence, turning the chance of a positive result given a condition into the chance of the condition given a positive result. This Bayes' theorem calculator works from the prior, the true-positive rate and the false-positive rate.\n\nDoctors, data scientists and reliability engineers use it to judge test results, spam filters and alarms, where rare events mean that most positives can be false."
 keywords: [bayes theorem calculator, bayes calculator, posterior probability calculator, conditional probability calculator, p(a|b), false positive paradox, bayes rule]
 published: 2026-11-03
-updated: 2026-11-18
+updated: 2026-12-06
 variables:
   - { id: pA, label: Prior probability P(A), family: percent, unit: '%', default: 1, min: 0, max: 1, help: 'How common A is before the evidence — for example the prevalence of a condition.' }
   - { id: pBA, label: P(B | A) — true-positive rate, family: percent, unit: '%', default: 95, min: 0, max: 1, help: 'Sensitivity: chance of the evidence when A is true.' }
@@ -24,10 +24,12 @@ faq:
     a: When the condition is rare, false positives from the large healthy group outnumber the true positives. With 1% prevalence and a 5% false-positive rate, only about 16% of positives are real.
   - q: What are prior and posterior probabilities?
     a: The prior P(A) is what you believe before the evidence; the posterior P(A|B) is the updated probability after it. Today's posterior can be the prior for the next test.
-  - q: What is P(A | not B)?
-    a: The chance that A is true even though the evidence was negative — the false-negative risk. It depends on the sensitivity and the prior.
+  - q: "What is P(A | not B)?"
+    a: "The chance that A is true even though the evidence was negative, which is the false-negative risk. It depends on the sensitivity and the prior."
   - q: "What is the likelihood ratio form of Bayes' theorem?"
     a: "Posterior odds = prior odds × likelihood ratio, where the positive likelihood ratio is sensitivity ÷ false-positive rate. For 95% and 5% it is 19, so prior odds of 1 : 99 become about 1 : 5.2, a posterior of 16.1%."
+  - q: "Can Bayes' theorem handle more than two hypotheses?"
+    a: "Yes. For several exclusive causes A₁, A₂, A₃ the posterior of each is P(B|Aᵢ) P(Aᵢ) divided by the sum of P(B|Aⱼ) P(Aⱼ) over all of them. This calculator covers the common two way case, A against not A."
 related: [statistics/probability, statistics/relative-risk, statistics/odds-probability, statistics/binomial-probability]
 ---
 
@@ -49,7 +51,7 @@ A condition affects 1% of people. A test detects it 95% of the time and gives a 
 - P(A|B) = 0.95 × 0.01 ÷ 0.0590 = **16.10%**
 - P(A|not B) = 0.05 × 0.01 ÷ 0.9410 = **0.0531%**
 
-Out of 10,000 people: 95 true positives and 495 false positives — so only about 1 in 6 positives has the condition.
+Out of 10,000 people: 95 true positives and 495 false positives, so only about 1 in 6 positives has the condition.
 
 ## Posterior probability after one positive result
 
@@ -105,3 +107,34 @@ Two positives take the probability from 1% to about 78%, which is why screening 
 - **Repeating the same test and treating it as independent.** A sample that cross-reacts once will usually cross-react again, so the second result adds little.
 - **Using population prevalence for a selected group.** Someone sent for testing because of symptoms has a much higher prior than the general population.
 - **Entering percentages as fractions or the reverse.** Check that 1% is entered as 1% and not as 0.01%.
+
+## Worked example: how a better specificity changes the answer
+
+Keep the default 1% prior and 95% sensitivity and improve only the false-positive rate. Per 10,000 people there are always 95 true positives, but the number of false positives falls with the rate:
+
+| False-positive rate | False positives per 10,000 | Posterior probability of A |
+|---|---|---|
+| 10% | 990 | 8.8% |
+| 5% | 495 | 16.1% |
+| 2% | 198 | 32.4% |
+| 1% | 99 | 49.0% |
+| 0.5% | 50 | 65.7% |
+| 0.1% | 10 | 90.6% |
+
+Cutting the false-positive rate from 5% to 2% doubles the posterior to 32.4%, while raising sensitivity from 95% to 99% would only lift it to 16.7%, because the false positives come from the 9,900 people without it. This is why confirmation tests for rare conditions are chosen for high specificity.
+
+## Bayes outside medicine: a spam filter
+
+Suppose 40% of incoming mail is spam, the filter flags 98% of spam and wrongly flags 0.5% of genuine mail:
+
+- P(flagged) = 0.98 × 0.4 + 0.005 × 0.60 = **39.50%**
+- P(spam | flagged) = 0.98 × 0.4 ÷ 0.3950 = **99.24%**
+- P(genuine | flagged) = 0.76%, and P(spam | not flagged) = 1.32%
+
+Here the prior is high, so a flag is very reliable. The same filter on a mailbox where only 1% of mail is spam would give P(spam | flagged) = 66.4%, which shows that the prior matters as much as the test.
+
+## Practical notes
+
+- **Get the prior from the right population.** Use the prevalence among people like the one being tested, not the national figure.
+- **Quote sensitivity and specificity from the same study.** Mixing figures from different trials or cut-off values gives a posterior that no real test achieves.
+- **Alarms follow the same arithmetic.** A trip that is rare but monitored by a sensitive detector with even a small false alarm rate will mostly produce nuisance alarms, which is why plants use voting such as two out of three.

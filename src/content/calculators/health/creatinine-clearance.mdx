@@ -2,10 +2,10 @@
 title: Creatinine Clearance Calculator (Cockcroft–Gault)
 description: Estimate creatinine clearance (kidney function) from age, weight, sex and serum creatinine with the Cockcroft–Gault equation.
 category: health
-intro: "Creatinine clearance estimates how well the kidneys filter blood. The Cockcroft–Gault formula is still used to adjust drug doses."
+intro: "Creatinine clearance estimates how many millilitres of blood the kidneys clear of creatinine each minute. This creatinine clearance calculator applies the Cockcroft and Gault equation to age, body weight, sex and serum creatinine in mg/dL.\n\nPharmacists and prescribers use the result to adjust doses of kidney-cleared medicines such as some antibiotics, anticoagulants and diabetes drugs, where eGFR alone can mislead at extremes of body size."
 keywords: [creatinine clearance, cockcroft gault, kidney function, crcl calculator, serum creatinine, renal function]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - id: k
     label: Sex
@@ -30,6 +30,10 @@ faq:
     a: Muscle mass and kidney function both tend to decline with age, so the same creatinine level means lower clearance in an older person.
   - q: Should I use this to adjust my own medicines?
     a: No. Dose adjustments should always be made by your doctor or pharmacist.
+  - q: "Why is my creatinine clearance different from the eGFR on my lab report?"
+    a: "eGFR uses a different equation and is scaled to a standard body surface area of 1.73 m². Cockcroft and Gault gives an unscaled value in mL/min that depends on actual weight, so the two can differ by 10 to 30% or more."
+  - q: "Can this calculator be used for children?"
+    a: "No. The Cockcroft and Gault equation was developed in adults. Children's kidney function is estimated with paediatric equations such as the bedside Schwartz formula, interpreted by their care team."
 related: [health/body-surface-area, health/mean-arterial-pressure]
 ---
 
@@ -103,3 +107,39 @@ Muscle mass, diet (especially cooked meat), some medicines and dehydration can c
 ## Important
 
 The formula is less accurate in people with very high or low body weight, older adults, amputees and during rapidly changing kidney function. It is a clinical estimation tool — diagnosis and dosing decisions belong to qualified healthcare professionals.
+
+## Worked example: obesity and a result in µmol/L
+
+The default inputs (man, 60 years, 70 kg, 1.0 mg/dL) give **77.8 mL/min**. A harder case: a 75-year-old woman, 160 cm tall, weighing 95 kg, with creatinine 106 µmol/L.
+
+1. Convert creatinine: 106 ÷ 88.4 = 1.20 mg/dL.
+2. Ideal body weight (Devine, women): 45.5 + 2.3 × (63.0 − 60) = 52.4 kg.
+3. Adjusted body weight: 52.4 + 0.4 × (95 − 52.4) = 69.4 kg.
+4. CrCl with each weight: actual 60.8, ideal 33.5, adjusted **44.4 mL/min**.
+
+The actual weight gives a result about 37% higher than adjusted weight, enough to move a dose band for some medicines. Many hospitals specify adjusted weight when actual weight is well above ideal; follow local policy.
+
+## CrCl for a 70 kg man by age and creatinine
+
+| Age | 0.8 mg/dL | 1.0 mg/dL | 1.5 mg/dL | 2.0 mg/dL |
+|---|---|---|---|---|
+| 40 | 122 | 97 | 65 | 49 |
+| 50 | 109 | 88 | 58 | 44 |
+| 60 | 97 | 78 | 52 | 39 |
+| 70 | 85 | 68 | 45 | 34 |
+| 80 | 73 | 58 | 39 | 29 |
+| 90 | 61 | 49 | 32 | 24 |
+
+The same creatinine of 1.0 mg/dL means 97 mL/min at 40 but 49 mL/min at 90, which is why older patients often need dose reductions despite a "normal" lab value. For a woman, multiply each figure by 0.85.
+
+## How it is used in practice
+
+Drug labels and dosing handbooks often state kidney cut-offs as CrCl bands (for example below 50, below 30 or below 15 mL/min), many of them set from Cockcroft and Gault in the original drug trials. Pharmacists therefore calculate it alongside the lab's eGFR. A measured clearance from a 24-hour urine collection is used when estimates are unreliable, such as after an amputation or in very low muscle mass.
+
+## Common mistakes
+
+- **Entering creatinine in µmol/L.** The equation needs mg/dL; 88 µmol/L entered as 88 gives a meaningless result.
+- **Using it when kidney function is changing fast.** In acute kidney injury creatinine lags behind the real filtration rate, so the estimate is too high.
+- **Using total body weight in obesity without thinking.** It can overstate clearance markedly, as the example shows.
+- **Using CrCl to stage chronic kidney disease.** Staging uses eGFR in mL/min/1.73 m² plus urine albumin.
+- **Applying it to children.** Cockcroft and Gault was derived in adults; children use other equations.

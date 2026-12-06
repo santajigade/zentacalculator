@@ -2,10 +2,10 @@
 title: eGFR Calculator (CKD-EPI 2021)
 description: Estimate glomerular filtration rate (eGFR) from serum creatinine, age and sex using the race-free CKD-EPI 2021 equation, with CKD stages.
 category: health
-intro: "Estimated glomerular filtration rate (eGFR) measures kidney function from a blood creatinine test, age and sex. It is used to stage chronic kidney disease."
+intro: "Estimated glomerular filtration rate (eGFR) describes how much blood the kidneys filter each minute, scaled to a standard body size. This eGFR calculator uses the race free CKD-EPI 2021 equation with serum creatinine, age and sex, and shows the matching CKD stage.\n\nPatients use it to understand a kidney function result, and pharmacists, nurses and students use it to see how age and small creatinine changes move eGFR across stage boundaries."
 keywords: [egfr calculator, ckd-epi 2021, glomerular filtration rate, kidney function calculator, creatinine egfr, ckd stage, gfr calculator]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: cr, label: Serum creatinine, suffix: mg/dL, default: 1.0, min: 0.05, help: 'To convert from µmol/L, divide by 88.4.' }
   - { id: age, label: Age, suffix: years, default: 50, min: 18, max: 110 }
@@ -38,6 +38,10 @@ faq:
     a: Divide by 88.4. A creatinine of 88 µmol/L is about 1.0 mg/dL.
   - q: Is eGFR the same as creatinine clearance?
     a: No. eGFR is normalised to 1.73 m² of body surface area and is used for CKD staging. Creatinine clearance (Cockcroft–Gault) is often used for drug dosing.
+  - q: "Can I raise my eGFR?"
+    a: "eGFR reflects kidney filtration, so a reading improves when a temporary cause such as dehydration is corrected. For lasting kidney health, managing blood pressure, blood sugar and medicines with your doctor helps slow any decline."
+  - q: "What is cystatin C eGFR?"
+    a: "An estimate based on cystatin C, a blood protein that depends less on muscle mass than creatinine. Combining creatinine and cystatin C gives a more accurate eGFR when muscle mass is unusual."
 related: [health/creatinine-clearance, health/body-surface-area, health/bmi, chemistry/osmotic-pressure]
 ---
 
@@ -89,3 +93,38 @@ Chronic kidney disease is diagnosed when eGFR stays below 60 for more than 3 mon
 - High meat intake or creatine supplements shortly before the test.
 
 Cystatin C based equations can help in these situations.
+
+## Worked example with the default inputs
+
+A 50-year-old man has a serum creatinine of 1.0 mg/dL (88 µmol/L).
+
+1. For men κ = 0.9 and α = −0.302. Scr ÷ κ = 1.0 ÷ 0.9 = 1.111, which is above 1, so the min term is 1 and the max term is 1.111<sup>−1.200</sup> = 0.8812.
+2. Age term = 0.9938<sup>50</sup> = 0.7327.
+3. eGFR = 142 × 0.8812 × 0.7327 = **91.7, reported as 92 mL/min/1.73 m²**, stage G1 (normal or high).
+
+A woman of the same age and the same creatinine gets 69, because women of the same creatinine typically have less muscle mass, so the equation uses a lower κ. If the man's creatinine rose to 1.3 mg/dL, eGFR would fall to 67, a drop of 27%, even though creatinine only rose by 30%.
+
+## eGFR by age at a fixed creatinine
+
+| Age | Male, Scr 1.0 mg/dL | Female, Scr 0.8 mg/dL |
+|---|---|---|
+| 30 | 104 | 102 |
+| 40 | 98 | 95 |
+| 50 | 92 | 90 |
+| 60 | 86 | 84 |
+| 70 | 81 | 79 |
+| 80 | 76 | 74 |
+
+The age term lowers eGFR by about 0.6% a year, so an unchanged creatinine gives a lower eGFR as people get older. Stage G2 in an older adult with no protein in the urine is often not kidney disease.
+
+## How eGFR is used in practice
+
+Labs calculate eGFR automatically whenever serum creatinine is measured on an adult. Clinicians read it alongside the urine albumin to creatinine ratio, because CKD risk depends on both. A single low value is repeated after a few weeks, as dehydration, a recent heavy meat meal or a new medicine can raise creatinine temporarily. Some medicines are dosed by eGFR and others by Cockcroft and Gault creatinine clearance, so check which one the drug label uses.
+
+## Common mistakes
+
+- **Entering µmol/L as mg/dL.** A creatinine of 88 typed into the mg/dL box gives an eGFR near zero. Divide by 88.4 first.
+- **Choosing the wrong sex option.** The female branch changes κ, α and the final multiplier, so the result can differ by 20 to 30%.
+- **Using eGFR during acute kidney injury.** The equation assumes a steady creatinine and overestimates filtration while creatinine is rising.
+- **Comparing with an old result calculated by a different equation.** MDRD, CKD-EPI 2009 and CKD-EPI 2021 give different numbers for the same blood test.
+- **Diagnosing CKD from one reading.** Staging needs a value below 60, or other signs of damage, lasting at least 3 months.

@@ -2,10 +2,10 @@
 title: IV Drip Rate Calculator (gtt/min and mL/h)
 description: Calculate IV infusion rates in drops per minute and mL per hour from volume, time and drip factor — for nursing and clinical practice.
 category: health
-intro: "IV infusions must run at the right rate. Nurses calculate drops per minute or mL per hour from the volume, time and drip set. This free IV drip rate calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "An IV infusion has to deliver a prescribed volume over a set time, either on a pump in mL per hour or by gravity in drops per minute. This IV drip rate calculator converts volume, time and the drip factor of the giving set into both rates.\n\nNurses and nursing students use it to set and check gravity drips and pump rates, and to practise the drug calculation questions used in exams and competency tests."
 keywords: [iv drip rate calculator, drops per minute, gtt/min, infusion rate calculator, ml per hour, drip factor, iv flow rate, nursing calculations]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: v, label: Volume to infuse, suffix: mL, default: 1000, min: 0 }
   - { id: t, label: Infusion time, suffix: hours, default: 8, min: 0.01 }
@@ -31,6 +31,10 @@ faq:
     a: With a 60 gtt/mL set, drops per minute equals mL per hour, because there are 60 minutes in an hour.
   - q: Should I round drops per minute?
     a: Yes, round to the nearest whole drop, as you cannot count part of a drop.
+  - q: "How do I find the infusion time from a drip rate?"
+    a: "Time in minutes = volume × drip factor ÷ drops per minute. 1,000 mL at 42 drops per minute on a 20 gtt/mL set takes about 476 minutes, or just under 8 hours."
+  - q: "Can I use a gravity drip for a medicine infusion?"
+    a: "Some medicines may be given by gravity, but many hospitals require a pump for high risk drugs, potassium and paediatric infusions. Follow your local policy."
 related: [health/body-surface-area, health/water-intake, health/creatinine-clearance, chemistry/dilution]
 ---
 
@@ -76,3 +80,35 @@ Rearranged: time (h) = volume ÷ mL/h. 500 mL at 125 mL/h takes 4 hours. In the 
 
 - **Macrodrip** (10–20 gtt/mL): larger drops, for routine adult fluids.
 - **Microdrip** (60 gtt/mL): small drops, for paediatrics and precise low rates.
+
+## Checking the drip at the bedside
+
+For the default order of 1,000 mL over 8 hours on a 20 gtt/mL set, the exact rate is 41.67 drops per minute, rounded to 42. That is about 10.4 drops in a 15 second count, or one drop every 1.44 seconds.
+
+| Drip factor | Exact gtt/min | Rounded | Drops per 15 s | Time between drops |
+|---|---|---|---|---|
+| 10 gtt/mL | 20.8 | 21 | 5.2 | 2.88 s |
+| 15 gtt/mL | 31.2 | 31 | 7.8 | 1.92 s |
+| 20 gtt/mL | 41.7 | 42 | 10.4 | 1.44 s |
+| 60 gtt/mL | 125.0 | 125 | 31.2 | 0.48 s |
+
+## Worked example: an infusion running behind
+
+After 5 hours only 500 mL of the 1,000 mL bag has gone in. If the prescriber agrees to keep the original finish time, the remaining 500 mL must run over 3 hours:
+
+- New pump rate = 500 ÷ 3 = **166.7 mL/h**, 33% faster than before.
+- New gravity rate = 500 × 20 ÷ (3 × 60) = **55.6, about 56 drops/min**.
+
+Local policy usually sets a limit on how much a rate may be increased to catch up, and some fluids or patients should never be sped up. Check before adjusting.
+
+## Gravity sets in practice
+
+A gravity drip changes as the bag empties, the patient moves an arm or the cannula position shifts, so the count drifts. Recheck the rate regularly and label the bag with time strips. Pumps are preferred for medicines, potassium, children and anyone at risk of fluid overload. If 42 drops a minute were mis-set at 50, the line would deliver 150 mL/h and empty the bag in 6.7 hours instead of 8.
+
+## Common mistakes
+
+- **Dividing by hours instead of minutes for gtt/min.** 1,000 × 20 ÷ 8 gives 2,500, sixty times too fast.
+- **Using the wrong drip factor.** Blood sets are often 10 or 15 gtt/mL and paediatric sets 60. Read the packaging of the set actually in use.
+- **Counting for only a few seconds.** A 6 second count multiplied by 10 magnifies a one drop error to 10 drops a minute.
+- **Forgetting flushes and secondary infusions.** Piggyback antibiotics and line flushes add volume that affects total fluid balance.
+- **Rounding mL/h to whole numbers on a pump that accepts decimals.** For small volumes in children, a rounded rate can change the dose noticeably.

@@ -2,10 +2,10 @@
 title: MPH to KM/H Converter
 description: Convert miles per hour to kilometres per hour (and km/h to mph) instantly, with speed-limit and driving charts.
 category: conversion
-intro: "Speed limits are shown in miles per hour in the US and UK and in kilometres per hour almost everywhere else. One mph is about 1.609 km/h. This free MPH to KM/H converter converts instantly in both directions and includes a quick reference table."
+intro: "Miles per hour is the road speed unit of the US and UK, while kilometres per hour is used on signs and speedometers almost everywhere else. This mph to km/h calculator converts both ways and also shows the speed in metres per second and knots.\n\nDrivers renting a car abroad, cyclists comparing ride data and students solving motion problems use it to read a speed limit, a speedometer or a test result in the unit they think in."
 keywords: [mph to kmh, mph to km/h, miles per hour to km per hour, kmh to mph, speed conversion]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 
 variables:
   - { id: u0, label: "Miles per hour", family: velocity, unit: mph, default: 60, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: "62.14 mph."
   - q: "What is 70 mph in km/h?"
     a: "112.65 km/h."
+  - q: "Why does my speedometer show a higher speed than my GPS?"
+    a: "Speedometers are allowed to over read but never under read. UK and EU rules permit roughly 10% plus 4 km/h of over reading, so a dial showing 70 mph often means about 66 to 67 mph by GPS. Worn or smaller tyres change it too."
+  - q: "How do I convert mph to metres per second?"
+    a: "Multiply by 0.44704. 60 mph is 26.82 m/s, which is the unit physics formulas such as kinetic energy and stopping distance expect."
 related: [conversion/speed-converter, conversion/miles-to-km, physics/speed-distance-time, everyday-life/fuel-cost]
 ---
 
@@ -85,3 +89,40 @@ Doubling speed roughly quadruples braking distance. At 60 mph (97 km/h), total s
 ## Quick estimate
 
 Multiply mph by 1.6: 50 mph × 1.6 = 80 km/h (exact 80.5).
+
+## Worked example: 60 mph in every unit
+
+The calculator opens at **60 mph**. One mile is exactly 1,609.344 m and one hour is 3,600 s, so:
+
+- Metres per second: 60 × 1,609.344 ÷ 3,600 = **26.8224 m/s**
+- Kilometres per hour: 26.8224 × 3.6 = **96.56064 km/h** (about 96.56)
+- Knots: 26.8224 ÷ (1,852 ÷ 3,600) = **52.14 kn**
+
+At this speed a car covers 26.8 m every second, or 1,609 m a minute. On a 100 mile drive, 60 mph takes 100 minutes and 70 mph takes 85.7 minutes, so going 10 mph faster saves only 14.3 minutes.
+
+## Reading foreign speed limits
+
+A UK visitor in France sees 130 on motorway signs: that is 80.8 mph, a little faster than the UK limit of 70. An American in Canada seeing 100 is limited to 62.1 mph. Many dashboards have both scales, but the small inner ring is hard to read at night, so it helps to remember a few pairs: 50 km/h is about 31 mph, 80 km/h about 50 mph and 120 km/h about 75 mph.
+
+## Distance covered while reacting
+
+A driver takes about 1.5 seconds to see a hazard and press the brake. The car travels at full speed during that time:
+
+| Speed | km/h | m/s | Distance in 1.5 s |
+|---|---|---|---|
+| 20 mph | 32.2 km/h | 8.94 m/s | 13.4 m |
+| 30 mph | 48.3 km/h | 13.41 m/s | 20.1 m |
+| 40 mph | 64.4 km/h | 17.88 m/s | 26.8 m |
+| 50 mph | 80.5 km/h | 22.35 m/s | 33.5 m |
+| 60 mph | 96.6 km/h | 26.82 m/s | 40.2 m |
+| 70 mph | 112.7 km/h | 31.29 m/s | 46.9 m |
+| 80 mph | 128.7 km/h | 35.76 m/s | 53.6 m |
+
+At 60 mph the car moves 40.2 m before the brakes even start working.
+
+## Common mistakes
+
+- **Using 1.6 for precise work.** The factor is 1.609344. Using 1.6 makes 70 mph read 112 km/h instead of 112.65, close enough for driving but not for lab or survey data.
+- **Mixing up knots and mph.** A knot is a nautical mile per hour (1.852 km/h), about 15% faster than one mph. Wind and boat speeds are usually in knots.
+- **Dividing when you should multiply.** mph to km/h multiplies by 1.609; km/h to mph divides. If the km/h figure comes out smaller than the mph figure, the direction is wrong.
+- **Forgetting m/s in physics formulas.** Kinetic energy and braking formulas need metres per second. Putting 60 straight into ½mv² overstates energy by more than five times.

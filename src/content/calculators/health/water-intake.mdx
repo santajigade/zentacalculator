@@ -2,10 +2,10 @@
 title: Water Intake Calculator
 description: "Estimate how much water to drink per day based on your body weight and exercise time. Free online water intake calculator with formula and examples."
 category: health
-intro: "Daily water needs depend on body weight, activity and climate. Staying well hydrated supports energy, concentration and health. This free water intake calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Daily water needs scale with body size and rise with sweating, heat and illness. This water intake calculator estimates a daily target from body weight (about 33 mL per kg) plus roughly 350 mL for every 30 minutes of exercise.\n\nPeople use it to plan drinks around training, long workdays or travel, and coaches use the same logic to remind athletes to replace sweat losses before the next session."
 keywords: [water intake, how much water to drink, daily water, hydration calculator, litres per day]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: m, label: Body weight, family: mass, unit: kg, imperialUnit: lb, default: 70, min: 0 }
   - { id: ex, label: Exercise per day, suffix: minutes, default: 30, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: Yes. The mild diuretic effect of caffeine does not cancel out the water in tea and coffee for regular drinkers.
   - q: How much water should I drink in hot weather?
     a: More than usual — often an extra 0.5–1 L a day, or more if you sweat heavily. Let thirst and urine colour guide you.
+  - q: "How do I work out my sweat rate?"
+    a: "Weigh yourself before and after an hour of exercise without drinking or with measured drinks. Each kilogram lost is about 1 L of sweat, so a drop from 72.0 to 71.2 kg with 0.4 L drunk means about 1.2 L per hour."
+  - q: "Is eight glasses a day the right amount?"
+    a: "Eight 250 mL glasses is 2 L, which is close to the drinking part of the target for many adults but too little for large or active people and more than some small, inactive people need. A weight based estimate is a better starting point."
 related: [health/bmr, health/calories-burned]
 ---
 
@@ -88,3 +92,36 @@ People with heart failure or kidney disease may be told to **limit** fluids. Dri
 Pale yellow urine usually means you are well hydrated. Dark yellow urine and thirst are signs to drink more.
 
 This is a general estimate. Individual needs vary.
+
+## Worked example: turning the target into glasses
+
+With the default inputs, 70 kg and 30 minutes of exercise, the calculator gives 2.31 L + 0.351 L = **2.66 L** of total water. Food normally supplies about a fifth of that, around 0.53 L, so the amount to drink is roughly 2.13 L. In 250 mL glasses that is about **8.5 glasses** spread across the day, with tea, coffee and milk counting towards it.
+
+## Measure your own sweat rate
+
+The exercise allowance is an average, and sweat rates vary several-fold between people. A simple field test gives a personal figure:
+
+1. Weigh yourself in minimal clothing before a session of known length.
+2. Note everything you drink during it.
+3. Towel dry and weigh again straight afterwards.
+
+Example: 72.0 kg before, 71.2 kg after a 60-minute run, 0.4 L drunk on the way. Sweat loss ≈ (72.0 − 71.2) + 0.4 = **1.2 L per hour**, and body weight fell 1.1%. Sports medicine guidance is to keep losses under about 2% of body weight and to drink around 1.25 to 1.5 L for each kilogram lost during recovery, here 1.0 to 1.2 L. This runner sweats far more than the calculator's 0.70 L per hour, so on training days they should use their measured rate instead.
+
+## Extra water by exercise time
+
+| Exercise | Added by exercise | Total at 60 kg | Total at 80 kg |
+|---|---|---|---|
+| 15 min | 0.18 L | 2.16 L | 2.82 L |
+| 30 min | 0.35 L | 2.33 L | 2.99 L |
+| 45 min | 0.53 L | 2.51 L | 3.17 L |
+| 60 min | 0.70 L | 2.68 L | 3.34 L |
+| 90 min | 1.05 L | 3.03 L | 3.69 L |
+| 120 min | 1.40 L | 3.38 L | 4.04 L |
+
+## Common mistakes
+
+- **Drinking the whole target as plain water on top of meals.** The figure is total water; soups, fruit, milk and other drinks all count.
+- **Forcing large volumes in a short time.** More than about 1 L per hour for hours on end, with little salt, can lower blood sodium. Spread intake through the day.
+- **Using the formula during illness.** Fever, vomiting and diarrhoea raise losses well beyond the estimate; oral rehydration solution is better than water alone.
+- **Ignoring a fluid limit from a doctor.** Heart failure and some kidney conditions need a set daily cap that overrides any general calculator.
+- **Judging hydration by thirst alone in older age.** Thirst weakens with age, so urine colour and regular drinking habits are more reliable.

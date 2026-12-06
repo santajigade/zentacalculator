@@ -1,11 +1,11 @@
 ---
 title: Rotational Kinetic Energy Calculator (Flywheel Energy)
-description: Calculate rotational kinetic energy ½Iω² and moment of inertia for a disc, ring or sphere from mass, radius and rpm — for flywheels and rotors.
+description: "Calculate rotational kinetic energy (½Iω²) and moment of inertia of a disc, ring or sphere from mass, radius and rpm, to size flywheels and rotors."
 category: physics
 intro: "Rotational kinetic energy is the energy a body stores by spinning, set by its moment of inertia and the square of its angular velocity. This rotational kinetic energy calculator finds the moment of inertia of a disc, ring or sphere from mass and radius, then the stored energy from rpm.\n\nMechanical engineers, students and machine designers use it to size flywheels, estimate rotor coast down, check grinding wheel energy and work out braking loads."
 keywords: [rotational kinetic energy calculator, flywheel energy calculator, moment of inertia calculator, kinetic energy of rotation, i omega squared, spinning disc energy]
 published: 2026-10-29
-updated: 2026-11-24
+updated: 2026-12-06
 variables:
   - id: k
     label: Shape
@@ -32,12 +32,14 @@ faq:
     a: I = ½ m r². A thin ring of the same mass and radius has twice that, m r², because all its mass is at the rim.
   - q: Why are flywheels shaped like rims?
     a: Putting mass far from the axis raises the moment of inertia, so a rim-heavy flywheel stores more energy for the same weight.
-  - q: How does speed affect stored energy?
-    a: Energy rises with the square of speed — doubling rpm stores four times the energy, which is also why overspeed failures are so violent.
+  - q: "How does speed affect stored energy?"
+    a: "Energy rises with the square of speed. Doubling rpm stores four times the energy, which is also why overspeed failures are so violent."
   - q: "How much energy does a flywheel release when it slows down?"
     a: "The difference ½ I (ω₁² − ω₂²). The 20 kg, 250 mm disc going from 1,000 to 600 rpm releases about 2,193 J, which is why flywheels can deliver short bursts of high power."
   - q: "What is the difference between rotational and translational kinetic energy?"
     a: "Translational energy ½ m v² comes from the whole body moving along a path; rotational energy ½ I ω² comes from spinning about an axis. A rolling wheel has both, and they add."
+  - q: "How do I size a flywheel to supply a given burst of energy?"
+    a: "Rearrange the energy difference: I = 2 ΔE ÷ (ω₁² − ω₂²). To release 1,500 J while slowing from 1,000 to 900 rpm you need I = 1.440 kg·m², which is a 46.1 kg solid disc or a 23.0 kg thin rim at a 250 mm radius."
 related: [physics/kinetic-energy, physics/angular-velocity, physics/torque, engineering/torque-power-speed]
 ---
 
@@ -109,3 +111,33 @@ Moving the mass from a solid disc to a thin rim doubles the energy (6,854 J agai
 - **Treating a spoked or webbed flywheel as a solid disc.** Most of its mass sits in the rim, so it is closer to a thick ring.
 - **Ignoring the shaft, hub and coupling.** On small rotors they can add a noticeable share of the total inertia.
 - **Forgetting the stress limit.** Stored energy rises with speed squared, but so does rim stress; check the rated maximum speed before raising rpm to store more energy.
+
+## Worked example: sizing a flywheel for a punching stroke
+
+A small press needs **1,500 J** for each stroke, and the motor speed may only dip from 1,000 to 900 rpm while the flywheel supplies it. The energy the wheel gives up between two speeds is ½ I (ω₁² − ω₂²), so the required inertia is:
+
+- ω₁ = 104.72 rad/s and ω₂ = 94.25 rad/s
+- ω₁² − ω₂² = 10,966.2 − 8,882.6 = 2,083.6 rad²/s²
+- I = 2 × 1,500 ÷ 2,083.6 = **1.440 kg·m²**
+
+At a 250 mm radius that is a **46.1 kg** solid disc or only **23.0 kg** if the mass is concentrated in a thin rim. The speed dip of 100 rpm is a coefficient of fluctuation of 10.5%, a typical figure for presses and shears. Allowing a larger dip, say down to 800 rpm, would let a lighter flywheel do the same job, at the cost of a bigger speed swing on the tool.
+
+## Energy per kilogram and rim speed
+
+For a given shape, the energy stored in each kilogram depends only on the rim speed v = ω r: a solid disc holds v² ÷ 4 J/kg and a thin ring v² ÷ 2 J/kg. The default disc has a rim speed of 26.18 m/s, so it stores 171.3 J in each of its 20 kg. The limit is set by stress: in a thin spinning rim the hoop stress is σ = ρ v², whatever the radius.
+
+| Rim speed | Solid disc | Thin ring | Hoop stress in a steel rim |
+|---|---|---|---|
+| 25 m/s | 156 J/kg | 312 J/kg | 4.9 MPa |
+| 50 m/s | 625 J/kg | 1,250 J/kg | 19.6 MPa |
+| 100 m/s | 2,500 J/kg | 5,000 J/kg | 78.5 MPa |
+| 150 m/s | 5,625 J/kg | 11,250 J/kg | 176.6 MPa |
+| 200 m/s | 10,000 J/kg | 20,000 J/kg | 314.0 MPa |
+
+A steel rim worked at 200 MPa therefore tops out near 160 m/s. That is why high energy flywheels for storage use carbon fibre rims, which have far higher strength for their density, and run inside a vacuum housing to cut air drag.
+
+## Practical notes
+
+- **Gearing changes the inertia the motor sees.** A flywheel geared up by a ratio n appears n² times heavier at the motor shaft, which is why a small fast flywheel can do the work of a large slow one.
+- **Rolling bodies split their energy.** A rolling solid cylinder carries one third of its kinetic energy as spin and two thirds as straight line motion; a thin hoop splits it half and half.
+- **Guarding scales with energy.** Burst containment for grinding wheels and rotors is sized from the stored energy, so a guard rated for one speed is not adequate at a higher one.

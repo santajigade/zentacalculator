@@ -2,10 +2,10 @@
 title: LDL Cholesterol Calculator (Friedewald)
 description: Estimate LDL cholesterol from total cholesterol, HDL and triglycerides using the Friedewald formula, plus non-HDL cholesterol and ratios.
 category: health
-intro: "LDL (“bad”) cholesterol can be estimated from total cholesterol, HDL and triglycerides with the Friedewald formula. This free LDL cholesterol calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "LDL is the cholesterol carried by low density lipoprotein particles, the main driver of plaque in arteries. This LDL cholesterol calculator estimates it from total cholesterol, HDL and triglycerides with the Friedewald formula, and adds non-HDL cholesterol and the total to HDL ratio.\n\nPatients use it to make sense of a lipid report, and students and health workers use it to check calculated LDL values and see why high triglycerides make the estimate unreliable."
 keywords: [ldl calculator, ldl cholesterol calculator, friedewald formula, non hdl cholesterol, cholesterol ratio, lipid profile calculator, calculated ldl]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: tc, label: Total cholesterol, suffix: mg/dL, default: 200, min: 0 }
   - { id: hdl, label: HDL cholesterol, suffix: mg/dL, default: 50, min: 1 }
@@ -27,6 +27,10 @@ faq:
     a: Multiply cholesterol values by 38.67 and triglycerides by 88.57.
   - q: What is non-HDL cholesterol?
     a: Total cholesterol minus HDL. It includes all the cholesterol carried by potentially harmful particles and does not need fasting.
+  - q: "Why is my lab's LDL different from this calculator?"
+    a: "Many labs now use the Martin and Hopkins or Sampson equation, or measure LDL directly. These give slightly different values from Friedewald, especially when triglycerides are high or LDL is low."
+  - q: "Do I need to fast before a cholesterol test?"
+    a: "Often not. Non-fasting panels are widely accepted for routine screening. Your doctor may ask for a fasting test if triglycerides were high, because a recent meal raises them and lowers calculated LDL."
 related: [health/bmi, health/waist-to-height, health/macros, health/heart-rate-zones]
 ---
 
@@ -77,3 +81,42 @@ Ranges follow common US (NCEP ATP III) categories. Treatment targets depend on i
 ## Lowering LDL
 
 Diet changes (less saturated and trans fat, more fibre), regular exercise, weight management and not smoking all help. Many people also need medication, depending on their risk. Follow your doctor's advice.
+
+## Worked example in both unit systems
+
+The default lipid panel is total cholesterol 200, HDL 50 and triglycerides 150 mg/dL.
+
+1. Estimate VLDL cholesterol as triglycerides ÷ 5 = 150 ÷ 5 = 30 mg/dL.
+2. LDL = 200 − 50 − 30 = **120 mg/dL** (near optimal, 100 to 129).
+3. Non-HDL = 200 − 50 = **150 mg/dL**, and the total to HDL ratio is 200 ÷ 50 = **4.0**.
+
+A lab that reports in mmol/L would show the same panel as 5.17, 1.29 and 1.69 mmol/L. Using triglycerides ÷ 2.2 gives LDL = 5.17 − 1.29 − 0.77 = **3.11 mmol/L**, which converts back to 120 mg/dL. The two systems agree, so the only thing that changes is the triglyceride divisor.
+
+If a later panel after diet changes reads 185, 52 and 110 mg/dL, the calculated LDL falls to 111 mg/dL, a drop of 7.5%. Part of that fall comes from lower triglycerides rather than from fewer LDL particles, which is one reason clinicians look at non-HDL cholesterol as well.
+
+## How triglycerides change the estimate
+
+With total cholesterol fixed at 200 and HDL at 50 mg/dL:
+
+| Triglycerides (mg/dL) | VLDL estimate (TG ÷ 5) | Calculated LDL | Non-HDL |
+|---|---|---|---|
+| 50 | 10 | 140 | 150 |
+| 100 | 20 | 130 | 150 |
+| 150 | 30 | 120 | 150 |
+| 200 | 40 | 110 | 150 |
+| 300 | 60 | 90 | 150 |
+| 399 | 80 | 70 | 150 |
+
+The gap between non-HDL and LDL is simply the VLDL estimate. As triglycerides rise, a fixed divisor of 5 becomes less accurate, and above 400 mg/dL the formula should not be used at all.
+
+## How the numbers are measured
+
+A standard lipid panel measures total cholesterol, HDL and triglycerides directly from a blood sample. LDL is usually calculated rather than measured, which is why this formula matters. Many labs now report LDL with the Martin and Hopkins or Sampson equations, which adjust the triglyceride divisor, so your report may differ slightly from the Friedewald value here. A direct LDL test is ordered when triglycerides are very high.
+
+## Common mistakes
+
+- **Mixing units.** Entering a total cholesterol in mmol/L next to an HDL in mg/dL gives a meaningless result. Convert every value to mg/dL first.
+- **Using the formula on a non-fasting sample with high triglycerides.** After a fatty meal triglycerides can jump, which pushes the calculated LDL down and makes it look better than it is.
+- **Ignoring HDL on its own.** A good LDL with HDL under 40 mg/dL in men or 50 mg/dL in women still raises the total to HDL ratio.
+- **Treating one result as final.** Cholesterol varies from test to test by several percent, so trends over repeated panels matter more than one reading.
+- **Reading a population range as a personal target.** People with diabetes or known heart disease are often given much lower LDL goals by their doctor.

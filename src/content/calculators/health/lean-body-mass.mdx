@@ -2,10 +2,10 @@
 title: Lean Body Mass Calculator
 description: Estimate lean body mass (everything except fat) from height, weight and sex using the Boer formula.
 category: health
-intro: "Lean body mass is everything in your body except fat — muscles, bones, organs and water. It is used for nutrition and drug dosing."
+intro: "Lean body mass is your weight minus body fat: muscle, bone, organs, skin and water. This lean body mass calculator estimates it from height, weight and sex with the Boer formula and shows the body fat percentage it implies.\n\nCoaches set protein targets from it, clinicians use lean or fat-free mass to dose some medicines, and people who are cutting use it to check that weight lost is mostly fat."
 keywords: [lean body mass, lbm calculator, fat free mass, boer formula, muscle mass, body composition]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - id: sx
     label: Sex
@@ -31,6 +31,10 @@ faq:
     a: No. Lean body mass includes muscle, bones, organs, skin and water. Muscle is roughly half of it.
   - q: Can I increase my lean body mass?
     a: Yes, mainly by building muscle through regular strength training, enough protein and adequate sleep.
+  - q: "Why does the calculator say my body fat is high when I am muscular?"
+    a: "The Boer formula only knows height and weight, so it assumes an average build. Extra muscle looks the same as extra fat to it. A DEXA scan, skinfolds or the body fat calculator using tape measurements will be closer."
+  - q: "Is lean body mass the same as fat-free mass?"
+    a: "Almost. Fat-free mass excludes all fat, while lean body mass strictly includes a small amount of essential fat in cell membranes, bone marrow and nerves. The difference is a few percent and the two terms are often used interchangeably."
 related: [health/body-fat, health/protein-intake, health/bmr]
 ---
 
@@ -91,3 +95,38 @@ Some coaches set protein targets per kilogram of lean mass, often 1.6–2.2 g/kg
 - **Tracking progress:** if weight drops but lean mass holds steady, you are losing fat rather than muscle.
 
 For a measurement-based estimate, try the [body fat calculator](/health/body-fat/).
+
+## Worked example: three formulas and a protein target
+
+For the default man, 180 cm and 80 kg, the three estimates are:
+
+- **Boer:** 0.407 × 80 + 0.267 × 180 − 19.2 = **61.4 kg** (implied body fat 23.2%, or 18.6 kg of fat)
+- **James:** 1.1 × 80 − 128 × (80 ÷ 180)² = **62.7 kg**
+- **Hume:** 0.3281 × 80 + 0.33929 × 180 − 29.5336 = **57.8 kg**
+
+The spread of about 5 kg between formulas is typical and shows why these are estimates. Using the Boer value, a protein target of 1.6 to 2.2 g per kg of lean mass works out at **98 to 135 g a day**.
+
+## Lean mass and implied fat at 175 cm (Boer)
+
+| Weight | Men | Women |
+|---|---|---|
+| 60 kg | 51.9 kg (13%) | 49.6 kg (17%) |
+| 70 kg | 56.0 kg (20%) | 52.1 kg (26%) |
+| 80 kg | 60.1 kg (25%) | 54.6 kg (32%) |
+| 90 kg | 64.2 kg (29%) | 57.2 kg (36%) |
+| 100 kg | 68.2 kg (32%) | 59.7 kg (40%) |
+| 110 kg | 72.3 kg (34%) | 62.2 kg (43%) |
+
+The implied fat percentage rises with weight because the formula assumes extra weight is a fixed mix of fat and lean tissue. It cannot tell a heavy lifter from someone who carries extra fat.
+
+## How lean mass is measured
+
+A DEXA scan separates fat, lean soft tissue and bone and is the usual reference in clinics and research. Bioelectrical impedance scales and handheld devices estimate fat-free mass from how a small current passes through the body; results shift with hydration, a recent meal or exercise, so measure at the same time of day under the same conditions. Skinfold callipers, used by a trained tester, give a body fat percentage from which lean mass follows as weight × (1 − fat %).
+
+## Common mistakes
+
+- **Treating the implied body fat as measured.** It comes from height and weight only. A muscular athlete may be told 25% fat while a scan shows 12%.
+- **Comparing scale readings taken in different conditions.** An impedance reading after a workout or a large drink can move lean mass by a kilogram or more with no real change.
+- **Expecting lean mass to stay fixed while dieting.** Glycogen and water drop early in a diet, so some lean mass loss in the first weeks is water, not muscle.
+- **Using the female equation for the wrong person.** The male and female equations differ by about 4 to 5 kg at the same height and weight.
+- **Applying adult formulas to children.** Boer, James and Hume were built from adult data and are not valid for growing children.

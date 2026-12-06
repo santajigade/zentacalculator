@@ -2,10 +2,10 @@
 title: Macro Calculator (Protein, Carbs, Fat)
 description: Split your daily calories into grams of protein, carbohydrate and fat using your chosen macro percentages.
 category: health
-intro: "Macronutrients — protein, carbohydrates and fat — make up your daily calories. Balancing them supports weight goals and training."
+intro: "Protein, carbohydrate and fat supply almost all of your daily calories, at about 4, 4 and 9 kcal per gram. This macro calculator converts a calorie target and the percentage you choose for each macronutrient into grams per day.\n\nPeople tracking food in an app, gym members cutting or bulking, and dietitians writing meal plans use it to turn a percentage split into numbers that can be weighed and logged."
 keywords: [macro calculator, macronutrients, protein carbs fat, iifym, macro split, grams of carbs]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: cal, label: Daily calories, suffix: kcal, default: 2200, min: 0 }
   - { id: pp, label: Protein share, family: percent, unit: '%', default: 30, min: 0, max: 1 }
@@ -30,6 +30,10 @@ faq:
     a: 600 kcal ÷ 4 = 150 g of protein a day.
   - q: Do I need to hit my macros exactly?
     a: No. Being within about 5–10 g of each target on most days is enough. Total calories and protein matter most.
+  - q: "Why does the fat result show a negative number?"
+    a: "Your protein and carbohydrate shares add up to more than 100%. Fat is whatever is left, so lower one of the other two until all three total 100%."
+  - q: "Does 165 g of protein mean eating 165 g of meat?"
+    a: "No. It means 165 g of the protein nutrient. Cooked chicken breast is only about 31% protein, so 165 g of protein from chicken alone would take roughly 532 g of meat."
 related: [health/bmr, health/protein-intake, health/weight-loss-time]
 ---
 
@@ -96,3 +100,31 @@ Choose mostly whole foods. The quality of each macro matters as much as the amou
 | Lower carb | 30% | 20–25% | 45–50% |
 
 Quality matters as much as quantity: choose whole grains, lean proteins, vegetables and healthy fats. People with diabetes or other conditions should plan diets with a doctor or dietitian.
+
+## Worked example: turning grams into meals
+
+With the defaults, 2,200 kcal at 30 / 40 / 30 gives 165 g protein, 220 g carbohydrate and 73.3 g fat. Check the total: 165 × 4 + 220 × 4 + 73.3 × 9 = 2,200 kcal, so nothing is lost.
+
+Spread over 4 meals, that is about **41 g protein, 55 g carbohydrate and 18 g fat per meal**. Grams of protein are not grams of food: cooked chicken breast holds roughly 31 g of protein per 100 g, so all 165 g from chicken alone would need about 532 g of cooked meat. In practice the target is met from several foods, including dairy, eggs, pulses and grains.
+
+## Grams at 2,200 kcal for common splits
+
+| Split | Protein / carbs / fat (%) | Protein | Carbs | Fat |
+|---|---|---|---|---|
+| Balanced | 20 / 50 / 30 | 110 g | 275 g | 73 g |
+| Default on this page | 30 / 40 / 30 | 165 g | 220 g | 73 g |
+| Higher protein | 35 / 35 / 30 | 192 g | 192 g | 73 g |
+| Lower carb | 30 / 25 / 45 | 165 g | 138 g | 110 g |
+| Endurance training | 20 / 55 / 25 | 110 g | 302 g | 61 g |
+
+## Tracking macros in practice
+
+Most people log food with a kitchen scale and a tracking app that reads nutrition labels. Weigh foods in the same state as the database entry: 100 g of dry rice and 100 g of cooked rice differ about threefold in carbohydrate. Label values may legally differ from the true content by a margin, so day to day precision of a few grams is not meaningful. Review the weekly average against your target and adjust calories by body weight trend over two to four weeks rather than from one day.
+
+## Common mistakes
+
+- **Shares that add up to more than 100%.** Fat is calculated as what is left. Entering 30% protein and 75% carbohydrate leaves -5% fat, which is impossible and shows as a negative value.
+- **Using 4 kcal per gram for fat.** Fat carries about 9 kcal per gram, so dividing fat calories by 4 more than doubles the fat grams.
+- **Logging cooked weight against a raw entry.** Meat loses water when cooked and rice and pasta gain it, so mixing the two skews protein and carbs by 25% or more.
+- **Ignoring alcohol.** At about 7 kcal per gram it uses up calories without counting toward any of the three macros.
+- **Setting protein by percentage alone at low calories.** At 1,400 kcal, 20% protein is only 70 g; many people check protein in grams per kg of body weight as well.

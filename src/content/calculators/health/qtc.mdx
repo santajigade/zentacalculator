@@ -2,10 +2,10 @@
 title: QTc Calculator (Corrected QT Interval)
 description: Calculate the corrected QT interval (QTc) from QT and heart rate using the Bazett, Fridericia, Framingham and Hodges formulas.
 category: health
-intro: "The QT interval on an ECG changes with heart rate, so it is corrected (QTc) to compare readings fairly. A long QTc can signal a risk of dangerous heart rhythms."
+intro: "The QT interval on an ECG shortens as the heart beats faster, so it is corrected to a standard rate of 60 bpm before comparing readings. This QTc calculator applies the Bazett, Fridericia, Framingham and Hodges formulas side by side.\n\nNurses, pharmacists and doctors use it when starting or monitoring medicines that can prolong QT, and students use it to see how much the choice of formula matters at fast or slow heart rates."
 keywords: [qtc calculator, corrected qt interval, bazett formula, fridericia formula, qt prolongation, ecg qtc, framingham qtc]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: qt, label: QT interval, suffix: ms, default: 400, min: 100, max: 800 }
   - { id: hr, label: Heart rate, suffix: bpm, default: 75, min: 20, max: 250 }
@@ -29,6 +29,10 @@ faq:
     a: QT naturally shortens as heart rate rises. Correcting it to a standard heart rate of 60 bpm lets measurements be compared.
   - q: What can prolong the QT interval?
     a: Some medicines (certain antibiotics, antiarrhythmics, antipsychotics and antiemetics), low potassium or magnesium, and inherited long-QT syndromes.
+  - q: "How do I calculate QTc in atrial fibrillation?"
+    a: "The RR interval varies beat to beat, so average QT and RR over about 10 beats, or correct several beats and average the QTc values. A single beat after a long or short pause can be misleading."
+  - q: "Is a QTc of 500 ms an emergency?"
+    a: "It is a recognised high risk threshold, and medicines that prolong QT are usually reviewed urgently. Whether it is an emergency depends on symptoms, electrolytes and the full ECG, so it needs prompt clinical assessment."
 related: [health/heart-rate-zones, health/mean-arterial-pressure, health/bmi, health/creatinine-clearance]
 ---
 
@@ -76,3 +80,39 @@ Thresholds vary between guidelines. A short QTc (under about 350 ms) can also be
 ## Measuring QT
 
 Measure from the start of the QRS complex to the end of the T wave, usually in lead II or V5, and average over 3–5 beats. In atrial fibrillation, average several RR intervals.
+
+## Worked example at the default heart rate
+
+QT is 400 ms and the heart rate is 75 bpm.
+
+1. RR interval = 60 ÷ 75 = **0.800 s**.
+2. Bazett: 400 ÷ √0.8 = 400 ÷ 0.8944 = **447 ms**.
+3. Fridericia: 400 ÷ 0.8<sup>1/3</sup> = 400 ÷ 0.9283 = **431 ms**.
+4. Framingham: 400 + 154 × (1 − 0.8) = **431 ms**.
+5. Hodges: 400 + 1.75 × (75 − 60) = **426 ms**.
+
+The four results span 21 ms. Bazett lands just under the common 450 ms threshold for men, while the other three sit near 430 ms. At this heart rate Bazett would cross 450 ms once the raw QT reaches 402 ms, and 500 ms at a QT of 447 ms.
+
+## Measured QT that gives a QTc of 450 ms
+
+| Heart rate | RR | QT for Bazett 450 | QT for Fridericia 450 |
+|---|---|---|---|
+| 50 bpm | 1.200 s | 493 ms | 478 ms |
+| 60 bpm | 1.000 s | 450 ms | 450 ms |
+| 75 bpm | 0.800 s | 402 ms | 418 ms |
+| 90 bpm | 0.667 s | 367 ms | 393 ms |
+| 110 bpm | 0.545 s | 332 ms | 368 ms |
+
+Below 60 bpm a given QT looks shorter after correction, and above 60 bpm it looks longer. The gap between the two formulas widens at fast rates, which is why Fridericia is often preferred in tachycardia and in drug trials.
+
+## Reading QT from a paper ECG
+
+At the standard paper speed of 25 mm/s one small box is 40 ms. A QT of 400 ms spans 10 small boxes, and an RR interval of 0.8 s spans 20 small boxes. Machine readings are a useful start, but automated QT often misplaces the end of the T wave when a U wave is present, so many units ask for a manual check using the tangent method in lead II or V5.
+
+## Common mistakes
+
+- **Entering RR in milliseconds into a formula that expects seconds.** The square root of 800 is not the square root of 0.8, and the result is off by a factor of about 28.
+- **Relying on Bazett at high heart rates.** At 110 bpm Bazett can label a normal QT as prolonged, prompting unnecessary changes to medicines.
+- **Measuring the U wave as part of the T wave.** Including a U wave adds tens of milliseconds and inflates every corrected value.
+- **Ignoring a wide QRS.** Bundle branch block lengthens QT without the same arrhythmia risk, so many clinicians use the JT interval instead.
+- **Comparing QTc values from different formulas.** Use the same formula on serial ECGs, or a trend can appear that is only a change of method.

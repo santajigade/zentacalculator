@@ -2,10 +2,10 @@
 title: Body Surface Area Calculator (BSA)
 description: Calculate body surface area (BSA) from height and weight using the Mosteller formula.
 category: health
-intro: "Body surface area is used in medicine to dose certain drugs and to compare measurements between patients of different sizes."
+intro: "Body surface area (BSA) is the estimated outer area of the body in square metres, worked out from height and weight. This body surface area calculator uses the Mosteller formula, the one most hospitals and dosing charts quote.\n\nOncology pharmacists, nurses and doctors use BSA to scale certain drug doses, index cardiac output and kidney function, and compare patients of very different sizes on a common basis."
 keywords: [body surface area, bsa calculator, mosteller formula, bsa m2, dosing, medical calculator]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-06
 variables:
   - { id: h, label: Height, family: length, unit: cm, imperialUnit: in, default: 175, min: 0.3, max: 2.5 }
   - { id: m, label: Weight, family: mass, unit: kg, imperialUnit: lb, default: 70, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: 1.73 m² is the average BSA of adults in early studies. Adjusting to it lets doctors compare kidney function between people of different sizes.
   - q: Can I use BSA to dose medicine at home?
     a: No. Dosing by BSA is done by doctors and pharmacists for specific drugs. Always follow your prescription.
+  - q: "How much does BSA change if someone loses weight?"
+    a: "Less than you might expect. BSA rises with the square root of weight, so a 14% weight loss (from 70 to 60 kg at 175 cm) lowers BSA by only about 7.4%."
+  - q: "How do I convert BSA from square metres to square feet?"
+    a: "Multiply by 10.764. A BSA of 1.84 m² is about 19.9 ft²."
 related: [health/lean-body-mass, health/bmi, health/creatinine-clearance]
 ---
 
@@ -86,3 +90,35 @@ BSA is in square metres. The Mosteller formula uses height in centimetres and we
 ## Important
 
 This tool is for information and education. Medicine dosing must always be done by qualified healthcare professionals using approved protocols.
+
+## Worked example: indexing a dose, cardiac output and GFR
+
+Take the default patient, 175 cm and 70 kg, with BSA = √(175 × 70 ÷ 3600) = **1.845 m²** (19.9 ft²).
+
+- **Dose per m².** For a hypothetical drug prescribed at 75 mg/m², the dose is 75 × 1.845 = **138 mg**. Real protocols round to vial sizes and may cap the BSA, so the prescriber's chart always wins.
+- **Cardiac index.** A cardiac output of 5.0 L/min gives 5.0 ÷ 1.845 = **2.71 L/min/m²**, inside the usual resting range of about 2.5 to 4.0.
+- **Kidney function.** A measured GFR of 100 mL/min expressed per 1.73 m² is 100 × 1.73 ÷ 1.845 = **93.8 mL/min/1.73 m²**.
+
+BSA follows the square root of weight, so it moves more slowly than weight. If the same person drops from 70 kg to 60 kg (14.3% of body weight), BSA falls only from 1.84 to 1.71 m², a 7.4% change.
+
+## Mosteller BSA grid (m²)
+
+| Height \ Weight | 50 kg | 60 kg | 70 kg | 80 kg | 90 kg | 100 kg |
+|---|---|---|---|---|---|---|
+| 150 cm | 1.44 | 1.58 | 1.71 | 1.83 | 1.94 | 2.04 |
+| 160 cm | 1.49 | 1.63 | 1.76 | 1.89 | 2.00 | 2.11 |
+| 170 cm | 1.54 | 1.68 | 1.82 | 1.94 | 2.06 | 2.17 |
+| 180 cm | 1.58 | 1.73 | 1.87 | 2.00 | 2.12 | 2.24 |
+| 190 cm | 1.62 | 1.78 | 1.92 | 2.05 | 2.18 | 2.30 |
+
+## How BSA is used on the ward
+
+Height should come from a stadiometer and weight from a calibrated scale on the same day, not from a patient's memory or an old record. A 5 cm error in height shifts BSA by roughly 1.4%, while a 5 kg error at 70 kg shifts it by about 3.5%, so weight is the measurement to get right. Many cancer units recheck weight before each cycle and recalculate the dose when it has changed by more than about 10%. For burns, clinicians do not use this number directly; they estimate the percentage of BSA burned with charts such as the rule of nines or the Lund and Browder chart.
+
+## Common mistakes
+
+- **Typing inches into the centimetre box.** 69 entered as cm instead of inches gives a BSA about 37% too low. Switch the unit instead of converting by hand.
+- **Using a remembered or months-old weight.** A dose based on last season's weight can be well off after illness or treatment related weight loss.
+- **Mixing formulas between visits.** Mosteller, Du Bois and Haycock differ by a few hundredths of a m², which looks like a real change in a trend chart when it is not.
+- **Rounding BSA too early.** Rounding 1.845 to 1.8 before multiplying cuts a per-m² dose by about 2.4%. Keep two or three decimals until the final step.
+- **Confusing m² with ft².** One square metre is 10.76 square feet, so the units must be stated on any chart or order.

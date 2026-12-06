@@ -1,11 +1,11 @@
 ---
 title: Torque Converter (N·m to lb·ft)
-description: Convert torque between N·m, kN·m, lbf·ft, lbf·in and kgf·m — for bolts, engines and motors.
+description: "Convert torque between N·m, kN·m, lbf·ft, lbf·in and kgf·m for bolt specs, torque wrench settings, engines and electric motors."
 category: conversion
-intro: "Torque specifications appear in newton-metres, pound-feet, kilogram-force metres and more. Converting accurately matters when tightening bolts and comparing engines and motors."
+intro: "Torque is a turning force, the product of a force and the lever arm it acts on. This torque conversion calculator converts newton-metres, pound-force feet, pound-force inches, kilogram-force metres and kilonewton-metres in one go.\n\nMechanics use it to set a torque wrench from a manual in another unit, and engineers compare motor, gearbox and engine torque figures from suppliers in different countries."
 keywords: [torque converter, nm to lb ft, ft lbs to nm, torque wrench, kgf m to nm, torque units]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: u0, label: Newton-metres (N·m), family: torque, unit: Nm, default: 100, min: 0 }
   - { id: u1, label: Pound-force feet (lbf·ft), family: torque, unit: lbft, min: 0 }
@@ -28,6 +28,10 @@ faq:
     a: "100 N·m is 73.76 lbf·ft."
   - q: "How many N·m is 50 ft-lbs?"
     a: "50 lbf·ft is 67.79 N·m."
+  - q: "How do I convert kgf·cm to N·m for a servo?"
+    a: "Multiply by 0.0980665. A 20 kgf·cm servo is 1.96 N·m, and a 35 kgf·cm servo is 3.43 N·m."
+  - q: "How do I set a torque wrench when using an extension?"
+    a: "Multiply the target torque by L ÷ (L + E), where L is the wrench length and E the extension. For 100 N·m with a 450 mm wrench and a 100 mm extension, set 81.8 N·m."
 related: [engineering/torque-power-speed, conversion/power-converter]
 ---
 
@@ -109,3 +113,44 @@ An engine producing 300 N·m at 4,000 rpm delivers about 126 kW.
 ## Torque and motors
 
 For motors, torque links power and speed: T (N·m) = 9549 × P (kW) ÷ rpm. Use the [torque, power & speed calculator](/engineering/torque-power-speed/).
+
+## Worked example with the default value
+
+The calculator opens at **100 N·m**. One lbf·ft is 4.4482 N × 0.3048 m = 1.35582 N·m, so:
+
+1. lbf·ft = 100 ÷ 1.35582 = **73.756 lbf·ft**
+2. lbf·in = 73.756 × 12 = **885.1 lbf·in**
+3. kgf·m = 100 ÷ 9.80665 = **10.197 kgf·m**
+4. kN·m = 100 ÷ 1,000 = **0.1 kN·m**
+
+At 3,000 rpm, 100 N·m carries 100 × 2π × 3,000 ÷ 60 = **31.4 kW** of power.
+
+## Torque wrench with an extension
+
+A crowfoot or extension adds length beyond the wrench's own lever, so the wrench must be set lower than the target. For an extension in line with the handle:
+
+<p class="formula">wrench setting = target × L ÷ (L + E)</p>
+
+For a 100 N·m target with a 450 mm wrench (L measured from the handle grip to the square drive):
+
+| Extension E | Wrench setting | Same in lbf·ft |
+|---|---|---|
+| 50 mm | 90.0 N·m | 66.4 lbf·ft |
+| 100 mm | 81.8 N·m | 60.3 lbf·ft |
+| 150 mm | 75.0 N·m | 55.3 lbf·ft |
+| 200 mm | 69.2 N·m | 51.1 lbf·ft |
+| 300 mm | 60.0 N·m | 44.3 lbf·ft |
+
+If the extension is turned 90° to the handle, the effective length does not change and no correction is needed.
+
+## Units on small motors and servos
+
+Hobby servos are often rated in kgf·cm and small motors in oz·in. A 20 kgf·cm servo delivers 20 × 0.0980665 = 1.961 N·m, and 1 oz·in is 7.062 mN·m.
+
+## Common mistakes
+
+- **Reading lbf·in as lbf·ft.** A 25 lbf·in spec set as 25 lbf·ft is twelve times too tight and can strip a small thread.
+- **Confusing kgf·cm with kgf·m.** They differ by a factor of 100; servo and motor catalogues mostly use kgf·cm.
+- **Forgetting the extension correction.** With a 100 mm extension on a 450 mm wrench, a 100 N·m setting delivers about 122 N·m.
+- **Using a click wrench below 20% of its range.** Accuracy usually falls away there; choose a smaller wrench instead.
+- **Lubricating threads specified dry.** Oil on a thread rated dry raises the clamping force for the same torque, so follow the manual's condition.

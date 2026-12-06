@@ -1,11 +1,11 @@
 ---
 title: Recipe Scaler (Servings Converter)
-description: Scale any recipe ingredient up or down for a different number of servings.
+description: "Recipe scaler: enter original and new servings to get the scaling factor and new ingredient amounts, with a worked example and tips for salt, eggs and pans."
 category: food
-intro: "Scaling a recipe up or down means multiplying every ingredient by the same factor."
+intro: "Scaling a recipe up or down means multiplying every ingredient by the same factor: new servings divided by original servings. This recipe scaling calculator finds that factor and the new amount of each ingredient, keeping whatever unit you typed.\n\nHome cooks use it to double a dinner or halve a cake, and caterers and cafes use it to turn a family recipe into batch quantities without converting every line by hand."
 keywords: [recipe scaler, recipe converter, servings calculator, double a recipe, halve a recipe, adjust recipe]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: s0, label: Original servings, default: 4, min: 0.01 }
@@ -27,12 +27,16 @@ faq:
     a: "Set the new servings to half the original. The scaling factor is 0.5; multiply every ingredient by it."
   - q: "Do cooking times change when scaling?"
     a: "Often, yes. Larger quantities in deeper pans take longer; spread across more pans, times stay similar."
+  - q: "How do I scale a recipe that gives its yield in pieces, such as cookies?"
+    a: "Use pieces instead of servings. A batch that makes 24 cookies scaled to 60 uses a factor of 60 ÷ 24 = 2.5, exactly like going from 4 to 10 servings."
+  - q: "How do I scale a cake recipe to a bigger pan?"
+    a: "Use the ratio of pan areas. For round pans square the diameter ratio: going from 20 cm to 25 cm gives (25 ÷ 20)² = 1.56, so multiply every ingredient by about 1.56."
 related: [food/cooking-converter, food/grams-to-cups, food/cake-pan]
 ---
 
 ## How to use the recipe scaler
 
-Enter the **original** and **new** number of servings, then type each **ingredient amount** in turn. The scaling factor and new amount are calculated — the unit stays the same as you entered it.
+Enter the **original** and **new** number of servings, then type each **ingredient amount** in turn. The scaling factor and new amount are calculated, and the unit stays the same as you entered it.
 
 ## Recipe formula
 
@@ -73,3 +77,55 @@ When the scaled amount is awkward, such as 1.6 eggs:
 ## Equipment
 
 Doubling a cake recipe does not mean doubling the pan count automatically — check pan sizes with the [cake pan calculator](/food/cake-pan/). Make sure your pot or mixer can hold the larger volume.
+
+## Worked example: a pasta bake for 10
+
+A pasta bake written for 4 people is needed for 10. The scaling factor is 10 ÷ 4 = **2.5**, so the default 250 g of pasta becomes 250 × 2.5 = **625 g**. Scaling every line the same way gives:
+
+| Ingredient | For 4 | For 10 (× 2.5) |
+|---|---|---|
+| Dried pasta | 250 g | 625 g |
+| Eggs | 2 large | 5 large |
+| Chopped tomatoes | 400 g | 1000 g |
+| Olive oil | 30 mL | 75 mL |
+| Salt | 1 tsp | 2.5 tsp |
+| Chilli flakes | 0.5 tsp | 1.25 tsp |
+
+Then adjust the lines that need judgement:
+
+- **Tomatoes:** 1000 g is 2.5 tins of 400 g. Two tins plus half of a third, or three tins with a slightly looser sauce, both work.
+- **Salt and chilli:** start at 75% of the scaled amount, about 1.875 tsp of salt (a scant 2 tsp) and 0.94 tsp of chilli (just under 1 tsp), then taste.
+- **Eggs:** 5 is a whole number here. If the factor gave 1.6 eggs, beat 2 eggs and weigh out 80 g.
+
+## Scaling factors at a glance
+
+Rows are the servings the recipe was written for, columns are the servings you need.
+
+| Original servings | to 2 | to 4 | to 6 | to 8 | to 10 | to 12 |
+|---|---|---|---|---|---|---|
+| 2 | 1 | 2 | 3 | 4 | 5 | 6 |
+| 4 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 |
+| 6 | 0.333 | 0.667 | 1 | 1.33 | 1.67 | 2 |
+| 8 | 0.25 | 0.5 | 0.75 | 1 | 1.25 | 1.5 |
+| 12 | 0.167 | 0.333 | 0.5 | 0.667 | 0.833 | 1 |
+
+## Scaling by pan size instead of servings
+
+For cakes and tray bakes the pan sets the batch size. The factor is the ratio of pan areas, which for round pans is the square of the diameter ratio:
+
+| Pan change | Scaling factor |
+|---|---|
+| 18 cm to 20 cm round | 1.23 |
+| 20 cm to 23 cm round | 1.32 |
+| 20 cm to 25 cm round | 1.56 |
+| 23 cm to 28 cm round | 1.48 |
+
+Enter the factor by setting original servings to 1 and new servings to the factor, so moving from a 20 cm to a 25 cm pan multiplies every ingredient by 1.56.
+
+## Common mistakes
+
+- **Scaling cups of flour without weighing.** A cup of flour can hold 120 to 140 g depending on how it is filled, and the error multiplies with the batch. Weigh dry ingredients when scaling up.
+- **Multiplying the baking time by the factor.** A double batch spread over two pans bakes in the original time; one deep pan needs a lower oven and longer, so test early.
+- **Rounding every line in the same direction.** Rounding all ingredients up adds richness and liquid; round the main ingredient to a convenient size and keep the others in proportion to it.
+- **Forgetting equipment volume.** A 2.5 times batch of soup in a 5 L pot that was half full for 4 people will overflow.
+- **Scaling serving size and servings at once.** If the new guests eat bigger portions, increase the new servings figure instead of adding extra to single ingredients.

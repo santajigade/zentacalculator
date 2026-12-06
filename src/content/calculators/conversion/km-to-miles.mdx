@@ -1,11 +1,11 @@
 ---
 title: "KM to Miles Converter (Kilometers to Miles + Chart)"
-description: "Convert km to miles and miles to km — 1 km = 0.621371 miles. Charts for race distances, road trips and odometer readings from 1 km to 100,000 km."
+description: "Convert km to miles and miles to km: 1 km = 0.621371 miles. Charts for race distances, running pace, road trips and odometer readings."
 category: conversion
-intro: "Kilometres are used for distance in most countries, while the US and UK use miles on road signs. One kilometre is about 0.621 miles. This free KM to miles converter converts instantly in both directions and includes a quick reference table."
+intro: "A kilometre is 1,000 metres and a mile is exactly 1,609.344 metres, so one kilometre is about 0.621 miles. This km to miles calculator converts a distance into miles, metres and nautical miles in one step.\n\nRunners use it to translate race distances and training paces, travellers read road signs and car odometers abroad, and drivers compare trip distances between maps that use different units."
 keywords: [km to miles, miles to km, kilometers to miles, 5k in miles, marathon distance, distance converter]
 published: 2026-10-27
-updated: 2026-11-03
+updated: 2026-12-07
 variables:
   - { id: u0, label: Kilometres, family: length, unit: km, default: 10, min: 0 }
   - { id: u1, label: Miles, family: length, unit: mi, min: 0 }
@@ -32,6 +32,10 @@ faq:
     a: "Exactly 1,000 miles — one mile is defined as 1.609344 km."
   - q: "How many miles is 25,000 km?"
     a: "15,534 miles."
+  - q: "How do I convert a running pace from min/km to min/mile?"
+    a: "Multiply the pace in seconds per km by 1.609344. A 5:00 per km pace is 300 s, and 300 × 1.609344 = 482.8 s, which is 8:03 per mile."
+  - q: "Why do GPS watches show a longer distance than the race?"
+    a: "Courses are measured along the shortest legal line, and runners rarely follow it exactly. A 10K often reads 10.1 to 10.2 km on a watch."
 related: [conversion/length-converter, conversion/speed-converter]
 ---
 
@@ -157,3 +161,41 @@ Use the Fibonacci numbers: 3 miles ≈ 5 km, 5 miles ≈ 8 km, 8 miles ≈ 13 km
 ## Nautical miles
 
 Sea and air navigation use the nautical mile (1,852 m), based on one minute of latitude. Speed in nautical miles per hour is a knot.
+
+## Worked example with the default value
+
+The calculator opens at **10 km**, the distance of a standard 10K road race.
+
+1. Miles = 10 ÷ 1.609344 = **6.2137 mi**
+2. Metres = 10 × 1,000 = **10,000 m**
+3. Nautical miles = 10,000 ÷ 1,852 = **5.3996 nmi**
+
+The quick rule of multiplying by 0.6 gives 6 miles, 3.4% short. Multiplying by 5/8 gives 6.25 miles, only 0.58% over, which is why the Fibonacci trick works so well.
+
+## Running pace: min/km to min/mile
+
+Watches and treadmills may show pace per kilometre or per mile. A pace per mile is the pace per km multiplied by 1.609344:
+
+| Pace per km | Pace per mile | 10K time (min:s) | Speed |
+|---|---|---|---|
+| 4:00 /km | 6:26 /mi | 40:00 | 15.00 km/h |
+| 4:30 /km | 7:15 /mi | 45:00 | 13.33 km/h |
+| 5:00 /km | 8:03 /mi | 50:00 | 12.00 km/h |
+| 5:30 /km | 8:51 /mi | 55:00 | 10.91 km/h |
+| 6:00 /km | 9:39 /mi | 60:00 | 10.00 km/h |
+| 6:30 /km | 10:28 /mi | 65:00 | 9.23 km/h |
+| 7:00 /km | 11:16 /mi | 70:00 | 8.57 km/h |
+| 8:00 /km | 12:52 /mi | 80:00 | 7.50 km/h |
+
+A 5:00 per km runner finishes a 10K in 50 minutes and runs each mile in about 8:03.
+
+## Distances on the road
+
+A 420 km drive is 261 miles. If the car uses 6.5 L/100 km, that is about 36.2 US mpg. Road signs in the UK show miles, while most of Europe uses kilometres, so hire car odometers may differ from the map.
+
+## Common mistakes
+
+- **Using 0.6 on long distances.** Over 1,000 km the shortcut loses 21 miles.
+- **Mixing up nautical and statute miles.** A nautical mile is 1,852 m, about 15% longer than a land mile.
+- **Converting a pace like a distance.** Minutes per km are multiplied by 1.609 to get minutes per mile, not divided.
+- **Rounding the half marathon.** It is 21.0975 km (13.1094 mi); entering 21 km understates it by about 98 m.

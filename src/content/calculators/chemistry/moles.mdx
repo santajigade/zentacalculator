@@ -2,10 +2,10 @@
 title: Moles Calculator (Mass ↔ Moles ↔ Particles)
 description: Convert between grams, moles and number of particles using molar mass and Avogadro's number.
 category: chemistry
-intro: "The mole lets chemists count atoms and molecules by weighing them. One mole contains 6.022 × 10²³ particles and has a mass in grams equal to the molar mass. This free moles calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The mole lets chemists count atoms and molecules by weighing them: one mole is 6.022 × 10²³ particles. This moles calculator converts between mass, moles and number of particles using the molar mass.\n\nStudents use it for stoichiometry homework, and lab staff use it to work out how many grams to weigh for a reaction or how many molecules a sample contains."
 keywords: [moles calculator, grams to moles, moles to grams, avogadro number, molar mass, number of molecules]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: m, label: Mass, family: mass, unit: g, default: 36, min: 0 }
@@ -26,6 +26,10 @@ faq:
     a: "36 ÷ 18.015 = 2.0 mol."
   - q: "How many molecules are in a mole?"
     a: "6.022 × 10²³ — Avogadro’s number."
+  - q: "How many atoms are in 36 g of water?"
+    a: "36 g is 1.998 mol of molecules, or 1.203e+24 molecules. Each molecule has 2 hydrogen atoms and 1 oxygen atom, so there are 3.610e+24 atoms."
+  - q: "What is a millimole?"
+    a: "One thousandth of a mole. Dividing a mass in milligrams by the molar mass in g/mol gives millimoles directly: 100 mg of NaCl is 100 ÷ 58.44 = 1.711 mmol."
 related: [chemistry/molarity, chemistry/percent-composition, physics/ideal-gas-law]
 ---
 
@@ -84,3 +88,39 @@ Since 2019, the mole is defined by fixing Avogadro's number at exactly 6.022 140
 | Glucose | C₆H₁₂O₆ | 180.16 |
 | Sulfuric acid | H₂SO₄ | 98.08 |
 | Ethanol | C₂H₅OH | 46.07 |
+
+## Worked example: grams needed for a reaction
+
+Heating calcium carbonate gives CaCO₃ → CaO + CO₂. How much CaCO₃ releases 10 g of CO₂?
+
+1. Moles of CO₂ = 10 ÷ 44.01 = **0.2272 mol**
+2. The equation is 1 : 1, so CaCO₃ needed = 0.2272 mol
+3. Mass of CaCO₃ = 0.2272 × 100.09 = **22.74 g**
+4. If the limestone is 98% pure, weigh 22.74 ÷ 0.98 = **23.21 g**
+
+## Atoms in one gram of common elements
+
+| Element | Molar mass (g/mol) | Moles in 1 g | Atoms in 1 g |
+|---|---|---|---|
+| Hydrogen (H) | 1.008 | 0.9921 mol | 5.974 × 10<sup>23</sup> |
+| Carbon (C) | 12.011 | 0.0833 mol | 5.014 × 10<sup>22</sup> |
+| Sodium (Na) | 22.99 | 0.0435 mol | 2.619 × 10<sup>22</sup> |
+| Aluminium (Al) | 26.982 | 0.0371 mol | 2.232 × 10<sup>22</sup> |
+| Iron (Fe) | 55.845 | 0.0179 mol | 1.078 × 10<sup>22</sup> |
+| Copper (Cu) | 63.546 | 0.0157 mol | 9.477 × 10<sup>21</sup> |
+| Silver (Ag) | 107.87 | 0.0093 mol | 5.583 × 10<sup>21</sup> |
+| Gold (Au) | 196.97 | 0.0051 mol | 3.057 × 10<sup>21</sup> |
+
+Light elements pack far more atoms into each gram: 1 g of hydrogen holds about 195 times as many atoms as 1 g of gold.
+
+## Moles in the laboratory
+
+Balances weigh in grams, so every recipe in moles passes through the molar mass. Use the molar mass of the exact form you weigh, including water of crystallisation, and correct for purity printed on the reagent bottle. Small amounts are usually expressed in millimoles (mmol), where 1 mmol of water weighs 18.015 mg.
+
+## Common mistakes
+
+- **Confusing atoms and molecules.** 32 g of O₂ is 1 mol of molecules but 2 mol of oxygen atoms.
+- **Counting molecules when atoms are asked for.** The default 36 g of water has 1.203e+24 molecules but 3.610e+24 atoms, because each molecule has three atoms.
+- **Ignoring water of hydration.** CuSO₄·5H₂O is 249.69 g/mol, not 159.61 g/mol.
+- **Mixing milligrams and grams.** 36 mg of water is 1.998 mmol, not 1.998 mol.
+- **Rounding the molar mass too early.** Rounding 18.015 to 18 changes results in the fourth figure, which matters in titrations.

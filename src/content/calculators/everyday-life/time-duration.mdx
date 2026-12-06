@@ -1,11 +1,11 @@
 ---
 title: Time Duration Calculator
-description: "Find the time between two clock times in hours and minutes — works across midnight. Free online time duration calculator with formula and examples."
+description: "Find the time between two clock times in hours and minutes, even across midnight. Time duration calculator with formula, worked examples and tables."
 category: everyday-life
-intro: "Finding the time between two clock times is needed for shifts, journeys and events, including periods that cross midnight. This free time duration calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The time between two clock times decides how long a shift, journey or event lasts, including periods that cross midnight. This time duration calculator gives the gap between a start and end time in decimal hours and in minutes.\n\nShift workers, travellers, parents tracking sleep and anyone filling in a timesheet use it, because subtracting times by hand across midnight or in base 60 is easy to get wrong."
 keywords: [time duration, time between two times, hours between times, time difference, elapsed time]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: a, label: Start time, family: clock, default: 22.5 }
   - { id: b, label: End time, family: clock, default: 6.75 }
@@ -17,14 +17,18 @@ equations:
 faq:
   - q: How do I calculate the time between two times?
     a: Subtract the start from the end. If the end is earlier on the clock, add 24 hours because it is the next day.
-  - q: What is 8.25 hours in hours and minutes?
-    a: 8 hours 15 minutes — multiply the decimal part by 60.
-  - q: Can it handle more than 24 hours?
-    a: No — for longer periods, use the days between dates calculator.
+  - q: "What is 8.25 hours in hours and minutes?"
+    a: "8 hours 15 minutes. Multiply the decimal part by 60: 0.25 × 60 = 15."
+  - q: "Can it handle more than 24 hours?"
+    a: "No. For longer periods, use the days between dates calculator."
   - q: "How many hours are between 10:30 PM and 6:45 AM?"
     a: "8 hours 15 minutes, or 8.25 hours."
   - q: "How do I convert decimal hours to minutes?"
     a: "Multiply the decimal part by 60. 3.4 hours is 3 hours and 24 minutes."
+  - q: "How many minutes are between 9:15 and 17:40?"
+    a: "505 minutes. That is 8 hours 25 minutes, or 8.42 decimal hours."
+  - q: "Does the time duration calculator allow for daylight saving time?"
+    a: "No. It measures clock time on a single 24-hour clock. On the night clocks change, subtract or add the hour yourself."
 related: [statistics/normal-distribution, everyday-life/hours-worked, everyday-life/sleep-calculator]
 ---
 
@@ -63,7 +67,7 @@ The calculator assumes the end time is after the start time on a 24-hour clock. 
 
 ## Uses
 
-- Shift lengths and timesheets — see the [hours worked calculator](/everyday-life/hours-worked/).
+- Shift lengths and timesheets: see the [hours worked calculator](/everyday-life/hours-worked/).
 - Flight and travel times (watch for time zones).
 - Sleep duration.
 - Parking and rental periods.
@@ -71,3 +75,40 @@ The calculator assumes the end time is after the start time on a 24-hour clock. 
 ## Converting decimal hours
 
 Multiply the decimal part by 60: 7.6 h = 7 h + 0.6 × 60 min = **7 h 36 min**.
+
+## Worked example with the default times
+
+The calculator opens with a start of **22:30** and an end of **06:45**, a typical night shift or overnight journey.
+
+1. Convert both clock times to decimal hours: 22:30 = 22 + 30 ÷ 60 = 22.5 and 06:45 = 6 + 45 ÷ 60 = 6.75.
+2. Subtract: 6.75 − 22.5 = -15.75. The result is negative, so the end time is on the next day.
+3. Add 24 hours (the calculator uses mod 24): -15.75 + 24 = **8.25 hours**.
+4. Minutes = 8.25 × 60 = **495 minutes**.
+5. In hours and minutes: 0.25 × 60 = 15, so the duration is **8 h 15 min**.
+
+## Common time spans
+
+| Start | End | Duration | Decimal hours | Minutes |
+|---|---|---|---|---|
+| 09:00 | 17:30 | 8 h 30 min | 8.50 | 510 |
+| 08:45 | 12:15 | 3 h 30 min | 3.50 | 210 |
+| 13:15 | 18:00 | 4 h 45 min | 4.75 | 285 |
+| 07:30 | 19:30 | 12 h 00 min | 12.00 | 720 |
+| 18:00 | 02:00 | 8 h 00 min | 8.00 | 480 |
+| 23:15 | 07:00 | 7 h 45 min | 7.75 | 465 |
+| 06:00 | 14:00 | 8 h 00 min | 8.00 | 480 |
+| 21:45 | 05:30 | 7 h 45 min | 7.75 | 465 |
+
+## Time zones and daylight saving
+
+The calculator works on one clock. If a flight leaves at 22:30 and lands at 06:45 local time in a city 2.5 hours ahead, the time in the air is 8.25 − 2.5 = **5 h 45 min**, not 8 h 15 min. Convert both times to the same zone first.
+
+Daylight saving changes do the same thing within one city. On the night clocks go forward, a 22:30 to 06:45 shift lasts only 7 h 15 min; on the night they go back it lasts 9 h 15 min. Payroll systems usually record the real elapsed time.
+
+## Common mistakes
+
+- **Subtracting clock times as decimals.** 17:40 minus 9:15 is not 8.25 hours. Convert minutes first: 8.4167 hours, or 8 h 25 min.
+- **Mixing up 12 AM and 12 PM.** 12 AM is midnight (00:00) and 12 PM is noon. Entering noon as midnight changes a shift by 12 hours.
+- **Forgetting the next day.** A negative result means the end falls after midnight; add 24 hours rather than taking the absolute value, which would give 15.75 hours for the default times.
+- **Rounding decimal hours too early.** 8 h 10 min is 8.17 hours, not 8.10. Keep the minutes or at least two decimals until the final step.
+- **Using it for multi-day spans.** A 30 hour event shows as 6 hours here; use a date calculator for anything longer than a day.

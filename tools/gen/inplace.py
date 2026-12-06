@@ -34,13 +34,13 @@ def body_words(cid):
 
 
 def edit(cid, *, date, intro=None, phrase=None, body_add='', before=None, replace=(), faq_add=(),
-         faq_replace=(), title=None, description=None, keywords=None, min_words=520):
+         faq_replace=(), title=None, description=None, keywords=None, min_words=520, allow_featured=False):
     path = os.path.join(BASE, cid + '.mdx')
     s = open(path).read()
     assert s.startswith('---\n')
     _, fm, body = s.split('---', 2)
     old = yaml.safe_load(fm)
-    assert not old.get('featured'), cid
+    assert allow_featured or not old.get('featured'), cid
     lines = fm.strip('\n').split('\n')
 
     def set_key(key, value_text):
@@ -92,7 +92,7 @@ def edit(cid, *, date, intro=None, phrase=None, body_add='', before=None, replac
         lines[j:j] = new
     fm2 = '\n' + '\n'.join(lines) + '\n'
     new = yaml.safe_load(fm2)
-    for k in ('category', 'variables', 'equations', 'related', 'published'):
+    for k in ('category', 'variables', 'equations', 'related', 'published', 'featured'):
         assert new.get(k) == old.get(k), (cid, 'changed', k)
     if faq_add:
         qs = [f['q'].lower() for f in new['faq']]

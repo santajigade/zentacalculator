@@ -5,7 +5,7 @@ category: sports
 intro: "Effective field goal percentage gives a three pointer 1.5 times the credit of a two, so shooters who take different shot mixes can be compared fairly. This effective field goal percentage calculator also returns plain FG%, true shooting percentage and points from one box score line.\n\nCoaches, scouts, fantasy players and fans use it to judge shooting efficiency after a game or season and to see whether more threes or more free throws would help."
 keywords: [effective field goal percentage, efg, true shooting, ts%, fg%, basketball stats, shooting efficiency]
 published: 2026-10-27
-updated: 2026-11-23
+updated: 2026-12-07
 variables:
   - { id: fg, label: Field goals made (incl. 3-pointers), default: 8, min: 0 }
   - { id: fga, label: Field goal attempts, default: 17, min: 1 }
@@ -32,6 +32,8 @@ faq:
     a: "eFG% adjusts for three-pointers; TS% also includes free throws."
   - q: "What is a good eFG%?"
     a: "In the NBA about 54% to 55% is league average in recent seasons, and 57% or higher is excellent. College and high school averages are lower."
+  - q: "Should I average a player's eFG% across games?"
+    a: "No. Add up makes, threes and attempts for all games and calculate once. Averaging a 55.9% game and a 20.0% game gives 37.9%, but the pooled figure is 42.6% because the first game had more shots."
 related: [sports/win-percentage]
 ---
 
@@ -110,3 +112,28 @@ So a 40% three point shooter produces the same points per attempt as a 60% shoot
 - **Adding free throws to eFG%.** Free throws belong only in points and TS%; adding them to FGM or FGA breaks the eFG% formula.
 - **Comparing eFG% with someone else's FG%.** eFG% is always equal to or higher than FG%, so compare like with like.
 - **Forgetting the factor of 2 in TS%.** TS% divides points by 2 × (FGA + 0.44 × FTA); without the 2 the example would show 122.2%.
+
+## Combining games: pool the totals
+
+Percentages from different games should not be averaged, because each game has a different number of shots. Suppose the default game (8 of 17 with 3 threes, eFG% 55.9%) is followed by a 2 of 10 night with no threes (eFG% 20.0%):
+
+- Average of the two percentages: (55.9 + 20.0) ÷ 2 = 37.9%, which is wrong.
+- Pooled totals: (10 + 0.5 × 3) ÷ 27 = **42.6%**, the correct two game eFG%.
+
+The 17 shot game deserves more weight than the 10 shot game, and pooling gives it that automatically. Enter season totals in the calculator rather than averaging game lines.
+
+## How each made three moves the numbers
+
+Holding the default line at 8 of 17 with 5 of 6 free throws, and changing how many of the 8 makes were threes:
+
+| Threes made | eFG% | TS% |
+|---|---|---|
+| 0 | 47.1% | 53.5% |
+| 1 | 50.0% | 56.0% |
+| 2 | 52.9% | 58.6% |
+| 3 | 55.9% | 61.1% |
+| 4 | 58.8% | 63.6% |
+| 5 | 61.8% | 66.2% |
+| 6 | 64.7% | 68.7% |
+
+Reaching a 60% eFG% on 8 of 17 needs (0.60 × 17 − 8) ÷ 0.5 = 4.4 threes, so 5 made threes, which gives 61.8%.

@@ -2,10 +2,10 @@
 title: Square Feet to Square Meters Converter
 description: Convert square feet (sq ft) to square metres (m²) and back — for flats, houses, offices and flooring.
 category: conversion
-intro: "Property sizes are often given in square feet, while plans and international listings use square metres. One square metre is about 10.764 square feet. This free square feet to square meters converter converts instantly in both directions and includes a quick reference table."
+intro: "Property sizes in India, the US and the UK are often quoted in square feet, while building plans, tenders and most international listings use square metres. This square feet to square meters calculator converts any area between sq ft, m² and square yards using the exact factor of 0.09290304 m² per sq ft.\n\nHome buyers, architects, flooring installers and families moving abroad use it to compare listings, check drawings and order tiles or carpet in the unit the supplier sells."
 keywords: [sq ft to sq m, square feet to square meters, sqft to m2, carpet area, property size]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: u0, label: Square feet (sq ft), family: area, unit: ft2, default: 1000, min: 0 }
   - { id: u1, label: Square metres (m²), family: area, unit: m2, min: 0 }
@@ -24,6 +24,10 @@ faq:
     a: "1,000 sq ft is 92.9 m²."
   - q: "How many sq ft is 1 square metre?"
     a: "1 m² is 10.764 sq ft."
+  - q: "How many square yards is 1,000 sq ft?"
+    a: "1,000 sq ft is 111.11 square yards, because one square yard is exactly 9 sq ft. In square metres it is 92.90 m²."
+  - q: "Why is 1 sq ft 0.0929 m² and not 0.3048 m²?"
+    a: "Because area has two dimensions. A square foot is 0.3048 m on each side, so its area is 0.3048 × 0.3048 = 0.09290304 m²."
 related: [conversion/area-converter, conversion/feet-to-meters, math/rectangle]
 ---
 
@@ -86,3 +90,40 @@ To compare properties, divide the price by the area. A ₹75,00,000 flat of 1,00
 ## Calculating floor area
 
 Multiply length × width for each rectangular room and add them up. The [rectangle calculator](/math/rectangle/) handles mixed units.
+
+## Worked example: a 1,000 sq ft flat
+
+The default input is a flat of 1,000 sq ft.
+
+1. One foot is exactly 0.3048 m, so one square foot is 0.3048 × 0.3048 = 0.09290304 m².
+2. Floor area in square metres = 1,000 × 0.09290304 = **92.90 m²**.
+3. One square yard is 9 sq ft, so the same flat is 1,000 ÷ 9 = **111.11 sq yd**.
+4. To tile the whole floor with 600 × 600 mm tiles (0.36 m² each): 92.90 ÷ 0.36 = 258.1 tiles. Adding 10% for cuts and breakage gives 283.9, so order **284 tiles**.
+
+If the 1,000 sq ft is a super built-up figure with a 25% loading, the carpet area is only 1,000 ÷ 1.25 = 800 sq ft, or 74.32 m². Tiles are always ordered for carpet area, never for super built-up area.
+
+## Room sizes in feet and square metres
+
+Rooms are often described by their sides in feet. Converting each side to metres and multiplying gives the same answer as converting the area.
+
+| Room | Area | Sides in metres | Area in m² |
+|---|---|---|---|
+| 10 ft × 10 ft | 100 sq ft | 3.05 m × 3.05 m | 9.29 m² |
+| 10 ft × 12 ft | 120 sq ft | 3.05 m × 3.66 m | 11.15 m² |
+| 12 ft × 12 ft | 144 sq ft | 3.66 m × 3.66 m | 13.38 m² |
+| 12 ft × 14 ft | 168 sq ft | 3.66 m × 4.27 m | 15.61 m² |
+| 14 ft × 16 ft | 224 sq ft | 4.27 m × 4.88 m | 20.81 m² |
+| 15 ft × 20 ft | 300 sq ft | 4.57 m × 6.10 m | 27.87 m² |
+| 20 ft × 25 ft | 500 sq ft | 6.10 m × 7.62 m | 46.45 m² |
+
+## Where the conversion is used in practice
+
+Developers in India quote carpet area in square feet on brochures, while RERA registrations and many municipal approvals state the same area in square metres. Flooring, paint coverage and waterproofing products sold internationally are priced per m², so a contractor working from a sq ft plan converts before ordering. Office leases abroad and overseas property portals almost always list m², which makes this conversion the first step when comparing a flat at home with one in Dubai, London or Singapore.
+
+## Common mistakes
+
+- **Dividing by 10.** It is quick but wrong by 7.6%: 1,000 sq ft becomes 100 m² instead of 92.9 m².
+- **Using 0.3048 for area.** That factor converts feet to metres. For area it has to be squared, which gives 0.0929.
+- **Rounding the factor to 0.09.** That understates every area by about 3.1%, enough to short a tile order on a large floor.
+- **Comparing carpet area with super built-up area.** Convert like with like, or the cheaper looking price per m² may simply hide a high loading.
+- **Converting a price the wrong way.** A price per sq ft is multiplied by 10.764 to get the price per m², not divided.

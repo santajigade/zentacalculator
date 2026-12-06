@@ -1,11 +1,11 @@
 ---
 title: Roof Pitch Calculator
-description: Calculate roof pitch as an angle, ratio (x:12) and percentage — plus rafter length — from rise and run.
+description: "Calculate roof pitch as an angle, ratio (x:12) and percentage, plus rafter length, from rise and run, with degree to pitch tables and roof area."
 category: construction
-intro: "Roof pitch describes how steep a roof is — as a ratio, an angle or a percentage. It affects drainage, the roofing materials you can use and the area to cover."
+intro: "Roof pitch measures how steep a roof is, as a rise over a run, an angle or a percentage slope. This roof pitch calculator converts rise and run into all three and gives the rafter length from wall plate to ridge.\n\nBuilders, roofers and homeowners use it to choose roofing that suits the slope, order rafters and covering, and check that a design will shed rain and snow."
 keywords: [roof pitch calculator, roof angle, rise over run, rafter length, 4/12 pitch, roof slope]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: rise, label: Rise, family: length, unit: m, imperialUnit: ft, default: 1.5, min: 0 }
@@ -30,6 +30,10 @@ faq:
     a: "26.57°."
   - q: "How do I measure roof pitch?"
     a: "Measure 12 inches horizontally with a level and the vertical rise at that point. The rise in inches gives the pitch in 12."
+  - q: "What pitch is a 30 degree roof?"
+    a: "About 6.93/12, a slope of 57.7%. A rafter on a 30° roof is 1.155 times its horizontal run."
+  - q: "How do I work out roof area from pitch?"
+    a: "Multiply the plan area including overhangs by the rafter factor. For the 4/12 example the factor is 1.0541, giving 132.8 m² over both slopes."
 related: [math/right-triangle-trig, math/slope, construction/stairs]
 ---
 
@@ -95,3 +99,46 @@ Steeper roofs shed rain and snow faster, but cost more and catch more wind. Flat
 | 6/12 | 26.6° |
 | 8/12 | 33.7° |
 | 12/12 | 45° |
+
+## Worked example with the default inputs
+
+A rise of 1.5 m over a run of 4.5 m (a 9 m wide building):
+
+- Angle = tan⁻¹(1.5 ÷ 4.5) = **18.43°**
+- Pitch = 12 × 1.5 ÷ 4.5 = **4/12**, slope 33.3%
+- Rafter = √(1.5² + 4.5²) = **4.743 m**, a rafter factor of 1.0541
+
+### Estimating the roof covering
+
+Add a 0.5 m eave overhang and a 0.3 m overhang at each gable end on a 12 m long house:
+
+1. Rafter length with overhang = (4.5 + 0.5) × 1.0541 = 5.270 m.
+2. Roof length = 12 + 2 × 0.3 = 12.6 m.
+3. Area of both slopes = 2 × 5.270 × 12.6 = **132.8 m²**, or 14.3 roofing squares of 100 sq ft.
+4. At 3 bundles of shingles per square plus 10% for waste, order about 48 bundles.
+
+## Angle to pitch conversion
+
+| Angle | Pitch | Slope | Rafter factor |
+|---|---|---|---|
+| 10° | 2.12/12 | 17.6% | 1.015 |
+| 15° | 3.22/12 | 26.8% | 1.035 |
+| 20° | 4.37/12 | 36.4% | 1.064 |
+| 22.5° | 4.97/12 | 41.4% | 1.082 |
+| 25° | 5.60/12 | 46.6% | 1.103 |
+| 30° | 6.93/12 | 57.7% | 1.155 |
+| 35° | 8.40/12 | 70.0% | 1.221 |
+| 40° | 10.07/12 | 83.9% | 1.305 |
+| 45° | 12.00/12 | 100.0% | 1.414 |
+
+## Measuring an existing roof
+
+From inside the loft, hold a spirit level horizontally against the underside of a rafter, mark 12 in (or 300 mm) along it, and measure straight up to the rafter. That vertical distance is the rise per 12 in (or per 300 mm). On a phone, an inclinometer app laid on a rafter gives the angle directly.
+
+## Common mistakes
+
+- **Using the full span as the run.** On a symmetric gable the run is half the building width; using the full 9 m here would give a pitch of 2/12.
+- **Forgetting the overhang.** The rafter result runs from wall plate to ridge only; eaves add their length times the rafter factor.
+- **Confusing old pitch fractions with x/12.** A traditional "one third pitch" means rise ÷ span = 1/3, which is 8/12, not 4/12.
+- **Treating slope percent as an angle.** A 100% slope is 45°, not 90°, and a 33% slope is about 18.4°.
+- **Cutting rafters to the ridge centre line.** Shorten each rafter by half the ridge board thickness, measured along the slope.

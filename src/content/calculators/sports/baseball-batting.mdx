@@ -5,7 +5,7 @@ category: sports
 intro: "Batting average shows how often a hitter turns an at-bat into a hit, and on-base percentage adds walks and hit by pitches to show how often he reaches base. This batting average calculator works out both from at-bats, hits, walks, HBP and sacrifice flies.\n\nPlayers, coaches, scorekeepers and fantasy baseball managers use it to check box score totals, compare hitters and see how a few extra hits or walks change a season line."
 keywords: [batting average calculator, obp, on base percentage, baseball stats, hits at bats]
 published: 2026-10-27
-updated: 2026-11-24
+updated: 2026-12-07
 variables:
   - { id: ab, label: At-bats (AB), default: 500, min: 1 }
   - { id: h, label: Hits (H), default: 150, min: 0 }
@@ -25,11 +25,13 @@ faq:
   - q: What is a good batting average?
     a: .300 or higher is excellent in professional baseball; around .250 is roughly average.
   - q: "What is a .300 hitter?"
-    a: "A batter who gets a hit in 30% of at-bats — traditionally the mark of an excellent hitter."
+    a: "A batter who gets a hit in 30% of at-bats, traditionally the mark of an excellent hitter."
   - q: "Why is OBP higher than batting average?"
     a: "OBP also counts walks and hit-by-pitches, which batting average ignores."
   - q: "Do sacrifice bunts count in OBP?"
     a: "No. Sacrifice bunts are left out of both at-bats and the OBP denominator, while sacrifice flies are left out of at-bats but are included in the OBP denominator."
+  - q: "How do I get slugging and OPS from these numbers?"
+    a: "Add total bases (1 for a single, 2 for a double, 3 for a triple, 4 for a home run), divide by at-bats for SLG, then add OBP. With 100 singles, 30 doubles, 3 triples and 17 home runs in 500 at-bats, SLG is .474 and OPS is .851."
 related: [sports/baseball-era, sports/win-percentage]
 ---
 
@@ -57,9 +59,9 @@ So he reached base in about 37.7% of the 570 plate appearances that count for OB
 | Rating | Batting average | On-base percentage |
 |---|---|---|
 | Excellent | .300+ | .390+ |
-| Above average | .270–.299 | .340–.389 |
-| Average | .250–.269 | .310–.339 |
-| Below average | .230–.249 | .290–.309 |
+| Above average | .270 to .299 | .340 to .389 |
+| Average | .250 to .269 | .310 to .339 |
+| Below average | .230 to .249 | .290 to .309 |
 | Poor | below .230 | below .290 |
 
 Ranges are rough guides for modern Major League Baseball; league averages change from season to season.
@@ -119,3 +121,15 @@ A hitter with 140 hits in 480 at-bats is at .292. To finish at .300 in 500 at-ba
 - **Writing OBP as a percentage.** .377 is a rate of 0.377; it is spoken as "three seventy seven", not 37.7 points.
 - **Comparing across eras without context.** A .270 average in a low scoring season can be better than .290 in a high scoring one.
 - **Rounding before dividing.** Divide the raw totals and round only the final result to three decimals.
+
+## Same average, different hitters
+
+Batting average treats every hit the same. Splitting the default 150 hits by type shows how much slugging (SLG), isolated power (ISO = SLG minus AVG) and OPS can differ for three .300 hitters with the same .377 OBP. The hit columns are singles / doubles / triples / home runs:
+
+| Profile | 1B / 2B / 3B / HR | AVG | SLG | ISO | OPS |
+|---|---|---|---|---|---|
+| Singles hitter | 125 / 20 / 3 / 2 | .300 | .364 | .064 | .741 |
+| Balanced | 100 / 30 / 3 / 17 | .300 | .474 | .174 | .851 |
+| Power hitter | 85 / 30 / 0 / 35 | .300 | .570 | .270 | .947 |
+
+For the balanced line, total bases = 100 + 2 × 30 + 3 × 3 + 4 × 17 = 237, so SLG = 237 ÷ 500 = .474 and OPS = .377 + .474 = **.851**. The power hitter's extra home runs lift OPS far more than a few extra singles would.

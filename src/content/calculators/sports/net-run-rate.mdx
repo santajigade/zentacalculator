@@ -1,11 +1,11 @@
 ---
 title: Net Run Rate (NRR) Calculator
-description: Calculate a cricket team's net run rate for tournament standings from runs scored and conceded.
+description: "Net run rate calculator for cricket tournaments: enter runs and balls for and against to get NRR, with the all out rule and worked examples."
 category: sports
-intro: "Net run rate separates cricket teams level on points in a tournament. It compares the rate at which a team scores with the rate it concedes."
+intro: "Net run rate (NRR) separates cricket teams that finish level on points by comparing how fast they score with how fast they concede. This net run rate calculator takes tournament totals of runs and balls, for and against, and returns NRR.\n\nTeam analysts, fans and tournament organisers use it during a league to see what margin of victory a side needs to climb above a rival on the table."
 keywords: [net run rate, nrr calculator, cricket nrr, ipl nrr, world cup net run rate, tournament standings]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: rf, label: Total runs scored, default: 1650, min: 0 }
   - { id: bf, label: Total balls faced, default: 1140, min: 1 }
@@ -15,8 +15,8 @@ variables:
 equations:
   - nrr = rf / (bf / 6) - ra / (bb / 6)
 faq:
-  - q: How is net run rate calculated?
-    a: NRR = (runs scored ÷ overs faced) − (runs conceded ÷ overs bowled), using totals across all matches.
+  - q: "How is net run rate calculated?"
+    a: "NRR = runs scored ÷ overs faced minus runs conceded ÷ overs bowled, using totals across all matches, not an average of each match."
   - q: What if a team is bowled out?
     a: The full quota of overs (e.g. 20 in a T20) counts as overs faced, even if the innings ended early.
   - q: Why is NRR important?
@@ -25,6 +25,10 @@ faq:
     a: "The team scores faster than its opponents on average across the tournament."
   - q: "Is a bowled-out innings counted as full overs?"
     a: "Yes. If a team is all out, its innings counts as the full allocation of overs for NRR."
+  - q: "Are no result matches included in net run rate?"
+    a: "No. Under ICC playing conditions, matches abandoned without a result are left out of NRR entirely. Completed matches decided on the DLS method count, using the revised overs."
+  - q: "Why can I not average each match's net run rate?"
+    a: "Because NRR is built from aggregate runs and overs. Two matches with NRRs of +5.10 and -2.57 average +1.27, but the tournament NRR from the totals (251 runs in 30 overs for, 251 in 35 against) is +1.20, because the matches lasted different numbers of overs."
 related: [sports/cricket-run-rate, sports/required-run-rate]
 ---
 
@@ -66,3 +70,42 @@ Winning big chases quickly or bowling teams out cheaply moves NRR sharply. Late 
 ## NRR vs run rate
 
 Run rate is a single team's scoring speed. NRR compares a team's scoring rate with the rate it concedes across all matches.
+
+## Worked example with the default inputs
+
+A team has scored 1,650 runs from 1,140 balls and conceded 1,580 runs from 1,200 balls.
+
+1. Overs faced: 1,140 ÷ 6 = 190 overs; overs bowled: 1,200 ÷ 6 = 200 overs
+2. Run rate for: 1,650 ÷ 190 = 8.684
+3. Run rate against: 1,580 ÷ 200 = 7.900
+4. NRR = 8.684 minus 7.900 = **+0.784**
+
+The team scores about 0.78 runs per over more than its opponents. Working in balls avoids the usual error with overs written as 18.4, which is 18 overs and 4 balls (112 balls), not 18.4 overs.
+
+## How one more match moves the NRR
+
+Suppose the next game is a T20 and the team bats first and makes 170 in 20 overs. Starting from +0.784:
+
+| Result | New NRR | Change |
+|---|---|---|
+| Win by 50 runs | +0.939 | +0.155 |
+| Win by 10 runs | +0.758 | -0.027 |
+| Lose, opponents chase 171 in 18 overs | +0.635 | -0.150 |
+| Bowled out for 120, lose by 50 runs | +0.474 | -0.310 |
+
+A big win lifts NRR, but a narrow win can still lower it: 170 runs in 20 overs is a rate of 8.50, below the team's current 8.68, so a 10 run win nudges NRR down. A heavy defeat while bowled out costs the most, which is why sides chasing a semi-final place often need a specific margin.
+
+## The rules that change the overs
+
+- **All out:** a team bowled out is charged its full quota of overs (20 in a T20, 50 in an ODI), whatever overs it actually faced.
+- **Successful chase:** the chasing side is charged only the overs it took, so winning quickly helps NRR.
+- **Reduced matches:** in a rain-shortened game the revised overs and target under DLS are used for both sides.
+- **No result:** abandoned matches are excluded from both runs and overs.
+
+## Common mistakes
+
+- **Typing overs as decimals.** 18.2 overs means 18 overs and 2 balls, 18.333 in decimal; entering 18.2 overstates the run rate slightly.
+- **Forgetting the all out rule.** A side bowled out for 120 in 15 overs must be charged 20 overs, not 15.
+- **Averaging match NRRs.** Only tournament totals give the official figure.
+- **Including abandoned games.** Matches without a result add nothing to runs or overs.
+- **Using runs per ball.** NRR is quoted in runs per over; dividing by balls gives a number six times smaller.

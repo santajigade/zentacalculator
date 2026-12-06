@@ -1,11 +1,11 @@
 ---
 title: Days Until Calculator (Countdown)
-description: Count down the days, weeks and working days until any date — a birthday, holiday, exam or event.
+description: "Days until calculator: count down the days, weeks, working days and hours left until a birthday, holiday, exam, deadline or event."
 category: everyday-life
-intro: "A countdown shows how many days are left until a birthday, holiday, exam or event. This free days until calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A countdown tells you how much time is left before a birthday, holiday, exam or launch. This days until calculator counts the calendar days from today to the event date and also shows weeks, working days and approximate hours.\n\nStudents use it to pace revision, planners and project teams use the working-day figure for deadlines, and families use it to count down to trips and celebrations."
 keywords: [days until, countdown, how many days until, days left, days to go, event countdown]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: t, label: Today, family: date, default: 0 }
   - { id: ev, label: Event date, family: date, default: 60 }
@@ -19,22 +19,26 @@ equations:
   - wd = workdays(t, ev)
   - hh = dd * 24
 faq:
-  - q: How many days until my event?
-    a: Choose the event date — the number of days from today is shown instantly.
+  - q: "How many days until my event?"
+    a: "Choose the event date and the number of days from today is shown instantly."
   - q: Why might the hours be slightly off?
     a: Hours are counted from midnight today, not from the current time.
-  - q: Can I share the countdown?
-    a: Yes. Use Share link — the event date is saved in the link.
+  - q: "Can I share the countdown?"
+    a: "Yes. Use Share link and the event date is saved in the link."
   - q: "How many days until Christmas?"
     a: "Set the event date to 25 December and the calculator shows the days, weeks and working days left."
   - q: "Does the countdown include today?"
     a: "No. It counts full days from today to the event date. On the day before the event it shows 1."
+  - q: "Why is my working-day count higher than my real working days?"
+    a: "The calculator counts every Monday to Friday and does not know your public holidays, leave or shift pattern. Subtract those days yourself; in a 60 day countdown from 7 December 2026, three weekday holidays reduce 44 working days to 41."
+  - q: "Does the countdown handle leap years?"
+    a: "Yes. It uses real calendar dates, so 29 February is counted in leap years such as 2028 and skipped in other years."
 related: [everyday-life/days-between-dates, everyday-life/age-calculator]
 ---
 
 ## How to use the days until calculator
 
-Set the **event date**. The days, weeks, working days and approximate hours remaining are shown. Share the link with friends — the date is saved in it.
+Set the **event date**. The days, weeks, working days and approximate hours remaining are shown. Share the link with friends; the date is saved in it.
 
 ## Ideas
 
@@ -78,3 +82,35 @@ Use the [date plus days calculator](/everyday-life/date-plus-days/) to set each 
 ## Working days to go
 
 Deadlines at work usually depend on working days rather than calendar days. The working-days figure counts Monday to Friday, so remove public holidays and planned leave for a realistic estimate.
+
+## Worked example with fixed dates
+
+The default event is 60 days after today. Taking today as Monday 7 December 2026, the event falls on Friday 5 February 2027:
+
+1. Days to go = 60
+2. Weeks to go = 60 ÷ 7 = **8.6** (8 weeks and 4 days)
+3. Working days = Monday to Friday from today up to the day before the event = **44**
+4. Hours to go = 60 × 24 = **1,440** (from midnight today)
+
+The working-day count does not remove public holidays. Christmas Day, New Year's Day and Republic Day (26 January) all fall on weekdays in this window, so an office in India closed on those days would have 41 working days left.
+
+## Countdown to fixed dates from 7 December 2026
+
+| Event | Date | Days | Weeks | Working days |
+|---|---|---|---|---|
+| New Year's Day | 1 January 2027 | 25 | 3.6 | 19 |
+| Valentine's Day | 14 February 2027 | 69 | 9.9 | 50 |
+| Start of the Indian financial year | 1 April 2027 | 115 | 16.4 | 83 |
+| Mid-year (1 July) | 1 July 2027 | 206 | 29.4 | 148 |
+| Independence Day (India) | 15 August 2027 | 251 | 35.9 | 180 |
+| Christmas Day | 25 December 2027 | 383 | 54.7 | 275 |
+
+Moving festivals such as Diwali, Eid or Easter change date every year, so enter the date for the year you need. The table shows the working days before any holidays are taken out.
+
+## Common mistakes
+
+- **Expecting today to count.** The result counts full days from today, so the day before the event shows 1, not 2.
+- **Forgetting holidays in the working-day figure.** As the worked example shows, three holidays turn 44 working days into 41.
+- **Reading hours as exact.** Hours are counted from midnight; an event at 6 pm tomorrow is 42 hours away at midnight today, not 24.
+- **Using last year's festival date.** Lunar and church calendars shift each year, so a reused date can be weeks out.
+- **Counting from the wrong time zone.** Someone in another country may be a day ahead or behind near midnight, so share the date rather than the number of days.

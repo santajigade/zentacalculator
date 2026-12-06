@@ -1,11 +1,11 @@
 ---
 title: "Speed Converter – km/h to mph, m/s & Knots (with Chart)"
-description: "Convert speed between km/h, mph, m/s, ft/s and knots — 1 km/h = 0.6214 mph. Includes a km/h to mph chart from 10 to 400 km/h for driving and sport."
+description: "Convert speed between km/h, mph, m/s, ft/s and knots: 1 km/h = 0.6214 mph. Includes a km/h to mph chart from 10 to 400 km/h and a wind speed table."
 category: conversion
-intro: "Speed is measured in km/h on roads, m/s in science, mph in the US and UK, and knots at sea and in the air. This converter switches between them instantly."
+intro: "Speed is measured in km/h on most roads, m/s in science, mph in the US and UK, and knots at sea and in the air. This speed conversion calculator switches a value typed in any of those units, or ft/s, into all the others instantly.\n\nDrivers check foreign speed limits with it, sailors and pilots compare wind and ground speed, and students convert textbook answers into SI units before using them in physics formulas."
 keywords: [speed converter, km/h to mph, mph to km/h, m/s to km/h, knots to mph, velocity converter]
 published: 2026-10-27
-updated: 2026-11-03
+updated: 2026-12-07
 variables:
   - { id: u0, label: Kilometres per hour (km/h), family: velocity, unit: kmh, default: 100, min: 0 }
   - { id: u1, label: Miles per hour (mph), family: velocity, unit: mph, min: 0 }
@@ -29,7 +29,11 @@ faq:
   - q: "How many km/h is 1 m/s?"
     a: "1 m/s is 3.6 km/h."
   - q: "What is 322 km/h in mph?"
-    a: "200.1 mph — the kind of top speed reached by supercars and MotoGP bikes."
+    a: "200.1 mph, the kind of top speed reached by supercars and MotoGP bikes."
+  - q: "How do I convert knots to km/h?"
+    a: "Multiply by 1.852. A 20 kn wind is 37.04 km/h, or 10.29 m/s."
+  - q: "How far do you travel in one second at 100 km/h?"
+    a: "About 27.8 metres, because 100 km/h divided by 3.6 is 27.78 m/s."
 related: [physics/escape-velocity, sports/pace-speed-converter, conversion/km-to-miles, engineering/pipe-flow-velocity]
 ---
 
@@ -140,7 +144,50 @@ See the [running pace calculator](/sports/pace-calculator/).
 | | km/h |
 |---|---|
 | Walking | 5 |
-| Cycling | 15–25 |
+| Cycling | 15 to 25 |
 | Sprinting (elite) | ~37 |
 | Commercial jet cruise | ~900 |
 | Speed of sound (sea level, 20 °C) | ~1,235 |
+
+## Worked example with the default value
+
+The calculator opens at **100 km/h**, a common motorway limit. It converts through metres per second, using exact definitions: 1 mile = 1,609.344 m, 1 nautical mile = 1,852 m and 1 ft = 0.3048 m.
+
+1. m/s = 100 ÷ 3.6 = **27.778 m/s**
+2. mph = 100 × 1,000 ÷ 1,609.344 = **62.137 mph**
+3. knots = 100 × 1,000 ÷ 1,852 = **53.996 kn**
+4. ft/s = 27.778 ÷ 0.3048 = **91.13 ft/s**
+
+The m/s figure is the useful one for safety thinking: at 100 km/h a car covers 27.8 m every second, so a 1.5 second reaction time uses 41.7 m of road before the brakes are even applied, and each kilometre takes 36 seconds.
+
+## Wind speed on the Beaufort scale
+
+Weather services report wind in knots, km/h, mph or m/s depending on the country. The table gives the lower limit of each Beaufort force, converted from knots.
+
+| Force | Description | Knots | km/h | mph | m/s |
+|---|---|---|---|---|---|
+| 0 | Calm | 0 | 0 | 0 | 0.0 |
+| 1 | Light air | 1 | 2 | 1 | 0.5 |
+| 2 | Light breeze | 4 | 7 | 5 | 2.1 |
+| 3 | Gentle breeze | 7 | 13 | 8 | 3.6 |
+| 4 | Moderate breeze | 11 | 20 | 13 | 5.7 |
+| 5 | Fresh breeze | 17 | 31 | 20 | 8.7 |
+| 6 | Strong breeze | 22 | 41 | 25 | 11.3 |
+| 7 | Near gale | 28 | 52 | 32 | 14.4 |
+| 8 | Gale | 34 | 63 | 39 | 17.5 |
+| 9 | Strong gale | 41 | 76 | 47 | 21.1 |
+| 10 | Storm | 48 | 89 | 55 | 24.7 |
+| 11 | Violent storm | 56 | 104 | 64 | 28.8 |
+| 12 | Hurricane force | 64 | 119 | 74 | 32.9 |
+
+## Which unit is used where
+
+Road signs use km/h almost everywhere, with mph in the United States, the United Kingdom and a few other countries. Aviation and shipping use knots because one nautical mile matches one minute of latitude, which makes chart work simple. Physics and engineering formulas expect m/s, and ft/s still appears in American ballistics, fluid flow and elevator specifications. Lift and escalator speeds are usually quoted in m/s, while conveyor belts often use m/min.
+
+## Common mistakes
+
+- **Treating a knot as a mile per hour.** A knot is 1.1508 mph, so a 30 kn boat is doing about 34.5 mph.
+- **Multiplying by 3.6 the wrong way.** m/s to km/h is ×3.6; km/h to m/s is ÷3.6. A sprinter at 10 m/s runs 36 km/h, not 2.8.
+- **Saying knots per hour.** A knot already means per hour; knots per hour would be an acceleration.
+- **Using the 0.6 shortcut for precise work.** 0.6 × 130 km/h gives 78 mph, but the true figure is 80.8 mph.
+- **Treating Mach 1 as a fixed speed.** The speed of sound depends on air temperature, falling from about 340 m/s at sea level to about 295 m/s at airliner cruise height.

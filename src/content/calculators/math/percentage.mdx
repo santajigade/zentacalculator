@@ -2,10 +2,10 @@
 title: Percentage Calculator
 description: Find what is P% of a number, what percent one number is of another, or the whole from a part — type in any two fields.
 category: math
-intro: "Percentages express a part of a whole out of 100. They are used for discounts, marks, interest rates, tax and statistics."
+intro: "A percentage expresses a part of a whole as a number out of 100, so 15% means 15 hundredths. This percentage calculator works out the part, the whole or the percentage itself, whichever one you leave blank.\n\nStudents use it for marks, shoppers for discounts and tax, and business owners for margins, commissions and shares of a budget, where a quick and exact answer avoids costly slips."
 keywords: [percent, percentage, percent of, what percent, part of whole, fraction]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: p, label: Percentage, family: percent, unit: '%', default: 15 }
@@ -25,6 +25,10 @@ faq:
     a: "100."
   - q: How do I calculate marks percentage?
     a: Divide marks obtained by total marks and multiply by 100. 425 out of 500 is 85%.
+  - q: "How do I find the original price before a discount?"
+    a: "Divide the sale price by 1 minus the discount as a decimal. A price of 204 after a 15% discount was 204 ÷ 0.85 = 240 before it."
+  - q: "How do I remove 18% GST from a price that includes it?"
+    a: "Divide the inclusive price by 1.18. A price of 1,180 including 18% GST is 1,000 before tax, so the tax part is 180."
 related: [math/percentage-change, finance/discount, finance/profit-margin]
 ---
 
@@ -96,3 +100,36 @@ If an interest rate rises from 5% to 6%, it went up by **1 percentage point** bu
 
 - **Percentage points vs percent.** A rate rising from 4% to 5% is a rise of 1 *percentage point* but 25 *percent*. Use the [percentage change calculator](/math/percentage-change/) for the second kind.
 - **Adding percentages in sequence.** A 20% rise followed by a 20% fall does not return to the start: 100 → 120 → 96.
+- **Reversing a discount by adding the same percentage back.** If 240 is cut by 15% to 204, adding 15% of 204 gives 234.6, not 240. Divide by 0.85 instead.
+- **Taking tax out of an inclusive price by subtracting the rate.** 18% GST on a price of 1,180 is not 18% of 1,180 (212.40); the pre-tax price is 1,180 ÷ 1.18 = 1,000, so the tax is 180.
+- **Using the wrong whole.** "What percent of the class passed" divides by the class size, not by the number who failed.
+
+## Worked example with the default inputs
+
+15% of 240:
+
+1. Convert the percentage: 15 ÷ 100 = 0.15.
+2. Multiply: 0.15 × 240 = **36**.
+3. Check the other two directions: 36 ÷ 240 = 0.15 = 15%, and 36 ÷ 0.15 = 240.
+
+If 240 is a price and 15% comes off, the customer pays 240 − 36 = 204. Working back from 204 to the original price means dividing by 1 − 0.15 = 0.85: 204 ÷ 0.85 = 240.
+
+Two changes in a row multiply: 240 raised by 20% and then cut by 20% is 240 × 1.2 × 0.8 = 230.4, a net fall of 4%.
+
+## Fraction, decimal and percent equivalents
+
+| Fraction | Decimal | Percent |
+|---|---|---|
+| 1/2 | 0.5000 | 50.00% |
+| 1/3 | 0.3333 | 33.33% |
+| 1/4 | 0.2500 | 25.00% |
+| 1/5 | 0.2000 | 20.00% |
+| 1/6 | 0.1667 | 16.67% |
+| 1/8 | 0.1250 | 12.50% |
+| 3/8 | 0.3750 | 37.50% |
+| 2/3 | 0.6667 | 66.67% |
+| 3/4 | 0.7500 | 75.00% |
+| 5/8 | 0.6250 | 62.50% |
+| 7/8 | 0.8750 | 87.50% |
+
+These are handy for mental checks: 3/8 of a bill is 37.5% of it, and two thirds of a target is 66.67%.

@@ -2,10 +2,10 @@
 title: Screen PPI Calculator (Pixel Density)
 description: "Calculate pixels per inch (PPI) and dot pitch of a screen from its resolution and diagonal size. Free online screen PPI calculator with formula and examples."
 category: other
-intro: "Pixel density (PPI) measures how sharp a screen looks. It depends on the resolution and screen size. This free screen PPI calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Pixel density is the number of pixels packed into each inch of a display, measured along the diagonal. This screen PPI calculator works it out from the horizontal and vertical resolution and the diagonal size, and adds the dot pitch.\n\nBuyers use it to compare monitors, laptops and phones of different sizes, and designers use it to judge how sharp text and icons will look at normal viewing distance."
 keywords: [ppi calculator, pixel density, pixels per inch, screen resolution, dot pitch, retina display]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: w, label: Horizontal resolution, suffix: px, default: 2560, min: 1 }
   - { id: h, label: Vertical resolution, suffix: px, default: 1440, min: 1 }
@@ -26,6 +26,10 @@ faq:
     a: "About 109 PPI."
   - q: "Is higher PPI always better?"
     a: "Only up to the point where your eyes cannot see individual pixels at your viewing distance."
+  - q: "How do I find a screen's width and height from its diagonal?"
+    a: "For a 16:9 screen, width = diagonal × 16 ÷ 18.358 and height = diagonal × 9 ÷ 18.358. A 27 inch monitor is 23.5 × 13.2 inches."
+  - q: "Does a curved monitor have a different PPI?"
+    a: "No. The diagonal and pixel count are measured along the panel surface, so the PPI is the same as a flat panel with the same size and resolution."
 related: [everyday-life/tv-size, other/aspect-ratio]
 ---
 
@@ -76,3 +80,40 @@ This is why a 55-inch 4K TV at 80 PPI looks sharp from the sofa.
 ## Scaling
 
 High-PPI screens usually run with display scaling (for example 150%) so text stays readable. A 27-inch 4K monitor at 150% gives the same workspace as a 1440p monitor but with sharper text.
+
+## Worked example: 27 inch 1440p monitor
+
+For the default 2560 × 1440 panel with a 27 inch diagonal:
+
+1. Diagonal in pixels: √(2560² + 1440²) = √8,627,200 = 2937.21 px
+2. Pixel density: 2937.21 ÷ 27 = **108.8 PPI**
+3. Dot pitch: 25.4 mm ÷ 108.79 = **0.2335 mm**
+
+Because the panel is 16:9, its visible area is 23.53 × 13.24 inches (59.8 × 33.6 cm). With 20/20 vision resolving about one arcminute, single pixels blend together beyond roughly 80 cm, close to a normal desk distance.
+
+A 27 inch 4K panel reaches 163.2 PPI. At 150% scaling it gives the same 2560 × 1440 working space as the 1440p screen, with each interface element drawn from 2.25 times as many pixels.
+
+## Screen size, area and density for 16:9 panels
+
+| Diagonal | Width × height | Area | PPI at 1080p | PPI at 4K |
+|---|---|---|---|---|
+| 24 in | 53.1 × 29.9 cm | 0.159 m² | 92 | 184 |
+| 27 in | 59.8 × 33.6 cm | 0.201 m² | 82 | 163 |
+| 32 in | 70.8 × 39.8 cm | 0.282 m² | 69 | 138 |
+| 43 in | 95.2 × 53.5 cm | 0.510 m² | 51 | 102 |
+| 55 in | 121.8 × 68.5 cm | 0.834 m² | 40 | 80 |
+| 65 in | 143.9 × 80.9 cm | 1.165 m² | 34 | 68 |
+
+Area grows with the square of the diagonal, so a 32 inch panel has 1.40 times the area of a 27 inch one. That is why the same resolution looks visibly softer on the larger screen.
+
+## Measuring a screen yourself
+
+The diagonal is measured across the lit area, corner to corner, not across the bezel. If a manufacturer lists only width and height in millimetres, the diagonal in inches is √(width² + height²) ÷ 25.4. Resolution is the native panel resolution shown in the display settings as recommended.
+
+## Common mistakes
+
+- **Measuring over the bezel.** Adding a 1 cm frame each side makes the diagonal look larger and the PPI lower than it really is.
+- **Using the scaled resolution.** A laptop set to "looks like 1440 × 900" still has its native pixels; PPI uses the native count.
+- **Assuming every screen is 16:9.** Many laptops are 16:10 or 3:2; enter the real resolution and the formula handles the shape.
+- **Confusing PPI with printer DPI.** DPI counts ink dots on paper and is a separate measure from screen pixel density.
+- **Rounding the diagonal.** A "27 inch" monitor is often 27.0 but a "24 inch" one can be 23.8, which changes PPI by about 1%.

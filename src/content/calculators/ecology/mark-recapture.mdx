@@ -2,10 +2,10 @@
 title: Mark–Recapture Population Estimator (Lincoln–Petersen)
 description: Estimate an animal population size from mark and recapture counts using the Lincoln–Petersen and Chapman methods.
 category: ecology
-intro: "Mark–recapture estimates the size of an animal population by marking a sample, releasing it and counting how many marked animals appear in a second sample. This free mark–recapture population estimator shows the formula and steps."
+intro: "Mark-recapture estimates how many animals live in an area by marking a first sample, releasing it and counting marked animals in a second sample. This mark-recapture calculator gives both the Lincoln-Petersen and the less biased Chapman population estimate.\n\nEcology students use it for field practicals with snails, beetles or fish, and wildlife managers use it to track populations where counting every animal is impossible."
 keywords: [mark recapture, lincoln petersen, population estimate, capture recapture, chapman estimator, wildlife survey]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: M, label: Animals marked in first sample, default: 50, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: "A closed population (no births, deaths or migration between samples), marks are not lost, and marked animals are equally likely to be caught."
   - q: "How long should I wait between samples?"
     a: "Long enough for marked animals to mix back in, but short enough that births, deaths and migration are minimal — often a day to a week."
+  - q: "How many animals should I mark?"
+    a: "Enough that you expect at least 10 marked animals in the second sample. Since R is about M × C ÷ N, a population of around 250 needs about 50 marked and 50 caught to give 10 recaptures."
+  - q: "Can I use more than two sampling sessions?"
+    a: "Yes. The Schnabel method combines several closed-population sessions into one estimate, and the Jolly-Seber model handles open populations with births, deaths and migration between sessions."
 related: [ecology/population-density, biology/logistic-growth]
 ---
 
@@ -79,3 +83,41 @@ The interval is roughly N ± 1.96 × √Var.
 - **Fish** in a pond, marked with fin clips or tags.
 - **Butterflies** marked with a small dot of paint.
 - **Snails** marked with nail varnish on the shell.
+
+## Worked example: estimate and 95% interval
+
+With the defaults, 50 animals are marked, 40 are caught in the second sample and 8 of those carry marks.
+
+1. Lincoln-Petersen: N = 50 × 40 ÷ 8 = **250**
+2. Chapman: N = 51 × 41 ÷ 9 − 1 = 231.33, shown as **231**
+3. Variance = 51 × 41 × 42 × 32 ÷ (9² × 10) = 3469.5
+4. Standard error = √3469.5 = 58.9, which is 25% of the estimate
+5. Approximate 95% interval = 231 ± 1.96 × 58.9 = **116 to 347**
+
+The interval is wide because only 8 animals were recaptured. Doubling both sample sizes would roughly quadruple the expected recaptures and narrow it sharply.
+
+## Planning sample sizes for a population of about 250
+
+Expected recaptures R = M × C ÷ N, and the precision that follows from the Chapman variance:
+
+| Marked (M) | Second catch (C) | Expected R | Standard error as % of N |
+|---|---|---|---|
+| 30 | 30 | 3.6 | 30% |
+| 50 | 40 | 8.0 | 24% |
+| 60 | 60 | 14.4 | 18% |
+| 80 | 80 | 25.6 | 13% |
+| 100 | 100 | 40.0 | 9% |
+
+Run a rough pilot or use an earlier survey to guess N, then pick M and C large enough to expect at least 10 recaptures.
+
+## Running a survey in the field
+
+Mark animals in a way that lasts the study and does not change behaviour: a paint dot under a beetle's wing case, a fin clip or numbered tag on fish, or a dot of varnish on a snail shell. Release them where they were caught and leave enough time for them to mix, often a day for invertebrates. Sample the second time with the same method, effort and area as the first. For three or more sampling sessions, the Schnabel method pools all the captures into one estimate, and open population models such as Jolly-Seber allow for births and deaths.
+
+## Common mistakes
+
+- **Sampling an open population.** Animals arriving or leaving between samples break the estimate; keep the gap short.
+- **Marks that wear off.** Lost marks make recaptures look rarer and push the estimate up.
+- **Trap-happy or trap-shy animals.** If marked animals return to bait, R rises and the population is underestimated; if they avoid traps, it is overestimated.
+- **Too few recaptures.** With fewer than about 7 recaptures, Lincoln-Petersen is strongly biased upwards, so use Chapman and report the interval.
+- **Releasing animals in a different spot.** Marked animals then do not mix evenly with the unmarked ones.

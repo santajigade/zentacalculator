@@ -1,11 +1,11 @@
 ---
 title: Vertical Jump Height Calculator (Hang Time)
-description: Calculate vertical jump height from flight (hang) time — or the hang time for a given jump height.
+description: "Vertical jump height calculator from hang time: enter flight time to get jump height and take-off speed, with a frame counting method."
 category: sports
-intro: "Vertical jump height can be calculated from hang time — the time you spend in the air."
+intro: "A vertical jump can be measured without a wall or a tape, because the time spent in the air fixes how high the body rose. This vertical jump height calculator turns flight time into jump height and take-off speed.\n\nCoaches, physiotherapists and athletes use it with jump mats or slow motion video to test leg power, track training and check fatigue before a session."
 keywords: [vertical jump calculator, jump height, hang time, flight time, jump test, physics of jumping]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: t, label: Flight (hang) time, family: seconds, unit: ms, default: 550, min: 0 }
   - { id: h, label: Jump height, family: length, unit: cm, imperialUnit: in, min: 0 }
@@ -16,14 +16,18 @@ equations:
 faq:
   - q: How is jump height calculated from hang time?
     a: h = g × t² ÷ 8. The body rises for half the flight time and falls for the other half.
-  - q: How do I measure hang time?
-    a: Use a jump mat, force plate or slow-motion video — count the time from take-off to landing.
-  - q: What is a good vertical jump?
-    a: Around 40–50 cm is typical for active adult men and 30–40 cm for women; elite basketball players can exceed 75 cm.
+  - q: "How do I measure hang time?"
+    a: "Use a jump mat, force plate or slow motion video, and count the time from take-off to landing."
+  - q: "What is a good vertical jump?"
+    a: "Around 40 to 50 cm is typical for active adult men and 30 to 40 cm for women; elite basketball players can exceed 75 cm."
   - q: "How high is a 600 ms jump?"
     a: "About 44 cm (17.4 inches)."
   - q: "How do I measure jump height without equipment?"
     a: "Film the jump in slow motion, measure the flight time and enter it here."
+  - q: "How accurate is a phone video measurement?"
+    a: "At 240 frames per second each frame is about 4 ms. Misjudging take-off or landing by 20 ms in a 550 ms jump changes the height by about 2.7 cm, so average three jumps."
+  - q: "Why does a jump mat give a different result from a jump and reach test?"
+    a: "A mat measures the rise of the centre of mass from flight time, while jump and reach adds arm reach and shoulder lift at the top, so the two numbers are not directly comparable."
 related: [physics/free-fall, sports/one-rep-max]
 ---
 
@@ -39,7 +43,7 @@ Enter your **flight time** (in milliseconds or seconds). Jump height and take-of
 
 A hang time of 550 ms: h = 9.81 × 0.55² ÷ 8 = **37.1 cm**.
 
-Bending the knees on landing makes flight time look longer and overstates height — land with straight legs for accurate tests.
+Bending the knees on landing makes flight time look longer and overstates height, so land with straight legs for accurate tests.
 
 ## Hang time vs height
 
@@ -75,3 +79,39 @@ The formula assumes you land in the same body position you took off from. Tuckin
 ## Power from jump height
 
 The Sayers equation estimates peak power: P (W) = 60.7 × jump height (cm) + 45.3 × body mass (kg) − 2,055.
+
+## Worked example with the default inputs
+
+An athlete is in the air for 550 ms.
+
+1. Time rising: 0.550 ÷ 2 = 0.275 s (the rise and the fall take equal time)
+2. Jump height: h = 9.80665 × 0.55² ÷ 8 = **37.1 cm** (14.6 in)
+3. Take-off speed: v = 9.80665 × 0.55 ÷ 2 = **2.70 m/s**
+4. For a 75 kg athlete the Sayers equation gives 60.7 × 37.1 + 45.3 × 75 minus 2,055 = **3,593 W** of peak power.
+
+On 240 fps video this jump lasts 132 frames.
+
+## Target heights in inches
+
+Many teams record jumps in inches. This table gives the flight time, take-off speed and 240 fps frame count needed for each height:
+
+| Jump height | Flight time | Take-off speed | Frames at 240 fps |
+|---|---|---|---|
+| 10 in (25.4 cm) | 455 ms | 2.23 m/s | 109 |
+| 15 in (38.1 cm) | 558 ms | 2.73 m/s | 134 |
+| 20 in (50.8 cm) | 644 ms | 3.16 m/s | 154 |
+| 25 in (63.5 cm) | 720 ms | 3.53 m/s | 173 |
+| 30 in (76.2 cm) | 788 ms | 3.87 m/s | 189 |
+| 35 in (88.9 cm) | 852 ms | 4.18 m/s | 204 |
+
+## Jump tests in training
+
+The countermovement jump (dip and jump with hands on hips) is the standard test; a squat jump from a held half squat removes the stretch reflex and is usually 2 to 4 cm lower. Adding an arm swing raises height by roughly 10 percent. Many strength coaches test three jumps before heavy sessions: a drop of more than about 5 percent from the athlete's normal is a common sign of fatigue.
+
+## Common mistakes
+
+- **Tucking the knees in the air.** Landing with bent hips or knees lengthens the flight and inflates the height.
+- **Comparing different jump types.** Countermovement, squat and arm swing jumps give different numbers; test the same way every time.
+- **Counting frames carelessly.** Take-off is the first frame with both toes off the ground, landing the first frame with a toe touching.
+- **Using jump and reach norms.** Standing reach tests measure something different, so their benchmarks do not apply to flight time results.
+- **Testing on a soft surface.** Grass or sand absorbs energy and lowers the jump; use a firm floor for repeat tests.

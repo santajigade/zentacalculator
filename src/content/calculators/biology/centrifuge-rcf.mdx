@@ -1,11 +1,11 @@
 ---
 title: "RCF to RPM Calculator (g-Force ↔ RPM Centrifuge Converter)"
-description: "Convert RCF (× g) to RPM and RPM to g-force for any centrifuge rotor radius — e.g. 1000 × g at 10 cm ≈ 2,990 rpm. Includes ready tables for common g values."
+description: "Convert RCF (× g) to RPM and RPM to g-force for any centrifuge rotor radius, for example 1000 × g at 10 cm is about 2,990 rpm. Includes ready tables."
 category: biology
-intro: "Lab protocols specify centrifugation in g-force (RCF), but centrifuges are set in rpm — and the conversion depends on the rotor radius. Using the right RCF makes results repeatable on any machine. This free centrifuge RPM ↔ RCF calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Relative centrifugal force (RCF) is the force a spinning sample feels, written as a multiple of g, and it depends on both speed and rotor radius. This RCF to RPM calculator converts in either direction for any radius you enter.\n\nLab staff use it to run a published protocol on their own centrifuge, since a fixed rpm gives a different g-force on every rotor, and the wrong force can leave pellets loose or damage cells."
 keywords: [rpm to g, rcf calculator, centrifuge, g force, relative centrifugal force, rotor radius]
 published: 2026-10-27
-updated: 2026-11-03
+updated: 2026-12-07
 featured: true
 variables:
   - { id: rpm, label: Speed, suffix: rpm, default: 12000, min: 0 }
@@ -28,6 +28,8 @@ faq:
     a: "RCF is expressed in multiples of g. \"1,000 × g\" and \"1,000 g\" mean a relative centrifugal force 1,000 times Earth's gravity."
   - q: "How do I convert 1000 × g to rpm?"
     a: "It depends on the rotor radius: about 2,991 rpm at 10 cm, 3,244 rpm at 8.5 cm and 2,442 rpm at 15 cm."
+  - q: "How do I convert a protocol from one centrifuge to another?"
+    a: "Keep the × g value and the time, not the rpm. Work out the rpm from your own rotor radius: 4,000 × g needs about 4,804 rpm at 15.5 cm and 6,488 rpm at 8.5 cm."
 related: [physics/centripetal-force, biology/serial-dilution]
 ---
 
@@ -103,3 +105,36 @@ Different centrifuges have different rotor radii, so the same rpm gives differen
 ## Which radius?
 
 Use the radius to the bottom of the tube (r<sub>max</sub>) for the maximum force, or the average radius (r<sub>av</sub>) to compare rotors. The rotor manual lists both.
+
+## Worked example with the default inputs
+
+At 12,000 rpm with an 8.5 cm rotor radius:
+
+1. rpm² = 12,000² = 144,000,000.
+2. RCF = 1.118 × 10⁻⁵ × 8.5 × 144,000,000 = **13,684 × g**.
+
+The constant 1.118 × 10⁻⁵ is (2π ÷ 60)² ÷ 980.665 cm/s², which turns rpm into angular speed and divides by standard gravity; it works out to 1.1182 × 10⁻⁵.
+
+### Moving a protocol between rotors
+
+A protocol written for 4,000 × g on a swing-bucket rotor with a 15.5 cm radius ran at 4,804 rpm. On the 8.5 cm fixed-angle rotor the same 4,000 × g needs √(4,000 ÷ (1.118 × 10⁻⁵ × 8.5)) = **6,488 rpm**. Copying the rpm instead would give only 2,194 × g.
+
+## Force along the tube
+
+The radius changes from the top to the bottom of a tube, so one speed gives a range of forces. For an example rotor at 12,000 rpm:
+
+| Position | Radius | RCF |
+|---|---|---|
+| r<sub>min</sub> (top of tube) | 4.6 cm | 7,406 × g |
+| r<sub>av</sub> | 6.55 cm | 10,545 × g |
+| r<sub>max</sub> (bottom of tube) | 8.5 cm | 13,684 × g |
+
+Protocols usually mean r<sub>max</sub> unless they say otherwise. Material near the top of the tube feels about half the force at the bottom.
+
+## Common mistakes
+
+- **Entering the rotor diameter.** Using 17 cm instead of the 8.5 cm radius doubles the result to 27,369 × g and the real spin runs at half the intended force.
+- **Scaling rpm linearly.** RCF goes with rpm squared, so halving the speed to 6,000 rpm cuts the force to a quarter, 3,421 × g.
+- **Copying rpm from a paper.** Without the rotor radius the rpm is meaningless; convert the published × g for your rotor.
+- **Ignoring the tube and adapter limits.** Many plastic tubes and adapters are rated below the rotor maximum, so check the lower of the two ratings.
+- **Skipping balance.** Tubes opposite each other should match in mass, usually to within about 0.1 g for a microcentrifuge; follow the manufacturer's tolerance.

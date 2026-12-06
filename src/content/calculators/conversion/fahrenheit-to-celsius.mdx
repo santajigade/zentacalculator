@@ -2,10 +2,10 @@
 title: Fahrenheit to Celsius Converter (°F to °C)
 description: Convert Fahrenheit to Celsius and Celsius to Fahrenheit instantly — with charts for weather, body temperature, cooking and ovens.
 category: conversion
-intro: "Fahrenheit is used for weather and cooking in the US, while Celsius is used almost everywhere else. Water freezes at 32 °F (0 °C) and boils at 212 °F (100 °C). This free Fahrenheit to Celsius converter converts instantly in both directions and includes a quick reference table."
+intro: "Fahrenheit puts water's freezing point at 32 degrees and boiling point at 212, while Celsius uses 0 and 100. This Fahrenheit to Celsius calculator subtracts the 32 degree offset and scales by 5/9 for you, and also shows the reading in kelvin.\n\nIt helps anyone reading an American recipe, a US weather forecast or a Fahrenheit fever thermometer, and students checking homework answers in either direction."
 keywords: [fahrenheit to celsius, f to c, °f to °c, convert fahrenheit to celsius, celsius to fahrenheit, temperature conversion]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: f, label: Fahrenheit, family: temperature, unit: F, default: 98.6 }
@@ -23,6 +23,10 @@ faq:
     a: "176.7 °C — usually rounded to 180 °C for ovens."
   - q: "Is there a quick way to estimate?"
     a: "Subtract 30 and halve. 80 °F → 50 → 25 °C (exact: 26.7 °C)."
+  - q: "Why does the formula use 5/9?"
+    a: "Water freezes and boils 180 Fahrenheit degrees apart but only 100 Celsius degrees apart, so each Fahrenheit degree is 100/180 = 5/9 of a Celsius degree. The 32 is subtracted first because the two scales also start at different points."
+  - q: "What is 72 °F in Celsius?"
+    a: "72 °F is (72 − 32) × 5/9 = 22.2 °C, a typical indoor thermostat setting."
 related: [conversion/temperature-converter, food/oven-temperature, health/heart-rate-zones, everyday-life/sleep-calculator]
 ---
 
@@ -85,3 +89,48 @@ Common oven settings: 325 °F = 160 °C, 350 °F = 180 °C, 400 °F = 200 °C, 4
 ## Temperature differences
 
 A change of 1 °C equals a change of 1.8 °F. If a forecast says it will be 10 °F warmer, that is about 5.6 °C warmer — do not subtract 32 for differences.
+
+## Worked example: 98.6 °F
+
+The calculator opens at **98.6 °F**, the traditional figure for normal body temperature.
+
+1. Subtract 32: 98.6 − 32 = 66.6.
+2. Multiply by 5/9: 66.6 × 5 ÷ 9 = **37.0 °C**.
+3. Add 273.15 for kelvin: **310.15 K**.
+
+The 5/9 comes from the size of the degrees. Between freezing and boiling, Fahrenheit counts 212 − 32 = 180 degrees and Celsius counts 100, so one Fahrenheit degree is 100/180 = 5/9 of a Celsius degree.
+
+## Exact pairs every 9 °F
+
+Because 9 °F equals 5 °C, these pairs convert exactly and make good anchors for mental arithmetic:
+
+32 °F = 0 °C · 41 °F = 5 °C · 50 °F = 10 °C · 59 °F = 15 °C · 68 °F = 20 °C · 77 °F = 25 °C · 86 °F = 30 °C · 95 °F = 35 °C · 104 °F = 40 °C.
+
+## How good is the quick estimate?
+
+The "subtract 30 and halve" shortcut is handy for weather but drifts away from the exact answer at the extremes.
+
+| Fahrenheit | Exact Celsius | Estimate (°F − 30) ÷ 2 | Estimate error |
+|---|---|---|---|
+| 0 °F | −17.8 °C | −15.0 °C | +2.8 °C |
+| 20 °F | −6.7 °C | −5.0 °C | +1.7 °C |
+| 40 °F | 4.4 °C | 5.0 °C | +0.6 °C |
+| 60 °F | 15.6 °C | 15.0 °C | −0.6 °C |
+| 80 °F | 26.7 °C | 25.0 °C | −1.7 °C |
+| 100 °F | 37.8 °C | 35.0 °C | −2.8 °C |
+| 120 °F | 48.9 °C | 45.0 °C | −3.9 °C |
+| 350 °F | 176.7 °C | 160.0 °C | −16.7 °C |
+| 400 °F | 204.4 °C | 185.0 °C | −19.4 °C |
+
+It is within about 2 °C between 40 °F and 80 °F, but at oven temperatures it is 17 to 20 °C too low, so use the exact formula for cooking.
+
+## Reading a thermometer
+
+Digital fever thermometers often switch between °F and °C with a button, and a reading of 100 °F is only 37.8 °C. The fever threshold most doctors use is 100.4 °F, which is exactly 38 °C. Readings also vary with where they are taken: oral, ear, forehead and armpit readings differ by a few tenths of a degree.
+
+## Common mistakes
+
+- **Multiplying before subtracting 32.** 98.6 × 5/9 − 32 = 22.8, which would mean dangerous hypothermia. Subtract 32 first, then multiply.
+- **Multiplying by 1.8 instead of dividing.** 1.8 is the factor for Celsius to Fahrenheit. Going from °F to °C you divide by 1.8, which is the same as multiplying by 5/9.
+- **Trusting the shortcut for ovens.** At 400 °F the estimate gives 185 °C, while the exact answer is 204.4 °C, so food can end up undercooked.
+- **Treating 100 °F as a fever.** It is 37.8 °C, a little above average but below the 38 °C threshold.

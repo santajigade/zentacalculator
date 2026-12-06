@@ -2,10 +2,10 @@
 title: Dog Food Calorie Calculator
 description: Estimate your dog's daily calorie needs from body weight and life stage — plus cups of food per day.
 category: other
-intro: "A dog's daily calorie needs depend on its weight, age and activity. Feeding the right amount keeps it at a healthy weight. This free dog food calorie calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A dog's daily calorie needs scale with its body weight raised to the power 0.75, then with life stage and activity. This dog food calorie calculator works out the resting energy requirement, daily calories and the number of cups of your food to serve.\n\nOwners use it to set a starting portion or plan weight loss, and vet nurses use it to explain feeding plans in a way families can measure at home."
 keywords: [dog food calculator, dog calories per day, how much to feed my dog, rer mer, dog feeding chart]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: m, label: Dog's weight, family: mass, unit: kg, imperialUnit: lb, default: 20, min: 0.1 }
   - id: f
@@ -38,6 +38,10 @@ faq:
     a: "About 1,050 kcal a day for a neutered adult (RER 662 × 1.6)."
   - q: "How do I convert calories to cups?"
     a: "Divide daily calories by the kcal per cup on the food label."
+  - q: "How many grams of dog food should I feed per day?"
+    a: "Divide daily calories by the kcal per kg on the bag and multiply by 1,000. A 20 kg neutered adult needs about 1,059 kcal, which is 294 g of a 3,600 kcal/kg food."
+  - q: "Why is weight raised to the power 0.75?"
+    a: "Energy use does not rise in proportion to body weight. Bigger animals use less energy per kilogram, and metabolic body weight (weight to the power 0.75) captures that, so a 40 kg dog needs about 1.7 times, not 2 times, the calories of a 20 kg dog."
 related: [other/dog-age, health/bmr]
 ---
 
@@ -93,3 +97,40 @@ Vets use a 9-point scale. At the ideal score (4–5), you can feel the ribs easi
 ## Treats count
 
 Treats should be no more than **10% of daily calories**. Subtract them from the food allowance.
+
+## Worked example with the default inputs
+
+A 20 kg neutered adult dog eating food with 350 kcal per cup:
+
+1. Metabolic weight: 20<sup>0.75</sup> = 9.457
+2. RER = 70 × 9.457 = **662 kcal per day**
+3. Daily calories = 662 × 1.6 = **1,059 kcal per day**
+4. Cups = 1,059 ÷ 350 = **3.03 cups per day**, for example about 1.5 cups twice a day
+
+If the dog gets treats, allow up to 10% of the total: 106 kcal. The food then drops to 953 kcal, or 2.72 cups.
+
+For an overweight 30 kg dog with a target of 25 kg, base the plan on the target: RER = 70 × 25<sup>0.75</sup> = 783 kcal, and at the weight loss factor of 1.0 that is 2.24 cups a day. Weigh the dog every two weeks and let your vet adjust the amount.
+
+## Cups per day by food energy (neutered adult)
+
+The same daily calories mean very different volumes, because foods range widely in energy density.
+
+| Dog weight | Daily calories | 300 kcal/cup | 350 kcal/cup | 400 kcal/cup | 450 kcal/cup |
+|---|---|---|---|---|---|
+| 5 kg | 374 kcal | 1.2 | 1.1 | 0.9 | 0.8 |
+| 10 kg | 630 kcal | 2.1 | 1.8 | 1.6 | 1.4 |
+| 20 kg | 1,059 kcal | 3.5 | 3.0 | 2.6 | 2.4 |
+| 30 kg | 1,436 kcal | 4.8 | 4.1 | 3.6 | 3.2 |
+| 40 kg | 1,781 kcal | 5.9 | 5.1 | 4.5 | 4.0 |
+
+## Measuring portions in practice
+
+A measuring cup is only as good as the scoop. Weighing is more consistent: divide daily calories by the kcal per kg on the bag and multiply by 1,000. For a food with 3,600 kcal/kg, the default dog needs 1,059 ÷ 3,600 × 1,000 = **294 g** a day. Split it into two meals and keep the bowl amount the same each day.
+
+## Common mistakes
+
+- **Using the current weight for a weight loss plan.** Calculate from the target weight, otherwise the dog keeps the calories that made it overweight.
+- **Scooping heaped cups.** A heaped scoop can hold noticeably more than a level cup, enough to add weight over months.
+- **Confusing kcal per kg with kcal per cup.** Labels often give both. Using the per kg figure as per cup cuts the portion to a fraction of what it should be.
+- **Keeping puppy factors too long.** Growth slows after about 4 months, and most puppies move to the 2.0 factor and then to an adult factor at adult size.
+- **Forgetting chews and table scraps.** They count toward the daily total just like treats.

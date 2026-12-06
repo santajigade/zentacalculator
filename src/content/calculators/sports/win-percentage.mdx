@@ -5,7 +5,7 @@ category: sports
 intro: "Win percentage is the share of games won, with a tie usually counted as half a win and half a loss. This win percentage calculator turns a record of wins, losses and ties into a winning percentage and a win to loss ratio.\n\nCoaches, league organisers, fantasy players and fans use it to rank teams with different numbers of games played, track a season and work out the wins still needed."
 keywords: [win percentage, winning percentage, win loss ratio, team record, standings]
 published: 2026-10-27
-updated: 2026-11-22
+updated: 2026-12-07
 variables:
   - { id: w, label: Wins, default: 42, min: 0 }
   - { id: l, label: Losses, default: 28, min: 0 }
@@ -18,8 +18,8 @@ equations:
 faq:
   - q: How is win percentage calculated?
     a: Wins (plus half of ties) divided by games played. US sports often show it as a decimal such as .583.
-  - q: How are ties counted?
-    a: Usually as half a win and half a loss, as here. Some leagues ignore ties — check your league's rules.
+  - q: "How are ties counted?"
+    a: "Usually as half a win and half a loss, as here. Some leagues ignore ties, check your league's rules."
   - q: "How many wins do I need for a target percentage?"
     a: "Multiply the target by the total games, subtract the wins (plus half the ties) you already have and round up. A 42-28-2 team needs 7 wins from its last 10 games to finish an 82-game season at .600. You can also press × on Wins and type the target percentage."
   - q: "Is win percentage the same as win to loss ratio?"
@@ -28,6 +28,8 @@ faq:
     a: "Winning exactly half your games."
   - q: "Do overtime losses count as losses in win percentage?"
     a: "In a plain win percentage, yes: an overtime loss is a loss. Ice hockey leagues give a point for an overtime loss and rank teams by points percentage, which is points divided by twice the games played."
+  - q: "How do I turn a win percentage back into wins?"
+    a: "Multiply the percentage by games played. A .597 record over 72 games is 0.597 × 72 = 43 win points, which is 42 wins plus half of 2 ties."
 related: [sports/football-points, math/percentage]
 ---
 
@@ -68,7 +70,7 @@ Different leagues treat ties differently:
 
 - **Half a win** (this calculator): common in the NFL and many school sports.
 - **Ignored**: some sports calculate win % from wins and losses only.
-- **Points systems**: football (soccer) uses league points instead — see the [football points calculator](/sports/football-points/).
+- **Points systems**: football (soccer) uses league points instead, see the [football points calculator](/sports/football-points/).
 
 ## Games behind
 
@@ -110,3 +112,18 @@ A baseball team that scores 750 runs and allows 650 has an expected win percenta
 - **Ranking early season tables by wins.** A 6-2 team (75%) is ahead of an 8-4 team (66.7%) even though it has fewer wins.
 - **Treating overtime losses as ties.** Ice hockey leagues award a point for an overtime loss and rank by points percentage (points ÷ twice the games played) instead.
 - **Applying the wrong tie rule.** Some competitions ignore ties or use league points, so copy the rule from the league before comparing.
+
+## Wins needed from the last 10 games
+
+The default team is 42-28-2 with 10 games left in an 82-game season. Each target needs target × 82 win points, and the team already has 43:
+
+| Final target | Win points needed | Wins needed from the last 10 |
+|---|---|---|
+| .500 | 41.0 | Already reached |
+| .550 | 45.1 | 3 of 10 (3-7) |
+| .575 | 47.1 | 5 of 10 (5-5) |
+| .600 | 49.2 | 7 of 10 (7-3) |
+| .625 | 51.2 | 9 of 10 (9-1) |
+| .650 | 53.3 | Not possible |
+
+Even losing every remaining game leaves the team at 0.524, and winning all 10 lifts it to 0.646. Showing the best and worst finish like this is a quick way to see which targets are still live.

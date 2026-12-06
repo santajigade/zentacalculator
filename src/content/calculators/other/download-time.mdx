@@ -2,10 +2,10 @@
 title: Download Time Calculator
 description: "Estimate how long a file takes to download or upload at a given internet speed (Mbps). Free online download time calculator with formula and examples."
 category: other
-intro: "Download time depends on file size and connection speed — and on remembering that speeds are in bits while files are in bytes."
+intro: "Download time is the file size in bits divided by the speed your connection actually delivers. This download time calculator converts a file size in bytes and a plan speed in megabits per second into minutes, allowing for real-world efficiency.\n\nGamers, video editors and IT staff use it to plan large downloads, uploads and backups, and to check whether a slow transfer is the connection or something else."
 keywords: [download time calculator, upload time, internet speed, mbps to mb/s, file transfer time, bandwidth]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: s, label: File size, family: data, unit: GB, default: 5, min: 0 }
   - { id: sp, label: Connection speed, suffix: Mbps, default: 100, min: 0.0001 }
@@ -24,6 +24,10 @@ faq:
     a: "About 74 minutes at 90% efficiency."
   - q: "How long does it take to download 1 GB at 100 Mbps?"
     a: "About 80 seconds at full speed, or about 90 seconds in practice."
+  - q: "Why does Windows show a smaller file size than the download page?"
+    a: "Stores and operating systems may use different units. 1 GB is 10⁹ bytes, while Windows counts 1,024³ bytes and still writes GB, so a 21.47 GB download appears as 20 GB."
+  - q: "Can my hard drive slow down a gigabit download?"
+    a: "Sometimes. Gigabit internet delivers about 112 MB/s in practice. Modern SSDs and most hard drives keep up, but slow USB sticks and memory cards can become the bottleneck."
 related: [other/data-storage-converter, other/video-file-size]
 ---
 
@@ -61,3 +65,40 @@ Times assume 90% real-world efficiency.
 ## Upload time
 
 Many connections have much slower upload speeds. A 100/20 Mbps plan uploads a 5 GB video in about 37 minutes at 90% efficiency, versus about 7.4 minutes to download it.
+
+## Worked example: a 5 GB update and a 20 GiB folder
+
+With the defaults of 5 GB, 100 Mbps and 90% efficiency:
+
+1. File size in bits: 5 × 10⁹ bytes × 8 = 4.0 × 10¹⁰ bits, or 40,000 megabits
+2. Delivered speed: 100 × 0.90 = 90 Mbps
+3. Time: 40,000 ÷ 90 = 444.4 s = **7.41 minutes**
+4. Effective speed: 90 ÷ 8 = **11.25 MB/s**
+
+Windows shows sizes in binary units while labelling them GB. A folder shown as 20 GB is really 20 GiB = 20 × 1,024³ bytes = 21.47 GB. On a 300 Mbps plan at 90% it takes 21.47 × 8,000 ÷ 270 = 636 s, about **10.6 minutes**. Choose GiB in the size unit box to enter such figures directly.
+
+## What each plan speed delivers
+
+| Plan | Full rate | At 90% | Per hour at 90% | 1 GB takes |
+|---|---|---|---|---|
+| 10 Mbps | 1.25 MB/s | 1.12 MB/s | 4.0 GB | 889 s |
+| 25 Mbps | 3.12 MB/s | 2.81 MB/s | 10.1 GB | 356 s |
+| 50 Mbps | 6.25 MB/s | 5.62 MB/s | 20.2 GB | 178 s |
+| 100 Mbps | 12.50 MB/s | 11.25 MB/s | 40.5 GB | 89 s |
+| 300 Mbps | 37.50 MB/s | 33.75 MB/s | 121.5 GB | 30 s |
+| 500 Mbps | 62.50 MB/s | 56.25 MB/s | 202.5 GB | 18 s |
+| 1,000 Mbps | 125.00 MB/s | 112.50 MB/s | 405.0 GB | 9 s |
+
+The "per hour" column is useful for overnight jobs such as cloud backups: a 50 Mbps upload moves about 20 GB in an hour.
+
+## Finding your real efficiency
+
+Run a speed test on a wired connection, then time a large download from a fast server such as a game store. Divide the observed MB/s by the plan speed in MB/s to get your own efficiency figure. Values of 85 to 95% are normal on cable and fibre; Wi-Fi in another room can fall below 50%.
+
+## Common mistakes
+
+- **Treating Mbps as MB/s.** A 100 Mbps plan moves 12.5 megabytes per second at best, not 100.
+- **Ignoring GB versus GiB.** A 100 GiB backup is 107.4 GB, about 7% more data than the label suggests.
+- **Reading the Wi-Fi link rate as internet speed.** A "1,200 Mbps" Wi-Fi link says nothing about the plan or the server.
+- **Forgetting the disk.** At gigabit speed the download arrives at about 112.5 MB/s, faster than many microSD cards and USB 2 drives can write.
+- **Using the download rate for uploads.** Most cable and DSL plans upload at a fraction of the download speed.

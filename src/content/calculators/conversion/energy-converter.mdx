@@ -2,10 +2,10 @@
 title: Energy Converter (kWh, J, kcal, BTU)
 description: Convert energy between joules, kilojoules, kWh, Wh, calories, kilocalories, BTU and therms.
 category: conversion
-intro: "Energy appears on bills, food labels and data sheets in different units — kilowatt-hours, joules, calories and BTU. Converting between them lets you compare electricity, fuel and food energy directly."
+intro: "Energy appears on electricity bills in kilowatt-hours, on gas bills in therms or cubic metres, on food labels in kilocalories and on heating data sheets in BTU. This energy conversion calculator converts any value between kWh, Wh, MJ, kJ, J, kcal, BTU and therms in one step.\n\nHomeowners use it to compare gas and electric heating costs, engineers to check heat loads, and nutrition students to move between kcal and kJ on food labels."
 keywords: [energy converter, kwh to joules, kcal to kj, btu to kwh, calories to joules, energy units]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: u0, label: Kilowatt-hours (kWh), family: energy, unit: kWh, default: 1, min: 0 }
   - { id: u1, label: Megajoules (MJ), family: energy, unit: MJ, min: 0 }
@@ -32,6 +32,10 @@ faq:
     a: "About 3,412 BTU."
   - q: "How many BTU are in 1 kWh?"
     a: "About 3,412 BTU."
+  - q: "How do I convert gas in cubic metres to kWh?"
+    a: "Multiply the volume by the volume correction factor (1.02264 in the UK) and the calorific value in MJ/m³, then divide by 3.6. 100 m³ at 39.5 MJ/m³ is about 1,122 kWh."
+  - q: "How many kWh are in a therm?"
+    a: "One therm is 100,000 BTU, or 29.31 kWh."
 related: [conversion/power-converter, engineering/heat-duty, health/calories-burned]
 ---
 
@@ -104,3 +108,38 @@ On food labels, "Calories" with a capital C are kilocalories (kcal). Many countr
 ## Energy vs power
 
 **Energy** (kWh, J) is an amount. **Power** (kW, W) is the rate of using it. A 2 kW heater running for 3 hours uses 2 × 3 = **6 kWh**. Use the [power converter](/conversion/power-converter/) for kW, hp and BTU/h.
+
+## Worked example: one kilowatt-hour in every unit
+
+The default input is 1 kWh.
+
+1. Joules = 1 × 1,000 W × 3,600 s = **3,600,000 J**, which is 3.6 MJ or 3,600 kJ.
+2. Kilocalories = 3,600,000 ÷ 4,184 = **860.42 kcal**.
+3. BTU (International Table) = 3,600,000 ÷ 1,055.05585 = **3,412.14 BTU**.
+4. Therms = 3,600,000 ÷ 105,505,585 = **0.03412 therm**, so one therm is 29.3071 kWh.
+
+## Worked example: is gas or electric heating cheaper?
+
+Gas at 1.20 per therm burned in a 90% efficient boiler costs 1.20 ÷ 29.307 ÷ 0.90 = **0.0455 per kWh of heat**. Electricity at 0.15 per kWh in a heat pump with a seasonal COP of 3 costs 0.15 ÷ 3 = **0.0500 per kWh of heat**, while a plain electric heater costs the full 0.15. Converting both fuels to kWh is what makes the comparison possible.
+
+## Energy price conversions
+
+| Price per kWh | Per MJ | Per therm | Per million BTU |
+|---|---|---|---|
+| 0.05 | 0.0139 | 1.47 | 14.65 |
+| 0.10 | 0.0278 | 2.93 | 29.31 |
+| 0.15 | 0.0417 | 4.40 | 43.96 |
+| 0.20 | 0.0556 | 5.86 | 58.61 |
+| 0.30 | 0.0833 | 8.79 | 87.92 |
+
+## Gas meters, cubic metres and kWh
+
+Gas meters record volume, not energy. In the UK, suppliers turn cubic metres into kWh with: kWh = m³ × 1.02264 × calorific value ÷ 3.6. The 1.02264 corrects for temperature and pressure, and the calorific value (around 39 to 40 MJ/m³) is printed on the bill. For 100 m³ at 39.5 MJ/m³ that gives 1,122.1 kWh. US meters read in hundreds of cubic feet (CCF), which the utility converts to therms with a similar heat content factor.
+
+## Common mistakes
+
+- **Mixing kW and kWh.** kW is a rate; kWh is the amount used. A 1 kW heater uses 1 kWh only if it runs for an hour.
+- **Treating calories and Calories as equal.** A food Calorie is a kilocalorie, 1,000 times a small calorie.
+- **Confusing BTU with BTU/h.** Air conditioner ratings in BTU/h are power, not energy.
+- **Reading a gas meter as energy.** Cubic metres or CCF must be multiplied by heat content before comparing with electricity.
+- **Comparing fuels without efficiency.** A therm of gas in a 90% boiler delivers less useful heat than the conversion alone suggests.

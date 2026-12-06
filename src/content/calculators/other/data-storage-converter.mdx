@@ -2,10 +2,10 @@
 title: "Data Storage Converter – Bytes, KB, MB, GB, TB (Decimal & Binary)"
 description: "Convert data sizes between bytes, KB, MB, GB, TB and binary units (KiB, MiB, GiB). Free online data storage converter with formula and examples."
 category: other
-intro: "Data storage is measured in kilobytes, megabytes, gigabytes and terabytes, in both decimal (1,000) and binary (1,024) steps — which is why a 1 TB drive shows as 931 GB. This data storage converter (GB calculator) converts between bytes, MB, GB, TB, MiB and GiB in both systems at once."
+intro: "Data sizes are counted either in decimal steps of 1,000 (KB, MB, GB, TB) or in binary steps of 1,024 (KiB, MiB, GiB), which is why a 1 TB drive shows as 931 GB. This data storage converter (GB calculator) turns any value into bytes, MB, GB, TB, MiB and GiB at once.\n\nBuyers use it to check how much space a drive or phone really offers, and developers and IT staff use it to size backups, cloud quotas and transfers."
 keywords: [data storage converter, data storage calculator, gb calculator, mb to gb, gb to tb, bytes converter, gib vs gb, file size converter]
 published: 2026-10-27
-updated: 2026-11-06
+updated: 2026-12-07
 featured: true
 variables:
   - { id: u0, label: Gigabytes (GB), family: data, unit: GB, default: 1, min: 0 }
@@ -29,6 +29,10 @@ faq:
     a: 1,000 MB in decimal units, or 1,024 MiB in a GiB.
   - q: "How many GB is 1 TB?"
     a: "1,000 GB in decimal units, or 1,024 GiB in binary units."
+  - q: "Is RAM measured in GB or GiB?"
+    a: "In binary units, even though it is labelled GB. An 8 GB memory module holds 8 GiB, which is 8,589,934,592 bytes."
+  - q: "How many bits are in a gigabyte?"
+    a: "A decimal gigabyte is 1,000,000,000 bytes, so it holds 8,000,000,000 bits. A gibibyte holds 8,589,934,592 bits."
 related: [other/download-time, other/video-file-size, other/print-size-dpi]
 ---
 
@@ -89,3 +93,42 @@ Internet speeds are in **bits** per second (Mbps); file sizes are in **bytes**. 
 | 1 GiB | 1,073,741,824 |
 
 A "1 TB" drive holds 1,000,000,000,000 bytes, shown as **931 GiB** by systems that use binary units.
+
+## Worked example with the default value
+
+Start from **1 GB**, which is 1,000,000,000 bytes:
+
+1. Megabytes: 1,000,000,000 ÷ 1,000,000 = **1,000 MB**
+2. Terabytes: 1,000,000,000 ÷ 10<sup>12</sup> = **0.001 TB**
+3. Mebibytes: 1,000,000,000 ÷ 1,048,576 = **953.67 MiB**
+4. Gibibytes: 1,000,000,000 ÷ 1,073,741,824 = **0.9313 GiB**
+
+A phone sold as 64 GB therefore shows about 64 × 0.9313 = **59.6 GB** in a system that counts in binary. If the operating system and apps take 10 GB, the remaining 54 GB holds about 13,500 photos of 4 MB each.
+
+## How the binary gap grows with each prefix
+
+Each step up multiplies the difference between 1,024 and 1,000, so the gap that is small for kilobytes becomes large for terabytes and petabytes.
+
+| Comparison | Binary bytes | Decimal bytes | Binary unit is larger by |
+|---|---|---|---|
+| 1 KiB vs 1 KB | 1,024 | 1,000 | 2.40% |
+| 1 MiB vs 1 MB | 1,048,576 | 1,000,000 | 4.86% |
+| 1 GiB vs 1 GB | 1,073,741,824 | 1,000,000,000 | 7.37% |
+| 1 TiB vs 1 TB | 1,099,511,627,776 | 1,000,000,000,000 | 9.95% |
+| 1 PiB vs 1 PB | 1,125,899,906,842,624 | 1,000,000,000,000,000 | 12.59% |
+
+That growing gap explains why a 4 TB drive loses almost 300 "GB" when shown in binary units, while a 4 KB file barely changes.
+
+## Where each system is used
+
+- **Drive and memory card labels, network speeds, macOS file sizes:** decimal (1 GB = 1,000,000,000 bytes).
+- **RAM, Windows Explorer, many Linux tools with default settings:** binary, often still labelled GB.
+- **Cloud bills and quotas:** check the provider's definition. Many bill in GiB but write GB.
+
+## Common mistakes
+
+- **Treating Mb and MB as the same.** A lowercase b means bits. 100 Mb is 12.5 MB.
+- **Assuming the drive label uses 1,024.** Storage makers use 1,000, so a 500 GB drive holds 500,000,000,000 bytes, about 465.7 GiB.
+- **Blaming the missing space only on units.** Formatting, recovery partitions and the operating system also take space, on top of the units difference.
+- **Using decimal units for RAM.** Memory comes in powers of two, so an 8 GB module holds 8 GiB.
+- **Rounding at every step.** Converting GB to MiB to GiB with rounded figures drifts. Convert from bytes once.

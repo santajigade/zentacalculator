@@ -2,10 +2,10 @@
 title: Running Pace Calculator
 description: Calculate running pace per km or mile, finish time or distance — enter any two.
 category: sports
-intro: "Running pace is the time taken per kilometre or mile. It links your target time and distance for training and races."
+intro: "Running pace is the time you take for each kilometre or mile, and it ties together distance, finish time and speed. This running pace calculator finds your pace per km and per mile and your average speed from a distance and a time.\n\nRunners use it to set goal paces before a race, plan split times for a watch band, and check what pace a target time needs in training."
 keywords: [pace calculator, running pace, min per km, min per mile, race time, 5k pace, marathon pace]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: d, label: Distance, family: length, unit: km, imperialUnit: mi, default: 10, min: 0 }
@@ -19,13 +19,17 @@ equations:
   - v = d / t
 faq:
   - q: "How do I calculate running pace?"
-    a: "Divide your time by the distance. 55 minutes for 10 km is 5.5 minutes per km — 5:30 per km."
+    a: "Divide your time by the distance. 55 minutes for 10 km is 5.5 minutes per km, which is 5:30 per km."
   - q: "How do I read decimal pace?"
     a: "Multiply the decimal part by 60. 5.5 min/km = 5 min 30 s per km."
   - q: "What pace do I need for a sub-2-hour half marathon?"
     a: "About 5:41 per km (9:09 per mile)."
   - q: "What pace is a 4-hour marathon?"
     a: "About 5:41 per km (9:09 per mile)."
+  - q: "Why does my watch show a faster pace than my official result?"
+    a: "GPS usually measures a race slightly long because you do not run the exact shortest line. If a 10 km race reads 10.15 km on the watch, a 55:00 finish shows 5:25 per km instead of 5:30."
+  - q: "Should I use gun time or chip time for pace?"
+    a: "Use chip time. It runs from when you cross the start mat to the finish, while gun time includes the wait to reach the start line in a big field."
 related: [sports/race-time-predictor, sports/pace-speed-converter, physics/speed-distance-time]
 ---
 
@@ -85,3 +89,43 @@ Hills, heat, humidity and wind all slow you down. In hot weather, expect to run 
 | Half marathon in 2:00 | 5:41 | 9:09 |
 | Marathon in 4:00 | 5:41 | 9:09 |
 | Marathon in 3:30 | 4:59 | 8:01 |
+
+## Worked example with the default inputs
+
+A runner finishes 10 km in 55:00.
+
+1. Pace per km: 3,300 s ÷ 10 km = 330 s = **5:30 per km** (5.50 decimal minutes)
+2. Pace per mile: 330 s × 1.609344 = 531.1 s = **8:51 per mile**
+3. Average speed: 10 km ÷ 0.9167 h = **10.91 km/h**
+4. Halfway split at even pace: **27:30** at 5 km.
+
+## Split plan for the default 10 km
+
+Cumulative times at each kilometre, run evenly or as a negative split (28:00 for the first 5 km, 27:00 for the second, so 5:36 then 5:24 per km):
+
+| Marker | Even pace | Negative split |
+|---|---|---|
+| 1 km | 5:30 | 5:36 |
+| 2 km | 11:00 | 11:12 |
+| 3 km | 16:30 | 16:48 |
+| 4 km | 22:00 | 22:24 |
+| 5 km | 27:30 | 28:00 |
+| 6 km | 33:00 | 33:24 |
+| 7 km | 38:30 | 38:48 |
+| 8 km | 44:00 | 44:12 |
+| 9 km | 49:30 | 49:36 |
+| 10 km | 55:00 | 55:00 |
+
+Both plans finish in 55:00, but the negative split banks less early speed and usually feels easier over the final 3 km.
+
+## Pace on a GPS watch
+
+Race courses are measured along the shortest legal line, while a runner weaving round others covers 1 to 2 percent more. On a 10.15 km watch reading the displayed average is 5:25 per km (8:43 per mile), not the official 5:30. To hit an official target, aim for a watch pace about 5 s per km faster, or use manual lap splits at the course markers.
+
+## Common mistakes
+
+- **Reading decimal pace as minutes and seconds.** 5.50 min/km is 5:30, not 5:50.
+- **Trusting GPS distance over course markers.** A watch that reads long makes the pace look faster than the official result.
+- **Using gun time.** In a crowded start, gun time can add a minute or more and makes the pace look slower than it was.
+- **Mixing kilometres and miles.** A 5:30 pace per km is 8:51 per mile; entering a mile distance as kilometres gives a pace 1.6 times too slow.
+- **Planning an even pace on a hilly course.** Aim for even effort instead; climbs cost time that the descents only partly give back.

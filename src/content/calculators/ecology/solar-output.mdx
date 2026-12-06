@@ -2,10 +2,10 @@
 title: Solar Panel Output Calculator
 description: Estimate daily, monthly and yearly energy from a solar PV system based on size, sun hours and system losses.
 category: ecology
-intro: "A solar panel's output depends on its rating, the sunlight at your location and system losses. Estimating it shows how much electricity you can expect. This free solar panel output calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A solar PV system's energy depends on its rated size, the sunshine at the site and the losses between panel and socket. This solar panel output calculator multiplies those to give expected kWh per day, month and year.\n\nHomeowners use it to judge whether a proposed system covers their electricity use, and installers and energy auditors use it to check quotes and spot systems that are underperforming."
 keywords: [solar panel output, solar kwh per day, solar energy calculator, peak sun hours, pv generation]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: kw, label: System size, suffix: kWp, default: 3, min: 0 }
@@ -27,6 +27,10 @@ faq:
     a: "Heat, dust, shading, wiring and inverter losses. A performance ratio of 75–85% is typical."
   - q: "How much electricity does a 1 kW solar system produce?"
     a: "About 3.5–5 kWh a day in sunny regions, or roughly 1,300–1,600 kWh a year."
+  - q: "How can I tell if my solar panels are underperforming?"
+    a: "Compare logged daily kWh with system size times peak sun hours for the same day. A performance ratio well below 0.7 on clear days suggests soiling, shading, a wiring fault or an inverter problem."
+  - q: "How many panels are in a 3 kW system?"
+    a: "It depends on panel rating. With 400 W panels it is 8 panels (3.2 kWp); with 330 W panels it is 10 panels."
 related: [ecology/solar-system-size, ecology/battery-storage, ecology/electricity-co2]
 ---
 
@@ -84,3 +88,39 @@ A PR of 0.75–0.85 is typical for well-installed systems.
 ## Panel orientation
 
 In the northern hemisphere, panels facing south at a tilt close to the latitude give the most yearly energy. East–west layouts produce less in total but spread generation across the day.
+
+## Worked example: does 3 kWp cover a 300 kWh bill?
+
+With the defaults of 3 kWp, 5 peak sun hours and a performance ratio of 75%:
+
+1. Daily energy = 3 × 5 × 0.75 = **11.25 kWh**
+2. Monthly energy (30 days) = 11.25 × 30 = **337.5 kWh**
+3. Yearly energy = 11.25 × 365 = **4,106.25 kWh**
+
+A household using 300 kWh a month needs 300 ÷ 30 ÷ (5 × 0.75) = **2.67 kWp** on average, so the default system covers it with some margin. Built from 400 W panels, 3 kWp needs 7.5 panels; rounding up to 8 panels gives 3.2 kWp and 12.0 kWh a day.
+
+Heat is one of the larger losses. On a summer day a panel can run at 55 °C; with a typical power temperature coefficient of −0.4% per °C, that is 12% below its rated output at 25 °C.
+
+## Daily energy by system size and sun hours
+
+kWh per day, performance ratio 75%:
+
+| System size | 3 h | 4 h | 5 h | 6 h |
+|---|---|---|---|---|
+| 1 kWp | 2.3 | 3.0 | 3.8 | 4.5 |
+| 2 kWp | 4.5 | 6.0 | 7.5 | 9.0 |
+| 3 kWp | 6.8 | 9.0 | 11.3 | 13.5 |
+| 5 kWp | 11.3 | 15.0 | 18.8 | 22.5 |
+| 10 kWp | 22.5 | 30.0 | 37.5 | 45.0 |
+
+## Checking a real system
+
+Most inverters log daily energy. Divide a day's kWh by system size times that day's peak sun hours (from a local irradiance source) to get the actual performance ratio. If a 3 kWp system made 9.8 kWh on a day with 4.6 peak sun hours, its PR was 9.8 ÷ (3 × 4.6) = 0.710, a little below the 0.75 assumed here. A ratio that falls steadily over weeks usually points to dirt, new shading or a failed string.
+
+## Common mistakes
+
+- **Using daylight hours instead of peak sun hours.** A 12 hour day might give only 4 to 5 peak sun hours, because morning and evening light is weak.
+- **Assuming summer output all year.** Winter yield can be half of summer or less at higher latitudes, so use the annual average for yearly figures.
+- **Ignoring partial shade.** A chimney shadow over one panel can drag down a whole string on a simple string inverter.
+- **Taking monthly figures times 12.** The monthly result uses 30 days, so twelve of them total 360 days, not 365.
+- **Leaving out losses entirely.** Multiplying kWp by sun hours alone overstates output by 15 to 25%.

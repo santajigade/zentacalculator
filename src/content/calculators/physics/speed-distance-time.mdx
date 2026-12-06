@@ -2,10 +2,10 @@
 title: Speed, Distance & Time Calculator
 description: Calculate speed, distance or travel time — enter any two and get the third, in km/h, mph, m/s, km or miles.
 category: physics
-intro: "Speed is distance divided by time. This simple relationship answers everyday questions — how long a journey takes, how fast you need to go or how far you will travel. This free speed, distance & time calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Speed is distance divided by time, and the same relation gives distance or travel time when the other two are known. This speed, distance and time calculator solves for the value you leave blank and handles mixed units.\n\nDrivers plan journey times with it, students check motion problems, and runners and cyclists use it to work out how far or how fast they went."
 keywords: [speed distance time, speed calculator, travel time, average speed, distance calculator, how long will it take]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: d, label: Distance, family: length, unit: km, imperialUnit: mi, default: 150, min: 0 }
@@ -23,6 +23,10 @@ faq:
     a: "Total distance divided by total time, including stops. It is usually lower than your cruising speed."
   - q: "How do I find speed from distance and time?"
     a: "Speed = distance ÷ time. 120 km in 1.5 hours is 80 km/h."
+  - q: "How do I convert km/h to m/s?"
+    a: "Divide by 3.6, because 1 km/h is 1,000 m in 3,600 s. 90 km/h is 25 m/s, and 10 m/s is 36 km/h."
+  - q: "How much time do I save by driving faster?"
+    a: "Less than most people expect. On 150 km, going 70 km/h instead of 60 km/h saves 21.4 minutes. The saving shrinks further once stops and slower sections are included."
 related: [physics/acceleration, conversion/speed-converter, conversion/km-to-miles]
 ---
 
@@ -71,3 +75,39 @@ Runners and walkers often use pace (minutes per km), which is the inverse of spe
 ## Keep units consistent
 
 The most common mistake is mixing units by hand, such as metres with km/h. The calculator converts every field automatically — just pick the unit you have.
+
+## Worked example: adding a break to the default journey
+
+The default trip is 150 km at 60 km/h, which takes 2.5 h (2 h 30 min). Add a 20 minute stop:
+
+- Total time = 2.5 h + 0.333 h = 2.833 h, which is **2 h 50 min**
+- Average speed for the whole trip = 150 ÷ 2.833 = **52.9 km/h**
+
+Driving at 70 km/h instead of 60 km/h cuts the moving time to 2.143 h (2 h 09 min), a saving of only **21.4 minutes** on this distance. The same 20 minute stop costs almost as much as the extra speed saves.
+
+## Speed in different units
+
+| Speed | Miles per hour | Metres per second | Pace |
+|---|---|---|---|
+| 5 km/h | 3.1 mph | 1.39 m/s | 12:00 min/km |
+| 10 km/h | 6.2 mph | 2.78 m/s | 6:00 min/km |
+| 30 km/h | 18.6 mph | 8.33 m/s | 2:00 min/km |
+| 50 km/h | 31.1 mph | 13.89 m/s | 1:12 min/km |
+| 60 km/h | 37.3 mph | 16.67 m/s | 1:00 min/km |
+| 80 km/h | 49.7 mph | 22.22 m/s | 0:45 min/km |
+| 100 km/h | 62.1 mph | 27.78 m/s | 0:36 min/km |
+| 120 km/h | 74.6 mph | 33.33 m/s | 0:30 min/km |
+
+To go from km/h to m/s divide by 3.6; to go from km/h to mph divide by 1.609344.
+
+## How speed is measured
+
+A car speedometer is built to read at or slightly above true speed, so a GPS app often shows a lower figure. GPS speed comes from position changes over a short interval and is accurate on open roads but lags in tunnels. Sports watches use GPS or foot pods, and police radar measures the Doppler shift of a reflected signal. For journey planning, use route distance from a map rather than the straight line between two points.
+
+## Common mistakes
+
+- **Reading decimal hours as minutes.** 2.5 h is 2 h 30 min, not 2 h 50 min, and 1.75 h is 1 h 45 min.
+- **Averaging two speeds.** Equal distances at 60 and 120 km/h average 80 km/h, not 90, because more time is spent at the slower speed.
+- **Mixing m/s and km/h.** 20 m/s is 72 km/h; using the figures interchangeably is off by a factor of 3.6.
+- **Leaving out stops.** Fuel, food and traffic lights lower the average speed well below the cruising speed.
+- **Using straight line distance.** Roads are typically longer than the direct line between two towns, so travel time is underestimated.

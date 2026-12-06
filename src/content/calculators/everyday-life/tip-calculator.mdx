@@ -2,10 +2,10 @@
 title: Tip Calculator (Split the Bill)
 description: Calculate the tip, total bill and amount per person when splitting a restaurant bill.
 category: everyday-life
-intro: "A tip calculator works out the tip and splits the bill evenly between everyone at the table."
+intro: "A tip is a percentage of the bill added for good service, and sharing the total evenly takes a quick division. This tip calculator works out the tip, the total including tip and what each person pays when a group splits the bill.\n\nDiners use it at the table to settle a shared meal fairly, and travellers use it to apply the local tipping custom without doing percentages in their head."
 keywords: [tip calculator, split bill, gratuity, restaurant tip, how much to tip, per person]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: b, label: Bill amount, family: currency, default: 85, min: 0, decimals: 2 }
@@ -29,6 +29,10 @@ faq:
     a: "10, making the total 60."
   - q: "How do I calculate a 15% tip quickly?"
     a: "Find 10% by moving the decimal point one place, then add half of it. On 60: 6 + 3 = 9."
+  - q: "Should I tip on the price before a coupon or discount?"
+    a: "Etiquette guides usually suggest tipping on the original price, because the service was the same. On an 85.00 bill with a 20% voucher, 15% of the original is 12.75, while 15% of the discounted 68.00 would be only 10.20."
+  - q: "Why do the split amounts not add up exactly to the total?"
+    a: "Each share is rounded to two decimals. 97.75 split 4 ways is 24.4375, shown as 24.44, and four of those make 97.76. The extra cent can simply go to the tip."
 related: [food/meat-per-person, everyday-life/unit-price, math/percentage, finance/sales-tax-vat]
 ---
 
@@ -89,3 +93,35 @@ If some people ordered much more, split the bill by what each ordered first, the
 | Hairdresser | 15–20% |
 | Food delivery | 10–20% or a fixed amount |
 | Hotel housekeeping | A small amount per night |
+
+## Worked example with the default inputs
+
+A bill of 85.00, a 15% tip and 4 people:
+
+1. Tip = 85.00 × 0.15 = **12.75**
+2. Total = 85.00 + 12.75 = **97.75**
+3. Each person = 97.75 ÷ 4 = 24.4375, shown as **24.44**
+
+Four payments of 24.44 come to 97.76, 0.01 more than the total, because of rounding. Many groups simply round each share up to a whole amount: at 25.00 each the table pays 100.00, which works out to a tip of 17.6% of the bill.
+
+## Each person's share of an 85.00 bill
+
+| People | 10% tip | 15% tip | 18% tip | 20% tip |
+|---|---|---|---|---|
+| 2 | 46.75 | 48.87 | 50.15 | 51.00 |
+| 3 | 31.17 | 32.58 | 33.43 | 34.00 |
+| 4 | 23.38 | 24.44 | 25.07 | 25.50 |
+| 5 | 18.70 | 19.55 | 20.06 | 20.40 |
+| 6 | 15.58 | 16.29 | 16.72 | 17.00 |
+
+## Settling a group bill in practice
+
+When one person pays by card and the others send money back, agree on the per-person figure before anyone pays so nobody is short. If drinks or starters were shared but mains were not, split the shared part evenly, add each person's own items, then apply the tip percentage to each subtotal. In places where staff pool tips, one combined tip on the whole bill is easier for the restaurant than several small ones.
+
+## Common mistakes
+
+- **Tipping on top of a service charge.** If the bill already includes service, adding a full tip pays for service twice.
+- **Tipping on the discounted price.** With a coupon or voucher the server did the same work. On this bill a 20% voucher would cut a 15% tip from 12.75 to 10.20 if it were based on the reduced amount.
+- **Typing 0.15 instead of 15.** The tip field takes a percentage. Entering 0.15 gives a tip of about 0.13, not 12.75.
+- **Rounding each share down.** Four shares of 24.43 leave the table 0.03 short. Round shares up and let the extra go to the tip.
+- **Splitting evenly when orders differ a lot.** An even split suits similar orders. When one diner ordered much more, split by items first.

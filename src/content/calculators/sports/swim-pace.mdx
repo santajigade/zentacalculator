@@ -2,10 +2,10 @@
 title: Swim Pace Calculator (per 100 m)
 description: "Calculate swimming pace per 100 m or 100 yd, total time or distance. Free online swim pace calculator with formula and examples."
 category: sports
-intro: "Swim pace is usually measured as time per 100 metres. It helps plan training sets and race targets."
+intro: "Swim pace is the time you take to cover 100 metres or 100 yards, the unit coaches use for sets and race targets. This swim pace calculator turns a distance and a total time into pace per 100, or a pace into a finish time.\n\nTriathletes, masters swimmers and coaches use it to plan send-off intervals, convert between metre and yard pools and check whether a target swim split is realistic."
 keywords: [swim pace, pace per 100m, swimming calculator, swim time, triathlon swim, css]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: d, label: Distance, family: length, unit: m, imperialUnit: yd, default: 1500, min: 0 }
   - { id: t, label: Total time, family: seconds, unit: min, default: 30, min: 0 }
@@ -15,14 +15,18 @@ equations:
 faq:
   - q: How do I calculate swim pace?
     a: Divide total time by the distance in hundreds. 30 minutes for 1,500 m is 2:00 per 100 m.
-  - q: What is a good swim pace?
-    a: Many adult fitness swimmers swim 2:00–2:30 per 100 m; competitive age-group triathletes are often under 1:45.
-  - q: What is CSS?
-    a: Critical Swim Speed — a threshold pace estimated from 400 m and 200 m time trials, used to set training intensity.
+  - q: "What is a good swim pace?"
+    a: "Many adult fitness swimmers swim 2:00 to 2:30 per 100 m; competitive age-group triathletes are often under 1:45."
+  - q: "What is CSS?"
+    a: "Critical Swim Speed is a threshold pace estimated from 400 m and 200 m time trials, used to set training intensity. With a 7:20 400 m and a 3:30 200 m it is 1:55 per 100 m."
   - q: "What is a good 100 m swim time?"
     a: "Around 2:00 is good for recreational swimmers; under 1:30 is strong for adults."
   - q: "How do I convert yards to metres pace?"
     a: "Multiply pace per 100 yards by 1.094 to get pace per 100 metres."
+  - q: "How do I set a send-off interval from my pace?"
+    a: "Add the rest you want to your pace per 100. At 2:00 per 100 m, a 15 s rest gives a 2:15 send-off, so 10 x 100 m takes 22.5 minutes on the clock."
+  - q: "How many lengths is 1,500 m?"
+    a: "60 lengths of a 25 m pool or 30 lengths of a 50 m pool. In a 25 yd pool, 1,500 m is about 65.6 lengths, so most swimmers do 66 lengths (1,650 yd), the US \"mile\" swim."
 related: [sports/pace-speed-converter, sports/pace-calculator, sports/race-time-predictor]
 ---
 
@@ -71,3 +75,51 @@ If you swim 400 m in 7:20 and 200 m in 3:30, CSS = 230 s ÷ 2 = **1:55 per 100 m
 ## Open water
 
 Expect to swim slower in open water than in a pool because there are no walls to push off and sighting interrupts your stroke. A wetsuit can make you faster through added buoyancy.
+
+## Worked example with the default inputs
+
+A swimmer covers 1,500 m in 30 minutes (1,800 s).
+
+1. Distance in hundreds: 1,500 ÷ 100 = 15
+2. Pace: 1,800 s ÷ 15 = **120 s per 100 m** (2:00 per 100 m)
+3. The same swim in a yard pool: 1,500 m ÷ 0.9144 = 1,640.4 yd, so the pace is 1,800 ÷ 16.404 = **109.7 s per 100 yd** (1:49.7)
+4. In a 25 m pool that is 60 lengths, or 30 lengths in a 50 m pool.
+
+A 2:00 pace is solid recreational swimming and close to the Olympic distance triathlon swim of a mid-pack age grouper.
+
+## Metre and yard pace equivalents
+
+A yard is 0.9144 m, so pace per 100 yd is pace per 100 m multiplied by 0.9144. The last two columns show the time for 400 m and for the 1.9 km half Ironman swim at each pace.
+
+| Pace /100 m | Pace /100 yd | 400 m | 1,900 m |
+|---|---|---|---|
+| 1:30 | 1:22.3 | 6:00 | 0:28:30 |
+| 1:40 | 1:31.4 | 6:40 | 0:31:40 |
+| 1:50 | 1:40.6 | 7:20 | 0:34:50 |
+| 2:00 | 1:49.7 | 8:00 | 0:38:00 |
+| 2:10 | 1:58.9 | 8:40 | 0:41:10 |
+| 2:20 | 2:08.0 | 9:20 | 0:44:20 |
+| 2:30 | 2:17.2 | 10:00 | 0:47:30 |
+| 2:45 | 2:30.9 | 11:00 | 0:52:15 |
+| 3:00 | 2:44.6 | 12:00 | 0:57:00 |
+
+## Using pace for interval training
+
+Pool sets are swum on a send-off: you leave the wall at fixed times on the pace clock and rest for whatever is left. For 10 x 100 m at the default pace of 2:00:
+
+| Rest wanted | Send-off | Set time |
+|---|---|---|
+| 5 s | 2:05 | 20.8 min |
+| 10 s | 2:10 | 21.7 min |
+| 15 s | 2:15 | 22.5 min |
+| 20 s | 2:20 | 23.3 min |
+
+Threshold sets based on CSS usually leave 10 to 20 s of rest per 100 m; endurance sets leave less. If you miss the send-off by more than a few seconds on the later repeats, the interval is too tight.
+
+## Common mistakes
+
+- **Mixing up pool units.** A 1:50 per 100 yd swimmer is not a 1:50 per 100 m swimmer; the metre pace is about 10 s slower.
+- **Timing with rest included.** If you stop the watch at the end of a set with rests, you measure average send-off, not swim pace.
+- **Using pool pace for open water.** No push-offs and sighting make open water pace several seconds per 100 m slower without a wetsuit.
+- **Reading decimal seconds as minutes.** 120 s per 100 m is 2:00, not 1:20.
+- **Testing CSS when tired.** Swim the 400 m and 200 m trials fresh, with a full recovery between them, or the threshold pace comes out too slow.

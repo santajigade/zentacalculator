@@ -1,11 +1,11 @@
 ---
 title: Cycling Gear & Speed Calculator
-description: Calculate bike speed from cadence, chainring, cog and wheel size — plus gear ratio and development.
+description: "Cycling gear and speed calculator: enter cadence, chainring, cog and wheel size to get gear ratio, development and speed, with cassette tables."
 category: sports
-intro: "A bicycle's speed depends on its gear ratio, wheel size and how fast you pedal. This free cycling gear & speed calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Bicycle speed is set by three things: the gear ratio between chainring and cog, the rolling circumference of the wheel and how fast you turn the pedals. This cycling gear and speed calculator returns the ratio, the development per pedal turn and the road speed.\n\nRoad riders, commuters and gravel cyclists use it to choose chainrings and cassettes, to check that a gear suits a planned climb, and to see what cadence they need to hold a target speed."
 keywords: [bike gear calculator, cycling speed cadence, gear ratio, chainring cog, gear inches, development]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: cad, label: Cadence, suffix: rpm, default: 90, min: 0 }
   - { id: cr, label: Chainring teeth, default: 50, min: 1 }
@@ -30,14 +30,16 @@ equations:
 faq:
   - q: How is cycling speed calculated from cadence?
     a: Speed = cadence × (chainring ÷ cog) × wheel circumference.
-  - q: What is a good cadence?
-    a: Many riders spin at 80–95 rpm on flat roads; climbing is often slower.
+  - q: "What is a good cadence?"
+    a: "Many riders spin at 80 to 95 rpm on flat roads; climbing is often slower, around 60 to 80 rpm."
   - q: What is gear development?
     a: The distance the bike travels for one full turn of the pedals.
   - q: "How fast is 50/15 at 90 rpm?"
     a: "About 37.9 km/h on a 700×25c wheel."
-  - q: "What is a good cycling cadence?"
-    a: "80–95 rpm for most road riding."
+  - q: "How do I measure my wheel circumference?"
+    a: "Mark the tyre and the floor, roll the bike one full wheel turn with your weight on it and measure the distance between the marks. Typing that rollout in metres is more accurate than a size chart."
+  - q: "Which cog gives 30 km/h at 90 rpm with a 50 tooth chainring?"
+    a: "About a 19 tooth cog. The exact requirement is 18.9 teeth on a 700×25c wheel, and a 19 gives 29.9 km/h at 90 rpm."
 related: [sports/pace-speed-converter, conversion/speed-converter]
 ---
 
@@ -86,4 +88,47 @@ An older measure still used in the US: gear inches = ratio × wheel diameter (in
 
 ## Cadence
 
-Most recreational riders pedal at 70–90 rpm; trained cyclists often prefer 85–100 rpm. Shifting to keep cadence steady is more efficient than grinding a big gear.
+Most recreational riders pedal at 70 to 90 rpm; trained cyclists often prefer 85 to 100 rpm. Shifting to keep cadence steady is more efficient than grinding a big gear.
+
+## Worked example: choosing a cog for a target speed
+
+With the default 50 tooth chainring, a 700×25c wheel (2.105 m) and 90 rpm:
+
+1. Gear ratio = 50 ÷ 15 = **3.33**.
+2. Development = 3.3333 × 2.105 = **7.02 m** per pedal turn.
+3. Speed = 7.0167 × 90 ÷ 60 = 10.525 m/s = **37.9 km/h**.
+
+To ride a group at 30 km/h at the same cadence, the development must be 30 ÷ 3.6 × 60 ÷ 90 = 5.556 m. That needs a ratio of 5.556 ÷ 2.105 = 2.639, so a cog of 50 ÷ 2.639 = 18.9 teeth. A 19 tooth cog gives 29.9 km/h. On a steep climb in the 34/28 gear at 70 rpm the same wheel moves at only 10.7 km/h.
+
+## Speed and gear inches across an 11 to 28 cassette
+
+Speeds at 90 rpm on a 700×25c wheel (about 26.4 inches in diameter) for a compact 50/34 chainset:
+
+| Cog | 50 ring speed | 50 ring gear inches | 34 ring speed | 34 ring gear inches |
+|---|---|---|---|---|
+| 11 | 51.7 km/h | 120 | 35.1 km/h | 82 |
+| 12 | 47.4 km/h | 110 | 32.2 km/h | 75 |
+| 13 | 43.7 km/h | 101 | 29.7 km/h | 69 |
+| 14 | 40.6 km/h | 94 | 27.6 km/h | 64 |
+| 15 | 37.9 km/h | 88 | 25.8 km/h | 60 |
+| 16 | 35.5 km/h | 82 | 24.2 km/h | 56 |
+| 17 | 33.4 km/h | 78 | 22.7 km/h | 53 |
+| 19 | 29.9 km/h | 69 | 20.3 km/h | 47 |
+| 21 | 27.1 km/h | 63 | 18.4 km/h | 43 |
+| 23 | 24.7 km/h | 57 | 16.8 km/h | 39 |
+| 25 | 22.7 km/h | 53 | 15.5 km/h | 36 |
+| 28 | 20.3 km/h | 47 | 13.8 km/h | 32 |
+
+Several gears overlap, for example 50/25 and 34/17 both give a ratio of 2.00. Riders normally choose the one that keeps the chain line straight.
+
+## Using gear speed in practice
+
+Bike computers ask for a wheel circumference to turn wheel revolutions into speed, and the same figure drives this calculator. Track and fixed gear riders use the development to set a single gear for an event, and touring riders plan the lowest gear so a loaded climb stays above about 60 rpm.
+
+## Common mistakes
+
+- **Typing the rim size instead of the rollout.** A 700c rim says nothing about tyre height; a 28 mm tyre rolls about 1.5% farther than a 25 mm one.
+- **Ignoring tyre pressure and load.** A soft or loaded tyre squashes and shortens the rollout, so speeds read about 1% high, which is 0.38 km/h at 37.9 km/h.
+- **Swapping chainring and cog.** The ratio is front teeth divided by rear teeth; entering them the other way round gives 0.30 instead of 3.33.
+- **Comparing gear inches with development.** Gear inches use wheel diameter and development uses circumference, so they differ by a factor of π and the units differ.
+- **Planning around cross chained gears.** The big ring with the biggest cog, or the small ring with the smallest, wears the chain and adds friction; pick the matching gear on the other ring.

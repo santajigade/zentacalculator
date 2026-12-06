@@ -2,10 +2,10 @@
 title: Final Exam Grade Calculator
 description: "Find the score you need on your final exam to reach a target course grade. Free online final exam grade calculator with formula and examples."
 category: everyday-life
-intro: "Knowing the score you need on your final exam to reach a target grade helps you plan your study time. This free final exam grade calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The score you need on a final exam depends on your grade so far, how much the final is worth and the course grade you are aiming for. This final exam grade calculator rearranges the weighted average to give the exact exam score required.\n\nStudents use it to set a realistic target before revision starts, and tutors and parents use it to show how much one exam can still change a course result."
 keywords: [final grade calculator, what do i need on my final, exam score needed, grade calculator, course grade]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: cur, label: Current grade, family: percent, unit: '%', default: 78, min: 0 }
   - { id: w, label: Final exam weight, family: percent, unit: '%', default: 30, min: 0.0001, max: 1 }
@@ -14,16 +14,20 @@ variables:
 equations:
   - tg = cur * (1 - w) + need * w
 faq:
-  - q: How is the score needed on the final calculated?
-    a: Needed = (target − current × (1 − weight)) ÷ weight.
-  - q: What if the result is above 100%?
-    a: The target can't be reached with this final alone — consider a lower target or ask about extra credit.
+  - q: "How is the score needed on the final calculated?"
+    a: "Needed = (target minus current grade × (1 minus the final weight)) ÷ final weight, with the weight written as a decimal."
+  - q: "What if the result is above 100%?"
+    a: "The target cannot be reached with this final alone. Consider a lower target, or ask whether extra credit or a resit is available."
   - q: Can I find my final grade from an exam score?
     a: Yes. Press × on Target and enter your exam score.
   - q: "What do I need on my final to pass?"
     a: "Set the target to the pass mark, for example 50% or 60%, and the calculator shows the minimum score needed."
   - q: "Is my current grade already weighted?"
     a: "Use your average across the work completed so far, as a percentage. If your school reports a running weighted grade, use that."
+  - q: "Why do I need a lower score when the final is worth more?"
+    a: "If your target is above your current grade, a heavier final spreads the gap over more of the course. With 78% now and a target of 80%, a final worth 50% needs 82%, but one worth 10% needs 98%."
+  - q: "How do I handle a project and a final that are both still to come?"
+    a: "Combine their weights into one block and find the average needed across them, then split it once one result is known. With a 10% project and a 30% final remaining, the default case needs 83% on average."
 related: [everyday-life/habit-cost, other/grade-percentage, math/average, math/percentage]
 ---
 
@@ -86,3 +90,40 @@ Scales vary by institution, and some use plus and minus grades. Check your sylla
 ## Study planning
 
 If you need a high score, focus first on topics with the most marks and past-paper practice under timed conditions.
+
+## Worked example step by step
+
+With the default current grade of 78%, a final worth 30% and a target of 80%:
+
+1. Coursework contribution = 78 × (1 minus 0.30) = 78 × 0.70 = **54.6** points
+2. Points still needed = 80 minus 54.6 = **25.4**
+3. Score needed = 25.4 ÷ 0.30 = **84.7%**
+
+Check: 78 × 0.7 + 84.67 × 0.3 = 80.0%. Working the other way, a final score of 70% would give 75.6% for the course.
+
+## How the final's weight changes the target
+
+Same current grade (78%) and target (80%), with different exam weights:
+
+| Final exam weight | Score needed |
+|---|---|
+| 10% | 98.0% |
+| 20% | 88.0% |
+| 25% | 86.0% |
+| 30% | 84.7% |
+| 40% | 83.0% |
+| 50% | 82.0% |
+
+When the target is above your current grade, a heavier final helps: the gap is spread over more of the course. A light final worth 10% would need 98% to lift the grade by just 2 points.
+
+## Worked example with two components left
+
+Suppose the 78% covers work worth 60% of the course, and a project worth 10% and a final worth 30% remain. Treated as one block worth 40%, you need (80 minus 78 × 0.6) ÷ 0.4 = **83.0%** on average across both. If the project comes back at 75%, the final then needs (80 minus 46.8 minus 7.5) ÷ 0.3 = **85.7%**.
+
+## Common mistakes
+
+- **Entering the weight of work already done.** The weight box is for the final exam only; the calculator assumes everything else makes up the rest.
+- **Using a simple average for the current grade.** If assignments had different weights, the current grade must be weighted the same way, or the result will be off.
+- **Forgetting ungraded work.** If some coursework is not yet marked, it belongs in the remaining block, as in the two-component example above.
+- **Ignoring rounding rules.** Some schools round 79.5% up to 80% and some do not; check before relying on a borderline result.
+- **Mixing letter grades and percentages.** Convert letters to the percentage your syllabus uses before entering them.

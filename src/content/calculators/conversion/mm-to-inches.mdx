@@ -2,10 +2,10 @@
 title: MM to Inches Converter
 description: Convert millimetres to inches (decimal) and inches to millimetres for engineering, tools and pipe sizes.
 category: conversion
-intro: "Millimetres are used for precise dimensions in engineering and manufacturing, while inches remain common in the US. One inch is exactly 25.4 mm. This free MM to inches converter converts instantly in both directions and includes a quick reference table."
+intro: "An inch is defined as exactly 25.4 millimetres, so converting is a single division. This mm to inches calculator shows the result in decimal inches, centimetres and micrometres, and you can enter inches to get millimetres back.\n\nMachinists, engineers and woodworkers use it to read metric drawings with imperial tools, pick the closest drill bit or spanner, and check that a metric part will fit an inch sized hole."
 keywords: [mm to inches, inches to mm, millimeters to inches, mm to in, drill size, bolt size]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: u0, label: Millimetres, family: length, unit: mm, default: 25, min: 0 }
   - { id: u1, label: Inches, family: length, unit: in, min: 0 }
@@ -26,6 +26,10 @@ faq:
     a: "10 mm is 0.3937 inches, just over 3/8 inch."
   - q: "How many mm is 1/4 inch?"
     a: "1/4 inch is 6.35 mm."
+  - q: "How do I turn millimetres into a fraction of an inch?"
+    a: "Divide by 25.4, multiply the decimal by 16, 32 or 64, and round to a whole number. 25 mm is 0.9843 in; × 64 = 62.99, so the nearest fraction is 63/64 in."
+  - q: "How many mm is 1/32 inch?"
+    a: "1/32 in is 25.4 ÷ 32 = 0.79375 mm, a little under 0.8 mm. That is the usual resolution of an imperial tape measure."
 related: [conversion/cm-to-inches, math/fraction-to-decimal]
 ---
 
@@ -106,3 +110,42 @@ Machinists often work in thousandths: 0.001″ = 0.0254 mm = 25.4 µm. A human h
 ## Pipe sizes are nominal
 
 A ½″ pipe does not measure 12.7 mm outside — nominal pipe sizes are trade names. A ½″ NPS steel pipe has an outside diameter of 21.3 mm. Always check the pipe standard.
+
+## Worked example: 25 mm to the nearest fraction
+
+The calculator opens at **25 mm**.
+
+- Inches: 25 ÷ 25.4 = **0.984252 in**
+- Centimetres: 25 ÷ 10 = **2.5 cm**
+- Micrometres: 25 × 1,000 = **25,000 µm**
+
+Tape measures and drill sets use fractions, so the next step is often the nearest fraction. 0.984252 × 32 = 31.496, which rounds to 31/32 in; 0.984252 × 64 = 62.992, which rounds to **63/64 in** (0.984375 in). That fraction is only 3.1 µm larger than 25 mm, while a full inch is 0.4 mm larger.
+
+## Metric sizes to the nearest 1/64 inch
+
+| Metric | Decimal inch | Nearest 1/64 in | Difference |
+|---|---|---|---|
+| 3 mm | 0.1181 in | 1/8 in | +0.175 mm |
+| 5 mm | 0.1969 in | 13/64 in | +0.159 mm |
+| 6 mm | 0.2362 in | 15/64 in | −0.047 mm |
+| 8 mm | 0.3150 in | 5/16 in | −0.062 mm |
+| 10 mm | 0.3937 in | 25/64 in | −0.078 mm |
+| 12 mm | 0.4724 in | 15/32 in | −0.094 mm |
+| 13 mm | 0.5118 in | 33/64 in | +0.097 mm |
+| 16 mm | 0.6299 in | 5/8 in | −0.125 mm |
+| 19 mm | 0.7480 in | 3/4 in | +0.050 mm |
+| 22 mm | 0.8661 in | 55/64 in | −0.172 mm |
+| 25 mm | 0.9843 in | 63/64 in | +0.003 mm |
+
+A positive difference means the fractional size is larger than the metric one. Differences above about 0.1 mm are enough to make a bolt rattle in a hole or a dowel bind.
+
+## Converting tolerances
+
+Convert the tolerance as well as the size. A bore of 25.00 ± 0.05 mm is 0.9843 ± 0.0020 in. Rounding the tolerance down to ± 0.001 in would make the drawing about twice as strict as intended, and rounding it up to ± 0.002 in would loosen it slightly.
+
+## Common mistakes
+
+- **Using 25 instead of 25.4.** It makes every inch value 1.6% too large, which over a 600 mm cabinet is almost 0.4 in.
+- **Assuming 25 mm and 1 inch are interchangeable.** A 1 inch shaft will not enter a 25 mm bearing, because it is 0.4 mm larger.
+- **Reading a thou as a millimetre.** One thou (mil) is 0.001 in, which is only 0.0254 mm. A 2 mil plastic film is about 0.05 mm thick, not 2 mm.
+- **Converting nominal timber sizes.** A 2 × 4 inch stud is actually 1.5 × 3.5 in, or 38.1 × 88.9 mm. Convert the actual size, not the trade name.

@@ -2,10 +2,10 @@
 title: Z-Score Calculator
 description: Calculate the z-score of a value from the mean and standard deviation — plus its percentile under a normal distribution.
 category: statistics
-intro: "A z-score tells you how many standard deviations a value is above or below the mean. It lets you compare values from different data sets and find percentiles."
+intro: "A z-score tells you how many standard deviations a value lies above or below the mean. This z-score calculator finds the z-score of a value and its percentile under a normal distribution.\n\nStudents, teachers and analysts use it to compare results from different tests, flag unusual measurements in quality control, check growth chart results and turn raw exam scores into percentiles."
 keywords: [z score calculator, standard score, z table, percentile, normal distribution, standardize]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: x, label: Value (x), default: 85 }
@@ -28,6 +28,10 @@ faq:
     a: "The value is below the mean. A z of −1 is one standard deviation below."
   - q: "What z-score is the top 5%?"
     a: "About 1.645. Values above it are in the top 5% of a normal distribution."
+  - q: "How do I calculate a z-score for a sample mean?"
+    a: "Divide the difference from the population mean by the standard error, σ ÷ √n. A mean of 74 from 25 people, with population mean 70 and SD 10, gives z = 4 ÷ 2 = 2.0."
+  - q: "What is the difference between a z-score and a t statistic?"
+    a: "A t statistic replaces the population standard deviation with the sample standard deviation and is read from the t distribution, which has heavier tails for small samples. With about 30 or more values the two give similar results. A bone density T-score is a different idea: it compares you with healthy young adults rather than people of your own age."
 related: [statistics/binomial-probability, statistics/coefficient-of-variation, statistics/confidence-interval, statistics/normal-distribution, statistics/standard-deviation, statistics/empirical-rule]
 ---
 
@@ -90,3 +94,37 @@ x = μ + z × σ. To reach the 90th percentile (z = 1.28) on a test with mean 70
 | 1.645 | 95% |
 | 1.96 | 97.5% |
 | 2 | 97.7% |
+
+## Worked example: a part outside the usual range
+
+Shaft lengths have a mean of 50.00 mm and a standard deviation of 0.05 mm. A shaft measures 50.12 mm.
+
+- z = (50.12 − 50.00) ÷ 0.05 = **2.4**
+- Share of shafts this long or longer = 1 − Φ(2.4) = **0.82%**
+
+About 8 shafts in 1,000 would be this long by chance, so a single one is worth noting but a run of them suggests the machine has drifted.
+
+## How rare is a value beyond ±z?
+
+Two-sided tail areas of the normal distribution:
+
+| Beyond | Probability | Roughly | Expected per 1,000 values |
+|---|---|---|---|
+| ±1.0 | 31.731% | 1 in 3 | 317.3 |
+| ±1.5 | 13.361% | 1 in 7 | 133.6 |
+| ±2.0 | 4.550% | 1 in 22 | 45.5 |
+| ±2.5 | 1.242% | 1 in 81 | 12.4 |
+| ±3.0 | 0.270% | 1 in 370 | 2.7 |
+| ±3.5 | 0.047% | 1 in 2,149 | 0.5 |
+
+## Z-score of a sample mean
+
+When you compare an average rather than a single value, divide by the standard error σ ÷ √n. A class of 25 students averages 74 on a test with mean 70 and SD 10: the standard error is 2, so z = (74 − 70) ÷ 2 = **2.0**. A class this strong happens by chance only 2.3% of the time, even though a single student scoring 74 is unremarkable (z = 0.4).
+
+## Common mistakes
+
+- **Using the percentile for skewed data.** The percentile assumes a normal distribution. Incomes or reaction times are skewed, so their percentiles should come from the data itself.
+- **Dividing by the variance.** The formula needs the standard deviation; dividing by σ² gives meaningless values.
+- **Forgetting the standard error for averages.** Comparing a mean with σ instead of σ ÷ √n hides real differences.
+- **Mixing up the sign.** Values below the mean give negative z-scores; dropping the sign turns the 7th percentile into the 93rd.
+- **Mixing sample and population standard deviation.** With small samples, the n − 1 version is larger and gives smaller z-scores.

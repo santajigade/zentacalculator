@@ -2,10 +2,10 @@
 title: Fuel Economy Converter (L/100 km ↔ mpg)
 description: "Convert fuel consumption between L/100 km, km/L, US mpg and UK mpg. Free online fuel economy converter with formula and examples."
 category: everyday-life
-intro: "Fuel economy is measured in L/100 km in most countries, km/L in India and mpg in the US and UK. Converting them lets you compare cars fairly."
+intro: "Fuel economy is quoted as litres per 100 km in most countries, as km per litre in India and as miles per gallon in the US and UK. This fuel economy calculator converts between L/100 km, km/L, US mpg and UK mpg so any two figures can be compared directly.\n\nCar buyers use it to compare brochures from different markets, and drivers and fleet managers use it to check real fill-up results against the official rating."
 keywords: [fuel economy converter, l/100km to mpg, mpg to l/100km, km per litre, mileage converter]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: l, label: Litres per 100 km, default: 7, min: 0.01 }
   - { id: kml, label: Kilometres per litre, min: 0 }
@@ -26,12 +26,16 @@ faq:
     a: "Divide 100 by km/L. 15 km/L is 6.67 L/100 km."
   - q: "What is 30 mpg in L/100 km?"
     a: "7.84 L/100 km for US gallons, or 9.42 L/100 km for UK gallons."
+  - q: "Is km/L the same as mileage?"
+    a: "Yes. In India and some other markets \"mileage\" usually means km per litre. A car that gives 14.3 km/L uses 7 L/100 km."
+  - q: "How do I average fuel economy over several tanks?"
+    a: "Add up all the litres and all the kilometres across the tanks, then divide total litres by total distance and multiply by 100. Averaging the per-tank mpg figures gives a misleading result when tanks cover different distances."
 related: [everyday-life/unit-price, everyday-life/fuel-cost, conversion/liters-to-gallons]
 ---
 
 ## How to use the fuel economy converter
 
-Type a value in **any** field — L/100 km, km/L, US mpg or UK mpg — and the others update.
+Type a value in **any** field (L/100 km, km/L, US mpg or UK mpg) and the others update.
 
 ## Fuel economy formulas
 
@@ -79,3 +83,39 @@ Repeat over a few tanks for a reliable average. Car trip computers can be optimi
 | Diesel SUV | 6–9 | 11–17 | 26–39 |
 | Large petrol SUV / pickup | 10–14 | 7–10 | 17–24 |
 | Hybrid | 4–5 | 20–25 | 47–59 |
+
+## Worked example with the default value
+
+A car rated at **7 L/100 km**:
+
+1. km/L = 100 ÷ 7 = **14.29 km/L**
+2. US mpg = 235.2146 ÷ 7 = **33.60 mpg**
+3. UK mpg = 282.4809 ÷ 7 = **40.35 mpg**
+
+The two constants come from the unit definitions: 235.2146 is 100 × 3.785411784 L ÷ 1.609344 km, and 282.4809 is 100 × 4.54609 L ÷ 1.609344 km. A 500 km trip in this car uses 500 × 7 ÷ 100 = **35 L** of fuel.
+
+## Working out economy from a fill-up
+
+Suppose the tank was filled, 520 km were driven and the next fill took 38.4 L. Then L/100 km = 38.4 ÷ 520 × 100 = **7.38 L/100 km**, which is 13.54 km/L or 31.9 US mpg. That is about 5% more fuel than the 7 L/100 km rating, a typical gap between test figures and mixed real driving.
+
+## Fuel needed by economy and distance
+
+| Economy | US mpg | 100 km | 500 km | 15,000 km a year |
+|---|---|---|---|---|
+| 4 L/100 km | 58.8 | 4 L | 20 L | 600 L |
+| 5 L/100 km | 47.0 | 5 L | 25 L | 750 L |
+| 6 L/100 km | 39.2 | 6 L | 30 L | 900 L |
+| 7 L/100 km | 33.6 | 7 L | 35 L | 1,050 L |
+| 8 L/100 km | 29.4 | 8 L | 40 L | 1,200 L |
+| 10 L/100 km | 23.5 | 10 L | 50 L | 1,500 L |
+| 12 L/100 km | 19.6 | 12 L | 60 L | 1,800 L |
+
+Because fuel used scales directly with L/100 km, this table is easier to read than one built on mpg: going from 10 to 8 L/100 km saves 300 L over 15,000 km, whatever the price per litre.
+
+## Common mistakes
+
+- **Mixing US and UK gallons.** A British review quoting 50 mpg means about 5.65 L/100 km, but a US figure of 50 mpg means 4.70 L/100 km.
+- **Averaging mpg values.** Two legs at 20 and 40 mpg over equal distances average 26.7 mpg, not 30, because the thirsty leg burns more fuel. Average L/100 km instead.
+- **Trusting the trip computer alone.** Dashboard figures are often a few percent optimistic. The fill-up method above uses the litres actually paid for.
+- **Comparing test cycles.** WLTP, older NEDC, EPA and Indian ARAI ratings use different driving cycles, so a car can show different official numbers in each market.
+- **Converting CNG or EV figures with litres.** CNG is sold in kg and electric cars use kWh, so km/kg and kWh/100 km need their own comparison.

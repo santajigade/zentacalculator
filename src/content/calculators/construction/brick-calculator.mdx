@@ -2,10 +2,10 @@
 title: Brick Calculator
 description: Estimate the number of bricks for a wall from its size, brick dimensions and mortar joint — with waste.
 category: construction
-intro: "The number of bricks in a wall depends on its area, the brick size and the mortar joint thickness. Ordering the right quantity, plus a little for wastage, saves money and delays."
+intro: "The number of bricks in a wall comes from its net face area and the size of one brick plus its mortar joint. This brick calculator subtracts doors and windows, works out bricks per square metre and adds a waste allowance.\n\nSelf builders use it to order bricks for garden walls and extensions, and bricklayers use it to price labour, plan mortar and decide how many pallets to have delivered."
 keywords: [brick calculator, how many bricks, bricks per square metre, brick wall, mortar joint, bricklaying]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: L, label: Wall length, family: length, unit: m, imperialUnit: ft, default: 10, min: 0 }
@@ -33,6 +33,10 @@ faq:
     a: "About 60 standard 215 × 65 mm bricks for a half-brick wall with 10 mm joints."
   - q: "How many bricks for a 10 m × 2 m wall?"
     a: "About 1,190 bricks plus 5–10% waste for a half-brick wall, before subtracting doors and windows."
+  - q: "How do I count bricks for a cavity wall?"
+    a: "Work out each leaf separately. If both leaves are brick, double the half-brick figure; if the inner leaf is concrete block, count bricks for the outer leaf only and calculate the blocks on their own."
+  - q: "Why does the joint thickness change the brick count?"
+    a: "Each brick occupies its own size plus one joint. With 215 × 65 mm bricks the count falls from 63.7 per m² with 6 mm joints to 57.2 with 12 mm joints."
 related: [statistics/sample-size, construction/mortar-mix, construction/paint-calculator]
 ---
 
@@ -92,3 +96,40 @@ An experienced bricklayer typically lays 300–500 bricks a day on straightforwa
 | UK standard | 215 × 102.5 × 65 |
 | India (modular) | 190 × 90 × 90 |
 | US modular | 194 × 92 × 57 (7⅝ × 3⅝ × 2¼ in) |
+
+## Worked example: bricks, mortar and labour for the default wall
+
+The default is a 10 m × 2 m half-brick wall with 2 m² of openings, built with 215 × 65 mm bricks and 10 mm joints.
+
+1. Net area = 10 × 2 − 2 = **18 m²**
+2. One brick plus its joint covers 0.225 × 0.075 = 0.016875 m², so bricks per m² = **59.26**
+3. Bricks before waste = 18 × 59.26 = 1066.7
+4. With 5% waste = 1066.7 × 1.05 = **1,120 bricks**
+
+Mortar fills the space between bricks. For a 102.5 mm thick wall, each square metre holds 0.1025 m³ of wall, of which 59.26 solid bricks take up 0.0849 m³, leaving **0.0176 m³ of mortar per m²**. Over 18 m² that is 0.317 m³, or about 0.38 m³ once 20% is added for frogs, droppings and mixing losses.
+
+At 500 bricks a pallet the order is 3 pallets, or 2 pallets plus 120 loose bricks if the supplier sells part loads. A bricklayer averaging 400 bricks a day would take about 2.8 days.
+
+## Bricks per m² by joint thickness
+
+Half-brick wall, bricks per square metre of face (no waste):
+
+| Brick face (mm) | 6 mm joint | 8 mm joint | 10 mm joint | 12 mm joint |
+|---|---|---|---|---|
+| 215 × 65 (UK) | 63.7 | 61.4 | 59.3 | 57.2 |
+| 190 × 90 (India modular) | 53.1 | 51.5 | 50.0 | 48.5 |
+| 194 × 57 (US modular) | 79.4 | 76.2 | 73.2 | 70.4 |
+
+A thinner joint packs more bricks into each square metre, which is why the joint must match what the bricklayer will actually lay.
+
+## How walls are set out on site
+
+Bricklayers check brick sizes against the drawings with a gauge rod marked in courses of 75 mm for UK bricks, so four courses rise 300 mm. Lengths are planned in multiples of 225 mm where possible so that the wall finishes on whole or half bricks rather than awkward cuts. Piers, corners and openings all add cut bricks, which is where most waste comes from.
+
+## Common mistakes
+
+- **Dividing by the brick size without the joint.** 1 ÷ (0.215 × 0.065) gives 71.6 bricks per m², about 20% too many.
+- **Forgetting the second skin.** A one-brick (215 mm) wall or a brick and brick cavity wall needs twice the bricks of a half-brick wall.
+- **Not subtracting openings.** A door and two windows can easily remove 3 to 4 m² from a small wall.
+- **Using UK sizes for local bricks.** Indian modular bricks are 90 mm high, so a wall needs far fewer of them per square metre.
+- **Skipping the waste allowance.** Broken and cut bricks are normal; allow 5% on plain walls and up to 10% on walls with many corners and piers.

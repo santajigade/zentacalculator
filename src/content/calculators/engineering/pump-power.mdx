@@ -1,11 +1,11 @@
 ---
-title: Pump Power Calculator
-description: Calculate hydraulic power and shaft power of a pump from flow rate, head, fluid density and efficiency.
+title: "Pump Power Calculator (Hydraulic and Shaft Power in kW)"
+description: "Calculate pump hydraulic power and shaft power in kW or hp from flow, head, density and efficiency, with motor sizing, running cost and speed tables."
 category: engineering
 intro: "Pump power is the energy per second a pump adds to a liquid, set by flow, total head, density and efficiency. This pump power calculator gives the hydraulic power and the shaft power the motor must supply, or the flow and head a given motor can deliver.\n\nProcess, HVAC and water engineers use it to size motors and estimate running costs; the pump type also matters, as compared in [centrifugal vs positive displacement pumps](https://www.instrumentationblog.in/centrifugal-vs-positive-displacement-pump/)."
 keywords: [pump power, hydraulic power, shaft power, pump head, pump efficiency, kw, hp, pump sizing]
 published: 2026-10-27
-updated: 2026-11-20
+updated: 2026-12-07
 variables:
   - { id: Q, label: Flow rate, family: flow, unit: m3h, imperialUnit: gpm, default: 50, min: 0 }
   - { id: H, label: Total head, family: length, unit: m, imperialUnit: ft, default: 30, min: 0 }
@@ -20,19 +20,21 @@ chart: { x: Q, y: Ps, from: 0, to: 150 }
 faq:
   - q: What is the difference between hydraulic and shaft power?
     a: Hydraulic power is the energy delivered to the fluid. Shaft power is what the pump needs from the motor, which is higher because of pump losses (hydraulic power ÷ efficiency).
-  - q: What motor size should I choose?
-    a: Pick the next standard motor size above the shaft power at the highest expected duty, often with a 10–15% margin.
+  - q: "What motor size should I choose?"
+    a: "Pick the next standard motor size above the shaft power at the highest expected duty, with a margin of about 20 to 25% for small motors up to 7.5 kW, 15% up to 22 kW and 10% above that."
   - q: What is total head?
     a: The total energy the pump must add, expressed as a height of liquid. It includes static lift, pressure difference and friction losses.
   - q: "How do I calculate pump power?"
     a: "Hydraulic power = ρ × g × Q × H. Divide by pump efficiency for shaft power. 50 m³/h at 30 m of head with 70% efficiency needs about 5.8 kW."
   - q: "What is a typical centrifugal pump efficiency?"
-    a: "About 50–75% for small pumps and 75–90% for large pumps at their best efficiency point."
+    a: "About 40 to 65% for small pumps under 5 kW, 65 to 80% for medium pumps and 80 to 90% for large pumps, each at its best efficiency point."
   - q: "How do I measure the actual head of a running pump?"
     a: "Read the discharge and suction pressures, subtract, convert to metres of liquid with the density (1 bar is 10.22 m of water) and add the height difference between the gauges."
   - q: "Does pump power change with liquid density?"
     a: "Yes, at the same flow and head it rises in proportion. The default duty needs 5.83 kW for water and 7.00 kW for brine at 1,200 kg/m³."
-related: [engineering/heat-duty, engineering/darcy-weisbach-head-loss, electrical/three-phase-motor-power, engineering/pipe-flow-velocity]
+  - q: "How do I convert pump power from kW to hp?"
+    a: "Divide kW by 0.7457 for mechanical horsepower. The default shaft power of 5.83 kW is 7.81 hp, so a 10 hp motor (7.5 kW) is the usual choice."
+related: [engineering/darcy-weisbach-head-loss, engineering/pump-affinity-laws, engineering/npsh-available, engineering/pressure-to-head, electrical/three-phase-motor-power]
 ---
 
 ## How to use the pump power calculator
@@ -55,10 +57,10 @@ Enter the **flow**, **total head**, **density** and **pump efficiency** to get t
 
 | Pump type and size | Efficiency |
 |---|---|
-| Small centrifugal (< 5 kW) | 40 – 65% |
-| Medium centrifugal | 65 – 80% |
-| Large centrifugal | 80 – 90% |
-| Positive displacement | 70 – 90% |
+| Small centrifugal (< 5 kW) | 40 to 65% |
+| Medium centrifugal | 65 to 80% |
+| Large centrifugal | 80 to 90% |
+| Positive displacement | 70 to 90% |
 
 ## Motor selection
 
@@ -66,8 +68,8 @@ Select a motor larger than the shaft power, to cover end-of-curve operation and 
 
 | Shaft power | Typical service factor | Motor size |
 |---|---|---|
-| Up to 7.5 kW | +20–25% | Next standard size up |
-| 7.5–22 kW | +15% | Next standard size up |
+| Up to 7.5 kW | +20 to 25% | Next standard size up |
+| 7.5 to 22 kW | +15% | Next standard size up |
 | Above 22 kW | +10% | Next standard size up |
 
 Standard IEC motor sizes include 0.75, 1.1, 1.5, 2.2, 3, 4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45 and 55 kW.
@@ -88,15 +90,15 @@ For a centrifugal pump at different speeds:
 | Head | ∝ n² |
 | Power | ∝ n³ |
 
-Reducing speed by 20% with a VFD cuts power to about 51% — a large energy saving compared with throttling a valve.
+Reducing speed by 20% with a VFD cuts power to about 51%, a large energy saving compared with throttling a valve.
 
 ## NPSH
 
-To avoid cavitation, the net positive suction head available (NPSHa) must exceed the pump's required NPSH (NPSHr), with a margin of at least 0.5–1 m.
+To avoid cavitation, the net positive suction head available (NPSHa) must exceed the pump's required NPSH (NPSHr), with a margin of at least 0.5 to 1 m. Check it with the [NPSH available calculator](/engineering/npsh-available/).
 
 ## Finding total head
 
-Total head = static lift + pressure difference (as head) + friction losses. Use the [Darcy–Weisbach calculator](/engineering/darcy-weisbach-head-loss/) for the pipe friction part. To convert pressure to head, 1 bar ≈ 10.2 m of water.
+Total head = static lift + pressure difference (as head) + friction losses. Use the [pipe pressure drop calculator](/engineering/darcy-weisbach-head-loss/) for the pipe friction part. To convert pressure to head, 1 bar ≈ 10.2 m of water.
 
 ## Default result in detail
 
@@ -119,6 +121,20 @@ Shaft power in kW for water (998 kg/m³) at 70% pump efficiency:
 | 50 m³/h | 1.94 | 3.88 | 5.83 | 9.71 | 15.53 |
 | 100 m³/h | 3.88 | 7.77 | 11.65 | 19.42 | 31.07 |
 | 200 m³/h | 7.77 | 15.53 | 23.30 | 38.84 | 62.14 |
+
+## Shaft power at reduced speed
+
+Slowing the default pump with a variable speed drive moves flow, head and power along the affinity laws (flow ∝ n, head ∝ n², power ∝ n³), assuming the efficiency stays near 70%:
+
+| Speed | Flow (m³/h) | Head (m) | Shaft power (kW) | Power vs full speed |
+|---|---|---|---|---|
+| 100% | 50 | 30.0 | 5.83 | 100% |
+| 90% | 45 | 24.3 | 4.25 | 73% |
+| 80% | 40 | 19.2 | 2.98 | 51% |
+| 70% | 35 | 14.7 | 2.00 | 34% |
+| 60% | 30 | 10.8 | 1.26 | 22% |
+
+These figures hold when the system is mostly friction, such as a circulating loop. Where a large part of the head is static lift, the whole pump curve falls to 36% of its full speed head at 60% speed, so a system with 15 m of static lift may get little or no flow instead of the 30 m³/h in the table. Work out the static and friction parts separately, then use the [pump affinity laws calculator](/engineering/pump-affinity-laws/) on the point where the reduced speed curve meets the system curve.
 
 ## Checking a pump in the field
 

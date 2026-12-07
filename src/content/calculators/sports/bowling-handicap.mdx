@@ -5,7 +5,7 @@ category: sports
 intro: "A bowling handicap is a pin allowance added to each scratch game so bowlers of different ability can compete on equal terms. This bowling handicap calculator works out your league average from total pins and games, then your handicap from the basis and percentage.\n\nLeague bowlers, secretaries and tournament organisers use it to check standing sheets, set handicaps for new bowlers and see how a rising average changes the pins they receive."
 keywords: [bowling handicap calculator, bowling average, ten pin bowling, league handicap, handicap basis]
 published: 2026-10-27
-updated: 2026-11-23
+updated: 2026-12-07
 variables:
   - { id: pins, label: Total pins (scratch), default: 2610, min: 0 }
   - { id: g, label: Games played, default: 15, min: 1 }
@@ -27,6 +27,8 @@ faq:
     a: "Yes, it is added to your scratch score each game."
   - q: "Do I get a handicap if my average is above the basis?"
     a: "No. If your average is at or above the basis the handicap is 0. A 228 average in a 220 basis league gets no pins, and most leagues never use negative handicaps."
+  - q: "Does my handicap change during the season?"
+    a: "Yes, in most leagues it is recalculated after each week from your updated average. In the example on this page four good weeks lift the average from 174 to 183 and cut the handicap from 41 to 33."
 related: [sports/win-percentage, math/average]
 ---
 
@@ -104,3 +106,16 @@ Handicaps let bowlers of different skill levels compete fairly. A 150-average bo
 - **Entering the percentage as a whole number on paper.** 90% means multiplying by 0.90, so (220 - 174) × 90 is wrong by a factor of 100.
 - **Mixing league rules.** A 174 average gets 20 pins at 200 and 80% but 56 pins at 230 and 100%, so always copy the basis and percentage from the league rules.
 - **Using a tournament average in a league.** Tournaments often require your highest recent book average, which can be higher than your current league average.
+
+## How a rising average changes your handicap
+
+Handicap follows your average, so improving bowlers receive fewer pins as the season goes on. Starting from the default 2,610 pins in 15 games (average 174, handicap 41), here are four more weeks of three games each:
+
+| Week | Games | Total pins | Games bowled | Average | Handicap |
+|---|---|---|---|---|---|
+| Week 1 | 190 / 182 / 201 | 3,183 | 18 | 176 | 39 |
+| Week 2 | 168 / 205 / 193 | 3,749 | 21 | 178 | 37 |
+| Week 3 | 210 / 187 / 199 | 4,345 | 24 | 181 | 35 |
+| Week 4 | 176 / 214 / 208 | 4,943 | 27 | 183 | 33 |
+
+After four weeks the average has climbed to 183 and the handicap has dropped from 41 to 33 pins, which is 24 pins less per three game series. Each pin of average is worth 0.9 pins of handicap at 90%, so the drop is roughly 0.9 times the rise in average, with truncation sometimes adding or saving a pin.

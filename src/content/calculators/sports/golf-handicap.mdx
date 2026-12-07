@@ -1,11 +1,11 @@
 ---
 title: Golf Score Differential Calculator (Handicap)
-description: Calculate a golf score differential from your adjusted score, course rating and slope rating — the basis of the World Handicap System.
+description: "Calculate a golf score differential from adjusted gross score, course rating, slope and PCC, the number the World Handicap System averages."
 category: sports
-intro: "A golf score differential adjusts your score for course difficulty. It is the building block of the World Handicap System."
+intro: "A score differential measures one round against the difficulty of the course and tees you played. This golf handicap calculator turns your adjusted gross score, course rating, slope rating and PCC into the differential used by the World Handicap System.\n\nClub golfers use it to check the figure their app posts, and to see how their Handicap Index will move before the next revision."
 keywords: [golf handicap calculator, score differential, slope rating, course rating, world handicap system, whs]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: s, label: Adjusted gross score, default: 92, min: 0 }
   - { id: cr, label: Course rating, default: 71.2, min: 0 }
@@ -25,6 +25,10 @@ faq:
     a: "The average handicap index for men is around 14–16. Single figures (under 10) is good; under 5 is excellent."
   - q: "How many rounds do I need for a handicap?"
     a: "Under the World Handicap System, 54 holes (three 18-hole rounds) are enough to get an initial index."
+  - q: "What is the maximum Handicap Index?"
+    a: "Under the World Handicap System the maximum Handicap Index is 54.0 for all golfers. Course Handicaps can be higher than 54 on courses with a high slope rating."
+  - q: "What is the difference between Course Handicap and Playing Handicap?"
+    a: "Course Handicap is the strokes you receive from a given set of tees. Playing Handicap applies the format allowance, such as 95% for individual stroke play, so an unrounded Course Handicap of 15.74 becomes 15."
 related: [sports/win-percentage]
 ---
 
@@ -73,3 +77,43 @@ Before calculating, cap each hole at **net double bogey**: par + 2 + any handica
 ## Slope rating
 
 Slope rating measures how much harder a course is for a bogey golfer than for a scratch golfer. 113 is the standard; courses range from 55 to 155.
+
+## Worked example: from 20 rounds to a playing handicap
+
+The default round is 92 on tees rated 71.2 with slope 128 and no PCC adjustment:
+
+- Strokes over the rating: 92 − 71.2 − 0 = 20.8
+- Slope factor: 113 ÷ 128 = 0.8828
+- Differential: 0.8828 × 20.8 = 18.3625, shown as **18.4**
+
+Now suppose this is one of 20 recent rounds played on three courses. Each round gets its own differential using the rating and slope of the tees played that day. Sorting the 20 values, the best eight are 12.3, 13.1, 13.2, 14.2, 15.3, 15.7, 16.2, 17.1. Their average is 14.637, so the Handicap Index is **14.6**.
+
+On the default course (slope 128, rating 71.2, par 72) that index gives a Course Handicap of 14.6 × 128 ÷ 113 + (71.2 − 72) = 15.74, which rounds to **16**. In an individual stroke play competition the recommended allowance is 95%, so the Playing Handicap is 15.74 × 0.95 = 14.95, rounded to **15** (the allowance is applied before rounding).
+
+## How slope changes the same score
+
+A gross 92 on a course rated 71.2 gives a different differential depending on slope, and on the PCC set for the day:
+
+| Slope | PCC 0 | PCC +1 | PCC −1 |
+|---|---|---|---|
+| 100 | 23.5 | 22.4 | 24.6 |
+| 113 | 20.8 | 19.8 | 21.8 |
+| 120 | 19.6 | 18.6 | 20.5 |
+| 128 | 18.4 | 17.5 | 19.2 |
+| 135 | 17.4 | 16.6 | 18.2 |
+| 145 | 16.2 | 15.4 | 17.0 |
+| 155 | 15.2 | 14.4 | 15.9 |
+
+A high slope shrinks the differential because the same strokes over rating are a better effort on a harder course for a higher handicap player.
+
+## Caps and exceptional scores
+
+The index cannot rise without limit. Once you have 20 scores, a **soft cap** halves any increase of more than 3.0 strokes above your lowest index of the last 12 months, and a **hard cap** stops it rising more than 5.0. A single differential 7.0 to 9.9 strokes below your index cuts the index by a further 1.0, and 10.0 or more cuts it by 2.0. The maximum Handicap Index is 54.0.
+
+## Common mistakes
+
+- **Using the gross score.** Holes must be capped at net double bogey first. An 8 on a par 4 hole where you receive one stroke is entered as 7, because the limit is par 4 + 2 + 1 stroke.
+- **Taking rating and slope from the wrong tees.** Men's and women's ratings differ even from the same tee box, so use the pair printed for your gender and tees.
+- **Subtracting par instead of course rating.** Par only enters the Course Handicap formula, never the score differential.
+- **Treating PCC as your own adjustment.** PCC is calculated by the handicap authority from all scores returned that day and is between −1 and +3. Leave it at 0 until it is published.
+- **Expecting the index to change after every round.** Only rounds that enter or leave the best eight of the last 20 move it.

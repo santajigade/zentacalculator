@@ -2,10 +2,10 @@
 title: Print Size Calculator (Pixels & DPI)
 description: Calculate the maximum print size of an image from its pixel dimensions and print resolution (DPI/PPI).
 category: other
-intro: "The size you can print an image depends on its pixel dimensions and the print resolution in DPI. This free print size calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The largest sharp print you can make depends on how many pixels the image has and how many of them you place in each inch of paper. This print size calculator turns pixel width, height and DPI into print dimensions in centimetres or inches, plus megapixels.\n\nPhotographers use it before ordering enlargements, and designers use it to check that artwork has enough resolution for flyers, posters and canvas prints."
 keywords: [print size calculator, dpi calculator, pixels to inches, print resolution, 300 dpi, photo print size]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: px, label: Image width, suffix: px, default: 6000, min: 0 }
   - { id: py, label: Image height, suffix: px, default: 4000, min: 0 }
@@ -28,6 +28,10 @@ faq:
     a: "About 34 × 26 cm (13.4 × 10 in) at 300 DPI, or larger at lower DPI for posters."
   - q: "How many pixels for an A4 print?"
     a: "2480 × 3508 pixels at 300 DPI."
+  - q: "How do I work out the DPI for a given print size?"
+    a: "Divide the pixels by the print length in inches. A 6,000 pixel wide image printed 60 cm wide (23.62 in) gives 6,000 ÷ 23.62 = 254 DPI."
+  - q: "How many pixels does an A4 print with bleed need?"
+    a: "With 3 mm bleed on each side the sheet is 216 × 303 mm, which at 300 DPI is 2551 × 3579 pixels."
 related: [other/aspect-ratio, other/screen-ppi]
 ---
 
@@ -79,3 +83,37 @@ The further away a print is viewed, the lower the DPI can be.
 ## DPI vs PPI
 
 PPI (pixels per inch) describes the image; DPI (dots per inch) describes how a printer lays down ink. In everyday use the terms are often interchanged. Changing the DPI setting in a file without resampling does not change its pixels — only the print size.
+
+## Worked example with the default image
+
+A 6,000 × 4,000 pixel photo printed at 300 DPI:
+
+1. Width: 6,000 ÷ 300 = **20 in** = 20 × 2.54 = **50.8 cm**
+2. Height: 4,000 ÷ 300 = **13.33 in** = **33.9 cm**
+3. Megapixels: 6,000 × 4,000 ÷ 1,000,000 = **24 MP**
+
+At 150 DPI, suitable for a poster seen from a few steps away, the same file covers **40 × 26.67 in** (101.6 × 67.7 cm).
+
+To print 8 × 10 in from this 3:2 image, the 4,000 pixel side becomes the 8 in side, so the other side needs 4,000 × 10 ÷ 8 = 5000 pixels. You crop the 6,000 pixel side to 5000, keeping 83.3% of it, and print at 4,000 ÷ 8 = 500 PPI, well above 300.
+
+## Viewing distance and the resolution you need
+
+A person with normal vision resolves about one arcminute. The pixel density needed so that single pixels cannot be seen is roughly 3,438 ÷ viewing distance in inches. The last column shows how large the default 24 MP image can go at that density.
+
+| Viewing distance | Pixels per inch needed | Largest print of 6,000 × 4,000 px |
+|---|---|---|
+| 30 cm (hand held) | 291 PPI | 52 × 35 cm |
+| 50 cm (desk) | 175 PPI | 87 × 58 cm |
+| 1 m (wall, close) | 87 PPI | 175 × 116 cm |
+| 2 m (wall, across a room) | 44 PPI | 349 × 233 cm |
+| 5 m (banner) | 17 PPI | 873 × 582 cm |
+
+This is why billboards look sharp at very low DPI: they are seen from tens of metres away.
+
+## Common mistakes
+
+- **Changing the DPI field and expecting more detail.** Changing the DPI tag without resampling only changes the stated print size. The pixel count, and the detail, stay the same.
+- **Ignoring the aspect ratio.** A 3:2 camera file does not fit 8 × 10 or A4 without cropping. Check what will be cut before ordering.
+- **Forgetting bleed.** Commercial printers usually want 3 mm extra on each edge. A4 with bleed at 300 DPI needs 2551 × 3579 pixels, not 2,480 × 3,508.
+- **Confusing printer DPI with image PPI.** A printer rated at 1,440 or 2,400 DPI uses many ink dots per image pixel. The figure that matters for the file is pixels per inch.
+- **Upscaling a small file to reach 300 DPI.** Interpolation adds pixels but not real detail. A sharp 200 PPI print beats a soft upscaled one.

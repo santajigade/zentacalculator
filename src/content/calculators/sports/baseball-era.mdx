@@ -5,7 +5,7 @@ category: sports
 intro: "Earned run average (ERA) is the number of earned runs a pitcher allows per nine innings, the standard way to compare pitching. This ERA calculator also returns WHIP, the walks plus hits allowed per inning.\n\nCoaches, scorekeepers, fantasy players and fans use it to rate pitchers over a season, check box score figures and see how one start moves a pitcher's numbers."
 keywords: [era calculator, earned run average, baseball pitching stats, whip, innings pitched]
 published: 2026-10-27
-updated: 2026-11-22
+updated: 2026-12-07
 variables:
   - { id: er, label: Earned runs, default: 45, min: 0 }
   - { id: ip, label: Innings pitched (decimal), default: 150, min: 0.0001 }
@@ -18,7 +18,7 @@ equations:
   - whip = (h + bb) / ip
 faq:
   - q: "How is ERA calculated?"
-    a: "ERA = 9 × earned runs ÷ innings pitched — the earned runs a pitcher allows per nine innings."
+    a: "ERA = 9 × earned runs ÷ innings pitched, which is the number of earned runs a pitcher allows per nine innings."
   - q: "How do I enter partial innings?"
     a: "Each out is one third of an inning. 150⅓ innings = 150.333 and 150⅔ = 150.667. Scorebooks often write these as 150.1 and 150.2."
   - q: "What is a good ERA?"
@@ -27,6 +27,10 @@ faq:
     a: "Yes, if the start is good but still worse than the season so far. A pitcher with a 2.70 ERA who allows 2 earned runs in 6 innings (a 3.00 start) sees the season ERA rise slightly, to 2.71."
   - q: "What is the difference between ERA and FIP?"
     a: "ERA counts every earned run, so it depends partly on the fielders behind the pitcher. FIP uses only home runs, walks, hit batters and strikeouts; for the example pitcher it is 3.17 against an ERA of 2.70."
+  - q: "How many earned runs can a pitcher allow and keep an ERA under 3.00?"
+    a: "Multiply the target by innings and divide by 9. Over 150 innings an ERA of 3.00 allows 50 earned runs, so the example pitcher, at 45, has 5 earned runs to spare."
+  - q: "What is a good WHIP?"
+    a: "In modern Major League Baseball about 1.30 is average and anything under 1.10 is excellent. The default pitcher, at 1.13, allows about 10.2 base runners per nine innings."
 related: [sports/baseball-batting, sports/win-percentage]
 ---
 
@@ -104,3 +108,33 @@ High school and many youth leagues play seven innings, so ERA is often scaled by
 - **Including hit batters in WHIP.** WHIP counts only walks and hits; hit by pitch and errors are not added.
 - **Judging small samples.** A reliever with 10 innings and 6 earned runs has a 5.40 ERA that can drop to 3.00 within a few clean outings.
 - **Comparing across eras and parks.** League average ERA changes with the era and the ballpark, so adjusted figures such as ERA+ are used for fair comparisons.
+
+## Earned run budget for a season
+
+ERA can be turned round to find how many earned runs a pitcher can allow and still meet a target: ER = ERA × IP ÷ 9. For the default 150 innings:
+
+| Target ERA | Earned runs (exact) | Most whole earned runs | Against the current 45 |
+|---|---|---|---|
+| 2.50 | 41.7 | 41 | -4 |
+| 3.00 | 50.0 | 50 | +5 |
+| 3.50 | 58.3 | 58 | +13 |
+| 4.00 | 66.7 | 66 | +21 |
+| 4.50 | 75.0 | 75 | +30 |
+
+## WHIP in base runners
+
+WHIP × IP gives the walks plus hits allowed. At 150 innings:
+
+| WHIP | Walks + hits | Base runners per nine innings | Against the current 170 |
+|---|---|---|---|
+| 1.00 | 150 | 9.0 | -20 |
+| 1.10 | 165 | 9.9 | -5 |
+| 1.20 | 180 | 10.8 | +10 |
+| 1.30 | 195 | 11.7 | +25 |
+| 1.40 | 210 | 12.6 | +40 |
+
+WHIP ignores hit batters and runners who reach on errors, so the real number of runners is usually a little higher. A pitcher with a low WHIP but a high ERA is often giving up home runs, because a solo home run is one hit but always an earned run.
+
+## How official scorers decide what is earned
+
+The scorer reconstructs each inning as if no errors or passed balls had happened. Any run that would have scored anyway is earned; runs that score only because the defence failed to make the third out are unearned. Relievers inherit no responsibility for runners already on base: those runs are charged to the pitcher who put them there.

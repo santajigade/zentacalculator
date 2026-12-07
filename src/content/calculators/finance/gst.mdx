@@ -2,10 +2,10 @@
 title: GST Calculator (Add or Remove GST)
 description: Add GST to a price or remove GST from an inclusive amount. Shows CGST, SGST and the total at 5%, 18%, 40% and other GST rates.
 category: finance
-intro: "Goods and Services Tax is added to the price of most goods and services in India. This calculator adds GST to a price or extracts it from a GST-inclusive price."
+intro: "Goods and Services Tax is charged on most sales of goods and services in India, at a rate set by the item's HSN or SAC code. This GST calculator adds GST to a base price or extracts it from an inclusive price, and splits it into CGST and SGST.\n\nShopkeepers, freelancers and accountants use it to prepare invoices and quotes, and buyers use it to see how much tax sits inside a price."
 keywords: [gst calculator, gst calculation, gst inclusive, gst exclusive, reverse gst, cgst sgst, igst, gst 18 percent, gst 5 percent, gst 2.0]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: A, label: Amount, family: currency, prefix: '₹', default: 10000, min: 0, decimals: 2 }
@@ -48,6 +48,10 @@ faq:
     a: Within a state, GST is split equally into CGST (central) and SGST (state). For sales between states the full amount is charged as IGST.
   - q: Is 18% GST split as 9% CGST and 9% SGST?
     a: Yes, for an intra-state sale. For an inter-state sale it is 18% IGST.
+  - q: "How does input tax credit reduce the GST I pay?"
+    a: "GST paid on business purchases is set off against GST collected on sales. Collecting ₹1,800 on a sale after paying ₹1,080 on the stock leaves ₹720 to pay in cash."
+  - q: "Can a composition dealer charge GST on the invoice?"
+    a: "No. Businesses registered under the composition scheme pay tax at a fixed rate on their turnover from their own pocket. They cannot show GST on the bill or collect it from customers."
 related: [finance/sales-tax-vat, finance/discount, finance/profit-margin, finance/income-tax-india]
 ---
 
@@ -117,3 +121,35 @@ The total tax is the same either way. Only the split and who receives the tax ch
 - Registered businesses can usually claim input tax credit for GST paid on purchases.
 - Round the final invoice as your billing software requires.
 - This calculator is for estimates. Use official notifications for filing and compliance.
+
+## Worked example: an invoice with two rates
+
+A shop in Pune sells two items to a customer in the same state: one at ₹4,000 taxed at 5% and one at ₹6,000 taxed at 18%.
+
+- GST on item 1 = 4,000 × 5% = ₹200
+- GST on item 2 = 6,000 × 18% = ₹1,080
+- Total GST = **₹1,280**, shown as ₹640 CGST and ₹640 SGST
+- Invoice total = **₹11,280**
+
+If the same goods were sent to a buyer in another state, the whole ₹1,280 would be charged as IGST instead.
+
+## How input tax credit works
+
+A registered trader who buys stock for ₹6,000 plus 18% GST pays ₹1,080 of GST on the purchase. When the goods are sold for ₹10,000 plus 18% (₹1,800 of GST), the trader pays the government only the difference: ₹1,800 − ₹1,080 = **₹720**. GST is meant to tax only the value added at each stage.
+
+## GST inside ₹1,000 of inclusive price
+
+| Rate | Price before GST | GST included |
+|---|---|---|
+| 5% | ₹952.38 | ₹47.62 |
+| 18% | ₹847.46 | ₹152.54 |
+| 40% | ₹714.29 | ₹285.71 |
+| 3% | ₹970.87 | ₹29.13 |
+
+## Common mistakes
+
+- **Charging CGST and SGST on an inter-state sale.** When the place of supply is in another state, the full rate is IGST.
+- **Using pre GST 2.0 rates.** Many items moved from 12% to 5% and from 28% to 18% on 22 September 2025. Check the current rate for the HSN code.
+- **Applying a discount after GST.** A discount shown on the invoice reduces the taxable value. ₹10,000 less a ₹1,000 discount is ₹9,000 plus GST, ₹10,620, not ₹10,800.
+- **Claiming credit on blocked items.** Input tax credit is not available on some purchases, such as food, personal use items and certain vehicles.
+- **Composition dealers adding GST to bills.** A business under the composition scheme cannot collect GST from customers and issues a bill of supply instead.

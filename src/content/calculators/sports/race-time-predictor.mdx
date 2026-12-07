@@ -2,10 +2,10 @@
 title: Race Time Predictor (Riegel Formula)
 description: "Predict your finish time for a 5K, 10K, half marathon or marathon from a recent race result. Free online race time predictor with formula and examples."
 category: sports
-intro: "The Riegel formula predicts your time over one distance from a recent race at another distance. This free race time predictor shows the formula and steps."
+intro: "A runner's recent race result says a lot about what they can do over another distance, if the slowdown with distance is allowed for. This race time calculator uses the Riegel formula to predict a finish time from one recent race.\n\nRunners use it to pick a realistic goal and target pace before a 10K, half marathon or marathon, and coaches use it to compare results over different distances on one scale."
 keywords: [race time predictor, riegel formula, marathon predictor, half marathon time, running predictor]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: d1, label: Recent race distance, family: length, unit: km, imperialUnit: mi, default: 5, min: 0 }
   - { id: t1, label: Recent race time, family: seconds, unit: min, default: 25, min: 0 }
@@ -24,6 +24,10 @@ faq:
     a: "Just under 4 hours (about 3:59:46), assuming marathon-specific training."
   - q: "How accurate are race predictors?"
     a: "Usually within a few percent for well-trained runners at similar distances; less accurate for big jumps in distance."
+  - q: "Can I predict a shorter race from a longer one?"
+    a: "Yes, the formula works both ways. A 1:55:00 half marathon predicts a 5K of 25:00, the exact reverse of the default example. Short races also depend on speed work, so runners trained only for long distances often run slower than this."
+  - q: "How much does the exponent change a marathon prediction?"
+    a: "For a 1:50:00 half marathon, moving from 1.06 to 1.08 adds about 3.2 minutes to the predicted marathon. Use the higher exponent if your longest training runs are under about 30 km."
 related: [sports/pace-calculator, sports/pace-speed-converter]
 ---
 
@@ -65,8 +69,43 @@ A 25:00 5K predicts:
 
 ## The fatigue exponent
 
-Riegel's 1.06 suits most trained runners. Some coaches use 1.07–1.08 for marathon predictions for less experienced runners, which gives slower, often more realistic times.
+Riegel's 1.06 suits most trained runners. Some coaches use 1.07 to 1.08 for marathon predictions for less experienced runners, which gives slower, often more realistic times.
 
 ## Using predictions for training
 
 Predicted times give target paces for longer races and help set training zones. Re-test with a short race every few months to track progress.
+
+## Worked example with the default inputs
+
+A runner has just run 5 km in 25:00 and wants a half marathon (21.0975 km) goal.
+
+1. Distance ratio: 21.0975 ÷ 5 = 4.2195
+2. Ratio to the power 1.06: 4.2195<sup>1.06</sup> = 4.6002
+3. Predicted time: 25 min × 4.6002 = 115.00 min = **1:55:00**
+4. Goal pace: 1:55:00 ÷ 21.0975 km = **5:27 per km**, against 5:00 per km in the 5K.
+
+The prediction asks for a pace 27 s per km slower than the 5K, which is what the 1.06 exponent builds in. The same 5K predicts a marathon of 3:59:47.
+
+## How the exponent changes marathon predictions
+
+Riegel's 1.06 fits trained runners. Higher values model a steeper slowdown and suit runners with lower mileage.
+
+| Recent race | Exponent 1.06 | Exponent 1.07 | Exponent 1.08 |
+|---|---|---|---|
+| 5K in 25:00 | 3:59:47 | 4:04:57 | 4:10:14 |
+| 10K in 50:00 | 3:50:01 | 3:53:21 | 3:56:44 |
+| Half in 1:50:00 | 3:49:21 | 3:50:56 | 3:52:33 |
+
+The gap grows with the distance jump: from a 5K the three exponents spread the marathon by more than ten minutes, from a half marathon by only a few.
+
+## Using a prediction in practice
+
+Run the first third of the target race at or slightly slower than the predicted pace and check how it feels; most runners who miss a predicted marathon time do so by starting faster than their prediction. A tune-up half marathon four to six weeks before a marathon gives a much better forecast than a 5K run months earlier.
+
+## Common mistakes
+
+- **Using an old result.** Fitness changes in weeks; a race from last season can be minutes away from current form.
+- **Predicting from a training run.** The formula needs an all-out race effort; a comfortable long run makes the prediction too slow.
+- **Ignoring the course.** A flat, fast 5K predicts a hilly half marathon too optimistically.
+- **Trusting big jumps in distance.** A 5K to marathon prediction needs marathon training behind it; without long runs the real time is often 10 to 20 minutes slower.
+- **Mixing units.** Enter both distances in the same unit; a 5K entered as 5 and a half marathon entered as 13.1 miles gives nonsense.

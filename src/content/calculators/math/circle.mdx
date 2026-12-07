@@ -2,10 +2,10 @@
 title: Circle Calculator
 description: Enter a circle's radius, diameter, circumference or area and get the other three instantly, in any unit.
 category: math
-intro: "Every measurement of a circle — radius, diameter, circumference and area — follows from just one of them and the number π."
+intro: "Radius, diameter, circumference and area all follow from a single measurement of a circle and the constant π. This circle calculator takes whichever one you know and returns the other three in the units you choose.\n\nStudents use it for geometry homework, and makers, gardeners and engineers use it to size round tables, pipes, ponds, tree trunks and circular paving, where the edge length and the surface area both matter."
 keywords: [circle, area of a circle, circumference, radius, diameter, pi, πr²]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: r, label: Radius, family: length, unit: cm, imperialUnit: in, default: 5, min: 0 }
@@ -28,6 +28,10 @@ faq:
     a: A 10-foot diameter circle has radius 5 ft, so area = π × 25 ≈ 78.5 sq ft.
   - q: How do I find the diameter from the area?
     a: d = 2 × √(A ÷ π). For an area of 100, the diameter is about 11.28.
+  - q: "How do I find the diameter from the circumference?"
+    a: "Divide the circumference by π. A tape measurement of 100 cm around a trunk gives a diameter of about 31.8 cm."
+  - q: "What is the area of a circle with radius 5 cm?"
+    a: "π × 25, about 78.54 cm². Its circumference is about 31.42 cm."
 related: [math/cylinder-volume, math/pythagorean-theorem]
 ---
 
@@ -103,3 +107,36 @@ A path 1 m wide around a 4 m-radius pond covers π × (25 − 16) = **28.27 m²*
 | 5 | 31.416 | 78.540 |
 | 10 | 62.832 | 314.159 |
 | 50 | 314.159 | 7,853.982 |
+
+## Worked example with the default input
+
+A circle with the default radius of 5 cm:
+
+- Diameter = 2 × 5 = **10 cm**
+- Circumference = 2 × π × 5 = **31.4159 cm**
+- Area = π × 5² = π × 25 = **78.5398 cm²**, which is 0.007854 m² or 12.174 in²
+
+Doubling the radius to 10 cm gives an area of 314.16 cm², exactly four times as much, while the circumference only doubles to 62.83 cm.
+
+## Measuring a circle you cannot reach across
+
+For a tree trunk, column or tank, wrap a tape around it and divide by π to get the diameter. Foresters do this at breast height (1.3 m) and also work out the trunk's cross-sectional (basal) area:
+
+| Circumference | Diameter | Cross-section area |
+|---|---|---|
+| 50 cm | 15.9 cm | 0.020 m² |
+| 100 cm | 31.8 cm | 0.080 m² |
+| 150 cm | 47.7 cm | 0.179 m² |
+| 200 cm | 63.7 cm | 0.318 m² |
+| 250 cm | 79.6 cm | 0.497 m² |
+| 300 cm | 95.5 cm | 0.716 m² |
+
+The same trick gives the outside diameter of a pipe from a string wrapped around it.
+
+## Common mistakes
+
+- **Using the diameter in πr².** A 10 cm diameter circle has area π × 5² = 78.54 cm², not π × 10² = 314.16 cm².
+- **Converting area units with the length factor.** 1 m² is 10,000 cm², not 100 cm², because both dimensions scale.
+- **Rounding π to 3 for real work.** That underestimates the area by about 4.5%, enough to short a paving or paint order.
+- **Measuring the radius from the wrong point.** On a ring or pipe, say whether the size is inside or outside; for a pipe wall use the ring formula with both radii.
+- **Mixing circumference and area units.** Circumference is a length (cm, m, ft); area is squared (cm², m², ft²).

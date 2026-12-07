@@ -2,10 +2,10 @@
 title: Temperature Converter
 description: "Convert between Celsius, Fahrenheit and Kelvin instantly — type in any field. Free online temperature converter with formula and examples."
 category: conversion
-intro: "Temperature is measured in Celsius, Fahrenheit and Kelvin — and sometimes Rankine in engineering. The scales use different zero points, so conversion needs more than a simple multiplier."
+intro: "Celsius, Fahrenheit and Kelvin start from different zero points and use different degree sizes, so converting needs an offset as well as a factor. This temperature conversion calculator links all three scales: type in any field and the other two update.\n\nStudents use it for science homework, engineers for gas law and heat calculations that need kelvin, and travellers and cooks for weather forecasts and recipes from another country."
 keywords: [temperature converter, celsius to fahrenheit, fahrenheit to celsius, kelvin, c to f, f to c]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: c, label: Celsius, family: temperature, unit: C, default: 37 }
@@ -25,6 +25,10 @@ faq:
     a: "No. 0 K is absolute zero (−273.15 °C), the lowest possible temperature."
   - q: "What is 0 °C in Fahrenheit?"
     a: "32 °F — the freezing point of water."
+  - q: "What is the Rankine scale?"
+    a: "Rankine is an absolute scale whose degree is the same size as a Fahrenheit degree. Zero °R is absolute zero, so °R = °F + 459.67, or K × 1.8. It still appears in some US thermodynamics and HVAC calculations."
+  - q: "Why do gas law calculations need kelvin?"
+    a: "The ideal gas law treats volume and pressure as proportional to absolute temperature. Celsius and Fahrenheit put zero at an arbitrary point, so using them would give wrong ratios and even negative volumes."
 related: [engineering/pt100-resistance, conversion/kg-to-lb]
 ---
 
@@ -95,3 +99,40 @@ For a rough °C → °F, double the Celsius value and add 30. For 20 °C: 40 + 3
 - **Celsius** — everyday use in almost every country, and in science.
 - **Fahrenheit** — everyday use in the United States and a few other places.
 - **Kelvin** — science and engineering; it starts at absolute zero, so it never goes negative.
+
+## Worked example: 37 °C
+
+The calculator opens at **37 °C**, normal body temperature.
+
+1. Multiply by 9/5: 37 × 1.8 = 66.6.
+2. Add 32: 66.6 + 32 = **98.6 °F**.
+3. For kelvin, add 273.15: 37 + 273.15 = **310.15 K**.
+
+Engineers working in US units sometimes need Rankine, the absolute scale with Fahrenheit sized degrees: 98.6 + 459.67 = **558.27 °R**, which is also 310.15 × 1.8.
+
+## Why absolute temperature matters
+
+Gas laws, radiation and reaction rates depend on absolute temperature, so a value in °C or °F must be changed to K or °R before it goes into a formula. Warming air from 20 °C to 40 °C doubles the Celsius number, but the absolute temperature rises only from 293.15 K to 313.15 K, a factor of 1.068. At constant pressure the gas expands by about 6.8%, not 100%.
+
+## Temperatures across all four scales
+
+| Reference point | °C | °F | K | °R |
+|---|---|---|---|---|
+| Liquid nitrogen boils | −195.8 | −320.4 | 77.35 | 139.23 |
+| Dry ice sublimes | −78.5 | −109.3 | 194.65 | 350.37 |
+| Water freezes | 0 | 32.0 | 273.15 | 491.67 |
+| Standard reference temperature | 25 | 77.0 | 298.15 | 536.67 |
+| Water boils at 1 atm | 100 | 212.0 | 373.15 | 671.67 |
+| Tin melts | 231.93 | 449.5 | 505.08 | 909.14 |
+| Aluminium melts | 660.3 | 1220.5 | 933.45 | 1680.21 |
+| Iron melts | 1538 | 2800.4 | 1811.15 | 3260.07 |
+
+Melting and boiling points are at standard atmospheric pressure.
+
+## Common mistakes
+
+- **Adding 32 before multiplying.** (37 + 32) × 1.8 = 124.2, far from the correct 98.6 °F. Multiply first, then add 32.
+- **Writing °K.** Kelvin is an absolute unit and has no degree sign: the reading is 310.15 K.
+- **Adding 273 for precise work.** The offset is 273.15. The 0.15 K gap is small for weather but matters in calibration and gas law work.
+- **Quoting a percentage change in °C or °F.** A rise from 10 °C to 20 °C is not 100% hotter, because the zero of the Celsius scale is arbitrary. Use kelvin for ratios.
+- **Using the full formula for a temperature change.** A rise of 5 K is a rise of 5 °C and of 9 °F; offsets cancel out when you subtract two readings.

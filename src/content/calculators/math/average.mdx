@@ -2,10 +2,10 @@
 title: Average Calculator (Mean, Median, Range)
 description: "Paste a list of numbers to get the mean, median, minimum, maximum, range, sum and count instantly. Free online average calculator with formula and examples."
 category: math
-intro: "An average gives one number that represents a whole set of values. The mean, median and range together give a quick picture of what a data set looks like."
+intro: "An average summarises a list of numbers with one representative value. This average calculator takes a pasted list and returns the mean, median, minimum, maximum, range, sum and count together.\n\nStudents use it for marks and lab readings, and teachers, shop owners and analysts use it for scores, daily sales and survey data, where seeing the mean beside the median shows whether outliers are skewing the picture."
 keywords: [average, mean, median, range, arithmetic mean, average of numbers, sum, how to find average]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 dataset:
   label: Your numbers
@@ -38,6 +38,8 @@ faq:
     a: (10 + 20 + 30) ÷ 3 = 20.
   - q: Can the average be a value that is not in the data?
     a: Yes. The mean of 1 and 2 is 1.5, which is not one of the values. The median of an even number of values can also fall between two values.
+  - q: "What is a trimmed mean?"
+    a: "It is the mean after dropping a set share of the lowest and highest values. Removing the 9 and the 21 from the default list leaves a trimmed mean of 14.0. Judges in sports and official inflation measures use trimmed means to limit the effect of extremes."
 related: [math/percentage, math/percent-error]
 ---
 
@@ -106,3 +108,36 @@ You can paste numbers separated by commas, spaces or new lines, straight from a 
 ## Weighted averages
 
 If some values count more than others (such as exam scores worth different credits), multiply each value by its weight, add them up, and divide by the total weight.
+
+## Worked example with the default list
+
+For 12, 15, 9, 21, 15, 18 and 10:
+
+- Count n = 7, sum = 100.
+- Mean = 100 ÷ 7 = **14.29**.
+- Sorted list: 9, 10, 12, 15, 15, 18, 21. The 4th value, **15**, is the median.
+- Minimum 9, maximum 21, range **12**.
+- The deviations from the mean (-2.29, +0.71, -5.29, +6.71, +0.71, +3.71, -4.29) add up to zero, which is a quick way to check a hand calculation.
+
+Dropping the lowest and highest values (9 and 21) leaves a trimmed mean of 70 ÷ 5 = **14.0**, close to the full mean, so this list has no strong outliers.
+
+## How one extreme value moves the mean and median
+
+The default list with one extra value added:
+
+| Added value | Mean | Median |
+|---|---|---|
+| none | 14.29 | 15 |
+| 40 | 17.50 | 15 |
+| 100 | 25.00 | 15 |
+| 500 | 75.00 | 15 |
+
+A single value of 500 multiplies the mean by more than four, while the median barely moves. That is why salaries, house prices and response times are usually reported as medians.
+
+## Common mistakes
+
+- **Averaging averages.** Two classes averaging 70 (40 students) and 80 (10 students) have a combined mean of 72, not 75. Weight each group by its size.
+- **Counting blank cells as zeros.** A missing reading pasted as 0 pulls the mean down; leave it out instead.
+- **Taking the plain mean of speeds or rates.** Going out at 60 km/h and back at 40 km/h over the same distance averages 48 km/h, not 50.
+- **Forgetting to sort before reading the median.** The middle of the list as typed (21 here) is not the median.
+- **Reporting the mean of a skewed list without the median.** When the two differ a lot, give both so readers can see the skew.

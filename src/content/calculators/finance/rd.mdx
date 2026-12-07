@@ -2,10 +2,10 @@
 title: RD Calculator (Recurring Deposit)
 description: Calculate recurring deposit maturity and interest for monthly deposits with quarterly compounding — for banks and post office RD.
 category: finance
-intro: "A recurring deposit lets you save a fixed amount every month and earn fixed-deposit interest on it. This free RD calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A recurring deposit takes a fixed sum from your account every month and pays a fixed interest rate on it until maturity. This RD calculator works out the maturity amount, the total deposited and the interest, using the quarterly compounding Indian banks follow.\n\nSalaried savers use it to plan for a known expense such as fees or a vehicle down payment, and to compare bank and post office RDs before opening one."
 keywords: [rd calculator, recurring deposit calculator, post office rd calculator, sbi rd calculator, rd interest, rd maturity, monthly deposit]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: R, label: Monthly deposit, family: currency, prefix: '₹', default: 5000, min: 0, decimals: 0 }
@@ -32,6 +32,10 @@ faq:
     a: Banks charge a small penalty per missed month, and after several missed instalments the account may be closed early.
   - q: RD or SIP — which is better?
     a: RD gives a fixed, guaranteed return. A SIP in an equity fund can earn more over long periods but the return is not guaranteed.
+  - q: "How much should I deposit monthly to get ₹5 lakh in 5 years?"
+    a: "At 7% compounded quarterly, about ₹6,951 a month for 60 months. You deposit about ₹4,17,056 and the rest is interest."
+  - q: "Why is RD interest lower than FD interest on the same total?"
+    a: "In an FD the whole amount earns interest from day one. In an RD each instalment starts earning only when it is paid, so on average the money is invested for about half the tenure."
 related: [finance/fd, finance/sip, finance/savings-goal, finance/compound-interest, finance/ppf]
 ---
 
@@ -92,3 +96,36 @@ Each monthly deposit earns compound interest from the month it is paid until mat
 - Interest is taxable at your slab rate.
 - Pay on time. Late instalments attract a penalty.
 - The calculator assumes the rate stays the same for the whole tenure, which it does for a bank RD once opened.
+
+## Worked example: what each instalment earns
+
+The default RD of ₹5,000 a month for 60 months at 7% matures at **₹3,59,664**. The interest is not spread evenly, because each instalment is invested for a different time:
+
+- The **first** instalment stays for all 60 months, 20 quarters: ₹5,000 × 1.0175<sup>20</sup> = **₹7,074**.
+- The **last** instalment stays for 1 month, one third of a quarter: ₹5,000 × 1.0175<sup>1/3</sup> = **₹5,029**.
+- Adding all 60 instalment values gives ₹3,59,664, the same as the formula.
+
+On average the money is invested for only about half the tenure, which is why an RD earns much less interest than an FD of the full ₹3,00,000 would.
+
+## Monthly deposit needed for a target (5 years, 7%)
+
+Each rupee deposited monthly for 60 months grows to 71.9328 rupees at maturity.
+
+| Target at maturity | Monthly deposit | Total deposited |
+|---|---|---|
+| ₹1,00,000 | ₹1,390 | ₹83,411 |
+| ₹2,00,000 | ₹2,780 | ₹1,66,822 |
+| ₹5,00,000 | ₹6,951 | ₹4,17,056 |
+| ₹10,00,000 | ₹13,902 | ₹8,34,112 |
+
+## Tax on RD interest
+
+RD interest is added to your income each year and taxed at your slab rate. For someone in the 30% slab plus 4% cess (31.2%), the ₹59,664 of interest in the default case leaves roughly **₹41,049** after tax. Banks may deduct TDS once yearly interest crosses the threshold; TDS is an advance, not the final tax.
+
+## Common mistakes
+
+- **Entering years as months.** Tenure here is in months. A 5 year RD is 60, not 5.
+- **Expecting FD returns on the full amount.** Later instalments earn very little, so total interest is roughly half that of a lump sum FD of the same total.
+- **Using simple interest.** Banks compound RD interest quarterly. Simple interest understates maturity, especially beyond 3 years.
+- **Missing instalments.** Late payments attract a penalty and several missed months can lead to the account being closed early at a lower rate.
+- **Assuming premature closure keeps the rate.** Closing early usually earns the rate for the period actually completed, minus a penalty.

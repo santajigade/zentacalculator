@@ -1,11 +1,11 @@
 ---
 title: Weighted Average Calculator
-description: Calculate a weighted average (weighted mean) from up to five values and weights — for grades, prices, portfolios and survey scores.
+description: "Calculate a weighted average (weighted mean) from up to five values and weights, for grades, GPA, prices, portfolios and survey scores."
 category: math
-intro: "A weighted average gives some values more importance than others. It is used for grades, portfolio returns and average prices."
+intro: "A weighted average counts some values more than others, so each value moves the result in proportion to its weight. This weighted average calculator multiplies each value by its weight, adds the products and divides by the total weight.\n\nStudents use it for course grades and GPA, shoppers and traders for average purchase prices, and analysts for portfolio returns and survey scores where groups differ in size."
 keywords: [weighted average calculator, weighted mean, weighted average formula, weighted grade calculator, average with weights, weighted score]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: x1, label: Value 1, default: 85 }
@@ -32,6 +32,10 @@ faq:
     a: A simple average treats every value equally. A weighted average gives more influence to values with larger weights.
   - q: How do I ignore an unused row?
     a: Leave its weight at 0.
+  - q: "What final exam score do I need for a target grade?"
+    a: "Subtract the weighted points you already have from the target times the total weight, then divide by the exam weight. With 85 (30%) and 72 (20%), reaching 88 needs (8,800 minus 2,550 minus 1,440) divided by 50, which is 96.2."
+  - q: "Can a weight be negative?"
+    a: "Not for ordinary averages. Weights represent importance, credits or quantities, so they must be zero or positive; the calculator does not accept negative weights."
 related: [math/average, everyday-life/grade-needed, finance/stock-average, statistics/mean-median-mode]
 ---
 
@@ -71,3 +75,48 @@ Buying 100 units at 20 and 300 units at 24 gives a weighted average price of (2,
 ## Weighted vs arithmetic mean
 
 If all weights are equal, the weighted average equals the ordinary [average](/math/average/).
+
+## Worked example with the default inputs
+
+The default rows are a course with assignments worth 30, a midterm worth 20 and a final exam worth 50.
+
+1. Products: 85 × 30 = 2,550, 72 × 20 = 1,440, 90 × 50 = 4,500.
+2. Sum of products = 8,490. Sum of weights = 100.
+3. Weighted average = 8,490 ÷ 100 = **84.9**.
+
+The plain mean of the three scores is 82.33. The weighted result is higher because the strongest score (90) carries half the weight.
+
+To reach an overall 88 with the same assignment and midterm marks, the final exam would need (88 × 100 − 85 × 30 − 72 × 20) ÷ 50 = **96.2**.
+
+## How much the final exam weight matters
+
+Same three scores, with the assignment and midterm splitting the remaining weight 60:40:
+
+| Final exam weight | Assignments | Midterm | Weighted grade |
+|---|---|---|---|
+| 30% | 42% | 28% | 82.86 |
+| 40% | 36% | 24% | 83.88 |
+| 50% | 30% | 20% | 84.90 |
+| 60% | 24% | 16% | 85.92 |
+| 70% | 18% | 12% | 86.94 |
+
+## GPA with credit hours
+
+Grade points are weighted by credits, so a 4 credit course counts four times as much as a 1 credit course.
+
+| Course | Grade point | Credits | Points × credits |
+|---|---|---|---|
+| Mathematics | 9 | 4 | 36 |
+| Physics | 8 | 3 | 24 |
+| Chemistry lab | 10 | 2 | 20 |
+| English | 7 | 1 | 7 |
+
+GPA = 87 ÷ 10 = **8.7**. A plain average of the four grade points would give 8.5, which understates the result because the strong grades sit in the larger courses.
+
+## Common mistakes
+
+- **Dividing by the number of values instead of the sum of weights.** With weights 30, 20 and 50 the divisor is 100, not 3.
+- **Mixing weight scales.** Use either percentages or credits for every row, never 30% for one row and 3 credits for another.
+- **Averaging averages from groups of different size.** Two classes averaging 70 (40 students) and 80 (10 students) have a combined mean of 72, not 75; use class sizes as weights.
+- **Leaving a value in an unused row with a non-zero weight.** A blank row must have weight 0, or the zero value drags the result down.
+- **Using percentage weights that do not reach 100 and assuming they do.** The calculator divides by the real total, so a missing 10% component simply drops out rather than counting as zero marks.

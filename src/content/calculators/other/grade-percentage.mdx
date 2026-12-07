@@ -1,11 +1,11 @@
 ---
 title: Test Score & Grade Percentage Calculator
-description: Convert a test score to a percentage — and find the letter grade on a typical scale.
+description: "Convert a test score to a percentage and letter grade, or find the points needed for a target grade, with tables for common test totals."
 category: other
-intro: "Converting a test score into a percentage and grade shows how well you did at a glance. This free test score & grade percentage calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A test score becomes a percentage when you divide the points earned by the points possible. This grade percentage calculator does that division, shows the letter grade on the common US 10-point scale, and can solve for the score you need.\n\nStudents use it to check marked papers and set targets, while teachers and tutors use it to convert raw marks quickly when tests have different totals."
 keywords: [grade calculator, test score percentage, marks to percentage, score out of, percentage grade]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: s, label: Score (points earned), default: 42, min: 0 }
   - { id: tot, label: Total points possible, default: 50, min: 0.0001 }
@@ -33,6 +33,10 @@ faq:
     a: "84%."
   - q: "What letter grade is 85%?"
     a: "A B on a typical US scale."
+  - q: "Should I average percentages or add up total points?"
+    a: "Use the method in your syllabus. Adding points weights each test by its size; averaging percentages weights every test equally. 18/20 and 60/100 give 65.0% by points and 75.0% by averaging."
+  - q: "Does 89.5% round up to an A?"
+    a: "Only if your teacher or school rounds grades. Many gradebooks round to the nearest whole percent, but others require a full 90.0%, so check the course policy."
 related: [everyday-life/grade-needed, math/percentage]
 ---
 
@@ -81,3 +85,39 @@ If assignments have different weights, multiply each percentage by its weight an
 ## Percentage to CGPA (India)
 
 Many universities in India convert CGPA to percentage with a formula set by the university — for example CBSE uses CGPA × 9.5. Check your university's rule before converting.
+
+## Worked example: 42 out of 50
+
+1. Percentage: 42 ÷ 50 = 0.84, or **84%**
+2. Letter grade on the 10-point scale: 84% falls in 80 to 89, a **B**
+3. Points needed for an A (90%): 0.90 × 50 = 45, so 3 more points
+
+Suppose the course weights homework 20%, quizzes 30% and tests 50%, and the student holds 92%, 78% and 84%. The course grade is 0.2 × 92 + 0.3 × 78 + 0.5 × 84 = 18.4 + 23.4 + 42 = **83.8%**, still a B.
+
+## Points needed for each grade
+
+Minimum points for the 10-point cut-offs at common test totals:
+
+| Total points | D (60%) | C (70%) | B (80%) | A (90%) |
+|---|---|---|---|---|
+| 10 | 6 | 7 | 8 | 9 |
+| 20 | 12 | 14 | 16 | 18 |
+| 25 | 15 | 17.5 | 20 | 22.5 |
+| 40 | 24 | 28 | 32 | 36 |
+| 50 | 30 | 35 | 40 | 45 |
+| 80 | 48 | 56 | 64 | 72 |
+| 100 | 60 | 70 | 80 | 90 |
+
+If a cut-off lands on a fraction, such as 22.5 out of 25, the student needs 23 points unless half marks are given.
+
+## Averaging tests with different totals
+
+Two ways of combining scores give different answers. With 18/20 on a quiz and 60/100 on an exam, averaging the two percentages gives 75.0%, while adding the points gives 78/120 = 65.0%. The points method gives the larger test more weight. Check which one the syllabus uses.
+
+## Common mistakes
+
+- **Averaging percentages when the course uses total points.** As above, the two methods can differ by several percentage points.
+- **Assuming 89.5% rounds to an A.** Some teachers round, others do not; the cut-off is set by the course policy.
+- **Counting extra credit in the total.** Bonus points add to the score but not to the points possible.
+- **Applying the US scale everywhere.** UK, Indian and European systems use different bands, as shown above.
+- **Ignoring dropped scores.** If the lowest quiz is dropped, remove both its score and its total before dividing.

@@ -2,10 +2,10 @@
 title: Electricity Cost Calculator (Appliance Running Cost)
 description: Calculate how much an appliance costs to run per day, month and year from its wattage, hours of use and electricity rate.
 category: everyday-life
-intro: "Every appliance's running cost depends on its power, how long it runs and your electricity tariff. See how to do an [electrical energy consumption calculation](https://www.instrumentationblog.in/electrical-energy-consumption-calculation/) for a whole home or plant. This free electricity cost calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "An appliance's running cost comes from its power, the hours it runs and your price per kWh. This electricity cost calculator converts watts and daily hours into kWh and cost per day, month and year. For a whole home or plant, see [electrical energy consumption calculation](https://www.instrumentationblog.in/electrical-energy-consumption-calculation/).\n\nHouseholds use it to find which appliances drive the bill, and landlords and facility managers use it to budget for heaters, pumps and air conditioning."
 keywords: [electricity cost calculator, appliance running cost, kwh cost, power consumption, energy bill, watts to kwh]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: P, label: Appliance power, family: power, unit: W, default: 1500, min: 0 }
@@ -29,6 +29,10 @@ faq:
     a: "In most countries one \"unit\" on the bill is 1 kWh."
   - q: "How many units does a 1.5 ton AC use per hour?"
     a: "About 1–1.5 kWh (units) per hour at full power. An inverter AC typically averages less once the room is cool."
+  - q: "How much does a 1,000 W appliance cost per hour?"
+    a: "It uses 1 kWh in an hour, so the cost per hour equals your price per kWh. At 0.15 per kWh that is 0.15 per hour."
+  - q: "Why is my bill higher than the total for my appliances?"
+    a: "Bills include fixed charges, taxes, standby loads and appliances you forgot to list, such as pumps and chargers. Tiered tariffs also make the last units cost more than the average."
 related: [everyday-life/fuel-cost, conversion/energy-converter, conversion/power-converter]
 ---
 
@@ -98,3 +102,45 @@ Many utilities charge more per unit as you use more (slabs), or more at peak tim
 | Air conditioner (1.5 ton) | 1,200–1,800 W |
 | Electric kettle | 1,500–2,200 W |
 | Water heater (geyser) | 2,000–3,000 W |
+
+## Worked example with the default inputs
+
+A 1,500 W heater runs 3 hours a day at 0.15 per kWh.
+
+1. Energy per day = 1,500 × 3 ÷ 1,000 = **4.5 kWh**
+2. Cost per day = 4.5 × 0.15 = **0.675**
+3. Cost per month (30 days) = 0.675 × 30 = **20.25**
+4. Cost per year = 0.675 × 365 = **246.37**
+
+A heater with a thermostat rarely runs flat out. If it is on for 60% of those 3 hours, the yearly cost falls to about **147.82**.
+
+## Cost per hour of use by power and tariff
+
+| Power | 0.10/kWh | 0.15/kWh | 0.20/kWh | 0.30/kWh |
+|---|---|---|---|---|
+| 10 W | 0.0010 | 0.0015 | 0.0020 | 0.0030 |
+| 60 W | 0.0060 | 0.0090 | 0.0120 | 0.0180 |
+| 150 W | 0.015 | 0.022 | 0.030 | 0.045 |
+| 500 W | 0.050 | 0.075 | 0.100 | 0.150 |
+| 1,000 W | 0.100 | 0.150 | 0.200 | 0.300 |
+| 1,500 W | 0.150 | 0.225 | 0.300 | 0.450 |
+| 2,000 W | 0.200 | 0.300 | 0.400 | 0.600 |
+| 3,000 W | 0.300 | 0.450 | 0.600 | 0.900 |
+
+Read across to your own tariff and multiply by the hours you use the appliance.
+
+## Standby power adds up
+
+A set top box drawing 5 W on standby for 21 hours a day uses 0.105 kWh a day, which is **38.3 kWh a year**, or about **5.75** at 0.15 per kWh. Several such devices can cost as much as running a fridge for a few months.
+
+## Measuring real consumption
+
+The most reliable method is a plug-in energy meter. Leave it on for a full day or a week, read the kWh and divide by the days. For wired loads such as a water heater or AC, read the main meter before and after a timed run with everything else off.
+
+## Common mistakes
+
+- **Mixing up W and kWh.** Watts are a rate; kWh is energy used over time. 1,000 W for one hour is 1 kWh.
+- **Using the nameplate power for cycling appliances.** Fridges, ACs and thermostatic heaters run only part of the time, so the label figure overstates the cost.
+- **Using the cheapest slab rate.** Tiered tariffs charge more as use grows; use total bill ÷ total units for a realistic price.
+- **Forgetting fixed charges and taxes.** Meter rent, demand charges and duties are added on top of the per unit price.
+- **Treating VA as watts.** A UPS or motor rated in VA may draw fewer watts; use the watt figure for energy.

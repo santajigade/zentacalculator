@@ -2,10 +2,10 @@
 title: Mean, Median & Mode Calculator
 description: Find the mean, median, mode and range of any list of numbers — paste data from a spreadsheet.
 category: statistics
-intro: "The mean, median and mode are three ways to describe the centre of a data set. Comparing them shows whether the data are skewed. This free mean, median & mode calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The mean, median and mode are three ways to describe the centre of a data set, and comparing them shows whether the data are skewed. This mean, median and mode calculator also gives the range and the count of values you enter.\n\nStudents check homework with it, teachers summarise test marks, and analysts paste spreadsheet columns to get a quick picture of typical values."
 keywords: [mean median mode, mode calculator, median calculator, central tendency, average, range]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 dataset:
   label: Your data
@@ -35,6 +35,10 @@ faq:
     a: "Mean 4, median 3, mode 3."
   - q: "Which average should I use for income data?"
     a: "The median, because a few very high incomes pull the mean upward."
+  - q: "How does one outlier change the mean and median?"
+    a: "Adding 50 to the default nine values raises the mean from 5.11 to 9.6, but the median only moves from 5 to 6. The median resists extreme values."
+  - q: "How do I find the median of an even number of values?"
+    a: "Sort the values and average the two in the middle. For 2, 4, 6, 9 the median is (4 + 6) ÷ 2 = 5."
 related: [statistics/combinations, statistics/confidence-interval, statistics/geometric-mean, math/average, statistics/standard-deviation, statistics/quartiles]
 ---
 
@@ -95,3 +99,40 @@ A trimmed mean removes a fixed share of the highest and lowest values (often 5�
 - **Mean** — symmetric data without extreme values.
 - **Median** — skewed data such as incomes or house prices.
 - **Mode** — categories or the most popular choice (sizes, ratings).
+
+## Frequency table of the default data
+
+| Value | Frequency | Cumulative | Share |
+|---|---|---|---|
+| 2 | 2 | 2 | 22.2% |
+| 3 | 1 | 3 | 11.1% |
+| 4 | 1 | 4 | 11.1% |
+| 5 | 1 | 5 | 11.1% |
+| 7 | 3 | 8 | 33.3% |
+| 9 | 1 | 9 | 11.1% |
+
+The median is the 5th of 9 sorted values. The cumulative column reaches 5 at the value 5, which confirms the median.
+
+## Worked example: one outlier
+
+Add the value 50 to the default data, for example a typing error for 5:
+
+| Statistic | Original 9 values | With 50 added |
+|---|---|---|
+| Mean | 5.111 | 9.6 |
+| Median | 5 | 6 |
+| Mode | 7 | 7 |
+
+The mean nearly doubles while the median moves by only one and the mode does not change. That is why the median is preferred for data with extreme values.
+
+## Doing it in a spreadsheet
+
+Excel and Google Sheets use AVERAGE, MEDIAN and MODE.SNGL (or MODE). MODE.MULT lists every mode when there is a tie. Blank cells are ignored, but cells containing 0 are included, so check that missing values are really blank.
+
+## Common mistakes
+
+- **Taking the middle value before sorting.** The middle of the unsorted default list is 9, not the median 5.
+- **Forgetting the even count rule.** With an even number of values the median is the mean of the two middle ones.
+- **Averaging group averages.** A class of 30 averaging 72 and a class of 10 averaging 60 have a combined mean of 69, not 66.
+- **Counting zeros for missing data.** A 0 entered for an absent student drags the mean down.
+- **Reporting a mode for continuous data.** Measurements such as 12.31 and 12.34 rarely repeat, so group them into classes first.

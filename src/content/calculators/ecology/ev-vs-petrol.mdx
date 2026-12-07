@@ -2,10 +2,10 @@
 title: EV vs Petrol Car Running Cost Calculator
 description: Compare the energy cost per km and per year of an electric car against a petrol or diesel car.
 category: ecology
-intro: "Electric cars cost less per kilometre to run than petrol cars in most places. Comparing fuel and electricity costs shows how much you could save. This free EV vs petrol car running cost calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Running cost is where electric cars usually beat petrol cars, because a kilowatt hour of electricity buys more distance than a litre of fuel. This EV vs petrol car running cost calculator compares the yearly energy bill of both from your distance, consumption and local prices.\n\nCar buyers use it to judge whether a higher EV price pays back, and fleet managers use it to compare vehicles on cost per kilometre before switching."
 keywords: [ev vs petrol cost, electric car running cost, cost per km ev, ev savings calculator, charging cost]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: d, label: Distance per year, family: length, unit: km, imperialUnit: mi, default: 12000, min: 0 }
@@ -31,6 +31,10 @@ faq:
     a: "Battery size × electricity price. A 60 kWh battery at 0.15 per kWh costs about 9 for a full charge from empty, plus charging losses of around 10%."
   - q: "How far does an EV go per kWh?"
     a: "Typically 5–8 km per kWh."
+  - q: "What electricity price makes an EV cost the same as petrol?"
+    a: "Divide the petrol cost per 100 km by the EV consumption. With 7 L/100 km at 1.60 per litre and an EV using 16 kWh/100 km, the break-even price is 0.70 per kWh. Below that the EV is cheaper to run."
+  - q: "Does using public fast chargers wipe out the saving?"
+    a: "Partly. Charging 20% of the time at 0.45 per kWh and the rest at home at 0.15 raises the default EV bill from 288 to 403 a year, which still saves about 941 compared with petrol."
 related: [ecology/car-carbon-footprint, everyday-life/fuel-cost]
 ---
 
@@ -76,3 +80,52 @@ If an EV costs 5,000 more and saves 1,000 a year in running costs, the payback p
 ## Emissions
 
 Even on grids with significant coal, most life-cycle studies find EVs emit less CO₂ over their lifetime than comparable petrol cars, and the gap grows as grids get cleaner. Battery production adds emissions up front that are typically paid back within 1–3 years of driving.
+
+## Worked example: charging losses and public charging
+
+The default case gives an EV energy bill of **288** and a petrol bill of **1,344**, a saving of **1,056** a year. Two adjustments make it more realistic.
+
+1. **Charging losses.** The trip computer reports energy taken from the battery. About 10% more is drawn from the socket, so the wall figure is 16 ÷ 0.9 = 17.78 kWh per 100 km. The EV bill becomes 120 × 17.78 × 0.15 = **320**, and the saving falls to **1,024**.
+2. **Some fast charging.** If 80% of charging is at home at 0.15 and 20% is at a public fast charger at 0.45, the average price is 0.21 per kWh. The EV bill becomes **403.2** and the saving **940.8**.
+
+The break-even electricity price, where both cars cost the same per km, is 7 × 1.60 ÷ 16 = **0.70 per kWh**. Charging only at fast chargers priced near that level removes the running cost advantage.
+
+## Saving and payback by yearly distance
+
+Same cars and prices as the default (8.80 saved per 100 km), with an EV that costs 5,000 more to buy:
+
+| Distance per year | Yearly saving | Payback of 5,000 |
+|---|---|---|
+| 5,000 km | 440 | 11.4 years |
+| 10,000 km | 880 | 5.7 years |
+| 15,000 km | 1,320 | 3.8 years |
+| 20,000 km | 1,760 | 2.8 years |
+| 30,000 km | 2,640 | 1.9 years |
+
+High mileage drivers recover a price premium quickly. At low mileage the energy saving alone takes a long time to pay back the difference.
+
+## EV cost per 100 km by electricity price
+
+At 16 kWh per 100 km, compared with the petrol car's 11.20 per 100 km:
+
+| Electricity price per kWh | EV cost per 100 km | Saving per 100 km |
+|---|---|---|
+| 0.10 | 1.60 | 9.60 |
+| 0.20 | 3.20 | 8.00 |
+| 0.30 | 4.80 | 6.40 |
+| 0.50 | 8.00 | 3.20 |
+| 0.70 | 11.20 | 0.00 |
+
+## Measuring your own consumption
+
+- **Petrol car:** fill the tank to the brim, reset the trip meter, drive normally, then fill again. Litres added ÷ km driven × 100 gives L/100 km. Repeat over two or three tanks.
+- **EV:** use the kWh reported by a home charger app or a smart meter for a few weeks, divided by km driven. This includes charging losses, unlike the dashboard figure.
+- Winter heating, motorway speeds and short trips all raise EV consumption, so use a yearly average rather than a summer week.
+
+## Common mistakes
+
+- **Mixing battery and wall energy.** The dashboard kWh per 100 km leaves out charging losses. Multiply it by about 1.1 or use metered energy.
+- **Using the official rated consumption.** Test cycle figures are usually lower than real driving, for both EVs and petrol cars. Use your own measured numbers where you can.
+- **Ignoring time of use tariffs.** An off-peak night rate can be half the day rate. Enter the price you actually pay when the car charges.
+- **Comparing different sized cars.** A small petrol hatchback against a large electric SUV is not a like for like comparison. Pick cars of similar size and use.
+- **Counting only energy.** Purchase price, insurance and resale value often matter more over the life of the car than the energy saving alone.

@@ -2,10 +2,10 @@
 title: LED Resistor Calculator
 description: Calculate the series resistor value and wattage for one LED or a string of LEDs from supply voltage, forward voltage and current.
 category: electronics
-intro: "LEDs need their current limited, or they burn out within seconds. A series resistor is the simplest way to do it — read about the [LED resistor calculation](https://www.instrumentationblog.in/led-resistor-calculation/) and the [LED working principle](https://www.instrumentationblog.in/led-working-principle/)."
+intro: "Every LED needs its current limited, and a series resistor is the simplest way to do it. This LED resistor calculator finds the resistor value and its power for one LED or a series string, using the [LED resistor calculation](https://www.instrumentationblog.in/led-resistor-calculation/) method.\n\nHobbyists, panel builders and maintenance technicians use it to size indicator lamps on 5 V, 12 V and 24 V supplies, and the [LED working principle](https://www.instrumentationblog.in/led-working-principle/) explains why the current matters."
 keywords: [led resistor calculator, led current limiting resistor, resistor for led, led series resistor, led forward voltage, led resistor value, 5v 12v led resistor]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: Vs, label: Supply voltage, family: voltage, unit: V, default: 12, min: 0 }
@@ -26,6 +26,10 @@ faq:
     a: At least twice the calculated power. For most single indicator LEDs, a 0.25 W resistor is plenty.
   - q: Can I put LEDs in parallel with one resistor?
     a: It is not recommended — small differences in forward voltage make one LED take most of the current. Give each LED or string its own resistor.
+  - q: "How can I check the LED current in a finished circuit?"
+    a: "Measure the voltage across the series resistor and divide it by the resistance. For the default string, 6.0 V across 330 Ω means 18.2 mA."
+  - q: "Why do LEDs in a car fail even with the right resistor?"
+    a: "The supply is about 14.4 V while the alternator charges, not 12 V. A resistor sized for 12 V lets more current flow: 25.5 mA instead of 18.2 mA for three red LEDs with 330 Ω. Size the resistor for 14.4 V or use a constant-current driver."
 related: [physics/ohms-law, electronics/voltage-divider, physics/resistors-series-parallel, electronics/resistor-color-code]
 ---
 
@@ -71,3 +75,39 @@ For power LEDs (350 mA and above) a resistor wastes too much energy and does not
 ## Indicator LEDs on 24 V DC panels
 
 For a 24 V PLC panel indicator at 10 mA with a 2 V LED: R = 22 ÷ 0.01 = 2.2 kΩ, dissipating 0.22 W — use a 0.5 W resistor.
+
+## Worked example with the default inputs
+
+Three red LEDs (2.0 V each) in series on a 12 V supply at 20 mA:
+
+1. Voltage left for the resistor = 12 − 3 × 2.0 = **6.0 V**
+2. R = 6.0 ÷ 0.020 = **300 Ω**
+3. P = 0.020² × 300 = **120 mW**
+
+300 Ω is not an E12 value, so round up to **330 Ω**. The current becomes 6 ÷ 330 = 18.2 mA and the resistor dissipates 109 mW. Twice the calculated 120 mW is 240 mW, so a 0.25 W resistor is enough. Half of the supply power (50%) reaches the LEDs and the rest heats the resistor.
+
+## Series strings on a 12 V supply
+
+Red LEDs at 2.0 V and 20 mA, with the resistor rounded up to the next E12 value:
+
+| LEDs in series | Resistor voltage | Exact R | E12 value | Actual current | Resistor power | Supply used by LEDs |
+|---|---|---|---|---|---|---|
+| 1 | 10.0 V | 500 Ω | 560 Ω | 17.9 mA | 179 mW | 17% |
+| 2 | 8.0 V | 400 Ω | 470 Ω | 17.0 mA | 136 mW | 33% |
+| 3 | 6.0 V | 300 Ω | 330 Ω | 18.2 mA | 109 mW | 50% |
+| 4 | 4.0 V | 200 Ω | 220 Ω | 18.2 mA | 73 mW | 67% |
+| 5 | 2.0 V | 100 Ω | 100 Ω | 20.0 mA | 40 mW | 83% |
+
+Longer strings waste less power in the resistor, but the margin left for the resistor shrinks, so the current becomes more sensitive to supply and forward voltage changes.
+
+## Checking the current on a real board
+
+Measure the voltage across the resistor with a multimeter and divide by its resistance: 6.0 V across 330 Ω means 18.2 mA. This is easier and safer than breaking the circuit to insert an ammeter. The multimeter diode test range shows an LED's forward voltage at a small test current, which is a little lower than its value at 20 mA.
+
+## Common mistakes
+
+- **Designing for the nominal supply only.** A 12 V car system runs at about 14.4 V while charging. The 330 Ω string above then carries 25.5 mA instead of 18.2 mA.
+- **Leaving too little voltage for the resistor.** Three white LEDs at 3.2 V on 12 V need only 120 Ω. If the actual forward voltage is 3.0 V the current rises to 25 mA; at 3.4 V it falls to 15 mA.
+- **Taking the forward voltage from the wrong colour or current.** Blue and white LEDs need about 1 V more than red ones, and the datasheet value is quoted at a specific current.
+- **Choosing a resistor rated exactly at the calculated power.** It will run hot; use at least twice the dissipation.
+- **Rounding the resistor down.** A lower value raises the current above the LED rating. Round up instead.

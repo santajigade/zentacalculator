@@ -2,10 +2,10 @@
 title: Paint Calculator (Walls & Rooms)
 description: Calculate how much paint you need for a room from wall size, doors, windows, number of coats and coverage.
 category: construction
-intro: "The amount of paint needed depends on the wall area, the number of coats and the paint's coverage per litre. Subtracting doors and windows avoids overbuying."
+intro: "Wall paint is bought by the litre or gallon, but what you need depends on the area to cover, the number of coats and how far each litre spreads. This paint calculator works out the paintable wall area after doors and windows and the paint needed for it.\n\nHomeowners use it before a trip to the shop so they buy the right number of tins, and decorators use it to price a job and avoid running short halfway through a wall."
 keywords: [paint calculator, how much paint, litres of paint, gallons of paint, wall paint, room painting]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: P, label: Room perimeter (total wall length), family: length, unit: m, imperialUnit: ft, default: 16, min: 0 }
@@ -29,6 +29,10 @@ faq:
     a: "For 8 ft walls (about 384 sq ft minus openings) and two coats, about 2 US gallons."
   - q: "How many coats of paint do I need?"
     a: "Usually two for good coverage. Three may be needed for large colour changes or porous surfaces."
+  - q: "Should I mix several tins of the same colour together?"
+    a: "Yes, if the colour is tinted to order. Mixing all the tins in one bucket, known as boxing, removes small shade differences between batches so they cannot show on the wall."
+  - q: "How much extra paint should I allow for waste?"
+    a: "About 10% covers what is left in the tray and roller and slightly porous patches. For the default room that turns 7.64 L into about 8.4 L."
 related: [construction/wallpaper, construction/drywall, math/rectangle]
 ---
 
@@ -83,3 +87,42 @@ For a house exterior, measure each wall's width × height, subtract windows and 
 ## Ceiling
 
 For the ceiling, add length × width (15 m² here) as a separate calculation — ceiling paint often has different coverage.
+
+## Worked example: turning litres into tins
+
+The default room has 16 m of wall at 2.7 m high with 5 m² of doors and windows, painted in 2 coats of a paint that covers 10 m² per litre.
+
+1. Gross wall area = 16 × 2.7 = 43.2 m²
+2. Paintable area = 43.2 − 5 = **38.2 m²**
+3. Paint = 38.2 × 2 ÷ 10 = **7.64 L** (about 2.02 US gallons)
+4. Tins are usually sold as 1 L, 2.5 L and 5 L. The smallest combination that covers 7.64 L is one 5 L tin and three 1 L tins, **8 L** in total, leaving 0.36 L for touch-ups.
+
+If the ceiling (5 × 3 m = 15 m²) gets the same 2 coats, it needs another 3.0 L, usually of a separate ceiling white. On fresh plaster, add a thinned mist coat first: at about 7 m² per litre that is roughly 5.5 L for these walls.
+
+## Paint for the default room by coverage and coats
+
+38.2 m² of paintable wall:
+
+| Coverage on the tin | 1 coat | 2 coats | 3 coats |
+|---|---|---|---|
+| 6 m²/L | 6.4 L | 12.7 L | 19.1 L |
+| 8 m²/L | 4.8 L | 9.6 L | 14.3 L |
+| 10 m²/L | 3.8 L | 7.6 L | 11.5 L |
+| 12 m²/L | 3.2 L | 6.4 L | 9.6 L |
+| 14 m²/L | 2.7 L | 5.5 L | 8.2 L |
+
+Thick or textured paints sit at the top of the table; a good quality emulsion on smooth, sound walls often reaches the bottom rows.
+
+## Using the result in practice
+
+The coverage printed on a tin is measured on smooth, sealed test panels. Real walls absorb more, and some paint stays in the tray, on the roller and in the tin, so decorators often add about 10% to the calculated figure. Measure the walls with a tape at skirting level, use the height from floor to ceiling, and only subtract openings larger than about half a square metre. Small items such as switches and sockets are not worth deducting.
+
+When you need more than one tin of a tinted colour, pour them all into a bucket and mix them together before you start. Slight batch differences then cannot show as a line halfway across a wall.
+
+## Common mistakes
+
+- **Calculating one coat.** Almost every wall needs two coats for an even finish, which doubles the paint.
+- **Trusting the tin on rough surfaces.** Brick, render and new plaster can take twice the paint the label suggests.
+- **Including the ceiling and woodwork in the wall figure.** Ceilings, skirting and doors use different paints and should be worked out separately.
+- **Forgetting the primer.** A big change from dark to light, or bare plaster, needs a primer or mist coat on top of the finish coats.
+- **Buying exactly the calculated amount.** Keep a little spare for touch-ups; the same colour mixed later rarely matches perfectly.

@@ -1,11 +1,11 @@
 ---
 title: Flow Rate Converter
-description: Convert volumetric flow between m³/h, L/min, L/s, US gpm, CFM and m³/s — for pumps, pipes and flow meters.
+description: "Convert volumetric flow between m³/h, L/min, L/s, US gpm, CFM and m³/s for pumps, pipes and flow meters, with worked examples and tables."
 category: conversion
-intro: "Flow rate is quoted in many units — m³/h, litres per minute, US gallons per minute, cubic feet per minute and more. Converting them is everyday work for pump, pipe and flow meter selection."
+intro: "Flow rate is quoted in many units: cubic metres per hour, litres per minute, US gallons per minute and cubic feet per minute. This flow rate conversion calculator turns a value typed in any of six units into all the others at once.\n\nProcess engineers, plumbers and HVAC technicians use it to compare pump curves, flow meter ranges and datasheets written in different unit systems before they size a pipe or order equipment."
 keywords: [flow rate converter, m3/h to l/min, gpm to m3/h, cfm converter, l/s to m3/h, flow unit conversion]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: u0, label: Cubic metres per hour (m³/h), family: flow, unit: m3h, default: 10, min: 0 }
   - { id: u1, label: Litres per minute (L/min), family: flow, unit: Lmin, min: 0 }
@@ -30,12 +30,16 @@ faq:
     a: "1 m³/h is 16.67 L/min."
   - q: "How do I convert gpm to m³/h?"
     a: "Multiply US gpm by 0.2271. 100 gpm is 22.71 m³/h."
+  - q: "How many UK gallons per minute is 1 m³/h?"
+    a: "1 m³/h is 3.666 UK (imperial) gallons per minute, compared with 4.403 US gallons per minute."
+  - q: "What is the difference between ACFM and SCFM?"
+    a: "ACFM is the actual volume flowing at the pressure and temperature in the pipe. SCFM is that flow corrected to a standard reference condition, so it describes the amount of gas regardless of compression."
 related: [engineering/pipe-flow-velocity, engineering/mass-flow-rate, conversion/volume-converter]
 ---
 
 ## How to use the flow rate converter
 
-Type a flow rate in **any** unit and the others update instantly — handy for pump curves, flow meter ranges and datasheets.
+Type a flow rate in **any** unit and the others update instantly, which is handy for pump curves, flow meter ranges and datasheets.
 
 ## Flow rate formula
 
@@ -88,7 +92,7 @@ Flow rate equals velocity times pipe area:
 
 <p class="formula">Q = v × A = v × π × d² ÷ 4</p>
 
-10 m³/h in a 50 mm pipe flows at about 1.41 m/s. Typical design velocities are 1–3 m/s for water pipes. Use the [pipe flow calculator](/engineering/pipe-flow-velocity/) to size pipes.
+10 m³/h in a 50 mm pipe flows at about 1.41 m/s. Typical design velocities are 1 to 3 m/s for water pipes. Use the [pipe flow calculator](/engineering/pipe-flow-velocity/) to size pipes.
 
 ## Filling and emptying times
 
@@ -103,8 +107,47 @@ Time = volume ÷ flow rate. A 1,000-litre tank filled at 20 L/min takes **50 min
 
 ## Liquids vs gases
 
-For liquids, volumetric flow is straightforward. For gases, volume changes with pressure and temperature, so flows are often quoted at reference conditions — **Nm³/h** (normal) or **SCFM** (standard). This converter changes units only; it does not correct for pressure or temperature.
+For liquids, volumetric flow is straightforward. For gases, volume changes with pressure and temperature, so flows are often quoted at reference conditions, such as **Nm³/h** (normal) or **SCFM** (standard). This converter changes units only; it does not correct for pressure or temperature.
 
 ## Need mass flow?
 
-Multiply by density to get kg/h — use the [mass flow rate calculator](/engineering/mass-flow-rate/).
+Multiply by density to get kg/h, or use the [mass flow rate calculator](/engineering/mass-flow-rate/).
+
+## Worked example with the default value
+
+The calculator opens with **10 m³/h**, a typical small transfer pump. Every other unit follows from 1 m³ = 1,000 L, 1 h = 60 min = 3,600 s, 1 US gallon = 3.785411784 L and 1 ft³ = 28.316846592 L.
+
+1. L/min = 10 × 1,000 ÷ 60 = **166.67 L/min**
+2. L/s = 10 × 1,000 ÷ 3,600 = **2.7778 L/s**
+3. US gpm = 166.667 ÷ 3.785411784 = **44.03 gpm**
+4. CFM = 166.667 ÷ 28.316846592 = **5.886 ft³/min**
+5. m³/s = 10 ÷ 3,600 = **0.002778 m³/s**
+
+The same pump moves 36.66 UK gallons per minute and about 1510 oil barrels per day. A 15 m³ day tank fed by it fills in 90 minutes, and in a 50 mm bore the water moves at 1.41 m/s.
+
+## Pipe velocity at common flow rates (m/s)
+
+Velocity = flow ÷ bore area. Internal diameters are shown; real pipe bores vary with schedule and material.
+
+| Flow | 25 mm | 40 mm | 50 mm | 80 mm | 100 mm |
+|---|---|---|---|---|---|
+| 1 m³/h | 0.57 | 0.22 | 0.14 | 0.06 | 0.04 |
+| 2 m³/h | 1.13 | 0.44 | 0.28 | 0.11 | 0.07 |
+| 5 m³/h | 2.83 | 1.11 | 0.71 | 0.28 | 0.18 |
+| 10 m³/h | 5.66 | 2.21 | 1.41 | 0.55 | 0.35 |
+| 20 m³/h | 11.32 | 4.42 | 2.83 | 1.11 | 0.71 |
+| 50 m³/h | 28.29 | 11.05 | 7.07 | 2.76 | 1.77 |
+
+For clean water, velocities between about 1 and 3 m/s keep friction losses and noise reasonable. Below 0.5 m/s solids can settle; above 3 m/s erosion and water hammer become a concern.
+
+## Reading flow units on real equipment
+
+Pump nameplates in Europe and Asia usually state m³/h, while American pumps give gpm at a stated head. Electromagnetic and ultrasonic flow meters let you choose the display unit, so check the configured unit before comparing readings with a design sheet. Dosing pumps are rated in L/h, and cooling tower and chiller data often use L/s or US gpm per ton. Compressed air is sold in CFM or m³/min, but those figures are usually free air delivery at intake conditions, not the volume inside the pressurised pipe.
+
+## Common mistakes
+
+- **Mixing US and UK gallons.** One UK gallon per minute is 1.201 US gpm, so a pump quoted at 100 UK gpm delivers about 120 US gpm.
+- **Confusing L/s and L/min.** They differ by a factor of 60; 2.78 L/s and 167 L/min are the same flow.
+- **Treating Nm³/h or SCFM as actual flow.** Gas volumes at reference conditions shrink when compressed. Correct for pressure and temperature before sizing a pipe.
+- **Reading CFM as cubic feet per second.** CFM is per minute; cfs (per second) is 60 times larger and appears in river and dam data.
+- **Ignoring the meter's span.** A flow meter is most accurate in the middle of its range, so convert the design flow to the meter's unit and check it sits well inside the span.

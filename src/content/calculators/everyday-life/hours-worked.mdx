@@ -1,11 +1,11 @@
 ---
 title: Hours Worked Calculator (Time Card)
-description: Calculate hours worked from start and end time minus breaks — plus your pay for the shift.
+description: "Calculate hours worked from start and end time minus unpaid breaks, plus pay for the shift. Handles night shifts, with overtime and timesheet examples."
 category: everyday-life
-intro: "Adding up hours on a time card, including breaks, is needed for payroll, freelancing and overtime. This free hours worked calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "A time card adds up the hours between clocking in and clocking out, minus any unpaid breaks. This hours worked calculator does that for one shift, handles night shifts past midnight and multiplies by your hourly rate.\n\nHourly employees use it to check payslips, freelancers to bill clients accurately, and small business owners to total shifts for payroll and spot overtime before it is missed."
 keywords: [hours worked calculator, time card, timesheet, work hours, shift hours, overtime, payroll]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: st, label: Start time, family: clock, default: 9 }
@@ -28,6 +28,10 @@ faq:
     a: "Subtract the start time from the end time, then subtract the unpaid break. 9:00 to 17:30 with 30 minutes off is 8 hours."
   - q: "How do I convert 7 hours 45 minutes to decimal?"
     a: "Divide the minutes by 60: 45 ÷ 60 = 0.75, so 7.75 hours."
+  - q: "Are breaks counted as hours worked?"
+    a: "Unpaid meal breaks are not. Short paid rest breaks are counted. Enter only the unpaid part in the break box; the rules depend on your contract and local labour law."
+  - q: "How do I calculate overtime pay from my hours?"
+    a: "Find the hours above the overtime threshold and multiply them by the overtime rate. With 45 hours in a week, a 40 hour threshold and 1.5 times a rate of 20, pay is 40 × 20 + 5 × 30 = 950."
 related: [everyday-life/time-duration, finance/hourly-to-salary]
 ---
 
@@ -52,12 +56,12 @@ Enter your **start time**, **end time** and **unpaid break** in minutes. Add you
 
 | Shift | Break | Hours per day | 5 days | 6 days |
 |---|---|---|---|---|
-| 9:00–17:00 | 30 min | 7.50 | 37.50 | 45.00 |
-| 9:00–17:30 | 30 min | 8.00 | 40.00 | 48.00 |
-| 8:00–17:00 | 60 min | 8.00 | 40.00 | 48.00 |
-| 7:00–15:30 | 30 min | 8.00 | 40.00 | 48.00 |
-| 10:00–19:00 | 60 min | 8.00 | 40.00 | 48.00 |
-| 22:00–06:00 | 30 min | 7.50 | 37.50 | 45.00 |
+| 9:00 to 17:00 | 30 min | 7.50 | 37.50 | 45.00 |
+| 9:00 to 17:30 | 30 min | 8.00 | 40.00 | 48.00 |
+| 8:00 to 17:00 | 60 min | 8.00 | 40.00 | 48.00 |
+| 7:00 to 15:30 | 30 min | 8.00 | 40.00 | 48.00 |
+| 10:00 to 19:00 | 60 min | 8.00 | 40.00 | 48.00 |
+| 22:00 to 06:00 | 30 min | 7.50 | 37.50 | 45.00 |
 
 ## Night shifts
 
@@ -83,3 +87,43 @@ To total a week, calculate each day and add them up, or use the decimal hours:
 ## Overtime
 
 Many employers pay overtime above 8 hours a day or 40 hours a week, often at 1.5× the normal rate. Check your contract and local labour law.
+
+## Worked example with the default shift
+
+The calculator opens with a shift from **9:00 to 17:30**, a **30 minute** unpaid break and a rate of **20** per hour.
+
+1. Shift length = 17.5 − 9 = 8.5 hours (17:30 is 17 + 30 ÷ 60 = 17.5).
+2. Break in hours = 30 ÷ 60 = 0.5.
+3. Hours worked = 8.5 − 0.5 = **8 hours**.
+4. Pay = 8 × 20 = **160.00**.
+
+## Worked example: a week with overtime
+
+Five shifts of 9:00 to 18:30 with a 30 minute break give 9 hours a day and 45 hours a week. Under a rule that pays 1.5 times the rate above 40 hours a week:
+
+- Regular pay = 40 × 20 = 800.00
+- Overtime pay = 5 × 20 × 1.5 = 150.00
+- **Gross pay = 950.00**, compared with 900.00 if every hour were paid at the normal rate.
+
+## Pay by hours and rate
+
+| Hours | 15 per hour | 20 per hour | 25 per hour | 30 per hour |
+|---|---|---|---|---|
+| 4 h | 60.00 | 80.00 | 100.00 | 120.00 |
+| 6 h | 90.00 | 120.00 | 150.00 | 180.00 |
+| 7.5 h | 112.50 | 150.00 | 187.50 | 225.00 |
+| 8 h | 120.00 | 160.00 | 200.00 | 240.00 |
+| 9 h | 135.00 | 180.00 | 225.00 | 270.00 |
+| 10 h | 150.00 | 200.00 | 250.00 | 300.00 |
+
+## How clock rounding changes the total
+
+Many time clocks round each punch to the nearest quarter hour. Clocking in at 8:53 and out at 17:38 with a 30 minute break is 8 h 15 min of real time. Rounded to 9:00 and 17:45, it is still 8 h 15 min, because both punches moved by 7 minutes. Rounding is fair only when it works in both directions over time; compare your own records with the payslip now and then.
+
+## Common mistakes
+
+- **Typing 8:30 as 8.30.** Eight and a half hours is 8.5 in decimal. Entering 8.30 pays 166.00 instead of 170.00 at a rate of 20.
+- **Deducting paid breaks.** Only unpaid breaks come off. Short rest breaks are paid in many jobs, so check the contract before entering them.
+- **Applying daily overtime to a weekly rule.** Some places pay overtime after 8 hours a day, others only after 40 hours a week. The same timesheet can give different pay under each rule.
+- **Splitting a night shift by date.** A 22:00 to 06:00 shift is one 8 hour period. Entering it as two separate days often loses the break or double counts it.
+- **Forgetting unpaid travel or setup time.** If you must be on site and working before your shift starts, record the real start time, since that time is usually paid.

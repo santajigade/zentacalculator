@@ -2,10 +2,10 @@
 title: Ideal Gas Law Calculator (PV = nRT)
 description: Solve the ideal gas law for pressure, volume, amount of gas (moles) or temperature.
 category: physics
-intro: "The ideal gas law, PV = nRT, links the pressure, volume, temperature and amount of a gas. It works well for most gases at everyday conditions and underlies gas flow and tank calculations."
+intro: "The ideal gas law, PV = nRT, links the pressure, volume, temperature and amount of a gas. This ideal gas law calculator solves for whichever of the four you leave blank, using absolute pressure and kelvin.\n\nStudents use it for chemistry and physics problems, and engineers use it to estimate gas in cylinders, vessel pressures after heating and gas densities for flow work."
 keywords: [ideal gas law, pv = nrt, gas law calculator, moles of gas, gas constant, stp]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: P, label: Pressure (absolute), family: pressure, unit: kPa, imperialUnit: psi, default: 101.325, min: 0 }
@@ -22,8 +22,10 @@ faq:
     a: "About 22.41 L at 0 °C and 1 atm, and about 24.47 L at 25 °C and 1 atm."
   - q: "Why must pressure and temperature be absolute?"
     a: "The law is based on absolute zero and zero pressure. The calculator converts °C and °F to kelvin automatically; enter absolute pressure (gauge + atmospheric)."
-  - q: "What volume does 1 mole of gas occupy?"
-    a: "About 22.4 L at 0 °C and 1 atm, and about 24.5 L at 25 °C and 1 atm."
+  - q: "How much gas is in a compressed gas cylinder?"
+    a: "Use n = PV ÷ RT with absolute pressure. A 50 L cylinder at 200 bar gauge and 15 °C holds about 420 mol of nitrogen, which is 11.8 kg or about 9.9 m³ at atmospheric pressure."
+  - q: "Why does pressure rise when a sealed container is heated?"
+    a: "With volume and amount fixed, pressure is proportional to absolute temperature. A tyre at 220 kPa absolute and 20 °C reaches about 243 kPa absolute at 50 °C."
 related: [chemistry/moles, physics/density, conversion/pressure-converter]
 ---
 
@@ -82,3 +84,44 @@ Temperature must be in kelvin (or entered in °C so the calculator converts it) 
 ## When it is less accurate
 
 Real gases deviate at very high pressures and low temperatures, close to condensing. For air and most gases at everyday conditions, the error is well under 1%.
+
+## Worked example: a nitrogen cylinder
+
+A 50 L cylinder reads 200 bar on its gauge at 15 °C. How much nitrogen does it hold?
+
+1. Absolute pressure = 200 bar + 1.013 bar = 20,101 kPa
+2. Temperature = 15 + 273.15 = 288.15 K
+3. n = PV ÷ RT = 20,101 × 50 ÷ (8.314 × 288.15) = **420 mol**
+4. Mass = 420 × 28.014 g/mol = **11.75 kg**
+5. Released at 1 atm and 15 °C it would fill about **9.92 m³**
+
+At 200 bar real nitrogen is a few percent less compressible than an ideal gas, so the true contents are slightly lower. Gas suppliers use compressibility tables for billing, but the ideal gas law is close enough for planning how long a cylinder lasts.
+
+## Molar volume and air density by temperature
+
+1 mol of ideal gas at 101.325 kPa, and the density of dry air (M = 28.965 g/mol) at the same conditions:
+
+| Temperature | Kelvin | Volume of 1 mol | Air density |
+|---|---|---|---|
+| −50 °C | 223.15 K | 18.31 L | 1.582 kg/m³ |
+| 0 °C | 273.15 K | 22.41 L | 1.292 kg/m³ |
+| 20 °C | 293.15 K | 24.06 L | 1.204 kg/m³ |
+| 25 °C | 298.15 K | 24.47 L | 1.184 kg/m³ |
+| 50 °C | 323.15 K | 26.52 L | 1.092 kg/m³ |
+| 100 °C | 373.15 K | 30.62 L | 0.946 kg/m³ |
+| 150 °C | 423.15 K | 34.72 L | 0.834 kg/m³ |
+| 200 °C | 473.15 K | 38.83 L | 0.746 kg/m³ |
+
+Heating any gas at constant pressure from 0 °C to 100 °C raises its volume by about 37%, the ratio 373.15 ÷ 273.15.
+
+## Where the law is used in practice
+
+Process engineers apply it to convert flow meter readings between actual and standard conditions, to size receivers for compressed air and to check that a sealed vessel stays below its design pressure when the sun warms it. Laboratory work uses it to find moles of a gas collected over a known volume.
+
+## Common mistakes
+
+- **Entering gauge pressure.** A tyre gauge reading of 2.2 bar is about 3.2 bar absolute. Using the gauge value underestimates the gas by about a third.
+- **Using °C directly in the formula by hand.** Writing T = 25 instead of 298.15 K gives 2.05 L for 1 mol at 1 atm instead of 24.47 L. The calculator converts for you, but hand checks often slip.
+- **Mixing R with the wrong units.** 0.08206 needs litres and atmospheres; 8.314 needs kPa and litres, or Pa and cubic metres.
+- **Comparing results at different standard conditions.** 22.41 L and 22.71 L are both quoted as STP molar volume, for 101.325 kPa and 100 kPa.
+- **Applying it close to condensation.** Steam at 100 °C and 1 atm, refrigerants and gases at very high pressure deviate noticeably.

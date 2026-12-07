@@ -2,10 +2,10 @@
 title: Body Fat Calculator (US Navy Method)
 description: Estimate your body fat percentage from waist, neck, hip and height measurements using the US Navy formula.
 category: health
-intro: "The US Navy method estimates body fat percentage from simple tape measurements of the neck, waist and hips."
+intro: "The US Navy method estimates body fat percentage from a few tape measurements and your height, with no special equipment. This body fat calculator applies the Navy formulas for men (neck and waist) and women (neck, waist and hips).\n\nPeople tracking a diet or training plan use it to follow fat loss that the bathroom scale hides, and coaches use it as a cheap, repeatable check between more expensive DEXA or caliper tests."
 keywords: [body fat calculator, body fat percentage, us navy method, waist neck measurement, body composition]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - id: sx
@@ -32,6 +32,10 @@ faq:
     a: Smart scales use bioelectrical impedance, which changes with hydration, meals and exercise. Readings can vary by several percent from day to day.
   - q: How fast can I lower my body fat?
     a: A realistic rate is about 0.5–1% of body fat per month with a modest calorie deficit and strength training.
+  - q: "Does the Navy method work for very muscular people?"
+    a: "It is less reliable for them. A thick, muscular neck lowers the estimate, so strength athletes can read several points below a DEXA scan. For them the trend over time is more useful than the single number."
+  - q: "Why do women need a hip measurement?"
+    a: "Women typically store more fat around the hips and thighs, so waist and neck alone miss much of it. The women's formula adds hip to waist before subtracting neck, which captures that lower body fat."
 related: [health/bmi, health/lean-body-mass, health/waist-to-height]
 ---
 
@@ -98,3 +102,53 @@ Multiply your weight by your body fat percentage to get fat mass. The rest is le
 Measure in the morning before eating, take each measurement three times and use the average. Track the trend over weeks rather than any single reading.
 
 This is an estimate, not a medical assessment.
+
+## Worked example with the default inputs
+
+A man is 178 cm tall with a 38 cm neck and an 85 cm waist measured at the navel.
+
+1. Waist minus neck = 85 − 38 = 47 cm, and log₁₀(47) = 1.6721
+2. log₁₀(height) = log₁₀(178) = 2.2504
+3. Denominator = 1.0324 − 0.19077 × 1.6721 + 0.15456 × 2.2504 = 1.0612
+4. Body fat = 495 ÷ 1.0612 − 450 = **16.4%**
+
+If he weighs 80 kg, his fat mass is 80 × 0.164 = **13.1 kg** and his lean mass is **66.9 kg**. To reach 12% at the same neck size, the formula needs a waist of about 79.6 cm, roughly 5.4 cm less than now.
+
+## How the waist drives the estimate
+
+For the same man (height 178 cm, neck 38 cm), only the waist changes:
+
+| Waist at navel | Estimated body fat |
+|---|---|
+| 75 cm | 7.9% |
+| 80 cm | 12.4% |
+| 85 cm | 16.4% |
+| 90 cm | 20.1% |
+| 95 cm | 23.6% |
+| 100 cm | 26.7% |
+| 105 cm | 29.7% |
+| 110 cm | 32.5% |
+
+Each extra 5 cm of waist adds roughly 3 to 4 percentage points in this range. That is why the tape position matters so much: measuring 1 cm too loose at the waist moves the result from 16.4% to 17.2%, while a neck reading 1 cm too large drops it to 15.7%.
+
+For women the hip measurement is added to the waist. At 165 cm, neck 33 cm and waist 75 cm:
+
+| Hip | Estimated body fat |
+|---|---|
+| 90 cm | 24.3% |
+| 95 cm | 26.9% |
+| 100 cm | 29.4% |
+| 105 cm | 31.9% |
+| 110 cm | 34.3% |
+
+## Measuring in practice
+
+Use a flexible, non-stretch tape. Stand relaxed, breathe out normally and do not pull the stomach in. Read the neck just below the Adam's apple with the tape sloping slightly down at the front. Take two or three readings of each site and use the average, and measure at the same time of day each week, ideally before breakfast.
+
+## Common mistakes
+
+- **Sucking in the stomach.** Holding the breath or tensing the abdomen can take 2 to 3 cm off the waist and several points off the result.
+- **Measuring the waist at the wrong place.** Men measure at the navel; women at the narrowest point. Measuring men at the trouser line usually reads low.
+- **Pulling the tape tight.** The tape should sit flat on the skin without denting it.
+- **Expecting accuracy at the extremes.** Very muscular people with thick necks can read too low, and people with a lot of abdominal fat can read too high, because the formula was fitted to service members of typical build.
+- **Comparing methods week to week.** Switching between a smart scale, calipers and the tape mixes errors. Track one method over time.

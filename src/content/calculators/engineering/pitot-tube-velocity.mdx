@@ -1,11 +1,11 @@
 ---
 title: Pitot Tube Velocity Calculator
-description: Calculate air or liquid velocity from pitot tube differential pressure — and the flow in a duct or pipe.
+description: "Calculate air or liquid velocity from Pitot tube differential pressure, density and probe coefficient, with Pa and inH2O tables and hot gas corrections."
 category: engineering
 intro: "A Pitot tube measures flow velocity from the difference between the total pressure facing the flow and the static pressure. This Pitot tube velocity calculator turns that velocity pressure, the fluid density and the probe coefficient into velocity, or works back to the expected pressure.\n\nHVAC balancing technicians, stack testers and flow engineers use it on ducts, chimneys and pipes, and an [averaging Pitot tube](https://www.instrumentationblog.in/averaging-pitot-tube-working-principle/) extends the idea to pipe flow."
 keywords: [pitot tube, velocity pressure, air velocity, duct velocity, dynamic pressure, airflow, anemometer]
 published: 2026-10-27
-updated: 2026-11-21
+updated: 2026-12-07
 variables:
   - { id: dP, label: Velocity (dynamic) pressure, family: pressure, unit: Pa, imperialUnit: inH2O, default: 500, min: 0 }
   - { id: rho, label: Fluid density, family: density, unit: kgm3, imperialUnit: lbft3, default: 1.2, min: 0 }
@@ -29,7 +29,9 @@ faq:
     a: "Use the gas density at stack temperature and pressure. At 150 °C and atmospheric pressure, air-like flue gas is about 0.834 kg/m³, so 120 Pa on an S-type probe (C = 0.84) means 14.25 m/s."
   - q: "How do I convert inches of water to air velocity in feet per minute?"
     a: "For standard air, velocity in ft/min is about 4,005 × √(velocity pressure in inH₂O). A reading of 0.5 inH₂O gives about 2,836 ft/min."
-related: [engineering/pipe-flow-velocity, engineering/orifice-flow]
+  - q: "What is the lowest air velocity a Pitot tube can measure?"
+    a: "In practice about 3 m/s. At that speed the velocity pressure is only 5.4 Pa, so a gauge that resolves ±1 Pa leaves the velocity anywhere from 2.71 to 3.27 m/s. Below that, a thermal or vane anemometer is the better tool."
+related: [engineering/pipe-flow-velocity, engineering/orifice-flow, physics/bernoulli-equation, engineering/gas-flow-correction, engineering/air-changes-per-hour]
 ---
 
 ## How to use the Pitot tube velocity calculator
@@ -61,7 +63,7 @@ v = √(2 × 500 ÷ 1.2) = **28.9 m/s**
 A pitot tube measures **point** velocity. To get flow in a duct or pipe, either:
 
 - **Traverse** the duct: measure at many points across the area (log-Tchebycheff or equal-area method) and average the velocities.
-- **Estimate**: in fully developed turbulent pipe flow, average velocity is roughly 0.8–0.85 times the centreline velocity.
+- **Estimate**: in fully developed turbulent pipe flow, average velocity is roughly 0.8 to 0.85 times the centreline velocity.
 
 Then Q = average velocity × cross-section area.
 
@@ -117,6 +119,35 @@ US gauges and balancing reports often use inches of water column. For standard a
 | 0.5 inH₂O | 124.5 Pa | 14.41 m/s | 2,836 ft/min |
 | 1 inH₂O | 249.1 Pa | 20.38 m/s | 4,011 ft/min |
 | 2 inH₂O | 498.2 Pa | 28.81 m/s | 5,672 ft/min |
+
+## Same reading, different air temperature
+
+A Pitot tube senses velocity pressure, ½ρv², so the same gauge reading means a higher velocity in lighter, hotter air. For 250 Pa on a standard tube (C = 1) at 101.325 kPa, with density from the ideal gas law for dry air:
+
+| Air temperature | Density (kg/m³) | Velocity for 250 Pa (m/s) |
+|---|---|---|
+| 0 °C | 1.293 | 19.67 |
+| 20 °C | 1.204 | 20.38 |
+| 50 °C | 1.093 | 21.39 |
+| 100 °C | 0.946 | 22.99 |
+| 150 °C | 0.834 | 24.48 |
+| 200 °C | 0.746 | 25.89 |
+
+Between 20 °C and 200 °C the reading is unchanged, yet the true velocity rises from 20.38 to 25.89 m/s, 27% more. This is why oven exhausts, dryers and boiler stacks always need a measured gas temperature alongside the Pitot reading.
+
+## Pitot tubes in water
+
+In liquids the dynamic pressure is much larger for the same speed, because water is over 800 times denser than air. With water at 998 kg/m³:
+
+| Velocity (m/s) | Dynamic pressure (Pa) | Head (mm of water) |
+|---|---|---|
+| 0.5 | 124.8 | 12.7 |
+| 1.0 | 499.0 | 51.0 |
+| 1.5 | 1,122.8 | 114.7 |
+| 2.0 | 1,996.0 | 203.9 |
+| 3.0 | 4,491.0 | 458.9 |
+
+A reading of 2,000 Pa therefore means 2.00 m/s. The head column is simply v² ÷ 2g, the height the water would rise in an open tube facing the flow, which is how Henri Pitot first measured river currents.
 
 ## How it is measured in practice
 

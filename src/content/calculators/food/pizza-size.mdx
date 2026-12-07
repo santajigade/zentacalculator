@@ -2,10 +2,10 @@
 title: Pizza Size & Value Calculator
 description: "Compare two pizzas by area and price per square inch to see which one is the better deal. Free online pizza size & value calculator with formula and examples."
 category: food
-intro: "Pizza area grows with the square of the diameter, so a larger pizza is often much better value than it looks. This free pizza size & value calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Pizza area grows with the square of the diameter, so a slightly larger pizza holds a lot more food. This pizza size calculator works out the area of two pizzas, how much more one gives and which is cheaper per square inch.\n\nFamilies and office organisers use it to choose between two mediums and one large, and pizzeria owners use it to check that their menu prices stay fair across sizes."
 keywords: [pizza size calculator, pizza area, which pizza is better value, price per square inch, two medium vs one large]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: d1, label: Pizza A diameter, family: length, unit: in, default: 12, min: 0 }
   - { id: p1, label: Pizza A price, family: currency, default: 12, min: 0, decimals: 2 }
@@ -31,6 +31,10 @@ faq:
     a: "No. One 16-inch pizza is about 201 in², while two 12-inch pizzas are about 226 in²."
   - q: "How much bigger is a 14-inch than a 12-inch pizza?"
     a: "About 36% more area."
+  - q: "How do I compare a square or rectangular pizza with a round one?"
+    a: "Work out the rectangle as length × width and compare it with π × radius² of the round one. A 16-inch round pizza has about 201 in², the same as a 14.2-inch square."
+  - q: "What price would make the larger pizza a fair deal?"
+    a: "Multiply the smaller pizza's price per square inch by the larger area. With 12 inches for 12, a fair 16-inch price is 21.33."
 related: [construction/square-footage, math/circle, everyday-life/unit-price]
 ---
 
@@ -72,3 +76,40 @@ Area grows with the square of the diameter. A 16-inch pizza has 78% more pizza t
 ## Crust matters
 
 A larger pizza has proportionally less crust, so more of the area is topped. For crust lovers, smaller pizzas give more crust per person.
+
+## Worked example with the default inputs
+
+Pizza A is 12 inches for 12; pizza B is 16 inches for 18.
+
+1. Area A = π × 6² = **113.1 in²**; area B = π × 8² = **201.1 in²**
+2. B has 201.1 ÷ 113.1 minus 1 = **77.8% more pizza**
+3. Price per square inch: A = 12 ÷ 113.1 = 0.1061; B = 18 ÷ 201.1 = 0.0895
+4. B is 1 minus 0.0895 ÷ 0.1061 = **15.6% cheaper** per square inch
+
+At A's price per square inch, a fair price for the 16-inch would be 21.33, so paying 18 saves 3.33. Two 12-inch pizzas give 226 in² for 24, which is more food than one 16-inch but costs 6 more.
+
+## Fair price by size (matching 12 inches for 12) and topped share
+
+| Diameter | Area | Same value price | Share inside a 1 in crust |
+|---|---|---|---|
+| 8 in | 50 in² | 5.33 | 56% |
+| 10 in | 79 in² | 8.33 | 64% |
+| 12 in | 113 in² | 12.00 | 69% |
+| 14 in | 154 in² | 16.33 | 73% |
+| 16 in | 201 in² | 21.33 | 77% |
+| 18 in | 254 in² | 27.00 | 79% |
+| 20 in | 314 in² | 33.33 | 81% |
+
+If a menu price is below the middle column, that size is better value than the 12-inch. The last column shows why big pizzas feel more filling: more of the area sits inside the crust.
+
+## Ordering for a group
+
+Plan by area, not by number of pizzas. A hungry adult eats about three slices of a 14-inch pizza, roughly 58 in². Multiply by the number of people and divide by the area of the size you are ordering, then round up.
+
+## Common mistakes
+
+- **Comparing diameters instead of areas.** 16 inches is only a third more than 12 inches across but about 78% more pizza.
+- **Assuming two smalls equal one large.** Two 8-inch pizzas have 101 in², just half of one 16-inch.
+- **Mixing inches and centimetres.** A "30 cm" pizza is about 11.8 in, not 12; enter both sizes in the same unit.
+- **Treating a square pizza as round.** Use side × side; a 14.2 inch square has the same area as a 16-inch round pizza.
+- **Ignoring delivery fees and deals.** A per-order fee makes one large order cheaper than several small ones.

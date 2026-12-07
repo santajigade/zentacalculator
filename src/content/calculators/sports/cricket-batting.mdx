@@ -2,10 +2,10 @@
 title: Cricket Batting Average & Strike Rate Calculator
 description: Calculate a batter's average, strike rate and boundary percentage from runs, dismissals and balls faced.
 category: sports
-intro: "Batting average and strike rate show how many runs a cricketer scores and how quickly they score them. This free cricket batting average & strike rate calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Batting average shows how many runs a cricketer scores per dismissal, and strike rate shows how quickly those runs come. This cricket batting average calculator works out both from runs, dismissals and balls faced, or solves for any value you leave blank.\n\nPlayers, club statisticians, coaches and fantasy cricket fans use it to update season figures after each innings, compare batters across formats and see how one big score moves a career average."
 keywords: [batting average, strike rate, cricket batting, batting stats, runs per dismissal]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: runs, label: Runs scored, default: 1240, min: 0 }
   - { id: outs, label: Times dismissed, default: 28, min: 0.0001 }
@@ -19,11 +19,15 @@ faq:
   - q: "How is batting average calculated?"
     a: "Total runs divided by the number of times the batter was out. Not-out innings add runs but not dismissals."
   - q: "What is strike rate?"
-    a: "Runs scored per 100 balls faced — a measure of scoring speed."
+    a: "Runs scored per 100 balls faced, a measure of scoring speed."
   - q: "What is a good batting average?"
     a: "In Test cricket, an average above 40 is very good and above 50 is world class."
   - q: "What is a good strike rate in T20?"
-    a: "Around 130–150 or higher for top-order batters."
+    a: "Around 130 to 150 or higher for top-order batters."
+  - q: "Does retiring hurt count as a dismissal?"
+    a: "No. A batter who retires hurt or ill and does not return is recorded as retired not out, so the runs count and no dismissal is added. A batter who retires for any other reason without the umpire's consent is retired out, which counts as a dismissal."
+  - q: "How many runs do I need to lift my average to 50?"
+    a: "Multiply the target by the dismissals after the innings and subtract current runs. With 1,240 runs and 28 outs, reaching 50 needs 210 runs if dismissed next time, or 160 if not out."
 related: [sports/cricket-run-rate, sports/bowling-economy]
 ---
 
@@ -46,9 +50,9 @@ Enter **runs**, **dismissals** and **balls faced**. The batting average and stri
 
 | Format | Good average | Good strike rate |
 |---|---|---|
-| Test | 40+ (50+ is elite) | 50–60 |
-| ODI | 35+ (45+ is elite) | 85–100 |
-| T20 | 25–30+ | 130–150+ |
+| Test | 40+ (50+ is elite) | 50 to 60 |
+| ODI | 35+ (45+ is elite) | 85 to 100 |
+| T20 | 25 to 30+ | 130 to 150+ |
 
 Strike rate matters more in shorter formats; average matters more in Tests.
 
@@ -68,3 +72,50 @@ Strike rate counts legal deliveries faced. Wides do not count as balls faced; no
 | Dot ball % | Share of balls with no run |
 | Conversion rate | 50s turned into 100s |
 | Highest score | Best single innings |
+
+## Worked example with the default figures
+
+A batter has made 1,240 runs in 35 innings, was not out 7 times and faced 980 legal balls.
+
+1. Dismissals = 35 innings minus 7 not outs = **28**
+2. Average = 1,240 ÷ 28 = 44.2857, shown as **44.29**
+3. Strike rate = 1,240 ÷ 980 × 100 = **126.53** runs per 100 balls
+4. Balls per dismissal = 980 ÷ 28 = **35**, so the batter survives about 35 balls on average
+5. If 100 fours and 25 sixes were hit, boundary runs = 400 + 150 = 550, which is **44.4%** of all runs
+
+Runs per innings (35.4) is lower than the average because the seven not outs add runs without adding dismissals.
+
+## Runs needed to reach a target average
+
+Starting from 1,240 runs and 28 dismissals, the next innings needs these scores:
+
+| Target average | Runs needed if dismissed | Runs needed if not out |
+|---|---|---|
+| 45 | 65 | 20 |
+| 46 | 94 | 48 |
+| 48 | 152 | 104 |
+| 50 | 210 | 160 |
+
+A not out innings is far cheaper because the dismissal count stays at 28. Late in a career one innings barely moves the average, which is why long careers settle into a steady figure.
+
+## How the same average plays in each format
+
+| Format | Typical good strike rate | Balls per dismissal at a 44.29 average |
+|---|---|---|
+| Test | 55 | 81 balls |
+| ODI | 90 | 49 balls |
+| T20 | 135 | 33 balls |
+
+A Test batter with this average occupies the crease for well over a session, while a T20 batter with the same average needs only about 33 balls, so the two numbers must be read together.
+
+## Where the figures come from
+
+Club scorers keep balls faced in the batting section of the scorebook, ticking each legal delivery the striker receives, and most scoring apps total them automatically. Official averages are kept separately for each format and level, so Test, ODI, T20 International, first class and domestic T20 figures are never added together.
+
+## Common mistakes
+
+- **Dividing by innings instead of dismissals.** 1,240 ÷ 35 = 35.43, which understates the true average of 44.29.
+- **Counting wides as balls faced.** Wides are not balls faced by the striker, but no-balls are, so a strike rate built from overs bowled is wrong.
+- **Treating retired hurt as out.** A batter who retires hurt and does not come back is recorded as retired not out, which adds no dismissal.
+- **Judging from a handful of innings.** After 5 innings one score of 100 can swing the average by 20 or more runs.
+- **Mixing formats.** A T20 strike rate of 126 is ordinary, while the same figure in Test cricket would be extraordinary.

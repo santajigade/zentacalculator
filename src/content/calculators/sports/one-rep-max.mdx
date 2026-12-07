@@ -2,10 +2,10 @@
 title: One-Rep Max (1RM) Calculator
 description: Estimate your one-rep max from the weight and reps you can lift, with training percentages.
 category: sports
-intro: "Your one-rep max is the heaviest weight you can lift once. Estimating it from a lighter set helps plan strength training safely."
+intro: "Your one-rep max (1RM) is the heaviest load you can lift once with good form. This one-rep max calculator estimates it from a lighter set using the Epley formula, then gives the weights for 80% and 70% of that maximum.\n\nLifters, coaches and physiotherapists use it to set training loads for squats, bench presses and deadlifts without the injury risk of testing a true single, and to track strength between training blocks."
 keywords: [one rep max, 1rm calculator, max lift, epley formula, bench press max, squat max, strength training]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: w, label: Weight lifted, family: mass, unit: kg, imperialUnit: lb, default: 80, min: 0 }
@@ -18,16 +18,20 @@ equations:
   - w80 = rm * 0.8
   - w70 = rm * 0.7
 faq:
-  - q: How is one-rep max estimated?
-    a: This uses the Epley formula, 1RM = weight × (1 + reps ÷ 30). It is most accurate for sets of 2–10 reps.
+  - q: "How is one-rep max estimated?"
+    a: "This uses the Epley formula, 1RM = weight × (1 + reps ÷ 30). It is most accurate for sets of 2 to 10 reps."
   - q: Is it safe to test a true 1RM?
     a: Maximal lifts carry injury risk. Estimating from a submaximal set is safer, especially for beginners. Always use a spotter.
-  - q: What percentage for strength vs hypertrophy?
-    a: Roughly 80–90% of 1RM for strength (3–6 reps) and 65–80% for muscle growth (6–12 reps).
+  - q: "What percentage for strength vs hypertrophy?"
+    a: "Roughly 80 to 90% of 1RM for strength (3 to 6 reps) and 65 to 80% for muscle growth (6 to 12 reps)."
   - q: "How do I estimate my 1RM?"
-    a: "Lift a weight for as many good reps as possible (ideally 2–6), then enter the weight and reps. The calculator uses the Epley formula."
+    a: "Lift a weight for as many good reps as possible (ideally 2 to 6), then enter the weight and reps. The calculator uses the Epley formula."
   - q: "What percentage of 1RM is 10 reps?"
     a: "About 75% using the Epley formula."
+  - q: "Can I use this for pull-ups or dips?"
+    a: "Yes, if you count total load. Add body weight and any added weight, for example 75 kg body weight plus a 10 kg belt for 6 reps gives 85 × 1.2 = 102 kg total, so the added load at a true max is about 27 kg."
+  - q: "How often should I re-estimate my 1RM?"
+    a: "Once per training block, typically every 4 to 8 weeks. Strength changes slowly, and testing too often adds fatigue without changing the training loads much."
 related: [health/calories-burned, sports/jump-height]
 ---
 
@@ -66,31 +70,80 @@ Enter the **weight** and the number of **reps** you completed with good form. Yo
 | Brzycki | w × 36 ÷ (37 − r) |
 | Lombardi | w × r<sup>0.1</sup> |
 
-For 100 kg × 6 reps: Epley 120 kg, Brzycki 116 kg, Lombardi 120 kg. They agree best at 2–6 reps.
+For 100 kg × 6 reps: Epley 120 kg, Brzycki 116 kg, Lombardi 120 kg. They agree best at 2 to 6 reps.
 
 ## Accuracy
 
-1RM estimates are most accurate from sets of **2–6 reps** taken close to failure. Above 10 reps, estimates become less reliable because endurance plays a larger role.
+1RM estimates are most accurate from sets of **2 to 6 reps** taken close to failure. Above 10 reps, estimates become less reliable because endurance plays a larger role.
 
 ## Training zones
 
 | Goal | % of 1RM | Reps |
 |---|---|---|
-| Strength | 85–100% | 1–5 |
-| Hypertrophy (muscle size) | 65–85% | 6–12 |
+| Strength | 85 to 100% | 1 to 5 |
+| Hypertrophy (muscle size) | 65 to 85% | 6 to 12 |
 | Muscular endurance | under 65% | 15+ |
 
 ## Safety
 
-Testing a true 1RM carries injury risk. Use a spotter or safety bars, warm up properly, and consider estimating from a heavy set of 3–5 instead.
+Testing a true 1RM carries injury risk. Use a spotter or safety bars, warm up properly, and consider estimating from a heavy set of 3 to 5 instead.
 
 ## Training percentages
 
 | % of 1RM | Typical reps |
 |---|---|
 | 95% | 2 |
-| 90% | 3–4 |
-| 85% | 5–6 |
-| 80% | 7–8 |
-| 75% | 9–10 |
-| 70% | 11–12 |
+| 90% | 3 to 4 |
+| 85% | 5 to 6 |
+| 80% | 7 to 8 |
+| 75% | 9 to 10 |
+| 70% | 11 to 12 |
+
+## Worked example with the default set
+
+A lifter benches 80 kg for 6 clean reps.
+
+1. 1RM = 80 × (1 + 6 ÷ 30) = 80 × 1.2 = **96.0 kg**
+2. 80% of 1RM = 96 × 0.8 = **76.8 kg**, a load for sets of about 8
+3. 70% of 1RM = 96 × 0.7 = **67.2 kg**, a load for sets of about 12
+4. Cross check: Brzycki gives 80 × 36 ÷ 31 = 92.9 kg and Lombardi gives 80 × 6<sup>0.1</sup> = 95.7 kg
+
+The three estimates sit within 3.1 kg of each other, so a working 1RM of about 95 kg is a sensible figure to plan from.
+
+## Training loads from a 96 kg max
+
+Barbells load in 2.5 kg steps with 1.25 kg plates on each side, so each target is rounded to the nearest 2.5 kg:
+
+| % of 1RM | Exact load | Bar load | Typical reps |
+|---|---|---|---|
+| 95% | 91.2 kg | 90.0 kg | 1 to 2 |
+| 90% | 86.4 kg | 87.5 kg | 3 |
+| 85% | 81.6 kg | 82.5 kg | 4 to 5 |
+| 80% | 76.8 kg | 77.5 kg | 6 to 8 |
+| 75% | 72.0 kg | 72.5 kg | 8 to 10 |
+| 70% | 67.2 kg | 67.5 kg | 10 to 12 |
+| 60% | 57.6 kg | 57.5 kg | warm up |
+| 50% | 48.0 kg | 47.5 kg | warm up |
+
+## How far the formulas drift apart
+
+| Set | Epley | Brzycki | Lombardi | Spread |
+|---|---|---|---|---|
+| 80 kg × 3 | 88.0 kg | 84.7 kg | 89.3 kg | 4.6 kg |
+| 80 kg × 5 | 93.3 kg | 90.0 kg | 94.0 kg | 4.0 kg |
+| 80 kg × 8 | 101.3 kg | 99.3 kg | 98.5 kg | 2.8 kg |
+| 80 kg × 10 | 106.7 kg | 106.7 kg | 100.7 kg | 6.0 kg |
+
+The spread grows with reps, which is why a set of 3 to 5 gives a more trustworthy estimate than a set of 10.
+
+## Running a test set
+
+Warm up with an empty bar, then sets at about 50%, 70% and 85% of the expected max with few reps. Pick a load you expect to lift 3 to 6 times, stop when bar speed slows sharply or form breaks, and record only the clean reps. Re-estimate every training block, usually every 4 to 8 weeks, rather than every session.
+
+## Common mistakes
+
+- **Counting grinders and cheat reps.** A rep with a bounce off the chest or a half squat inflates the estimate; enter only reps you would count in competition.
+- **Estimating from sets of 12 or more.** Endurance takes over and the formulas disagree by several kilograms.
+- **Using one lift's 1RM for another.** A bench press max says nothing about the overhead press or incline bench.
+- **Testing when tired.** A set done at the end of a session or after poor sleep underestimates the true max.
+- **Planning every set at 90% or more.** Most training volume belongs in the 70% to 85% range; heavy singles are occasional.

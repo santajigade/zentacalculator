@@ -1,11 +1,11 @@
 ---
 title: Fuel Cost Calculator (Trip Cost)
-description: Calculate the fuel needed and the cost of a trip from distance, fuel consumption and fuel price — and split it between passengers.
+description: "Calculate the fuel needed and the cost of a trip from distance, fuel consumption in L/100 km and fuel price, then split the cost between passengers."
 category: everyday-life
-intro: "The fuel cost of a trip depends on the distance, your vehicle's mileage and the fuel price. It is useful for planning journeys and splitting costs."
+intro: "The fuel cost of a car journey comes down to three numbers: distance, how much fuel the car uses per 100 km and the price per litre. This fuel cost calculator turns them into litres needed, total trip cost and the share for each passenger.\n\nDrivers use it to budget road trips and holidays, car sharers to split costs fairly, and small businesses to estimate the running cost of delivery runs and site visits."
 keywords: [fuel cost calculator, trip cost, petrol cost, gas cost, road trip, fuel consumption, l/100km]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: d, label: Trip distance, family: length, unit: km, imperialUnit: mi, default: 350, min: 0 }
@@ -22,12 +22,16 @@ equations:
 faq:
   - q: "How do I calculate fuel cost?"
     a: "Fuel needed = distance × consumption ÷ 100. Cost = fuel needed × price per litre."
-  - q: "My car shows mpg — what do I enter?"
-    a: "Convert with the fuel economy converter. 30 US mpg ≈ 7.84 L/100 km."
+  - q: "My car shows mpg. What do I enter?"
+    a: "Convert it to L/100 km with the fuel economy converter. 30 US mpg is about 7.84 L/100 km."
   - q: "Should I include the return journey?"
-    a: "Yes — enter the total distance for a round trip."
+    a: "Yes. Enter the total distance for a round trip."
   - q: "How much fuel does a car use per km?"
     a: "Divide L/100 km by 100. A car using 7 L/100 km uses 0.07 litres per kilometre."
+  - q: "How do I measure my real fuel consumption?"
+    a: "Fill the tank to the top, reset the trip meter, drive normally, then fill to the top again. Divide the litres added by the kilometres driven and multiply by 100: 42.3 L after 612 km is 6.91 L/100 km."
+  - q: "Why is my trip more expensive than the calculator says?"
+    a: "Real consumption is often higher than the brochure figure because of speed, traffic, cold starts and loads. If the car uses 15% more than 7 L/100 km, the 350 km trip costs 45.08 instead of 39.20."
 related: [everyday-life/fuel-economy, everyday-life/electricity-cost, physics/speed-distance-time]
 ---
 
@@ -88,3 +92,38 @@ The “people sharing” field divides fuel equally. For long trips, many groups
 - Drive smoothly — harsh acceleration uses much more fuel.
 - Reduce speed on motorways: drag rises sharply above about 90 km/h.
 - Remove roof racks when not in use.
+
+## Worked example: a shared return trip
+
+The default inputs give 24.5 L and 39.20 for a one-way 350 km trip. For a weekend away with four people, the return journey doubles the distance:
+
+1. Fuel = 700 × 7 ÷ 100 = **49 L**
+2. Cost = 49 × 1.60 = **78.40**
+3. Per person = 78.40 ÷ 4 = **19.60**
+
+Each kilometre costs 0.112 in fuel at these figures, which is a handy number for quick checks on shorter detours.
+
+## Trip cost by distance
+
+7 L/100 km and 1.60 per litre:
+
+| Distance | Fuel | Cost | Per person (2) | Per person (4) |
+|---|---|---|---|---|
+| 25 km | 1.75 L | 2.80 | 1.40 | 0.70 |
+| 50 km | 3.50 L | 5.60 | 2.80 | 1.40 |
+| 100 km | 7.00 L | 11.20 | 5.60 | 2.80 |
+| 250 km | 17.50 L | 28.00 | 14.00 | 7.00 |
+| 500 km | 35.00 L | 56.00 | 28.00 | 14.00 |
+| 1,000 km | 70.00 L | 112.00 | 56.00 | 28.00 |
+
+## Finding your car's real consumption
+
+The trip computer and the official figure are both estimates. The brim-to-brim method is more honest: fill up, reset the trip meter, drive at least a few hundred kilometres, fill up again and divide. For example 42.3 L after 612 km is 6.91 L/100 km. Repeat it two or three times across normal driving, because one tank of motorway cruising or city traffic can be unrepresentative.
+
+## Common mistakes
+
+- **Entering km per litre in the L/100 km box.** 14 km/L is 7.1 L/100 km, not 14; a higher km/L figure means lower consumption.
+- **Using mpg from a different country.** A UK gallon is 4.546 L and a US gallon 3.785 L, so 40 mpg means different things.
+- **Pricing the wrong fuel.** Premium petrol and diesel prices differ, and motorway service stations often charge more than town stations.
+- **Leaving out the return leg.** Enter the full round-trip distance unless you are only splitting one direction.
+- **Splitting by fuel alone.** Tolls, parking and ferry fares can be larger than the fuel bill on some routes; share them separately.

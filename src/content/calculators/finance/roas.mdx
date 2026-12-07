@@ -2,10 +2,10 @@
 title: ROAS Calculator (Return on Ad Spend)
 description: Calculate ROAS, ad profit and break-even ROAS from ad spend, revenue and margin — for Google, Meta and other paid campaigns.
 category: finance
-intro: "Return on ad spend measures the revenue earned for every rupee or dollar spent on advertising. It is the key efficiency metric for paid campaigns. This free ROAS calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Return on ad spend is the revenue a campaign brings in for each unit of currency spent on ads. This ROAS calculator works out ROAS, profit after ad spend, marketing ROI and the break-even ROAS set by your gross margin.\n\nPerformance marketers, store owners and agencies use it to decide which Google, Meta or marketplace campaigns to scale, which to cut, and what ROAS target a product can actually afford."
 keywords: [roas calculator, return on ad spend, break even roas, roas formula, ad spend calculator, google ads roas, facebook ads roas, marketing roi]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: sp, label: Ad spend, family: currency, default: 1000, min: 0.01, decimals: 2 }
@@ -29,6 +29,10 @@ faq:
     a: "The ROAS at which gross profit exactly covers ad spend: 1 ÷ gross margin. At a 40% margin, break-even ROAS is 2.5×."
   - q: What is the difference between ROAS and ROI?
     a: ROAS uses revenue; ROI uses profit. A campaign can have a 3× ROAS and still lose money if margins are thin.
+  - q: "What is incremental or marginal ROAS?"
+    a: "It is the extra revenue divided by the extra spend when a budget changes. Raising spend from 1,000 to 2,000 and revenue from 4,000 to 6,400 gives an incremental ROAS of 2.4×, below the 2.5× break-even, so the increase lost money."
+  - q: "Should ROAS include GST, VAT or shipping fees?"
+    a: "No. Use revenue after discounts and excluding taxes and delivery charges collected from customers. Including them overstates ROAS and can make a loss making campaign look profitable."
 related: [finance/customer-lifetime-value, finance/ad-metrics, finance/profit-margin, finance/roi]
 ---
 
@@ -80,3 +84,43 @@ ROAS looks only at the first purchase. If customers buy again, the true return i
 - Increase average order value with bundles and upsells.
 - Cut spend on keywords, audiences and placements below break-even.
 - Track ad metrics such as CTR and CPC with the [ad metrics calculator](/finance/ad-metrics/).
+
+## Worked example: is it worth doubling the budget?
+
+The default campaign spends 1,000, earns 4,000 and has a 40% margin, so ROAS is **4.0×** and profit after ad spend is **600**.
+
+Suppose the budget is doubled to 2,000 and, as usually happens, the extra spend reaches less interested buyers, so the blended ROAS drops to 3.2×:
+
+- Revenue = 2,000 × 3.2 = 6,400
+- Profit = 6,400 × 0.40 − 2,000 = **560**
+- Incremental ROAS on the extra 1,000 = (6,400 − 4,000) ÷ 1,000 = **2.4×**
+
+A blended 3.2× still looks healthy, but the extra spend returned only 2.4×, below the 2.5× break-even, and profit fell from 600 to 560. Judge budget increases by the ROAS of the extra spend, not the campaign average.
+
+## Profit per 1,000 of spend at a 40% margin
+
+| ROAS | Revenue | Profit after ad spend | Marketing ROI |
+|---|---|---|---|
+| 1.5× | 1,500 | -400 | -40% |
+| 2.0× | 2,000 | -200 | -20% |
+| 2.5× | 2,500 | 0 | 0% |
+| 3.0× | 3,000 | 200 | 20% |
+| 4.0× | 4,000 | 600 | 60% |
+| 5.0× | 5,000 | 1,000 | 100% |
+| 6.0× | 6,000 | 1,400 | 140% |
+
+Every step of 1× above break-even adds 400 of profit per 1,000 spent at this margin.
+
+## Getting honest inputs
+
+- **Revenue:** use net sales value excluding GST or VAT and shipping charged to the customer, after discounts.
+- **Margin:** take selling price minus product cost, packaging, payment fees and fulfilment. A 50% product markup is not a 50% margin.
+- **Returns:** if 15% of revenue is refunded and the goods cannot be resold, the default campaign's profit drops from 600 to **360**.
+
+## Common mistakes
+
+- **Reading platform ROAS as true ROAS.** Each ad platform counts the sales it touched, so the totals across platforms often add up to more than the shop actually sold. Check against store or accounting data.
+- **Including tax and shipping in revenue.** GST, VAT and delivery fees are not income for the business and inflate ROAS.
+- **Using markup instead of margin.** Break-even ROAS is 1 ÷ margin. A product bought at 60 and sold at 100 has a 40% margin, not 67%.
+- **Scaling on average ROAS.** As shown above, the last unit of spend can lose money while the average still looks profitable.
+- **Judging too early.** A few days of data or a handful of orders can swing ROAS widely. Wait for enough conversions before cutting or scaling.

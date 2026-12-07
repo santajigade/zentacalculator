@@ -1,11 +1,11 @@
 ---
 title: Square Root Calculator
-description: Find the square root, cube root and square of any number — with a table of perfect squares and simplified radicals.
+description: "Find the square root, cube root and square of any number, with tables of perfect squares, simplified radicals and Newton's method steps."
 category: math
-intro: "A square root is the number that, multiplied by itself, gives the original number. Square roots appear in geometry, statistics and physics."
+intro: "A square root is the number that gives the original value when multiplied by itself, so the square root of 49 is 7. This square root calculator also returns the cube root and the square, and works backwards from a known root.\n\nStudents use it to check homework and simplify radicals, while engineers, builders and analysts need roots for diagonals, RMS values, standard deviations and sizes found from an area."
 keywords: [square root calculator, square root, sqrt, cube root calculator, root calculator, perfect squares, simplify square root]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: x, label: Number, default: 50, min: 0 }
@@ -26,6 +26,10 @@ faq:
     a: It is not a real number. √−1 is the imaginary unit i, so √−9 = 3i.
   - q: What are perfect squares?
     a: Whole numbers whose square roots are whole numbers, such as 1, 4, 9, 16, 25 and 36.
+  - q: "How do I simplify a square root?"
+    a: "Find the largest perfect square that divides the number, take its root outside and leave the rest under the sign. For 98 the largest square factor is 49, so √98 = 7√2."
+  - q: "Why does a square root have two answers?"
+    a: "Both 7.07 and minus 7.07 square to 50, so the equation x² = 50 has two solutions. The symbol √ by convention means only the positive (principal) root."
 related: [math/exponent, math/pythagorean-theorem, math/logarithm, math/quadratic-equation]
 ---
 
@@ -87,3 +91,54 @@ Find the two perfect squares around the number. √50 lies between √49 = 7 and
 ## Where square roots appear
 
 The [Pythagorean theorem](/math/pythagorean-theorem/), standard deviation, the quadratic formula, circle radius from area and RMS voltage all use square roots.
+
+## Worked example with the default input
+
+For the default number 50:
+
+- Square root: √50 = **7.0711**, because 7.0711 × 7.0711 = 50.0000.
+- Simplified radical: 50 = 25 × 2, so √50 = 5√2 = 5 × 1.41421 = 7.0711.
+- Cube root: ∛50 = **3.6840**, because 3.6840³ = 50.0000.
+- Square: 50² = **2,500**.
+
+### Newton's method from a guess of 7
+
+| Step | Estimate | Error |
+|---|---|---|
+| 0 | 7.0000000000 | 7.11e-02 |
+| 1 | 7.0714285714 | 3.61e-04 |
+| 2 | 7.0710678211 | 9.20e-09 |
+| 3 | 7.0710678119 | 0.00e+00 |
+
+Each step roughly doubles the number of correct digits, which is why calculators and computers use this method.
+
+## Simplified radicals and decimals
+
+| n | Simplest form | √n |
+|---|---|---|
+| 8 | 2√2 | 2.8284 |
+| 12 | 2√3 | 3.4641 |
+| 18 | 3√2 | 4.2426 |
+| 20 | 2√5 | 4.4721 |
+| 27 | 3√3 | 5.1962 |
+| 32 | 4√2 | 5.6569 |
+| 45 | 3√5 | 6.7082 |
+| 50 | 5√2 | 7.0711 |
+| 75 | 5√3 | 8.6603 |
+| 98 | 7√2 | 9.8995 |
+| 200 | 10√2 | 14.1421 |
+
+## Square roots in practice
+
+- **Square plot from its area.** A 50 m² square floor has sides of √50 = 7.07 m.
+- **Diagonal of a square.** A square with 5 m sides has a diagonal of 5√2 = 7.07 m, the same number as √50, since the diagonal squared is 25 + 25.
+- **Scaling by area.** Doubling the area of a square or circle multiplies its side or radius by √2, about 1.414, not by 2.
+- **Statistics.** A standard deviation is the square root of the variance, so a variance of 50 gives a spread of about 7.07.
+
+## Common mistakes
+
+- **Splitting a root over a sum.** √(9 + 16) = 5, while √9 + √16 = 7.
+- **Forgetting the negative root when solving equations.** x² = 50 has two solutions, about ±7.07, even though √50 itself means the positive one.
+- **Stopping simplification too early.** √72 = 2√18 is not finished; the largest square factor is 36, giving 6√2.
+- **Confusing the square root with dividing by 2.** Half of 50 is 25, but √50 is about 7.07.
+- **Taking the even root of a negative number on a real calculator.** √(negative) is imaginary; the cube root of a negative number is real, for example ∛(−27) = −3.

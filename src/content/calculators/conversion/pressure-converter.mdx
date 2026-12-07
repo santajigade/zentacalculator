@@ -1,11 +1,11 @@
 ---
 title: Pressure Converter
-description: Convert bar, psi, kPa, MPa, atm, mbar, mmHg, inH₂O and mH₂O — for instruments, tyres, hydraulics and weather.
+description: "Convert pressure between bar, psi, kPa, MPa, atm, mbar, mmHg, inH2O and mH2O for gauges, transmitters, tyres, hydraulics and weather data."
 category: conversion
-intro: "Pressure gauges and transmitters read in bar, psi, kPa, MPa, mmHg, inches or metres of water and more. Converting quickly and correctly is part of everyday instrumentation work."
+intro: "Pressure is force per unit area, but gauges, transmitters and datasheets quote it in bar, psi, kPa, MPa, mmHg or a column of water. This pressure conversion calculator converts one value into all nine units at once.\n\nInstrument technicians use it to match a transmitter range to the plant drawing, mechanics check tyre and hydraulic settings, and engineers read datasheets written in another unit system."
 keywords: [pressure converter, bar to psi, psi to bar, kpa to psi, mbar, inh2o, pressure unit conversion, mmhg]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: u0, label: Bar, family: pressure, unit: bar, default: 1, min: 0 }
@@ -35,6 +35,10 @@ faq:
     a: "Yes. 1 mbar = 1 hPa = 100 Pa."
   - q: "How many kPa is 1 atm?"
     a: "1 standard atmosphere is 101.325 kPa."
+  - q: "How do I convert kg/cm² to bar?"
+    a: "Multiply by 0.98067. One kilogram-force per square centimetre is 98,066.5 Pa, so 10 kg/cm² is 9.8066 bar."
+  - q: "How many inches of water are in 1 psi?"
+    a: "About 27.68 inH₂O at the 4 °C reference, so a 0 to 1 psi draft range is 0 to 27.7 inH₂O."
 related: [biology/water-potential, conversion/psi-to-bar, engineering/hydrostatic-pressure, engineering/4-20ma-scaling]
 ---
 
@@ -125,3 +129,48 @@ Most gauges read **gauge pressure** (barg, psig) — relative to the surrounding
 | HVAC and draft | Pa, inH₂O |
 
 The inH₂O value here uses water at 4 °C (the conventional reference); some industries use 60 °F or 68 °F, which differ by about 0.2%.
+
+## Worked example with the default value
+
+The calculator opens at **1 bar**, which is exactly 100,000 Pa. Each other unit is that pascal value divided by the size of the unit in pascals:
+
+| Unit | Size in Pa | 1 bar equals |
+|---|---|---|
+| psi | 6894.7573 | 14.50377 psi |
+| kPa | 1,000 | 100 kPa |
+| MPa | 1,000,000 | 0.1 MPa |
+| mbar | 100 | 1000 mbar |
+| atm | 101,325 | 0.986923 atm |
+| mmHg | 133.3224 | 750.06 mmHg |
+| inH₂O (4 °C) | 249.089 | 401.46 inH₂O |
+| mH₂O | 9,806.65 | 10.1972 mH₂O |
+
+## Using it on a transmitter range
+
+A differential pressure transmitter on a filter is ranged 0 to 250 mbar, but the vendor sheet asks for the span in inches of water. 250 mbar is 25,000 Pa, and 25,000 ÷ 249.089 = **100.37 inH₂O**, so the span is entered as 0 to 100.4 inH₂O. A reading of 100 mbar on that range sits at 4 + 16 × 100 ÷ 250 = **10.4 mA** on the loop.
+
+## Low pressure and draft units
+
+Ventilation, burner draft and filter differential pressures are small, so they are quoted in Pa, mbar or water column rather than bar:
+
+| Pascals | mbar | inH₂O | mmH₂O | mmHg |
+|---|---|---|---|---|
+| 1 Pa | 0.01 mbar | 0.004 | 0.1 | 0.008 |
+| 10 Pa | 0.1 mbar | 0.040 | 1.0 | 0.075 |
+| 50 Pa | 0.5 mbar | 0.201 | 5.1 | 0.375 |
+| 100 Pa | 1 mbar | 0.401 | 10.2 | 0.750 |
+| 250 Pa | 2.5 mbar | 1.004 | 25.5 | 1.875 |
+| 500 Pa | 5 mbar | 2.007 | 51.0 | 3.750 |
+| 1,000 Pa | 10 mbar | 4.015 | 102.0 | 7.501 |
+| 2,500 Pa | 25 mbar | 10.037 | 254.9 | 18.752 |
+| 5,000 Pa | 50 mbar | 20.073 | 509.9 | 37.503 |
+
+A clean HVAC filter typically shows 50 to 125 Pa, roughly 0.2 to 0.5 inH₂O, and is usually changed when the drop doubles.
+
+## Common mistakes
+
+- **Mixing gauge and absolute values.** A vacuum gauge reading of 0.8 bar absolute is about 0.21 bar below atmosphere, not 0.8 bar of vacuum.
+- **Treating kgf/cm² as bar.** Older gauges marked kg/cm² read 0.98067 bar per unit, so copying the number straight across overstates the pressure by about 2%.
+- **Confusing mmHg with mmH₂O.** Mercury is about 13.6 times denser than water, so 1 mmHg is about 13.6 mmH₂O.
+- **Dropping a factor of 1,000 between bar and mbar.** A 25 mbar draft transmitter entered as 25 bar is a thousand times too large.
+- **Ignoring the water reference temperature.** inH₂O at 60 °F or 68 °F differs from the 4 °C value used here by about 0.2%, which matters on custody transfer meters.

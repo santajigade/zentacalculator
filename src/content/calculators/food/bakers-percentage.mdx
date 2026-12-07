@@ -2,10 +2,10 @@
 title: Baker's Percentage Calculator (Dough Hydration)
 description: Calculate dough ingredients from flour weight and baker's percentages — water (hydration), salt, yeast and more.
 category: food
-intro: "Baker's percentage expresses every ingredient as a percentage of the flour weight. It makes recipes easy to scale and shows dough hydration at a glance."
+intro: "In baker's percentage every ingredient is written as a share of the flour weight, with flour fixed at 100%. This baker's percentage calculator turns flour weight, hydration, salt and yeast percentages into gram weights and a total dough weight.\n\nHome bread bakers, pizza makers and bakery staff use it to scale a formula up or down without changing the dough, and to compare hydration between recipes at a glance."
 keywords: [bakers percentage, dough hydration, bread calculator, pizza dough, flour water ratio, sourdough hydration]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: f, label: Flour, family: mass, unit: g, default: 500, min: 0 }
   - { id: hp, label: Hydration (water), family: percent, unit: '%', default: 70, min: 0 }
@@ -31,6 +31,10 @@ faq:
     a: "The water weighs 70% of the flour weight — 350 g of water for 500 g of flour."
   - q: "How much salt should bread have?"
     a: "Usually 1.8–2.2% of the flour weight."
+  - q: "Does milk count toward hydration?"
+    a: "Mostly. Whole milk is about 87% water, so count about 87% of its weight as water when working out hydration."
+  - q: "How do I scale a dough to a target weight?"
+    a: "Add up all the percentages, divide the target dough weight by that total, and the result is the flour weight. For the default formula the total is 173%, so 1,000 g of dough needs 578 g of flour."
 related: [food/yeast-converter, food/recipe-scaler]
 ---
 
@@ -85,3 +89,40 @@ Baker's percentages work best by weight. A cup of flour can weigh 120–150 g de
 | Neapolitan pizza | 60–65% |
 | Rustic sourdough | 70–80% |
 | Ciabatta / focaccia | 75–85% |
+
+## Worked example with the default values
+
+500 g of flour at 70% hydration, 2% salt and 1% instant yeast:
+
+1. Water = 500 × 0.70 = **350 g**
+2. Salt = 500 × 0.02 = **10 g**
+3. Yeast = 500 × 0.01 = **5 g**
+4. Total dough = 500 + 350 + 10 + 5 = **865 g**
+
+## Worked example: four pizza balls
+
+For 4 balls of 250 g at 65% hydration, 2.8% salt and 0.2% yeast, the total percentage is 167.0%, so flour = 1,000 ÷ 1.670 = **595 g**, water **387 g**, salt **16.7 g** and yeast **1.2 g**. Weigh the salt and yeast on a scale that reads to 0.1 g, since a spoon cannot measure 1.2 g reliably.
+
+## Water and dough weight for 500 g flour
+
+| Hydration | Water | Total dough (2% salt, 1% yeast) |
+|---|---|---|
+| 55% | 275 g | 790 g |
+| 60% | 300 g | 815 g |
+| 65% | 325 g | 840 g |
+| 70% | 350 g | 865 g |
+| 75% | 375 g | 890 g |
+| 80% | 400 g | 915 g |
+| 85% | 425 g | 940 g |
+
+## Adding a levain
+
+A 100 g levain at 100% hydration holds 50 g of flour and 50 g of water. Added to the default dough, the true totals are 550 g flour and 400 g water, so the real hydration is 72.7%, not 70%.
+
+## Common mistakes
+
+- **Taking percentages of the total dough.** Every percentage is of the flour only; flour is always 100%.
+- **Leaving the levain out of hydration.** As above, a 100 g starter adds almost 3 points of hydration.
+- **Treating milk as water.** Whole milk is about 87% water, so 100 g of milk adds roughly 87 g of water to the hydration.
+- **Swapping yeast types at the same percentage.** Active dry yeast needs about 25% more weight than instant yeast.
+- **Measuring tiny amounts by spoon.** Salt and yeast at 1 to 2% are only a few grams in a home batch.

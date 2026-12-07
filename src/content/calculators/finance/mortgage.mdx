@@ -2,10 +2,10 @@
 title: Mortgage Calculator
 description: Calculate your monthly mortgage payment from home price, down payment, interest rate and term — plus total interest.
 category: finance
-intro: "A mortgage payment covers interest and repayment of the loan amount. The term and interest rate make a large difference to the total cost."
+intro: "A mortgage is repaid in equal monthly instalments that cover interest first and then a growing share of the loan. This mortgage calculator turns the home price, down payment, interest rate and term into the monthly principal and interest payment and the total interest.\n\nHome buyers use it to set a budget before viewing properties, and owners use it to compare refinancing, a shorter term or extra repayments."
 keywords: [mortgage calculator, home loan, monthly mortgage payment, down payment, house loan, interest rate, 30 year mortgage]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: H, label: Home price, family: currency, default: 400000, min: 0, decimals: 2 }
@@ -31,6 +31,10 @@ faq:
     a: Private mortgage insurance protects the lender when your down payment is under 20%. It usually costs 0.3–1.5% of the loan a year and can be removed once you reach 20% equity.
   - q: Should I choose 15 or 30 years?
     a: A 15-year loan has a higher payment but a lower rate and far less interest. A 30-year loan gives a lower payment and more flexibility. You can take 30 years and prepay to get some of the benefit of both.
+  - q: "How much of my first mortgage payment is interest?"
+    a: "On 320,000 at 6.5% over 30 years, 1,733.33 of the first 2,022.62 payment is interest and only 289.28 repays the loan."
+  - q: "What will I still owe after 10 years?"
+    a: "On the default loan, about 271,284 of the original 320,000, because early payments are mostly interest."
 related: [finance/stock-average, finance/loan-payment, finance/inflation, finance/savings-goal]
 ---
 
@@ -94,10 +98,41 @@ Many lenders use the **28/36 rule**: housing costs no more than 28% of gross mon
 
 ## Extra payments
 
-Paying one extra monthly payment a year on a 30-year loan at 6.5% shortens it by about 5–6 years and saves a large share of the interest. Check that your lender has no prepayment penalty first.
+Paying one extra monthly payment a year (about 168.55 added to each payment) on this 30-year loan at 6.5% clears it in 24 years 2 months, 5 years 10 months early, and cuts total interest from 408,142 to 315,069. Check that your lender has no prepayment penalty first.
 
 ## Ways to pay less
 
 - **Bigger down payment** — reduces the loan and often the rate.
 - **Extra payments** — even one extra payment a year can cut years off a 30-year loan.
 - **Shop for the rate** — 0.5% less on 320,000 over 30 years saves about 37,500.
+
+## Worked example: where the first payment goes
+
+On the default loan of 320,000 at 6.5%, the monthly rate is 6.5% ÷ 12 = 0.5417%.
+
+- Interest in month 1 = 320,000 × 0.005417 = **1,733.33**
+- Principal repaid in month 1 = 2,022.62 − 1,733.33 = **289.28**
+
+Only about 14% of the first payment reduces the debt. The split shifts every month as the balance falls, and principal overtakes interest about 19 years into the loan.
+
+## Balance and equity over time
+
+320,000 at 6.5% over 30 years, on a 400,000 home with no change in its value:
+
+| After year | Balance owed | Principal repaid | Interest paid | Equity |
+|---|---|---|---|---|
+| 5 | 299,555 | 20,445 | 100,912 | 25% |
+| 10 | 271,284 | 48,716 | 193,998 | 32% |
+| 15 | 232,189 | 87,811 | 276,260 | 42% |
+| 20 | 178,129 | 141,871 | 343,557 | 55% |
+| 25 | 103,373 | 216,627 | 390,159 | 74% |
+
+After 10 years about 15% of the loan is repaid, which matters if you plan to sell or refinance early.
+
+## Common mistakes
+
+- **Budgeting on principal and interest only.** Property tax, insurance and any mortgage insurance can add hundreds a month.
+- **Confusing the rate with the APR.** The APR includes fees and is the better figure for comparing lenders.
+- **Forgetting closing costs.** Legal, valuation and arrangement fees are paid up front, on top of the down payment.
+- **Borrowing the maximum offered.** A lender's limit is not a comfortable payment. Leave room for repairs and rate rises.
+- **Ignoring a rate reset.** On adjustable or fixed period loans the payment can change at the end of the initial period. Run the calculator at a higher rate to test it.

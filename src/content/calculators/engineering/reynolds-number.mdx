@@ -1,11 +1,11 @@
 ---
-title: Reynolds Number Calculator
-description: Calculate the Reynolds number of pipe flow and see whether it is laminar, transitional or turbulent.
+title: "Reynolds Number Calculator (Laminar or Turbulent Flow)"
+description: "Calculate the Reynolds number for pipe or duct flow from density, velocity, diameter and viscosity, and see if the flow is laminar or turbulent."
 category: engineering
 intro: "The Reynolds number compares inertial and viscous forces in a moving fluid and tells you whether pipe flow is laminar, transitional or turbulent. This Reynolds number calculator works it out from density, velocity, inner diameter and dynamic viscosity, and shows the flow regime at once.\n\nProcess and instrument engineers use it to choose friction factor correlations and to check that a flow meter is working inside its Reynolds limits. See [what Reynolds number is](https://www.instrumentationblog.in/what-is-reynolds-number/) for the background."
 keywords: [reynolds number, laminar flow, turbulent flow, fluid mechanics, viscosity, pipe flow regime, flow meter]
 published: 2026-10-27
-updated: 2026-11-21
+updated: 2026-12-07
 variables:
   - { id: rho, label: Fluid density, family: density, unit: kgm3, imperialUnit: lbft3, default: 998, min: 0 }
   - { id: v, label: Flow velocity, family: velocity, unit: ms, imperialUnit: fts, default: 2, min: 0 }
@@ -35,7 +35,9 @@ faq:
     a: "Use the hydraulic diameter, four times the flow area divided by the wetted perimeter. A 400 by 200 mm duct has a hydraulic diameter of 266.7 mm."
   - q: "Does warming water change its Reynolds number?"
     a: "Yes, because viscosity drops. Water at 1 m/s in a 50 mm pipe has Re of about 27,896 at 0 °C and about 105,268 at 60 °C."
-related: [engineering/pipe-flow-velocity, engineering/hydrostatic-pressure]
+  - q: "How do I calculate the Reynolds number from flow rate?"
+    a: "Use Re = 4ρQ ÷ (πDμ), which avoids working out the velocity first. For 50 m³/h of water in a 100 mm bore, Re = 4 × 998 × 0.01389 ÷ (π × 0.1 × 0.001002) = 176,133, and the mean velocity is 1.77 m/s."
+related: [engineering/pipe-flow-velocity, engineering/darcy-weisbach-head-loss, engineering/kinematic-viscosity, engineering/vortex-shedding-frequency, engineering/orifice-flow]
 ---
 
 ## How to use the Reynolds number calculator
@@ -46,25 +48,25 @@ Enter the fluid's **density** and **viscosity**, the **velocity** and the pipe's
 
 <p class="formula">Re = ρ v D ÷ μ</p>
 
-- **ρ** — density (kg/m³)
-- **v** — mean velocity (m/s)
-- **D** — inner diameter (m)
-- **μ** — dynamic viscosity (Pa·s; 1 cP = 0.001 Pa·s)
+- **ρ** is density (kg/m³)
+- **v** is mean velocity (m/s)
+- **D** is inner diameter (m)
+- **μ** is dynamic viscosity (Pa·s; 1 cP = 0.001 Pa·s)
 
-Re has no units — as long as the inputs are consistent. The calculator handles the conversions.
+Re has no units, as long as the inputs are consistent. The calculator handles the conversions.
 
 ## Worked example
 
-Water at 20 °C (ρ = 998.2 kg/m³, μ = 1.002 cP) flowing at 2 m/s in a 100 mm pipe:
+Water at about 20 °C (ρ = 998 kg/m³, μ = 1.002 cP = 0.001002 Pa·s) flowing at 2 m/s in a 100 mm (0.1 m) bore:
 
-Re = 998.2 × 2 × 0.1 ÷ 0.001002 ≈ **199,000** → turbulent
+Re = 998 × 2 × 0.1 ÷ 0.001002 = **199,202**, far above 4,000, so the flow is turbulent
 
 ## Flow regimes in pipes
 
 | Reynolds number | Regime |
 |---|---|
 | < 2,300 | Laminar |
-| 2,300 – 4,000 | Transitional |
+| 2,300 to 4,000 | Transitional |
 | > 4,000 | Turbulent |
 
 ## Reynolds number for water in pipes
@@ -93,30 +95,44 @@ If you have kinematic viscosity ν (in m²/s or centistokes), use:
 
 Many flow meters have Reynolds-number limits:
 
-- **Orifice plates**: discharge coefficients are well defined above about Re = 5,000–10,000.
-- **Vortex meters**: need Re above about 10,000–20,000 to shed vortices reliably.
+- **Orifice plates**: discharge coefficients are well defined above about Re = 5,000 to 10,000.
+- **Vortex meters**: need Re above about 10,000 to 20,000 to shed vortices reliably.
 - **Turbine meters**: calibration shifts with viscosity at low Re.
 - **Electromagnetic and Coriolis meters**: largely unaffected.
 
 ## Viscous liquids
 
-Oils and syrups can have viscosities hundreds of times higher than water. Flow of a 100 cP oil at 1 m/s in a 50 mm pipe gives Re ≈ 450 — laminar. Pressure-drop and meter behaviour are then very different from water.
+Oils and syrups can have viscosities hundreds of times higher than water. Flow of a 100 cP oil (880 kg/m³) at 1 m/s in a 50 mm pipe gives Re = 440, which is laminar. Pressure-drop and meter behaviour are then very different from water.
 
 ## Typical viscosities at 20 °C
 
 | Fluid | Viscosity (cP) |
 |---|---|
 | Water | 1.0 |
-| Diesel | 2 – 4 |
+| Diesel | 2 to 4 |
 | Olive oil | ~84 |
 | Glycerine | ~1,400 |
-| Honey | 2,000 – 10,000 |
+| Honey | 2,000 to 10,000 |
 
 Viscosity changes strongly with temperature — use a value for your operating temperature.
 
-## Result with the default values
+## Velocity at the regime limits
 
-The defaults describe water at about 20 °C (998 kg/m³, 1.002 cP) at 2 m/s in a 100 mm bore. Re = 998 × 2 × 0.1 ÷ 0.001002 = **199,202**, well into the turbulent band.
+Rearranging the formula gives the velocity at which a fluid reaches Re = 2,300 (end of laminar flow) and Re = 4,000 (start of fully turbulent flow): v = Re × μ ÷ (ρD).
+
+| Fluid | Bore (mm) | Laminar below (m/s) | Turbulent above (m/s) |
+|---|---|---|---|
+| Water, 20 °C | 25 | 0.092 | 0.161 |
+| Water, 20 °C | 50 | 0.046 | 0.080 |
+| Water, 20 °C | 100 | 0.023 | 0.040 |
+| Light oil, 100 cP | 25 | 10.455 | 18.182 |
+| Light oil, 100 cP | 50 | 5.227 | 9.091 |
+| Light oil, 100 cP | 100 | 2.614 | 4.545 |
+| Air, 20 °C | 25 | 1.383 | 2.405 |
+| Air, 20 °C | 50 | 0.692 | 1.203 |
+| Air, 20 °C | 100 | 0.346 | 0.601 |
+
+Water is laminar only at a few centimetres per second, so almost every water line runs turbulent. A 100 cP oil in a 25 mm line stays laminar up to about 10.5 m/s, faster than most oil lines ever run, which is why lube and fuel oil systems need laminar friction factors and meters suited to low Reynolds numbers.
 
 ## Example: air in a rectangular duct
 

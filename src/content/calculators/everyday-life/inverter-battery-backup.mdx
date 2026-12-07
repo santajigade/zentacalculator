@@ -2,10 +2,10 @@
 title: Inverter Battery Backup Calculator
 description: Find how many hours your inverter battery will run your load — or the battery Ah you need for a target backup time.
 category: everyday-life
-intro: "How long an inverter runs during a power cut depends on the battery's capacity and the load connected. See [how to calculate battery backup time](https://www.instrumentationblog.in/calculate-battery-backup-time/) and how [float and boost charging](https://www.instrumentationblog.in/industrial-battery-charger-float-boost/) keeps batteries healthy. This free inverter battery backup calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "An inverter battery backup calculator estimates how many hours a charged battery bank will keep your load running during a power cut, or how many ampere hours you need for a target time. See [how to calculate battery backup time](https://www.instrumentationblog.in/calculate-battery-backup-time/).\n\nHomeowners use it before buying an inverter, and electricians use it to size batteries and explain why [float and boost charging](https://www.instrumentationblog.in/industrial-battery-charger-float-boost/) matters for battery life."
 keywords: [inverter battery backup calculator, battery backup time, inverter backup, battery ah calculator, ups backup time, how long will inverter battery last, 150ah battery backup]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: ah, label: Battery capacity, suffix: Ah, default: 150, min: 0 }
@@ -28,6 +28,10 @@ faq:
     a: Press × on Battery capacity, enter your load and set the backup time to 4 hours. For 300 W on 12 V, about 147 Ah.
   - q: Why is real backup shorter than calculated?
     a: Lead-acid batteries deliver less capacity at high currents, age over time and lose capacity in heat. Older batteries may give 50–70% of their rated backup.
+  - q: "How much current does the inverter take from the battery?"
+    a: "Divide the load by the inverter efficiency and the battery voltage. A 300 W load at 85% efficiency on 12 V draws about 29.4 A from the battery."
+  - q: "How long does an inverter battery take to recharge?"
+    a: "Roughly the Ah used times 1.2, divided by the charging current. Refilling 120 Ah with a 15 A charger takes about 9.6 hours."
 related: [ecology/battery-storage, electrical/amps-to-watts, everyday-life/electricity-cost, other/battery-life]
 ---
 
@@ -88,3 +92,39 @@ Inverters are rated in VA. Divide your peak load in watts by about 0.7–0.8: a 
 - Switch to BLDC fans and LED lights — they can halve the load.
 - Keep batteries topped up with distilled water and in a ventilated, shaded spot.
 - Replace batteries as a set; mixing old and new reduces backup.
+
+## Worked example with the default inputs
+
+One 150 Ah, 12 V battery feeds a 300 W load through an inverter that is 85% efficient, and you plan to use 80% of the capacity.
+
+1. Usable energy = 150 × 12 × 1 × 0.85 × 0.80 = **1,224 Wh**
+2. Backup time = 1,224 ÷ 300 = **4.08 hours**, about 4 hours 5 minutes
+3. Power drawn from the battery = 300 ÷ 0.85 = 352.9 W, so the battery current is 352.9 ÷ 12 = **29.4 A**
+4. That is roughly a C/5 discharge rate, gentle enough for a tubular battery to deliver close to its rated Ah.
+
+Two of the same batteries in series on a 24 V inverter double the energy and give **8.2 hours** at the same load. To reach 6 hours on a single 12 V bank you would need 300 × 6 ÷ (12 × 0.85 × 0.80) = **221 Ah**, so a 220 Ah battery is the practical choice.
+
+## Battery Ah needed for a target backup (12 V, 85% efficiency, 80% DoD)
+
+| Load | 2 h | 4 h | 6 h | 8 h |
+|---|---|---|---|---|
+| 100 W | 25 Ah | 49 Ah | 74 Ah | 98 Ah |
+| 200 W | 49 Ah | 98 Ah | 147 Ah | 196 Ah |
+| 300 W | 74 Ah | 147 Ah | 221 Ah | 294 Ah |
+| 400 W | 98 Ah | 196 Ah | 294 Ah | 392 Ah |
+| 600 W | 147 Ah | 294 Ah | 441 Ah | 588 Ah |
+| 800 W | 196 Ah | 392 Ah | 588 Ah | 784 Ah |
+
+For a 24 V system, halve the Ah figure and use two batteries in series.
+
+## Recharge time after a long cut
+
+Taking 80% out of a 150 Ah battery removes 120 Ah. Lead-acid batteries need about 20% extra charge to make up for losses, so a typical 15 A home charger needs about 120 × 1.2 ÷ 15 = **9.6 hours** to refill it. In areas with daily cuts, check that the grid supply is on long enough to recharge, or the backup will shrink day by day.
+
+## Common mistakes
+
+- **Adding appliance labels without checking what runs together.** A fridge compressor and a TV may never be on at the same moment, while fans run all night. Use the load that is actually on during the cut.
+- **Leaving out inverter efficiency.** Ignoring the 10 to 20% lost in the inverter overstates backup by the same share.
+- **Using the full Ah rating of a lead-acid battery.** Draining it to zero every day can cut its life to a year or less. Keep DoD near 50 to 80%.
+- **Confusing the inverter VA rating with backup.** A bigger inverter does not run longer; only more battery energy does.
+- **Testing backup on a new battery.** Lead-acid capacity rises over the first few cycles and falls with age, so measure again after a few months.

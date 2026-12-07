@@ -2,10 +2,10 @@
 title: Future Value Calculator
 description: Calculate the future value of a lump sum plus regular monthly deposits, with compound interest — or find the deposit needed for a goal.
 category: finance
-intro: "Future value shows what a sum of money — or a series of regular savings — will grow to at a given interest rate."
+intro: "Future value is what a lump sum and a stream of regular savings grow to once compound returns are added. This future value calculator combines a starting amount, monthly deposits, an annual return and a number of years into one projected total.\n\nSavers use it to check whether a retirement or education plan is on track, and planners use it in reverse to find the monthly deposit a goal requires."
 keywords: [future value calculator, fv calculator, future value of investment, future value with monthly contributions, compound interest with deposits, time value of money]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: PV, label: Starting amount, family: currency, default: 10000, min: 0, decimals: 2 }
@@ -29,6 +29,10 @@ faq:
     a: This calculator assumes the end of each month (an ordinary annuity). Deposits at the start of each month grow slightly more.
   - q: How do I find the monthly deposit for a goal?
     a: Press × on Monthly deposit and type the future value you want.
+  - q: "How much does a 1% fee reduce future value?"
+    a: "For 10,000 plus 500 a month over 20 years, earning 7% instead of 8% lowers the result from 343,778 to 300,851, a difference of 42,928."
+  - q: "How much do I need to save each month to reach one million?"
+    a: "Starting from nothing at 8% a year, about 1,698 a month for 20 years, or about 671 a month for 30 years."
 related: [finance/compound-interest, finance/sip, finance/present-value, finance/savings-goal]
 ---
 
@@ -75,3 +79,35 @@ A future value is in future money. To see what it is worth in today's money, div
 
 - [SIP calculator](/finance/sip/) — monthly investing with deposits at the start of each month.
 - [Present value](/finance/present-value/) — the reverse: what a future amount is worth today.
+
+## Worked example: deposit timing, inflation and fees
+
+The default plan (10,000 to start, 500 a month, 8% for 20 years) reaches **343,778**. Three changes show how sensitive that figure is.
+
+1. **Deposits at the start of each month.** Each deposit earns one extra month of growth, so the deposit part is multiplied by (1 + 0.006667). The total becomes **345,742**, 1,963 more.
+2. **Inflation of 5% a year.** 343,778 ÷ 1.05<sup>20</sup> = **129,566** in today's money. Inflation takes away more than half of the nominal figure, so compare goals in today's prices.
+3. **A 1% yearly fee.** Earning 7% instead of 8% gives **300,851**, so the fee costs 42,928 over 20 years, about 33% of everything contributed.
+
+## Monthly deposit needed for 1,000,000
+
+Starting from nothing, deposits at the end of each month:
+
+| Time | 6% a year | 8% a year | 10% a year |
+|---|---|---|---|
+| 10 years | 6,102 | 5,466 | 4,882 |
+| 20 years | 2,164 | 1,698 | 1,317 |
+| 30 years | 996 | 671 | 442 |
+
+Doubling the time from 10 to 20 years cuts the required deposit by far more than half, which is the case for starting early.
+
+## Choosing a realistic return
+
+Use a rate that matches the asset. Bank deposits and government savings schemes pay a fixed rate. Bond funds vary a little. Equity returns swing from year to year, so a single average rate is only a planning figure, and the actual path will be bumpier. Running the calculator at a low, middle and high rate gives a range rather than one number.
+
+## Common mistakes
+
+- **Entering a yearly deposit in the monthly field.** 6,000 a year is 500 a month. Entering 6,000 overstates the result twelvefold.
+- **Treating the result as today's money.** A large future figure buys less after inflation. Deflate it before comparing with today's prices.
+- **Ignoring fees and tax.** A fund charge or tax on returns lowers the effective rate. Enter the return after costs.
+- **Mixing deposit timing.** This calculator assumes end of month deposits. SIPs and many savings plans take money at the start, which grows slightly more.
+- **Expecting a smooth line.** A constant rate is a simplification. Poor returns near the end of a plan hurt more than the same returns early on.

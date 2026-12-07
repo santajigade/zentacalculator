@@ -2,10 +2,10 @@
 title: FD Calculator (Fixed Deposit)
 description: Calculate fixed deposit maturity amount and interest with quarterly, monthly or yearly compounding — for SBI, HDFC, post office and other bank FDs.
 category: finance
-intro: "A fixed deposit earns a guaranteed interest rate for a fixed term. Banks in India usually compound FD interest quarterly."
+intro: "A fixed deposit locks a lump sum with a bank or post office for a set term at a guaranteed rate. This FD calculator shows the maturity amount, interest earned and effective yearly yield for quarterly, monthly, half-yearly or yearly compounding.\n\nSavers, retirees and small businesses use it to compare bank offers, plan FD ladders and check what a deposit pays before locking money away."
 keywords: [fd calculator, fixed deposit calculator, fd interest calculator, fd maturity, sbi fd calculator, post office fd, quarterly compounding, term deposit]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: P, label: Deposit amount, family: currency, prefix: '₹', default: 100000, min: 0, decimals: 0 }
@@ -38,6 +38,10 @@ faq:
     a: It is the true annual return after compounding. A 7% FD compounded quarterly yields about 7.19% a year.
   - q: Which is better, cumulative or non-cumulative FD?
     a: A cumulative FD reinvests the interest and gives the most at maturity. A non-cumulative FD pays interest out monthly or quarterly, which suits people who need regular income.
+  - q: "How long does an FD take to double?"
+    a: "At 7% compounded quarterly, about 10.0 years. The rule of 72 (72 ÷ 7) gives a quick estimate of about 10.3 years."
+  - q: "How much does a ₹1 lakh non-cumulative FD pay each quarter?"
+    a: "At 7% a year it pays ₹1,750 a quarter, or ₹7,000 a year. Monthly payout options pay a little less per year because the bank discounts for paying early."
 related: [finance/rd, finance/compound-interest, finance/nsc, finance/post-office-mis, finance/simple-interest]
 ---
 
@@ -100,3 +104,39 @@ This is the formula for a **cumulative** FD, where interest is added back to the
 ## Keep in mind
 
 Premature withdrawal usually attracts a penalty of 0.5–1% on the rate. Deposits are insured by DICGC up to ₹5 lakh per depositor per bank.
+
+## Worked example: cumulative or quarterly payout
+
+₹1,00,000 for 5 years at 7%:
+
+- **Cumulative FD:** interest is reinvested every quarter, so the deposit grows to **₹1,41,478**, earning ₹41,478.
+- **Non-cumulative FD with quarterly payout:** the bank pays ₹1,00,000 × 7% ÷ 4 = **₹1,750** every quarter. Over 20 quarters that is ₹35,000, and the ₹1,00,000 is returned at the end.
+
+The cumulative option earns ₹6,478 more because interest earns interest. The payout option suits someone who needs regular income and will spend it.
+
+At 7% compounded quarterly, money doubles in ln 2 ÷ (4 × ln 1.0175) = **10.0 years**.
+
+## Same deposit, different compounding
+
+₹1,00,000 at 7% for 5 years:
+
+| Compounding | Maturity | Interest | Effective yield |
+|---|---|---|---|
+| Yearly | ₹1,40,255 | ₹40,255 | 7.00% |
+| Half-yearly | ₹1,41,060 | ₹41,060 | 7.12% |
+| Quarterly | ₹1,41,478 | ₹41,478 | 7.19% |
+| Monthly | ₹1,41,763 | ₹41,763 | 7.23% |
+
+The difference between yearly and monthly compounding is only ₹1,507 here, so the rate itself matters far more than how often it compounds.
+
+## Interest after tax
+
+For a depositor in the 30% slab with 4% cess, the default ₹41,478 of interest is worth roughly **₹28,537** after tax, a post-tax return of about 4.82% a year. Depositors with income below the taxable limit keep all of it.
+
+## Common mistakes
+
+- **Comparing headline rates with different compounding.** Compare effective yields, as in the table above.
+- **Assuming compounding on a payout FD.** Interest that is paid out does not earn further interest, so a non-cumulative FD pays less in total.
+- **Treating TDS as the final tax.** TDS is deducted at a flat rate. The actual tax depends on your slab and may be higher or refundable.
+- **Ignoring short tenure rules.** Many banks pay simple interest on deposits of less than six months, so the compounding figure overstates them.
+- **Breaking the FD early without checking the penalty.** Premature withdrawal usually pays the rate for the period completed, reduced by a penalty.

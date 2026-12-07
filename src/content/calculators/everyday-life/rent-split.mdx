@@ -1,11 +1,11 @@
 ---
 title: Rent Split Calculator (By Room Size)
-description: "Split rent fairly between roommates based on bedroom size, with shared space divided equally. Free online rent split calculator with formula and examples."
+description: "Split rent fairly between three roommates: shared space is divided equally and the rest by bedroom floor area. See each person’s monthly share."
 category: everyday-life
-intro: "Splitting rent fairly between flatmates often depends on room size. Dividing by area gives each person a fair share. This free rent split calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "When bedrooms differ in size, an equal three-way split leaves the person in the smallest room paying for space they do not have. This rent split calculator divides an agreed common-area share equally and the remainder in proportion to each bedroom's floor area.\n\nFlatmates use it before signing a lease or when someone moves in, and landlords letting by the room use it to set prices that tenants can see are fair."
 keywords: [rent split calculator, roommate rent, split rent by room size, fair rent, shared apartment]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 variables:
   - { id: R, label: Total monthly rent, family: currency, default: 2400, min: 0, decimals: 2 }
   - { id: sh, label: Share of rent for common areas, family: percent, unit: '%', default: 40, min: 0, max: 1 }
@@ -22,14 +22,18 @@ equations:
 faq:
   - q: What is a fair way to split rent?
     a: A common approach divides part of the rent equally (for shared spaces) and the rest by bedroom size.
-  - q: What percentage should be for shared space?
-    a: Often 30–50%, depending on how much of the home is shared living area.
+  - q: "What percentage should be for shared space?"
+    a: "Often 30 to 50%, depending on how much of the home is shared living area."
   - q: What about a private bathroom or balcony?
     a: Add its area to that room, or agree an extra amount on top.
   - q: "How do you split rent fairly with different room sizes?"
     a: "Split a share of the rent for common areas equally, then split the rest in proportion to each private room’s floor area."
   - q: "What share should I use for common areas?"
     a: "Often 30–50%. Use more if the kitchen and living room are large and used a lot; less if people mostly stay in their rooms."
+  - q: "How do I split rent between two people with this method?"
+    a: "Divide the common share by two instead of three and split the rest by the two room areas. With 2,400 rent, 40% common and rooms of 14 and 11 m², that is 1286.40 and 1113.60."
+  - q: "How do I measure a bedroom for the split?"
+    a: "Measure the floor length and width at floor level and multiply them. Include built-in wardrobes that only that room uses, and leave out shared hallways and bathrooms unless they belong to one room."
 related: [everyday-life/tip-calculator, math/rectangle]
 ---
 
@@ -49,7 +53,7 @@ Rent 2,400, 40% for common areas, rooms of 14, 11 and 9 m²:
 - Room 2: 320 + 1,440 × 11/34 = **785.88**
 - Room 3: 320 + 1,440 × 9/34 = **701.18**
 
-For two roommates, set one room size to 0 and adjust — or agree on the split you all find fair.
+The calculator always divides the common share by three. For two roommates, setting a room to 0 still charges that room a third of the common share, so use the two-person method in the worked example below.
 
 ## Other fair ways to split rent
 
@@ -75,3 +79,47 @@ Electricity, internet and water are usually split **equally per person**, not by
 ## Put it in writing
 
 Agree the split before moving in and write it down, including how bills are paid, what happens when someone leaves and how the deposit is shared.
+
+## Worked example with the default inputs
+
+Rent 2,400 a month, 40% for common areas, rooms of 14, 11 and 9 m² (34 m² in total):
+
+1. Common share = 2,400 × 0.40 = 960, or **320.00** each
+2. Private share = 2,400 × 0.60 = 1,440, which is **42.35 per m²** of bedroom
+3. Room 1 = 320.00 + 42.3529 × 14 = **912.94**
+4. Room 2 = 320.00 + 42.3529 × 11 = **785.88**
+5. Room 3 = 320.00 + 42.3529 × 9 = **701.18**
+
+Check: 912.94 + 785.88 + 701.18 = 2,400.00, the full rent.
+
+If Room 1 also has an en-suite worth 5% of the rent (120), that amount moves from the other two rooms equally: **1032.94**, **725.88** and **641.18**.
+
+**Two flatmates** (rooms of 14 and 11 m²): 480 each for the common share plus 1,440 split 14 : 11 gives **1286.40** and **1113.60**.
+
+## How the common-area share changes the split
+
+Rent 2,400, rooms of 14, 11 and 9 m²:
+
+| Common share | Room 1 | Room 2 | Room 3 | Gap, Room 1 to Room 3 |
+|---|---|---|---|---|
+| 0% | 988.24 | 776.47 | 635.29 | 352.94 |
+| 20% | 950.59 | 781.18 | 668.24 | 282.35 |
+| 30% | 931.76 | 783.53 | 684.71 | 247.06 |
+| 40% | 912.94 | 785.88 | 701.18 | 211.76 |
+| 50% | 894.12 | 788.24 | 717.65 | 176.47 |
+| 60% | 875.29 | 790.59 | 734.12 | 141.18 |
+| 100% | 800.00 | 800.00 | 800.00 | 0.00 |
+
+At 0% the split is purely by floor area; at 100% everyone pays the same. A larger common share narrows the gap between the biggest and smallest room.
+
+## Agreeing the numbers in practice
+
+Measure every room the same way, at floor level and wall to wall, and write the areas down for everyone to see. Agree the common-area percentage first, before anyone knows which room they will get, so the decision is not biased. Revisit the split when someone leaves or the rent rises, and keep bills separate, since heating and internet use depend on people, not room size.
+
+## Common mistakes
+
+- **Mixing units.** Enter all rooms in m² or all in sq ft; one room in feet makes it look ten times larger.
+- **Using the room count for two people.** The formula divides the common share by three, so a two-bedroom flat needs the two-person calculation above.
+- **Counting shared bathrooms in one room.** Only space used by one person belongs in their room area.
+- **Rounding each share down.** Rounding all three down leaves the rent a little short; round one share so the total still matches.
+- **Forgetting the deposit.** If shares differ, split the deposit in the same proportions so each person risks the same fraction.

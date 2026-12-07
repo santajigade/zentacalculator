@@ -1,11 +1,11 @@
 ---
 title: Cricket Run Rate Calculator
-description: Calculate a cricket team's run rate (runs per over) from runs scored and overs or balls faced.
+description: "Cricket run rate calculator: enter runs and balls faced to get decimal overs and runs per over, with projected totals, overs notation and examples."
 category: sports
-intro: "Run rate is the average number of runs scored per over. It is the basic measure of how fast a cricket team is scoring. This free cricket run rate calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "Run rate is the average number of runs a batting side scores per over, the basic measure of scoring speed in Test, ODI and T20 cricket. This cricket run rate calculator turns runs and balls faced into decimal overs and runs per over, so 15.3 overs is handled correctly as 93 balls.\n\nScorers, captains, commentators and fantasy players use it to track the current run rate during an innings, project a final total and compare scoring speed across matches."
 keywords: [run rate calculator, cricket run rate, runs per over, crr, current run rate, t20 run rate]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: runs, label: Runs scored, default: 168, min: 0 }
@@ -16,16 +16,20 @@ equations:
   - ov = balls / 6
   - rr = runs / ov
 faq:
-  - q: How is run rate calculated?
-    a: Run rate = runs ÷ overs. Overs must be decimal — 15.3 overs (15 overs and 3 balls) is 15.5 overs, so enter the balls (93) to avoid errors.
-  - q: What is a good T20 run rate?
-    a: A rate of 8–9 runs per over is competitive in many T20 matches today; above 10 is very strong.
+  - q: "How is run rate calculated?"
+    a: "Run rate = runs ÷ overs. Overs must be decimal: 15.3 overs (15 overs and 3 balls) is 15.5 overs, so enter the balls (93) to avoid errors."
+  - q: "What is a good T20 run rate?"
+    a: "A rate of 8 to 9 runs per over is competitive in many T20 matches today; above 10 is very strong."
   - q: How do I convert overs to balls?
     a: Balls = completed overs × 6 + extra balls. 15.3 overs = 93 balls.
   - q: "What is the run rate for 168 in 20 overs?"
     a: "8.40 runs per over."
   - q: "How do I convert 15.3 overs to decimal?"
     a: "15 + 3/6 = 15.5 overs."
+  - q: "Do wides and no balls count in run rate?"
+    a: "Their runs count towards the total, but they are not legal deliveries, so they do not add to the balls faced. A side that scores 8 runs from an over including one wide has faced 6 legal balls, not 7."
+  - q: "What is the difference between run rate and strike rate?"
+    a: "Run rate is runs per over (6 balls) and strike rate is runs per 100 balls. A run rate of 8.40 equals a strike rate of 140."
 related: [sports/required-run-rate, sports/net-run-rate, sports/cricket-batting]
 ---
 
@@ -64,9 +68,9 @@ At 85 for 2 after 10 overs in a T20 (run rate 8.5), the projected total is 85 + 
 
 | Format | Typical scoring rate |
 |---|---|
-| Test | 3–3.5 runs per over |
-| ODI | 5.5–6.5 runs per over |
-| T20 | 8–9 runs per over |
+| Test | 3 to 3.5 runs per over |
+| ODI | 5.5 to 6.5 runs per over |
+| T20 | 8 to 9 runs per over |
 
 ## Required run rate
 
@@ -74,4 +78,52 @@ When chasing, compare the current run rate with the required rate — see the [r
 
 ## Overs notation
 
-In cricket, "15.3 overs" means 15 overs and 3 balls — not 15.3 as a decimal. It equals 93 balls or 15.5 decimal overs.
+In cricket, "15.3 overs" means 15 overs and 3 balls, not 15.3 as a decimal. It equals 93 balls or 15.5 decimal overs.
+
+## Worked example: run rate in the middle of an innings
+
+The default is a completed T20 innings: 168 runs from 120 balls is 120 ÷ 6 = 20 overs, so the run rate is 168 ÷ 20 = **8.40**.
+
+Midway through another innings the score is 87 for 3 after 11.4 overs:
+
+1. Balls faced = 11 × 6 + 4 = 70.
+2. Decimal overs = 70 ÷ 6 = 11.667.
+3. Run rate = 87 ÷ 11.667 = **7.46**. Dividing by 11.4 instead would give 7.63, which is wrong.
+4. With 8.333 overs left, the projected total at the current rate is 87 + 7.46 × 8.333 = **149**.
+
+Teams usually accelerate at the end, so commentators often show several projections:
+
+| Run rate for the remaining overs | Projected 20 over total |
+|---|---|
+| 7.46 (current) | 149 |
+| 9 | 162 |
+| 10 | 170 |
+| 12 | 187 |
+
+## Run rate, runs per ball and full innings totals
+
+| Run rate | Runs per ball | Team strike rate | T20 total (20 overs) | ODI total (50 overs) |
+|---|---|---|---|---|
+| 4 | 0.67 | 66.7 | 80 | 200 |
+| 5 | 0.83 | 83.3 | 100 | 250 |
+| 6 | 1.00 | 100.0 | 120 | 300 |
+| 7 | 1.17 | 116.7 | 140 | 350 |
+| 8 | 1.33 | 133.3 | 160 | 400 |
+| 9 | 1.50 | 150.0 | 180 | 450 |
+| 10 | 1.67 | 166.7 | 200 | 500 |
+| 11 | 1.83 | 183.3 | 220 | 550 |
+| 12 | 2.00 | 200.0 | 240 | 600 |
+
+Team strike rate is runs per 100 balls, the same scale used for batters, so a run rate of 9 equals a strike rate of 150.
+
+## How run rate is used
+
+Scorers update the current run rate after every ball, captains compare it with the required rate when chasing, and tournaments use the full innings run rates of both sides to work out net run rate. In rain affected matches the target is set by the DLS method, not by run rate alone.
+
+## Common mistakes
+
+- **Treating overs notation as a decimal.** 11.4 overs is 11 overs and 4 balls, or 11.667 overs, not 11.4.
+- **Counting wides and no balls as balls faced.** Their runs count, but they are not legal deliveries and do not add to the ball count.
+- **Leaving out extras.** Byes, leg byes, wides and no balls are part of the team total, so they belong in the runs figure.
+- **Projecting without wickets in mind.** At 87 for 3 a side can accelerate; at 87 for 7 the current rate may not even hold.
+- **Using actual overs for an all out side in net run rate.** For net run rate a team bowled out counts its full quota of overs, unlike the plain run rate on this page.

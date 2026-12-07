@@ -2,10 +2,10 @@
 title: GCF and LCM Calculator (HCF and LCM)
 description: Find the greatest common factor (GCF/HCF) and least common multiple (LCM) of two numbers, with the Euclidean method explained.
 category: math
-intro: "The greatest common factor is the largest number that divides two numbers exactly, and the least common multiple is the smallest number both divide into. They are used to simplify fractions and add them. This free GCF and LCM calculator solves for whichever value you leave blank and shows the formula and steps."
+intro: "The greatest common factor is the largest whole number that divides two numbers exactly, and the least common multiple is the smallest number both divide into. This GCF and LCM calculator finds both, also known as HCF and LCM, and shows the product rule.\n\nStudents use it to simplify and add fractions, teachers to set ratio problems, and planners to work out repeating schedules, pack sizes and the largest tile that fits a floor."
 keywords: [gcf calculator, lcm calculator, hcf and lcm, greatest common factor, highest common factor, least common multiple, gcd, euclidean algorithm]
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-07
 featured: true
 variables:
   - { id: a, label: First number, default: 84, min: 0, decimals: 0 }
@@ -27,6 +27,10 @@ faq:
     a: For two positive whole numbers, GCF × LCM = a × b. So LCM = a × b ÷ GCF.
   - q: How do I find the GCF of three numbers?
     a: Find the GCF of the first two, then the GCF of that result and the third number. The LCM works the same way.
+  - q: "What is the GCF of 1071 and 462?"
+    a: "21. Euclid gives 1071 = 2 × 462 + 147, 462 = 3 × 147 + 21 and 147 = 7 × 21 + 0. The LCM is 23,562."
+  - q: "Can the GCF be 1?"
+    a: "Yes. Numbers whose only common factor is 1, such as 17 and 23 or 8 and 15, are called coprime, and their LCM equals their product."
 related: [math/fraction-to-decimal, math/ratio, statistics/combinations, math/exponent]
 ---
 
@@ -78,3 +82,39 @@ Numbers with a GCF of 1, such as 17 and 23, are **coprime**.
 - **Adding fractions**: use the LCM of the denominators as the common denominator. 1/12 + 1/18 uses 36.
 - **Scheduling**: two buses every 12 and 18 minutes leave together every 36 minutes (the LCM).
 - **Tiling**: the largest square tile that fits a 84 × 36 cm area exactly is 12 cm (the GCF).
+
+## Worked example with the default inputs
+
+For 84 and 36:
+
+1. Euclid: 84 = 2 × 36 + 12, then 36 = 3 × 12 + 0. The GCF is **12**.
+2. LCM = 84 × 36 ÷ 12 = 3,024 ÷ 12 = **252**.
+3. Check: GCF × LCM = 12 × 252 = 3,024, the same as 84 × 36.
+
+### Using the LCM to add fractions
+
+5/84 + 7/36: the least common denominator is 252. Since 252 ÷ 84 = 3 and 252 ÷ 36 = 7, the sum is (5 × 3 + 7 × 7) / 252 = 64/252. The GCF of 64 and 252 is 4, so the answer simplifies to **16/63**.
+
+## Euclid's algorithm on a larger pair
+
+For 1,071 and 462 the remainders shrink quickly:
+
+| Step | Division |
+|---|---|
+| 1 | 1,071 = 2 × 462 + 147 |
+| 2 | 462 = 3 × 147 + 21 |
+| 3 | 147 = 7 × 21 + 0 |
+
+The last non-zero remainder, **21**, is the GCF, and the LCM is 1,071 × 462 ÷ 21 = 23,562. Factor trees would take much longer for numbers this size.
+
+## More than two numbers
+
+Work in pairs. For 84, 36 and 60: GCF(84, 36) = 12 and GCF(12, 60) = **12**. LCM(84, 36) = 252 and LCM(252, 60) = **1,260**. The product rule GCF × LCM = a × b only holds for two numbers, so do not use it for three.
+
+## Common mistakes
+
+- **Mixing up the two.** The GCF is never larger than the smaller number, and the LCM is never smaller than the larger number.
+- **Multiplying the numbers to get the LCM.** 84 × 36 = 3,024 is a common multiple, but the least one is 252, twelve times smaller.
+- **Taking the highest powers for the GCF.** In prime factorisation the GCF uses the lowest power of each shared prime and ignores primes that are not shared.
+- **Stopping Euclid one step early.** The GCF is the last non-zero remainder, not the final remainder of 0 or the last quotient.
+- **Applying GCF × LCM = a × b to three numbers.** For 84, 36 and 60 the product is 181,440, while GCF × LCM = 15,120.

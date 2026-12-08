@@ -1,11 +1,11 @@
 ---
 title: Thermal Expansion Calculator
-description: Calculate how much a pipe, rail or bar expands with temperature for steel, stainless steel, aluminium, copper and PVC.
+description: "Calculate linear thermal expansion of pipes, rails and bars in steel, stainless, copper, aluminium, PVC and HDPE, with loop leg length and restrained stress."
 category: engineering
 intro: "Most materials grow when heated and shrink when cooled, by an amount set by the coefficient of linear expansion, the length and the temperature change. This thermal expansion calculator works out that movement for steel, stainless steel, copper, aluminium, PVC, HDPE and glass.\n\nPiping designers use it to size expansion loops and bellows, while maintenance and installation teams use it to set gaps, guides and anchor points on hot lines."
 keywords: [thermal expansion, linear expansion, pipe expansion, coefficient of expansion, steel expansion, expansion loop]
 published: 2026-10-27
-updated: 2026-11-20
+updated: 2026-12-08
 variables:
   - id: a
     label: Material
@@ -40,7 +40,9 @@ faq:
     a: "The stress is E × α × ΔT, about 144 MPa for a 60 K rise in carbon steel, whatever the length. On a DN100 schedule 40 pipe that is about 295 kN on each anchor."
   - q: "Which temperature difference should I use for pipe expansion?"
     a: "Use the difference between the coldest and hottest metal temperatures the line will see, including winter shutdown and steam out or cleaning cycles, not just installation to normal operation."
-related: [conversion/temperature-converter, engineering/pt100-resistance]
+  - q: "How long should the leg of a pipe expansion loop be?"
+    a: "A first estimate treats the leg as a guided cantilever: L = √(3 E D ΔL ÷ σ). For a DN100 steel line (114.3 mm OD) taking the default 36 mm of growth with E = 200 GPa and an allowed bending stress of 100 MPa, L = 4.97 m. A formal pipe stress analysis then confirms or shortens it."
+related: [engineering/pipe-heat-loss, engineering/barlow-formula, engineering/hydrostatic-test-pressure, conversion/temperature-converter]
 ---
 
 ## How to use the thermal expansion calculator
@@ -57,7 +59,7 @@ A 50 m carbon steel steam line heated from 20 °C to 80 °C (ΔT = 60 K):
 
 ΔL = 12 × 10⁻⁶ × 50 × 60 = 0.036 m = **36 mm**
 
-The same run in HDPE would grow about **600 mm** — plastic pipes need much more allowance.
+The same run in HDPE would grow about **600 mm**, so plastic pipes need much more allowance.
 
 ## Expansion per 10 m for a 50 K rise
 
@@ -79,16 +81,16 @@ The same run in HDPE would grow about **600 mm** — plastic pipes need much mor
 | Concrete | 10–12 |
 | Carbon steel | 11–13 |
 | Stainless steel 304/316 | 16–17 |
-| Copper | 17 |
+| Copper | 16.5 to 17 |
 | Aluminium | 23 |
 | PVC | 50–80 |
 | HDPE | 120–200 |
 
-Plastic pipes expand about **10 times** more than steel for the same temperature change.
+For the same temperature change PVC moves about **4.3 times** and HDPE about **16.7 times** as much as carbon steel.
 
 ## Volume expansion of liquids
 
-Liquids expand in volume: ΔV = β × V × ΔT. Water's β is about 0.00021 per K at 20 °C, rising to about 0.0006 near 80 °C. A 1,000 L closed heating system warmed from 10 °C to 80 °C expands by roughly 25–30 L, which is why an expansion vessel is needed.
+Liquids expand in volume: ΔV = β × V × ΔT. Water's β is about 0.00021 per K at 20 °C, rising to about 0.0006 near 80 °C. A 1,000 L closed heating system warmed from 10 °C to 80 °C expands by 1,000 × (999.70 ÷ 971.79 − 1) = **28.7 L**, using the water densities at the two temperatures, which is why an expansion vessel is needed.
 
 ## Thermal stress
 
@@ -96,7 +98,7 @@ If expansion is prevented, stress builds up:
 
 <p class="formula">σ = E × α × ΔT</p>
 
-For steel (E = 200 GPa, α = 12 × 10⁻⁶), a 50 K rise in a fully restrained pipe creates 120 MPa of stress — a large share of the yield strength of common steels.
+For steel (E = 200 GPa, α = 12 × 10⁻⁶), a 50 K rise in a fully restrained pipe creates 120 MPa of stress, a large share of the yield strength of common steels.
 
 ## Bimetal strips
 
@@ -125,13 +127,32 @@ If the default 60 K rise is fully prevented, the stress is σ = E α ΔT = 200,0
 | Material | ΔT 20 K | ΔT 50 K | ΔT 100 K | ΔT 150 K |
 |---|---|---|---|---|
 | Carbon steel | 24 mm | 60 mm | 120 mm | 180 mm |
-| Stainless steel 304/316 | 35 mm | 86 mm | 173 mm | 260 mm |
+| Stainless steel 304/316 | 35 mm | 87 mm | 173 mm | 260 mm |
 | Copper | 33 mm | 82 mm | 165 mm | 247 mm |
-| Aluminium | 46 mm | 116 mm | 231 mm | 346 mm |
-| Cast iron | 21 mm | 52 mm | 105 mm | 158 mm |
+| Aluminium | 46 mm | 116 mm | 231 mm | 347 mm |
+| Cast iron | 21 mm | 53 mm | 105 mm | 158 mm |
 | PVC | 104 mm | 260 mm | 520 mm | 780 mm |
 | HDPE | 400 mm | 1,000 mm | 2,000 mm | 3,000 mm |
 | Glass | 18 mm | 45 mm | 90 mm | 135 mm |
+
+## Leg length to absorb the movement
+
+A loop or an L offset takes up expansion by bending. Treating the leg as a guided cantilever, the bending stress is σ = 3 E D ΔL ÷ L², so the shortest leg that keeps the stress at an allowed value σ is:
+
+<p class="formula">L = √(3 × E × D × ΔL ÷ σ)</p>
+
+With E = 200 GPa for carbon steel and a conservative allowed bending stress of 100 MPa, the default 36 mm of growth on a DN100 line (114.3 mm OD) needs a leg of √(3 × 200,000 × 0.1143 × 0.036 ÷ 100) = **4.97 m**.
+
+| Pipe size (OD) | Leg for 36 mm (m) | Leg for 100 mm (m) | Leg for 200 mm (m) |
+|---|---|---|---|
+| DN25 (33.4 mm) | 2.69 | 4.48 | 6.33 |
+| DN50 (60.3 mm) | 3.61 | 6.01 | 8.51 |
+| DN80 (88.9 mm) | 4.38 | 7.30 | 10.33 |
+| DN100 (114.3 mm) | 4.97 | 8.28 | 11.71 |
+| DN150 (168.3 mm) | 6.03 | 10.05 | 14.21 |
+| DN200 (219.1 mm) | 6.88 | 11.47 | 16.21 |
+
+Bigger pipes need longer legs because a stiffer, larger diameter section reaches the stress limit sooner for the same deflection. The method ignores elbow flexibility, which helps, and friction at guides, which hurts, so it is a sizing check before the stress analysis to ASME B31.3 or EN 13480, not a replacement for it.
 
 ## How expansion is measured
 

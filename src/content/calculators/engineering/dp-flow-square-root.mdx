@@ -1,11 +1,11 @@
 ---
 title: DP Flow Square Root Calculator
-description: Convert differential pressure to flow for orifice, venturi and other DP flow meters using square-root extraction.
+description: "Convert differential pressure to flow with square root extraction for orifice, venturi and DP flow transmitters, with DP, mA and percent flow tables."
 category: engineering
 intro: "Orifice plates, venturis and other differential pressure meters produce a DP that rises with the square of flow, so the signal must be square rooted before it reads as flow. This DP flow square root calculator converts a measured DP into percent and actual flow, or a flow into the DP it should give. Learn about [square root extraction in DP flow measurement](https://www.instrumentationblog.in/square-root-extraction-dp-flow/).\n\nInstrument technicians use it during loop checks and calibration, and process engineers to sanity check a flow reading against the transmitter DP."
 keywords: [square root extraction, dp flow, differential pressure to flow, flow transmitter, orifice dp, sqrt dp]
 published: 2026-10-27
-updated: 2026-11-19
+updated: 2026-12-08
 variables:
   - { id: dPm, label: DP at maximum flow, family: pressure, unit: mbar, imperialUnit: inH2O, default: 250, min: 0 }
   - { id: Qm, label: Maximum flow, family: flow, unit: m3h, imperialUnit: gpm, default: 100, min: 0 }
@@ -21,17 +21,19 @@ chart: { x: dP, y: Q, from: 0, to: 250 }
 faq:
   - q: Why do DP flow meters need square root extraction?
     a: Flow through an orifice or venturi is proportional to the square root of the differential pressure. Without extraction, a reading of 25% DP would be wrongly shown as 25% flow when it is really 50%.
-  - q: Where is the square root applied — transmitter or control system?
-    a: Either, but never both. Applying it twice is a common commissioning error that makes readings far too high at low flow.
-  - q: What is low-flow cut-off?
-    a: Near zero the square-root curve is very steep, so tiny DP noise causes large flow swings. Most systems force flow to zero below about 1–6% DP.
+  - q: "Where is the square root applied, in the transmitter or the control system?"
+    a: "Either, but never both. Applying it twice is a common commissioning error that makes readings far too high at low flow."
+  - q: "What is low-flow cut-off?"
+    a: "Near zero the square root curve is very steep, so tiny DP noise causes large flow swings. Most systems force the flow to zero below a cutoff of about 5% to 10% of flow, which is only 0.25% to 1% of DP."
   - q: "Why is DP flow a square-root relationship?"
     a: "From Bernoulli's equation, the pressure difference across a restriction is proportional to velocity squared, so flow is proportional to the square root of DP."
   - q: "What DP corresponds to 50% flow?"
-    a: "25% of the DP range."
+    a: "25% of the DP range. On the default 0 to 250 mbar range that is 62.5 mbar, and a transmitter with linear DP output sends 8 mA at that point, not 12 mA."
   - q: "Does fluid density affect the square root flow reading?"
     a: "Yes. Volumetric flow is proportional to √(ΔP ÷ ρ), so the meter is only right at its design density. A fluid 5% denser than design makes the volumetric reading about 2.5% high unless the DCS applies a density correction."
-related: [engineering/orifice-flow, engineering/4-20ma-scaling]
+  - q: "How do I work out the DP a transmitter should see at a given flow?"
+    a: "Square the flow fraction and multiply by the DP range: ΔP = ΔPmax × (Q ÷ Qmax)². For 75 m³/h on a 0 to 100 m³/h, 0 to 250 mbar meter, ΔP = 250 × 0.75² = 140.6 mbar."
+related: [engineering/orifice-flow, engineering/low-flow-cutoff, engineering/turndown-ratio, engineering/4-20ma-scaling, engineering/venturi-flow]
 ---
 
 ## How to use the DP flow square root calculator
@@ -68,7 +70,7 @@ At 10% flow the transmitter sees only 1% of its range, which is why turndown is 
 
 ## Low-flow cut-off
 
-Because flow is the square root of DP, small DP errors near zero become large flow errors. A 0.1% DP zero error appears as about 3.2% of flow. Most transmitters and DCS blocks apply a **low-flow cut-off**, often 5–10% of flow, below which the reading is forced to zero.
+Because flow is the square root of DP, small DP errors near zero become large flow errors. A 0.1% DP zero error appears as about 3.2% of flow. Most transmitters and DCS blocks apply a **low-flow cut-off**, often 5 to 10% of flow, below which the reading is forced to zero.
 
 ## Rangeability (turndown)
 
@@ -117,6 +119,25 @@ Take a zero error of only 0.1% of span (0.25 mbar). Its effect on the flow readi
 
 The same 0.25 mbar that is invisible at full flow becomes a 4.88% error at 10% flow. This is the reason for low flow cutoff and for keeping the normal operating point above about 30% of the meter range.
 
+## DP, output current and flow across the default range
+
+For the default 0 to 250 mbar, 0 to 100 m³/h meter, this table gives the DP the transmitter should see at each flow and the current it sends in each output mode. Use it as the check sheet for a loop test.
+
+| Flow % | Flow (m³/h) | DP (mbar) | DP % | mA, linear DP output | mA, square root output |
+|---|---|---|---|---|---|
+| 10% | 10 | 2.5 | 1% | 4.16 | 5.60 |
+| 20% | 20 | 10.0 | 4% | 4.64 | 7.20 |
+| 30% | 30 | 22.5 | 9% | 5.44 | 8.80 |
+| 40% | 40 | 40.0 | 16% | 6.56 | 10.40 |
+| 50% | 50 | 62.5 | 25% | 8.00 | 12.00 |
+| 60% | 60 | 90.0 | 36% | 9.76 | 13.60 |
+| 70% | 70 | 122.5 | 49% | 11.84 | 15.20 |
+| 80% | 80 | 160.0 | 64% | 14.24 | 16.80 |
+| 90% | 90 | 202.5 | 81% | 16.96 | 18.40 |
+| 100% | 100 | 250.0 | 100% | 20.00 | 20.00 |
+
+Half of the flow range sits below 25% of DP, so a transmitter with linear DP output spends only 4 mA of its 16 mA span on the bottom half of the flow range. That is why reading the mA alone is misleading: 8 mA means 50% flow on a linear DP loop but 25% flow on a square root loop.
+
 ## Checking the loop in the field
 
 - Isolate the transmitter on its 3 or 5 valve manifold, open the equalising valve and confirm the output reads zero DP, then zero flow in the DCS.
@@ -129,5 +150,5 @@ The same 0.25 mbar that is invisible at full flow becomes a 4.88% error at 10% f
 - **Square rooting in two places.** Decide whether the transmitter or the DCS extracts the root, and document it on the loop sheet.
 - **Swapping the HP and LP lines.** A reversed DP reads negative or clamps at zero, so the meter shows no flow while the line is running.
 - **Ignoring a change in fluid density.** Volumetric flow follows √(ΔP ÷ ρ). A fluid 5% denser than the design value makes the reading about 2.5% high.
-- **Setting the cutoff too high.** A 10% flow cutoff hides real low flow during start up; set it just above the noise level.
+- **Setting the cutoff too high.** A cutoff of 15% or 20% of flow hides real low flow during start up; set it just above the noise level, usually within the 5 to 10% band.
 - **Ranging the transmitter on site without the orifice calculation.** The DP at maximum flow comes from the plate bore and fluid data, not from a round number.

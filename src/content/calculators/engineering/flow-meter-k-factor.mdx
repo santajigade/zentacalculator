@@ -1,11 +1,11 @@
 ---
 title: Flow Meter K-Factor Calculator
-description: Convert pulse frequency to flow rate (and back) for turbine, positive displacement and other pulse-output flow meters.
+description: "Convert pulse frequency to flow rate and back with a flow meter K-factor in pulses per litre, for turbine, PD and paddle wheel meters and PLC counters."
 category: engineering
 intro: "Pulse output flow meters such as turbine, vortex, paddle wheel and gear meters send a fixed number of pulses for each litre that passes. This flow meter K-factor calculator converts that K-factor and the flow rate into pulse frequency, or a measured frequency back into flow.\n\nInstrument and PLC engineers use it to set up counters and scaling, check a meter against a test volume, and confirm an input card can follow the maximum frequency, as covered in these [flow meter K-factor calculations](https://www.instrumentationblog.in/flow-meter-k-factor-calculations/)."
 keywords: [k factor, pulse output, flow meter, turbine meter, pulses per litre, frequency to flow, hz to flow]
 published: 2026-10-27
-updated: 2026-11-21
+updated: 2026-12-08
 variables:
   - { id: K, label: K-factor, suffix: pulses/L, default: 450, min: 0 }
   - { id: Q, label: Flow rate, family: flow, unit: Lmin, imperialUnit: gpm, default: 6, min: 0 }
@@ -25,10 +25,12 @@ faq:
   - q: "How do I convert pulses to total volume?"
     a: "Total volume = total pulses ÷ K-factor."
   - q: "Why does my PLC count fewer pulses than the flow meter sends?"
-    a: "Usually because the pulses are read by a normal input in the PLC scan or blocked by the input filter. At 150 Hz each pulse lasts 6.7 ms, shorter than a typical scan, so use a high speed counter input with the filter set below the pulse width."
+    a: "Usually because the pulses are read by a normal input in the PLC scan or blocked by the input filter. At 150 Hz the pulse period is 6.7 ms and each pulse is high for only about 3.3 ms at 50% duty, shorter than a typical scan, so use a high speed counter input with the filter set below the pulse width."
   - q: "What is a meter factor and how is it different from the K-factor?"
     a: "The K-factor is pulses per unit volume. A meter factor is a small correction, actual volume divided by indicated volume, found by proving the meter. In the test above the meter factor is 0.9951."
-related: [engineering/pipe-flow-velocity, engineering/4-20ma-scaling]
+  - q: "How often will a PLC pulse counter roll over?"
+    a: "Divide the counter range by the K-factor to get the volume it can hold. A 16 bit counter (65,535) at 450 pulses/L fills after 145.6 L, only 24.3 minutes at 6 L/min, so totals must be moved into a larger register or a 32 bit counter must be used."
+related: [engineering/turndown-ratio, engineering/pipe-flow-velocity, engineering/4-20ma-scaling, engineering/plc-analog-scaling]
 ---
 
 ## How to use the flow meter K-factor calculator
@@ -48,7 +50,7 @@ A small turbine meter with K = 450 pulses/L at 6 L/min:
 - Q = 6 ÷ 60 = 0.1 L/s
 - f = 450 × 0.1 = **45 Hz**
 
-At the maximum flow of 20 L/min the output reaches 150 Hz — check the PLC input can count that fast.
+At the maximum flow of 20 L/min the output reaches 150 Hz, so check the PLC input can count that fast.
 
 ## Totalising
 
@@ -112,6 +114,20 @@ For a 200 L batch the counter preset is 200 × 452.2 = **90,440 pulses**, not th
 | 1000 pulses/L | 16.67 Hz | 167 Hz | 1,667 Hz | 16,667 Hz |
 
 A meter rated in US gallons works the same way: K = 1,700 pulses/gal at 25 gpm gives 708.3 Hz, and the same K is 449.1 pulses/L.
+
+## Volume per pulse and counter capacity
+
+The K-factor also sets the totaliser resolution and how quickly a counter register fills. A 16 bit unsigned counter holds 65,535 pulses and a 32 bit counter 4,294,967,295.
+
+| K-factor | Volume per pulse (mL) | 16 bit counter full at (L) | 32 bit counter full at (m³) |
+|---|---|---|---|
+| 1 pulse/L | 1,000 | 65,535.0 | 4,294,967.3 |
+| 5 pulses/L | 200 | 13,107.0 | 858,993.5 |
+| 50 pulses/L | 20 | 1,310.7 | 85,899.3 |
+| 450 pulses/L | 2.22 | 145.6 | 9,544.4 |
+| 1,000 pulses/L | 1.00 | 65.5 | 4,295.0 |
+
+For the default meter at 6 L/min, a 16 bit counter rolls over every 24.3 minutes. Either read the counter often and add the difference to a floating point or 32 bit total, handling the wrap from 65,535 to 0, or configure the high speed counter as 32 bit. At the other end, a 1 pulse/L meter cannot resolve a 0.5 L dose, so small batches need a meter with a higher K-factor.
 
 ## How the pulses are counted in practice
 

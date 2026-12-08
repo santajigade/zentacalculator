@@ -1,11 +1,11 @@
 ---
 title: Mass Flow Rate Calculator
-description: Convert volumetric flow to mass flow and back using fluid density — kg/h, t/h, lb/h, m³/h, L/min and more.
+description: "Convert volumetric flow to mass flow and back with fluid density: m³/h to kg/h, t/h, lb/h and kg/s, with water, gas and slurry worked examples."
 category: engineering
 intro: "Mass flow is the amount of material passing per unit time, and unlike volume it does not change with temperature or pressure. This mass flow rate calculator converts volumetric flow to mass flow and back using density, in kg/h, t/h, lb/h, m³/h and L/min.\n\nProcess, utility and billing engineers use it for energy balances, dosing and custody transfer; see the [difference between mass flow and volumetric flow](https://www.instrumentationblog.in/difference-between-mass-flow-and-volumetric-flow/) and how a [thermal mass flow meter works](https://www.instrumentationblog.in/thermal-mass-flow-meter-working/)."
 keywords: [mass flow rate, volumetric flow to mass flow, kg/h to m3/h, density, flow conversion, coriolis]
 published: 2026-10-27
-updated: 2026-11-30
+updated: 2026-12-08
 variables:
   - { id: Q, label: Volumetric flow, family: flow, unit: m3h, imperialUnit: gpm, default: 50, min: 0 }
   - { id: rho, label: Density, family: density, unit: kgm3, imperialUnit: lbft3, default: 998, min: 0 }
@@ -27,7 +27,9 @@ faq:
     a: "Find the solids volume fraction from densities, (ρ_slurry − ρ_liquid) ÷ (ρ_solid − ρ_liquid), then multiply by the solid density and the volume flow. 80 m³/h at 1,350 kg/m³ of sand in water carries about 45.2 t/h of sand."
   - q: "Can I add mass flows from lines at different temperatures?"
     a: "Yes. Mass is conserved, so 30 m³/h of water at 20 °C (29,940 kg/h) and 20 m³/h at 90 °C (19,306 kg/h) give 49,246 kg/h combined. Adding the volumes would be wrong because the mixture density is neither of the two."
-related: [engineering/pipe-flow-velocity, engineering/heat-duty]
+  - q: "How accurate is a mass flow worked out from a volumetric meter?"
+    a: "The relative errors of the volume reading and the density combine roughly as the square root of the sum of their squares. A meter good to 0.5% with a density known to 0.3% gives about 0.58% on mass flow, which is why custody transfer uses Coriolis meters or measured density."
+related: [engineering/pipe-flow-velocity, engineering/heat-duty, engineering/gas-flow-correction, engineering/orifice-flow, engineering/mass-balance]
 ---
 
 ## How to use the mass flow rate calculator
@@ -76,7 +78,22 @@ For fuels, multiply mass flow by calorific value to get energy flow. Natural gas
 
 ## Density changes with temperature
 
-Water is 998 kg/m³ at 20 °C but about 965 kg/m³ at 90 °C. A volumetric meter reading the same m³/h at 90 °C represents about 3% less mass. For oils and fuels the effect is larger — around 0.07–0.1% per °C.
+Water is 998 kg/m³ at 20 °C but about 965 kg/m³ at 90 °C. A volumetric meter reading the same m³/h at 90 °C represents about 3% less mass. For oils and fuels the effect is larger, around 0.07 to 0.1% per °C.
+
+## Water density and mass flow at different temperatures
+
+A volumetric meter reading 50 m³/h passes a different mass at each temperature. The densities below are reference values for pure water at atmospheric pressure; the last column compares each mass flow with the calculator default of 998 kg/m³.
+
+| Water temperature | Density (kg/m³) | Mass flow at 50 m³/h (kg/h) | vs 49,900 kg/h |
+|---|---|---|---|
+| 10 °C | 999.70 | 49,985 | +0.17% |
+| 20 °C | 998.21 | 49,910 | +0.02% |
+| 40 °C | 992.22 | 49,611 | -0.58% |
+| 60 °C | 983.20 | 49,160 | -1.48% |
+| 80 °C | 971.79 | 48,590 | -2.63% |
+| 90 °C | 965.31 | 48,266 | -3.28% |
+
+For a hot water or condensate line, enter the density at the meter temperature rather than the cold value. At 80 °C the default would overstate the mass by 2.7%, enough to upset an energy balance or a heat meter reading.
 
 ## Typical densities
 

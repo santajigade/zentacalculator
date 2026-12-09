@@ -1,0 +1,125 @@
+---
+title: Chlorine Dose Calculator (Dosing Rate and Hypochlorite Feed)
+description: Calculate the chlorine dose in mg/L from demand and residual, the chlorine feed in kg/day and the hypochlorite pump rate in L/h for any water flow.
+category: chemistry
+intro: "Chlorine added to water is first used up by its chlorine demand, and only what is left stays as a disinfecting residual. This chlorine dose calculator adds the demand and the target residual to give the dose, then converts it into kg of chlorine per day and litres per hour of hypochlorite.\n\nWater and wastewater operators, plant engineers and pool technicians use it to set dosing pumps, order chemicals and check the CT value that proves disinfection."
+keywords: [chlorine dose calculator, chlorine dosage calculation, chlorine dosing calculation, sodium hypochlorite dosing calculator, chlorine demand and residual, kg of chlorine per day, chlorine feed rate formula]
+published: 2026-12-10
+updated: 2026-12-10
+variables:
+  - { id: Q, label: Water flow rate, family: flow, unit: m3h, imperialUnit: gpm, default: 100, min: 0 }
+  - { id: Cd, label: Chlorine demand of the water, suffix: mg/L, default: 1.5, min: 0, help: 'Chlorine consumed by organics, iron, manganese, ammonia and sulphide during the contact time. Measure it as dose applied minus residual found in a jar test.' }
+  - { id: Cr, label: Target free chlorine residual, suffix: mg/L, default: 0.5, min: 0, help: 'Drinking water typically 0.2 to 1 mg/L at the consumer, at least 0.5 mg/L after 30 min contact (WHO).' }
+  - { id: w, label: Available chlorine in the product (by weight), family: percent, unit: '%', default: 10, min: 0.000001, max: 1, help: 'Chlorine gas 100% · Calcium hypochlorite 65 to 70% · Sodium hypochlorite 5 to 15%. NaOCl % × 0.952 = available chlorine %.' }
+  - { id: rho, label: Product density (for liquids), family: density, unit: gcm3, imperialUnit: lbft3, default: 1.16, min: 0.000001, help: 'Sodium hypochlorite is about 1.1 to 1.25 g/cm³ (kg/L) depending on strength and excess caustic; take it from the supplier data sheet.' }
+  - { id: tc, label: Contact time at the residual, family: seconds, unit: min, default: 30, min: 0 }
+  - { id: Dz, label: Chlorine dose, suffix: mg/L, min: 0, decimals: 3 }
+  - { id: mc, label: Chlorine feed (as available chlorine), family: massflow, unit: kgh, imperialUnit: lbh, min: 0 }
+  - { id: md, label: Chlorine feed per day, suffix: kg/day, min: 0, decimals: 2 }
+  - { id: mp, label: Product feed by mass, family: massflow, unit: kgh, imperialUnit: lbh, min: 0 }
+  - { id: gL, label: Available chlorine per litre of product, suffix: g/L, min: 0, decimals: 1 }
+  - { id: Vh, label: Product dosing pump rate, suffix: L/h, min: 0, decimals: 3 }
+  - { id: Vd, label: Product used per day, suffix: L/day, min: 0, decimals: 1 }
+  - { id: CT, label: CT value (residual × contact time), suffix: mg·min/L, min: 0, decimals: 1 }
+equations:
+  - Dz = Cd + Cr
+  - mc = Q * Dz / 1000
+  - md = mc * 86400
+  - mp = mc / w
+  - gL = w * rho
+  - Vh = mp / rho * 3600000
+  - Vd = Vh * 24
+  - CT = Cr * tc / 60
+faq:
+  - q: How do I calculate chlorine dosage?
+    a: "Dose (mg/L) = chlorine demand + target residual. Multiply by the flow: mg/L is the same as g/m³, so kg/h of chlorine = flow in m³/h × dose ÷ 1,000. Divide by the product strength as a fraction to get kg/h of product, and by its density for L/h. For 100 m³/h and a 2 mg/L dose that is 0.2 kg/h of chlorine, or 1.72 L/h of 10% hypochlorite."
+  - q: What is the difference between chlorine dose, demand and residual?
+    a: "The dose is what you add. The demand is what reacts with organics, iron, manganese, ammonia and other substances and is lost. The residual is what remains after the contact time and keeps disinfecting in the network. Dose = demand + residual, so if the demand rises after rain the residual falls unless the dose is increased."
+  - q: How much bleach do I need to chlorinate 1,000 litres of water?
+    a: "1,000 L is 1 m³, so each mg/L needs 1 g of available chlorine. For 2 mg/L you need 2 g, which is 40 g (about 37 mL) of 5% household bleach. Use only plain, unscented bleach without additives, and check the residual with a test kit after 30 minutes."
+  - q: What is a CT value in chlorination?
+    a: "CT is the free chlorine residual in mg/L multiplied by the contact time in minutes before the first consumer. Regulators set the CT needed to inactivate Giardia, viruses and bacteria at a given pH and temperature. With 0.5 mg/L held for 30 minutes, CT = 15 mg·min/L."
+  - q: Why does the residual disappear even though I dose more chlorine?
+    a: "Water containing ammonia forms chloramines first. Adding chlorine raises the combined residual, then destroys the chloramines so the total residual dips, and only past this breakpoint (about 7.6 mg of chlorine per mg of ammonia nitrogen in theory, 8 to 10 in practice) does free chlorine build up."
+related: [chemistry/ppm, chemistry/dilution, chemistry/ph, chemistry/water-hardness, engineering/residence-time, chemistry/tds-conductivity]
+---
+
+## How to use the chlorine dose calculator
+
+Enter the **water flow**, the **chlorine demand** found in a jar test or from plant records, the **free chlorine residual** you want to hold, the **available chlorine** in your product and, for a liquid, its **density**. The calculator gives the dose in mg/L, the chlorine feed in kg/h and kg/day, the product feed by mass and volume and the **CT value** for the contact time you enter. To find the flow a pump can treat, or the residual a given pump setting gives, enter the known result and press × on the input you want to solve for.
+
+## Chlorine dose formula
+
+<p class="formula">Dose = Demand + Residual &nbsp;·&nbsp; Chlorine feed (kg/h) = Q (m³/h) × Dose (mg/L) ÷ 1,000</p>
+
+<p class="formula">Product feed (kg/h) = Chlorine feed ÷ w &nbsp;·&nbsp; Pump rate (L/h) = Product feed ÷ ρ &nbsp;·&nbsp; CT = Residual × t</p>
+
+w is the available chlorine as a fraction by weight and ρ the product density in kg/L. The conversion works because 1 mg/L equals 1 g/m³. In US units the classic form is lb/day = flow (MGD) × dose (mg/L) × 8.34.
+
+## Worked example
+
+A treatment plant chlorinates **100 m³/h** of filtered water. A jar test shows a chlorine demand of **1.5 mg/L** and the target free residual is **0.5 mg/L** after a **30 minute** contact tank. The plant doses sodium hypochlorite with **10%** available chlorine by weight and a density of **1.16 kg/L**:
+
+- Dose = 1.5 + 0.5 = **2 mg/L**
+- Chlorine feed = 100 × 2 ÷ 1,000 = **0.2 kg/h**, or **4.8 kg/day**
+- Product feed = 0.2 ÷ 0.1 = **2 kg/h**
+- Available chlorine per litre = 0.1 × 1,160 kg/m³ = **116 g/L**
+- Dosing pump rate = 2 ÷ 1.16 = **1.724 L/h**, or **41.4 L/day**
+- CT = 0.5 × 30 = **15 mg·min/L**
+
+Raising the residual target to 1 mg/L lifts the dose to 2.5 mg/L and the pump rate to 2.155 L/h. If the raw water also carried 0.3 mg/L of ammonia nitrogen, about 2.28 mg/L more chlorine would be needed to pass the breakpoint before any free residual appeared.
+
+## Product needed per 1,000 m³ of water
+
+Mass of product to give each dose to 1,000 m³ (1 million litres), computed as dose ÷ available chlorine fraction:
+
+| Product | 0.5 mg/L | 1 mg/L | 2 mg/L | 5 mg/L | 10 mg/L | 50 mg/L |
+|---|---|---|---|---|---|---|
+| Chlorine gas | 0.5 kg | 1.0 kg | 2.0 kg | 5.0 kg | 10.0 kg | 50.0 kg |
+| Calcium hypochlorite granules | 0.8 kg | 1.5 kg | 3.1 kg | 7.7 kg | 15.4 kg | 76.9 kg |
+| Sodium hypochlorite, 12.5% available chlorine | 4.0 kg | 8.0 kg | 16.0 kg | 40.0 kg | 80.0 kg | 400 kg |
+| Sodium hypochlorite, 10% | 5.0 kg | 10.0 kg | 20.0 kg | 50.0 kg | 100 kg | 500 kg |
+| Household bleach, 5% | 10.0 kg | 20.0 kg | 40.0 kg | 100 kg | 200 kg | 1,000 kg |
+
+Divide a liquid's mass by its density for litres. 50 mg/L is a typical shock dose for disinfecting a well or tank, far above any drinking water dose.
+
+## Sodium hypochlorite strength and available chlorine
+
+Suppliers quote either the NaOCl content or the available chlorine. One mole of NaOCl (74.44 g) has the oxidising power of one mole of Cl<sub>2</sub> (70.91 g), so available chlorine = NaOCl × 0.9525:
+
+| NaOCl by weight | Available chlorine by weight |
+|---|---|
+| 5% | 4.76% |
+| 10% | 9.52% |
+| 12.5% | 11.91% |
+| 15% | 14.29% |
+
+If the strength is given as trade percent or g/L (weight per volume), divide g/L by 10 and by the density to get the percent by weight this calculator uses.
+
+## pH and the disinfecting form of chlorine
+
+Free chlorine is a mixture of hypochlorous acid (HOCl), the strong disinfectant, and hypochlorite ion (OCl⁻), which is about 80 to 100 times weaker. The split depends on pH, with a pK<sub>a</sub> of about 7.54 at 25 °C:
+
+| pH | HOCl | OCl⁻ |
+|---|---|---|
+| 6.0 | 97.2% | 2.8% |
+| 6.5 | 91.6% | 8.4% |
+| 7.0 | 77.6% | 22.4% |
+| 7.5 | 52.3% | 47.7% |
+| 8.0 | 25.7% | 74.3% |
+| 8.5 | 9.9% | 90.1% |
+| 9.0 | 3.4% | 96.6% |
+
+This is why chlorination is controlled between pH 6.5 and 8 and why CT tables require a higher CT at high pH. An online [pH sensor](https://www.instrumentationblog.in/what-is-ph-sensor-how-does-it-work/) next to the chlorine analyser lets the operator see how much of the residual is really HOCl.
+
+## How chlorine dosing is controlled in practice
+
+Small systems run a dosing pump at a fixed rate set from this calculation. Larger plants use **flow-paced** dosing, where a 4 to 20 mA signal from the flow meter sets the pump speed so the dose stays constant, and **compound loop** control, where an online [residual chlorine analyzer](https://www.instrumentationblog.in/residual-chlorine-analyzer-working/) trims the dose to hold the residual. Operators confirm the analyser with a DPD test kit, record the daily chlorine use against the calculated figure, and keep at least 0.2 mg/L of free chlorine at the far ends of the network, the minimum set by IS 10500 in India. The WHO guideline value for chlorine in drinking water is 5 mg/L, and the US EPA limits the residual to 4 mg/L as an annual average.
+
+## Common mistakes
+
+- **Using the NaOCl percentage as available chlorine.** A 12.5% NaOCl solution has only 11.9% available chlorine, so a feed rate worked out from 12.5% delivers about 5% less chlorine than intended.
+- **Confusing % by weight with % by volume.** Trade strength in g/L already includes the density. Convert it before entering, or the feed is off by the density factor of 15 to 25%.
+- **Forgetting that hypochlorite decays.** Sodium hypochlorite loses strength in storage, faster when warm and in sunlight. A drum that was 12.5% can be well below that after a few weeks, so check the strength and raise the pump rate.
+- **Dosing to a fixed rate when the flow varies.** A pump set for the average flow underdoses at peak flow. Pace the pump from the flow meter.
+- **Measuring total instead of free chlorine.** In water with ammonia the total residual can look fine while almost none of it is free chlorine.

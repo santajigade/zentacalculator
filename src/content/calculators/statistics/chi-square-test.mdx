@@ -1,0 +1,133 @@
+---
+title: Chi-Square Test Calculator (2x2 Contingency Table)
+description: "Run a chi-square test of independence on a 2x2 table: expected counts, chi-square statistic, p-value, Yates correction and the phi effect size."
+category: statistics
+intro: "A chi-square test checks whether two yes or no variables are related, for example treatment and recovery or supplier and defect rate. This chi-square test calculator takes the four observed counts of a 2x2 contingency table and returns the expected counts, the chi-square statistic, the p-value and the phi coefficient.\n\nStudents, researchers, quality engineers and marketers use it to compare two proportions, check A/B test results and confirm software output without tables."
+keywords: [chi square test calculator, chi square calculator, 2x2 contingency table calculator, chi square test of independence, chi square p value, yates continuity correction, phi coefficient]
+published: 2026-12-10
+updated: 2026-12-10
+variables:
+  - id: yc
+    label: Test
+    default: 0
+    options:
+      - { label: "Pearson chi-square (no correction)", value: 0 }
+      - { label: "With Yates continuity correction", value: 1 }
+  - { id: a, label: "Group 1, outcome yes (count a)", default: 30, min: 0, decimals: 0 }
+  - { id: b, label: "Group 1, outcome no (count b)", default: 20, min: 0, decimals: 0 }
+  - { id: c, label: "Group 2, outcome yes (count c)", default: 18, min: 0, decimals: 0 }
+  - { id: d, label: "Group 2, outcome no (count d)", default: 32, min: 0, decimals: 0 }
+  - { id: n, label: Total count N, decimals: 0 }
+  - { id: Ea, label: Expected count for a, decimals: 3 }
+  - { id: Eb, label: Expected count for b, decimals: 3 }
+  - { id: Ec, label: Expected count for c, decimals: 3 }
+  - { id: Ed, label: Expected count for d, decimals: 3 }
+  - { id: Emin, label: Smallest expected count, decimals: 3, help: 'If any expected count is below 5 the chi-square approximation is unreliable; use Fisher''s exact test instead.' }
+  - { id: x2, label: Chi-square statistic (1 degree of freedom), decimals: 4 }
+  - { id: p, label: p-value, decimals: 4 }
+  - { id: phi, label: Phi coefficient (effect size), decimals: 4 }
+equations:
+  - n = a + b + c + d
+  - Ea = (a + b) * (a + c) / n
+  - Eb = (a + b) * (b + d) / n
+  - Ec = (c + d) * (a + c) / n
+  - Ed = (c + d) * (b + d) / n
+  - Emin = min(min(Ea, Eb), min(Ec, Ed))
+  - x2 = n * max(0, abs(a * d - b * c) - yc * n / 2)^2 / ((a + b) * (c + d) * (a + c) * (b + d))
+  - p = 2 * (1 - normcdf(sqrt(x2)))
+  - phi = (a * d - b * c) / sqrt((a + b) * (c + d) * (a + c) * (b + d))
+faq:
+  - q: How do I calculate a chi-square test by hand?
+    a: "Find each expected count as row total × column total ÷ grand total, then add (observed − expected)² ÷ expected over all four cells. For a 2x2 table the shortcut is χ² = N (ad − bc)² ÷ [(a + b)(c + d)(a + c)(b + d)]. Compare the result with the critical value for 1 degree of freedom, 3.841 at the 5% level."
+  - q: What does the p-value of a chi-square test mean?
+    a: "It is the probability of a chi-square value at least as large as the one observed if the two variables were really independent. A p-value below your chosen significance level, usually 0.05, means the difference in proportions between the groups is unlikely to be chance alone. It does not tell you how large or important the difference is; use phi or the two proportions for that."
+  - q: When should I use the Yates continuity correction?
+    a: "Yates subtracts N ÷ 2 from |ad − bc| to make the continuous chi-square curve fit the discrete counts better. It makes the test conservative, so its p-value is larger. Many statisticians prefer the uncorrected Pearson test with large samples and Fisher's exact test with small ones, but some journals and software (R's chisq.test) apply Yates to 2x2 tables by default."
+  - q: What is the minimum expected count for a chi-square test?
+    a: "The usual rule is that every expected count should be at least 5. With smaller expected counts the chi-square distribution approximates the test statistic poorly and the p-value can be misleading, so use Fisher's exact test, which computes the probability directly from the counts."
+  - q: How many degrees of freedom does a chi-square test have?
+    a: "For a test of independence on a table with r rows and c columns, df = (r − 1)(c − 1), so a 2x2 table always has 1. For a goodness of fit test with k categories, df = k − 1 minus one more for each parameter estimated from the data."
+related: [statistics/p-value, statistics/relative-risk, statistics/two-sample-t-test, statistics/sample-size, statistics/hypergeometric-distribution, statistics/odds-probability]
+---
+
+## How to use the chi-square test calculator
+
+Arrange your data as a 2x2 table: two groups in the rows and an outcome that is either yes or no in the columns. Enter the four **observed counts** (whole numbers of people, parts or events, never percentages). Choose the plain **Pearson** test or the version **with the Yates continuity correction**. The calculator returns the total, the four **expected counts**, the **chi-square statistic**, the **p-value** for 1 degree of freedom and the **phi coefficient**. Check the smallest expected count first: if it is below 5, the p-value is only approximate.
+
+|  | Outcome yes | Outcome no | Row total |
+|---|---|---|---|
+| Group 1 | a | b | a + b |
+| Group 2 | c | d | c + d |
+| Column total | a + c | b + d | N |
+
+## Chi-square test formula
+
+The expected count in each cell is what you would see if the outcome did not depend on the group:
+
+<p class="formula">E = (row total × column total) ÷ N &nbsp;·&nbsp; χ² = Σ (O − E)² ÷ E</p>
+
+For a 2x2 table this sum reduces to a shortcut, with the Yates version beside it:
+
+<p class="formula">χ² = N (ad − bc)² ÷ [(a + b)(c + d)(a + c)(b + d)] &nbsp;·&nbsp; χ²<sub>Yates</sub> = N (|ad − bc| − N/2)² ÷ [(a + b)(c + d)(a + c)(b + d)]</p>
+
+With 1 degree of freedom, χ² is the square of a standard normal z, so the p-value is p = 2 [1 − Φ(√χ²)]. The phi coefficient φ = (ad − bc) ÷ √[(a + b)(c + d)(a + c)(b + d)] measures the strength of the association on a scale from −1 to 1.
+
+## Worked example
+
+A trial gives a new treatment to 50 patients and a placebo to 50. With the treatment **30** improve and **20** do not; with the placebo **18** improve and **32** do not (60% against 36%).
+
+- N = 30 + 20 + 18 + 32 = **100**
+- Expected counts: E<sub>a</sub> = 50 × 48 ÷ 100 = **24**, E<sub>b</sub> = 50 × 52 ÷ 100 = **26**, E<sub>c</sub> = **24**, E<sub>d</sub> = **26**. All are well above 5.
+- ad − bc = 30 × 32 − 20 × 18 = 600
+- χ² = 100 × 600² ÷ (50 × 50 × 48 × 52) = 36,000,000 ÷ 6,240,000 = **5.7692**
+- p = 2 × [1 − Φ(√5.7692)] = **0.0163**, below 0.05, so the improvement rates differ significantly
+- φ = 600 ÷ √6,240,000 = **0.2402**, a small to medium association
+
+The cell contributions (O − E)² ÷ E are 1.5000, 1.3846, 1.5000 and 1.3846, which add up to the same 5.7692. With the Yates correction, χ² = 4.8478 and p = **0.0277**. Fisher's exact test on the same table gives p = 0.0272. All three agree that the result is significant at the 5% level, since 5.769 exceeds the critical value of 3.841.
+
+## Chi-square critical values
+
+The test is significant at level α when χ² exceeds the value in the table for its degrees of freedom. Computed from the chi-square distribution:
+
+| df | α = 0.10 | α = 0.05 | α = 0.025 | α = 0.01 | α = 0.001 |
+|---|---|---|---|---|---|
+| 1 | 2.706 | 3.841 | 5.024 | 6.635 | 10.828 |
+| 2 | 4.605 | 5.991 | 7.378 | 9.210 | 13.816 |
+| 3 | 6.251 | 7.815 | 9.348 | 11.345 | 16.266 |
+| 4 | 7.779 | 9.488 | 11.143 | 13.277 | 18.467 |
+| 5 | 9.236 | 11.070 | 12.833 | 15.086 | 20.515 |
+| 6 | 10.645 | 12.592 | 14.449 | 16.812 | 22.458 |
+| 8 | 13.362 | 15.507 | 17.535 | 20.090 | 26.124 |
+| 10 | 15.987 | 18.307 | 20.483 | 23.209 | 29.588 |
+| 12 | 18.549 | 21.026 | 23.337 | 26.217 | 32.909 |
+| 15 | 22.307 | 24.996 | 27.488 | 30.578 | 37.697 |
+| 20 | 28.412 | 31.410 | 34.170 | 37.566 | 45.315 |
+| 30 | 40.256 | 43.773 | 46.979 | 50.892 | 59.703 |
+
+A 2x2 table uses the df = 1 row. A larger r × c table of independence uses df = (r − 1)(c − 1); for example a 3 × 4 table has 6.
+
+## How sample size changes the result
+
+The same improvement rates of 60% against 36% at different group sizes. Pearson, Yates and Fisher p-values:
+
+| Groups | χ² (Pearson) | p (Pearson) | p (Yates) | p (Fisher exact) |
+|---|---|---|---|---|
+| 10 per group (6 of 10 against 4 of 10) | 0.800 | 0.3711 | 0.6547 | 0.6563 |
+| 25 per group (15 of 25 against 9 of 25) | 2.885 | 0.0894 | 0.1570 | 0.1564 |
+| 50 per group (30 of 50 against 18 of 50) | 5.769 | 0.0163 | 0.0277 | 0.0272 |
+| 100 per group (60 of 100 against 36 of 100) | 11.538 | 0.0007 | 0.0011 | 0.0011 |
+| 200 per group (120 of 200 against 72 of 200) | 23.077 | < 0.0001 | < 0.0001 | < 0.0001 |
+
+With 10 or 25 per group the difference is not significant; with 50 or more it is. Statistical significance depends on the sample size as much as on the size of the effect, which is why the phi coefficient (the same 0.24 in every row) should be reported alongside the p-value.
+
+## How the chi-square test is used in practice
+
+In medicine and public health, the 2x2 chi-square test compares the rate of an outcome between exposed and unexposed people or between a treatment and a control group. In manufacturing, quality engineers use it to ask whether the defect rate differs between two machines, shifts or suppliers. In marketing it is the standard test for an A/B test on conversions, where the rows are the two page versions and the columns are converted and not converted. Survey analysts use larger tables to check whether answers depend on age group or region. The test only says whether an association exists; report the two proportions, their difference or the [relative risk](/statistics/relative-risk/) to say how big it is.
+
+## Common mistakes
+
+- **Entering percentages or means.** The test needs raw counts. 60% of 50 is 30 people, and the result changes completely if 60 is entered instead.
+- **Counting a person twice.** Each observation must fall in exactly one cell, and observations must be independent. Before and after measurements on the same people need McNemar's test, not this one.
+- **Ignoring small expected counts.** If any expected count is below 5, use Fisher's exact test. The rule applies to expected, not observed, counts.
+- **Treating significance as importance.** With thousands of observations a trivial difference gives a tiny p-value. Look at the proportions and at phi.
+- **Mixing up the correction.** Yates and Pearson give different p-values near the 0.05 line; state which one you used, and do not switch after seeing the result.

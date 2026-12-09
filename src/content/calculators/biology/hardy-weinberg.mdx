@@ -1,11 +1,11 @@
 ---
-title: Hardy–Weinberg Equilibrium Calculator
-description: Calculate allele and genotype frequencies (p, q, p², 2pq, q²) from the frequency of the recessive phenotype.
+title: "Hardy-Weinberg Equilibrium Calculator (p², 2pq, q²)"
+description: "Calculate allele and genotype frequencies p, q, p², 2pq and q² from the recessive phenotype share, with carrier rate, chi-square and risk tables."
 category: biology
 intro: "The Hardy-Weinberg principle predicts the genotype frequencies in a population that is not evolving, from the frequencies of the two alleles. This Hardy-Weinberg equilibrium calculator starts from the share of people showing the recessive trait and returns p, q, p², 2pq and q².\n\nGenetics students, genetic counsellors and conservation biologists use it to estimate carrier rates, plan screening programmes and test whether real populations depart from equilibrium."
 keywords: [hardy weinberg, allele frequency, genotype frequency, p2 + 2pq + q2, population genetics, carrier frequency]
 published: 2026-10-27
-updated: 2026-12-03
+updated: 2026-12-09
 variables:
   - { id: qq, label: Recessive phenotype frequency (q²), family: percent, unit: '%', default: 4, min: 0, max: 1 }
   - { id: q, label: Recessive allele frequency (q), min: 0, max: 1, decimals: 4 }
@@ -18,24 +18,26 @@ equations:
   - pp = p^2
   - het = 2 * p * q
 faq:
-  - q: What is Hardy–Weinberg equilibrium?
-    a: A model where allele and genotype frequencies stay constant between generations, given random mating and no selection, mutation, migration or genetic drift.
+  - q: "What is Hardy-Weinberg equilibrium?"
+    a: "A model where allele and genotype frequencies stay constant between generations, given random mating and no selection, mutation, migration or genetic drift."
   - q: How do I find carrier frequency?
     a: Take the square root of the affected (recessive) frequency to get q, then calculate 2pq.
-  - q: Do p² + 2pq + q² always add to 1?
-    a: Yes — they cover every genotype in the population.
+  - q: "Do p² + 2pq + q² always add to 1?"
+    a: "Yes. Together they cover every genotype in the population."
   - q: "If 1 in 2,500 people has a recessive condition, how many are carriers?"
-    a: "q = 0.02, so 2pq ≈ 3.9% — about 1 in 26."
+    a: "q = 0.02, so 2pq = 2 × 0.98 × 0.02 = 3.92%, about 1 in 26 people."
   - q: "What is p + q?"
     a: "p + q = 1, because the two allele frequencies add up to all alleles at that gene."
   - q: "Why does the chi-square test for Hardy-Weinberg have only 1 degree of freedom?"
     a: "There are three genotype classes, which would give 2 degrees of freedom, but one more is lost because the allele frequency p is estimated from the same data. That leaves 1, so the 5% critical value is 3.84."
   - q: "How fast does selection remove a harmful recessive allele?"
     a: "If every aa individual fails to reproduce, q falls as q ÷ (1 + q) each generation, so halving q takes about 1 ÷ q generations. From q = 0.2 that is 5 generations, but from q = 0.01 it takes 100."
+  - q: "What is the chance that a known carrier has an affected child?"
+    a: "It depends on the partner. An unaffected partner from the general population is a carrier with probability 2q ÷ (1 + q), and two carriers have a 1 in 4 chance per pregnancy. For a condition affecting 1 in 2,500 people that is 3.92% × 1/4, about 0.98% or 1 in 102."
 related: [biology/cell-doubling-time, statistics/probability, biology/exponential-population-growth]
 ---
 
-## How to use the Hardy–Weinberg equilibrium calculator
+## How to use the Hardy-Weinberg equilibrium calculator
 
 Enter the share of the population showing the **recessive phenotype** (q²). Allele frequencies and all genotype frequencies are calculated.
 
@@ -66,7 +68,7 @@ Even very rare recessive conditions have many more carriers than affected people
 
 ## The five assumptions
 
-Hardy–Weinberg equilibrium holds only when:
+Hardy-Weinberg equilibrium holds only when:
 
 1. No mutation.
 2. Random mating.
@@ -109,6 +111,20 @@ When an allele is rare, almost all copies of it sit in healthy carriers where se
 | 0.01 | 0.01% | 2.0% | 99% | 100 |
 
 With the default q = 0.2, 80% of recessive alleles are in carriers.
+
+## Risk for a known carrier with an unaffected partner
+
+Genetic counselling often starts from one person known to carry the allele. Their partner shows no sign of the condition, so the partner cannot be aa; among unaffected people the carrier share is 2pq ÷ (1 − q²), which simplifies to 2q ÷ (1 + q). Two carriers have a 1 in 4 chance of an affected child in each pregnancy.
+
+| Condition frequency (q²) | q | Partner is a carrier | Risk per pregnancy | About |
+|---|---|---|---|---|
+| 4% (default) | 0.2000 | 33.33% | 8.33% | 1 in 12 |
+| 1 in 100 | 0.1000 | 18.18% | 4.55% | 1 in 22 |
+| 1 in 2,500 | 0.0200 | 3.92% | 0.98% | 1 in 102 |
+| 1 in 10,000 | 0.0100 | 1.98% | 0.50% | 1 in 202 |
+| 1 in 40,000 | 0.0050 | 1.00% | 0.25% | 1 in 402 |
+
+The partner risk is a little higher than the population carrier rate 2pq in the table above, because affected people are excluded. A negative carrier test on the partner lowers these figures further, by the detection rate of the test.
 
 ## Where the calculation is used
 

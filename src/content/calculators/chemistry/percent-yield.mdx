@@ -1,11 +1,11 @@
 ---
-title: Percent Yield Calculator
-description: Calculate the percent yield of a chemical reaction from the actual and theoretical yield.
+title: "Percent Yield Calculator (Actual vs Theoretical Yield)"
+description: "Calculate percent yield from actual and theoretical yield, or the mass to expect, with aspirin, multi-step and atom economy worked examples."
 category: chemistry
 intro: "This percent yield calculator divides the actual mass of product you collected by the theoretical yield from the balanced equation, or works backwards from an expected yield to the mass you should recover.\n\nChemistry students use it to report practical results, and process chemists use it to track how efficient each step of a synthesis is, because small losses at every step multiply into a large loss of product and cost."
 keywords: [percent yield, theoretical yield, actual yield, reaction yield, chemistry yield calculator]
 published: 2026-10-27
-updated: 2026-12-01
+updated: 2026-12-09
 variables:
   - { id: a, label: Actual yield, family: mass, unit: g, default: 8.5, min: 0 }
   - { id: t, label: Theoretical yield, family: mass, unit: g, default: 10, min: 0 }
@@ -17,17 +17,19 @@ faq:
     a: How much product you actually obtained compared with the maximum possible, × 100.
   - q: Why is yield usually below 100%?
     a: Incomplete reactions, side reactions, and product lost during filtering, transfer or purification.
-  - q: Can yield be over 100%?
-    a: Only through error — usually the product is still wet or contains impurities.
+  - q: "Can yield be over 100%?"
+    a: "Only through error, usually because the product is still wet or contains impurities."
   - q: "What is a good percent yield?"
-    a: "It depends on the reaction. In teaching labs, 70–90% is often good; in industry, optimised processes may exceed 95%."
+    a: "It depends on the reaction. In teaching labs, 70 to 90% is often good; in industry, optimised processes may exceed 95%."
   - q: "How do I find the theoretical yield?"
     a: "Find the limiting reagent, convert it to moles, use the balanced equation’s ratio, and convert the product moles to mass."
   - q: "What is the difference between percent yield and percent recovery?"
-    a: "Percent yield compares the product with the theoretical amount from the limiting reagent. Percent recovery compares what is left after a purification step with what went into it. Recrystallising 2.10 g of crude aspirin to 1.68 g is a 80% recovery, not a yield."
+    a: "Percent yield compares the product with the theoretical amount from the limiting reagent. Percent recovery compares what is left after a purification step with what went into it. Recrystallising 2.10 g of crude aspirin to 1.68 g is an 80% recovery, not a yield."
   - q: "Should I correct the actual yield for purity?"
     a: "Yes, whenever the purity is known. Multiply the mass by the purity fraction before dividing by the theoretical yield. 8.5 g of product that is 96% pure gives a yield of 81.6%, not 85%."
-related: [chemistry/moles, chemistry/percent-composition]
+  - q: "Can a reaction have a high yield but still waste most of its reactants?"
+    a: "Yes. Yield only compares product with the theoretical amount, while atom economy shows how much reactant mass can ever end up in the product. Aspirin from salicylic acid has an atom economy of 75.0%, so an 80.5% yield turns only about 60% of the reactant mass into aspirin."
+related: [chemistry/theoretical-yield, chemistry/limiting-reagent, chemistry/moles, chemistry/percent-composition]
 ---
 
 ## How to use the percent yield calculator
@@ -67,6 +69,19 @@ Atom economy shows how much of the reactants end up in the desired product, even
 
 Green chemistry aims for high atom economy as well as high yield.
 
+## Atom economy of common reactions
+
+Atom economy depends only on the balanced equation, so it can be worked out before any experiment. Molar masses below use standard atomic weights (C 12.011, H 1.008, O 15.999, N 14.007).
+
+| Reaction | Equation | Reactant mass (g/mol) | Desired product (g/mol) | Atom economy |
+|---|---|---|---|---|
+| Hydrogen + oxygen to water | 2H₂ + O₂ → 2H₂O | 36.03 | 36.03 | 100.0% |
+| Haber process | N₂ + 3H₂ → 2NH₃ | 34.06 | 34.06 | 100.0% |
+| Aspirin from salicylic acid | C₇H₆O₃ + C₄H₆O₃ → C₉H₈O₄ + CH₃COOH | 240.21 | 180.16 | 75.0% |
+| Ethene from ethanol | C₂H₅OH → C₂H₄ + H₂O | 46.07 | 28.05 | 60.9% |
+
+Addition reactions such as the Haber process reach 100% because every atom ends up in the product. The aspirin route loses a molecule of acetic acid each time, so even a perfect 100% yield converts only 75.0% of the reactant mass into aspirin. Multiplying atom economy by the 80.5% crude yield from the aspirin example gives about 60.4%, a quick indicator of how much of what was weighed out became product.
+
 ## Multi-step synthesis
 
 The overall yield is the product of each step's yield:
@@ -87,7 +102,7 @@ This is why pharmaceutical routes with many steps work hard to improve each one.
 
 ## Typical yields
 
-Simple one-step lab reactions often give 70–95%. Multi-step syntheses multiply losses: five steps at 80% each give an overall yield of only 33%.
+Simple one-step lab reactions often give 70 to 95%. Multi-step syntheses multiply losses: five steps at 80% each give an overall yield of only 33%.
 
 ## Worked example: making aspirin
 

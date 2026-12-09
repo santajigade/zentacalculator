@@ -1,11 +1,11 @@
 ---
-title: Titration Calculator
-description: Calculate the unknown concentration of an acid or base from titration volumes and the mole ratio.
+title: "Titration Calculator (Acid-Base Concentration from Titre)"
+description: "Find the unknown concentration of an acid or base from titre volume, titrant molarity and mole ratio, with back titration and burette error tables."
 category: chemistry
 intro: "This titration calculator works out the unknown concentration of an acid, base or other analyte from the titrant concentration, the burette volume used at the endpoint, the mole ratio in the balanced equation and the volume of sample pipetted.\n\nStudents use it to check practical results, and quality control laboratories use it for routine assays such as acidity, alkalinity, chloride and vitamin C, where a fast, error free calculation matters on every replicate."
 keywords: [titration calculator, acid base titration, unknown concentration, equivalence point, mavb, neutralisation]
 published: 2026-10-27
-updated: 2026-12-01
+updated: 2026-12-09
 variables:
   - { id: Ct, label: Titrant concentration, suffix: mol/L, default: 0.1, min: 0 }
   - { id: Vt, label: Titrant volume used, family: volume, unit: mL, default: 23.4, min: 0 }
@@ -24,12 +24,14 @@ faq:
   - q: "What is the titration formula?"
     a: "C_analyte = C_titrant × V_titrant × ratio ÷ V_analyte, where ratio is moles of analyte per mole of titrant."
   - q: "What is the difference between endpoint and equivalence point?"
-    a: "The equivalence point is where reactants are exactly balanced. The endpoint is where the indicator changes colour — ideally very close to it."
+    a: "The equivalence point is where reactants are exactly balanced. The endpoint is where the indicator changes colour, ideally very close to it."
   - q: "Why must sodium hydroxide be standardised before a titration?"
     a: "Solid NaOH absorbs moisture and CO₂, so its true concentration is always a little lower than the weighed value. Titrating it against dried potassium hydrogen phthalate gives the real concentration, for example 0.5105 g of KHP needing 24.85 mL means 0.1006 mol/L."
   - q: "How precise is a titration result?"
     a: "With a 50 mL burette read to ±0.05 mL at each end, a 23.4 mL titre carries about ±0.43% reading error. Pipette, volumetric flask and endpoint errors add a little more, so a good manual titration repeats to about 0.2 to 0.5%."
-related: [chemistry/molarity, chemistry/ph]
+  - q: "When should I use a back titration instead of a direct titration?"
+    a: "Use it when the analyte is insoluble, reacts slowly or has no sharp endpoint, such as calcium carbonate in antacids or ammonia from a Kjeldahl digest. Add a known excess of reagent and titrate what is left. In the antacid example, 7.86 mmol of acid was used, giving 78.7% CaCO₃ in a 0.500 g sample."
+related: [chemistry/molarity, chemistry/normality, chemistry/ph, chemistry/dilution, chemistry/weak-acid-ph]
 ---
 
 ## How to use the titration calculator
@@ -53,8 +55,8 @@ For 25.0 mL of H₂SO₄ instead (ratio 0.5): **0.0468 mol/L**.
 | Titration | pH at equivalence | Good indicator |
 |---|---|---|
 | Strong acid + strong base | 7 | Bromothymol blue, phenolphthalein |
-| Weak acid + strong base | Above 7 (8–9) | Phenolphthalein |
-| Strong acid + weak base | Below 7 (4–6) | Methyl orange, methyl red |
+| Weak acid + strong base | Above 7 (8 to 9) | Phenolphthalein |
+| Strong acid + weak base | Below 7 (4 to 6) | Methyl orange, methyl red |
 | Weak acid + weak base | Poorly defined | Use a pH meter |
 
 ## Mole ratios from the equation
@@ -79,13 +81,17 @@ Enter the ratio as moles of analyte per mole of titrant.
 
 For substances that react slowly or are insoluble (such as calcium carbonate in antacids), add a known excess of acid, then titrate the leftover acid with base. The difference gives the amount that reacted.
 
-## Choosing an indicator
+## Worked example: back titration of an antacid
 
-| Titration | Indicator |
-|---|---|
-| Strong acid – strong base | Phenolphthalein or methyl orange |
-| Weak acid – strong base | Phenolphthalein |
-| Strong acid – weak base | Methyl orange |
+Calcium carbonate is insoluble in water, so a direct titration has no sharp endpoint. Instead, 0.500 g of powdered tablet is dissolved in 50.00 mL of 0.200 mol/L HCl, which is more than enough acid (CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂). After boiling off the CO₂, the leftover acid needs 21.40 mL of 0.100 mol/L NaOH.
+
+- HCl added = 50.00 × 0.200 = **10.00 mmol**
+- HCl left over = 21.40 × 0.100 = **2.140 mmol**
+- HCl used by the carbonate = 10.00 − 2.140 = **7.86 mmol**
+- CaCO₃ = 7.86 ÷ 2 = **3.93 mmol**, or 3.93 × 100.09 = **393.4 mg**
+- Calcium carbonate content = 393.4 ÷ 500 × 100 = **78.7%** of the tablet mass
+
+The calculator handles the NaOH step directly: enter 0.1 mol/L, 21.40 mL, ratio 1 and the acid volume to check the leftover acid, then do the subtraction by hand.
 
 ## Standardising the titrant first
 

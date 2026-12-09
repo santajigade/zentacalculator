@@ -81,7 +81,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Heat exchanger area (Q = U·A·LMTD) (ib)
 - [x] Steam consumption for heating
 - [x] Pipe heat loss (insulated)
-- [ ] Insulation thickness
+- [x] Insulation thickness (exists: engineering/pipe-heat-loss)
 - [x] Convection heat transfer (Q = hAΔT)
 - [x] Radiation heat transfer (Stefan–Boltzmann)
 - [x] Cooling tower range/approach & evaporation
@@ -263,7 +263,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] TDS ↔ conductivity (ib)
 - [x] Dissolved oxygen saturation
 - [x] Conductivity cell constant (ib)
-- [ ] ORP / chlorine dose (water treatment)
+- [x] ORP / chlorine dose (water treatment) (chlorine dose built; ORP not)
 
 ## Math
 - [x] Linear equation solver / two equations
@@ -309,7 +309,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 
 ## Statistics
 - [x] t-test (one sample, two sample)
-- [ ] Chi-square test
+- [x] Chi-square test (2x2 test of independence)
 - [ ] Linear regression (least squares)
 - [ ] Correlation coefficient
 - [x] Variance (exists: standard-deviation)

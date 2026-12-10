@@ -86,7 +86,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Radiation heat transfer (Stefan–Boltzmann)
 - [x] Cooling tower range/approach & evaporation
 - [x] Chiller tonnage (TR) from flow & ΔT
-- [ ] Air conditioner BTU / room size
+- [x] Air conditioner BTU / room size
 - [ ] Duct size (equal friction)
 - [x] CFM air changes per hour — air-changes-per-hour
 - [x] Psychrometric: dew point from RH (ib)
@@ -288,7 +288,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] Prime number checker
 - [ ] LCM of many numbers
 - [x] Fraction calculator (+ − × ÷) — fraction-calculator
-- [ ] Mixed number ↔ improper fraction
+- [x] Mixed number ↔ improper fraction
 - [ ] Decimal to fraction
 - [x] Scientific notation
 - [x] Significant figures

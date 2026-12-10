@@ -1,0 +1,114 @@
+---
+title: Air Conditioner BTU Calculator (Room AC Size by Area)
+description: Find the room air conditioner size in BTU per hour from room area, sun, people and kitchen use, based on the ENERGY STAR chart, with kW and tons.
+category: engineering
+intro: "Buying a room air conditioner starts with one number, its cooling capacity in BTU per hour. This air conditioner BTU calculator turns the length and width of a room into the capacity from the ENERGY STAR sizing chart, then adjusts it for sun or shade, extra people and kitchen heat.\n\nHomeowners, renters and shop staff use it before buying a window or portable unit, so the AC is neither too weak nor oversized."
+keywords: [air conditioner btu calculator, btu calculator, ac size calculator, what size air conditioner do i need, room air conditioner size, btu per square foot, window ac size by room]
+published: 2026-12-10
+updated: 2026-12-10
+variables:
+  - { id: L, label: Room length, family: length, unit: ft, default: 14, min: 0 }
+  - { id: W, label: Room width, family: length, unit: ft, default: 12, min: 0 }
+  - id: s
+    label: Sun exposure
+    default: 1.1
+    options:
+      - { label: 'Heavily shaded (minus 10%)', value: 0.9 }
+      - { label: 'Average', value: 1 }
+      - { label: 'Very sunny (plus 10%)', value: 1.1 }
+  - { id: np, label: People who regularly use the room, default: 3, min: 0, decimals: 0, help: 'ENERGY STAR adds 600 BTU/h for each person beyond two.' }
+  - id: k
+    label: Room type
+    default: 0
+    options:
+      - { label: 'Bedroom, living room or office', value: 0 }
+      - { label: 'Kitchen (plus 4,000 BTU/h)', value: 4000 }
+  - { id: Af, label: Floor area, suffix: sq ft, min: 0, decimals: 1 }
+  - { id: Am, label: Floor area in square metres, suffix: m², min: 0, decimals: 2 }
+  - { id: Bb, label: Chart capacity before adjustments, suffix: BTU/h, min: 0, decimals: 0 }
+  - { id: T, label: Recommended cooling capacity, suffix: BTU/h, min: 0, decimals: 0 }
+  - { id: Tr, label: Rounded down to the nearest 1000, suffix: BTU/h, min: 0, decimals: 0 }
+  - { id: kw, label: Cooling capacity in kilowatts, suffix: kW, min: 0, decimals: 2 }
+  - { id: tn, label: Cooling capacity in tons of refrigeration, suffix: tons, min: 0, decimals: 2 }
+equations:
+  - Af = L * W / 0.09290304
+  - Am = L * W
+  - Bb = 5000 + 1000 * step(Af - 150) + 1000 * step(Af - 250) + 1000 * step(Af - 300) + 1000 * step(Af - 350) + 1000 * step(Af - 400) + 2000 * step(Af - 450) + 2000 * step(Af - 500) + 4000 * step(Af - 550) + 3000 * step(Af - 700) + 2000 * step(Af - 1200) + 1000 * step(Af - 1400) + 6000 * step(Af - 1500)
+  - T = Bb * s + 600 * max(0, np - 2) + k
+  - Tr = floor(T / 1000) * 1000
+  - kw = T * 0.29307107 / 1000
+  - tn = T / 12000
+faq:
+  - q: How many BTU do I need per square foot?
+    a: "There is no single figure. The chart gives 5,000 BTU/h for 100 to 150 sq ft, which is 50 to 33 BTU/h per sq ft, but 30,000 BTU/h for 1,500 to 2,000 sq ft, which is 20 to 15. A fixed per square foot rule taken from a small room oversizes a large one."
+  - q: What if my room is not a rectangle?
+    a: "Split it into rectangles and triangles, work out each area (a triangle is length times width divided by two), add them and enter the total as a length with a width of 1 ft. An L shaped room of 12 by 10 ft plus 6 by 5 ft is 120 + 30 = 150 sq ft."
+related: [engineering/chiller-tonnage, engineering/air-changes-per-hour, engineering/heat-duty, everyday-life/electricity-cost, construction/square-footage, conversion/power-converter]
+---
+
+## Sizing a 14 by 12 ft bedroom, step by step
+
+Take a 14 ft by 12 ft bedroom with a west window that gets the afternoon sun, used by 3 people. This is how the calculator reaches its answer, and the same steps work on paper:
+
+1. **Floor area.** 14 × 12 = **168 sq ft** (15.61 m²).
+2. **Chart capacity.** 168 sq ft falls in the 150 to 250 sq ft band, so the chart gives **6,000 BTU/h**.
+3. **Sun.** The room is very sunny, so add 10%: 6,000 × 1.1 = **6,600 BTU/h**.
+4. **People.** One person more than two adds 600 BTU/h: **7,200 BTU/h**.
+5. **Kitchen.** Not a kitchen, so nothing is added. The recommendation is **7,200 BTU/h**, which is 2.11 kW or 0.60 tons.
+6. **Round down.** ENERGY STAR's last step is to round the total down to the nearest thousand, which gives **7,000 BTU/h**, the size to look for first.
+
+The calculator shows both the exact total and the rounded figure, so you can see how close the room sits to the next size.
+
+## The ENERGY STAR chart behind the result
+
+The base capacity comes from the room air conditioner sizing chart that Natural Resources Canada publishes for ENERGY STAR. The kW and ton columns are converted here (1 BTU/h = 0.29307107 W, 1 ton = 12,000 BTU/h):
+
+| Area (sq ft) | Area (m²) | Capacity (BTU/h) | kW | Tons |
+|---|---|---|---|---|
+| 100 to 150 | 9.3 to 13.9 | 5,000 | 1.47 | 0.42 |
+| 150 to 250 | 13.9 to 23.2 | 6,000 | 1.76 | 0.50 |
+| 250 to 300 | 23.2 to 27.9 | 7,000 | 2.05 | 0.58 |
+| 300 to 350 | 27.9 to 32.5 | 8,000 | 2.34 | 0.67 |
+| 350 to 400 | 32.5 to 37.2 | 9,000 | 2.64 | 0.75 |
+| 400 to 450 | 37.2 to 41.8 | 10,000 | 2.93 | 0.83 |
+| 450 to 500 | 41.8 to 46.5 | 12,000 | 3.52 | 1.00 |
+| 500 to 550 | 46.5 to 51.1 | 14,000 | 4.10 | 1.17 |
+| 550 to 700 | 51.1 to 65.0 | 18,000 | 5.28 | 1.50 |
+| 1,000 to 1,200 | 92.9 to 111.5 | 21,000 | 6.15 | 1.75 |
+| 1,200 to 1,400 | 111.5 to 130.1 | 23,000 | 6.74 | 1.92 |
+| 1,400 to 1,500 | 130.1 to 139.4 | 24,000 | 7.03 | 2.00 |
+| 1,500 to 2,000 | 139.4 to 185.8 | 30,000 | 8.79 | 2.50 |
+
+The chart prints no row between 700 and 1,000 sq ft, so the calculator uses the next printed value, 21,000 BTU/h, for that gap. It also stops at 2,000 sq ft; above that the result stays at 30,000 BTU/h and should be read as out of range. Where a printed band boundary appears in two rows (150 sq ft, for example), the calculator puts it in the lower band.
+
+The adjustments come straight from the same guidance: reduce capacity by 10% for a heavily shaded room, increase it by 10% for a very sunny one, add 600 BTU/h for each regular occupant beyond two, and add 4,000 BTU/h if the unit cools a kitchen. In formula form:
+
+<p class="formula">Capacity = Chart value × Sun factor + 600 × max(0, People − 2) + Kitchen allowance</p>
+
+## How sun, people and a stove shift the number
+
+For the same 168 sq ft room, recommended capacity in BTU/h before rounding:
+
+| Sun exposure | 2 people | 4 people | Kitchen, 2 people |
+|---|---|---|---|
+| Heavily shaded | 5,400 | 6,600 | 9,400 |
+| Average | 6,000 | 7,200 | 10,000 |
+| Very sunny | 6,600 | 7,800 | 10,600 |
+
+The kitchen allowance outweighs every other adjustment. Even at the top of the chart a 10% sun correction is only 3,000 BTU/h, less than the flat 4,000 BTU/h for cooking heat, so a kitchen of this size needs 67% more capacity than an average bedroom of the same area.
+
+Two more rooms show how the steps combine:
+
+- A **22 by 18 ft living room** (396 sq ft) that is very sunny and used by 4 people: 9,000 × 1.1 + 2 × 600 = **11,100 BTU/h**, or 11,000 after rounding down.
+- A **20 by 16 ft kitchen diner** (320 sq ft) with average sun and 2 people: 8,000 + 4,000 = **12,000 BTU/h**.
+- A **4 by 3.5 m bedroom** (14 m², 150.7 sq ft) with average sun and 2 people needs **6,000 BTU/h** (1.76 kW). Switch the length unit to metres to enter it directly.
+
+## Choosing the unit: what to buy
+
+Bigger is not better. ENERGY STAR warns that an oversized air conditioner cools the room before it has had a chance to remove the humidity, which leaves the room feeling damp and clammy, and that the most efficient unit is the one sized to the floor area it serves. So:
+
+- **Start from the rounded figure** and pick the nearest model at or just above it. For the example bedroom that is a 7,000 BTU/h unit, not a 10,000 BTU/h one.
+- **If the exact total sits just above a size**, as 7,200 does above 7,000, the next size up is reasonable only when the room also has a heat source the chart does not cover, such as a large computer or poor roof insulation.
+- **Compare labels in the same unit.** If a unit is rated in kW or tons, convert it: 1 ton is 12,000 BTU/h, so a 1 ton AC is 3.52 kW, and the example bedroom's 7,200 BTU/h is 0.60 tons.
+- **Mind where it goes.** In a corner, choose a unit whose airflow can be directed into the room.
+- **Keep it to single rooms.** The chart is for room units serving one space. A whole house or a ducted [HVAC system](https://www.instrumentationblog.in/what-is-an-hvac-system/) needs a proper heat gain calculation; for plant cooling loads in kW, the chiller tonnage calculator does the conversion.

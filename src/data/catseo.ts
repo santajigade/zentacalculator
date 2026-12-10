@@ -24,7 +24,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Pressure vessels & testing', ids: ['pressure-vessel-thickness', 'hydrostatic-test-pressure'] },
       { name: 'Valves, pumps & heat', ids: ['control-valve-kv-cv', 'valve-authority', 'pump-power', 'npsh-available', 'pump-affinity-laws', 'pressure-to-head', 'fan-affinity-laws', 'compressor-power', 'heat-duty', 'thermal-expansion', 'air-receiver-size', 'compressed-air-leak', 'steam-consumption'] },
       { name: 'Boilers & combustion', ids: ['boiler-efficiency'] },
-      { name: 'Heat transfer & HVAC', ids: ['lmtd', 'convection-heat-transfer', 'chiller-tonnage', 'dew-point', 'tank-heater-sizing', 'pipe-heat-loss', 'air-changes-per-hour', 'cooling-tower'] },
+      { name: 'Heat transfer & HVAC', ids: ['lmtd', 'convection-heat-transfer', 'chiller-tonnage', 'dew-point', 'tank-heater-sizing', 'pipe-heat-loss', 'air-changes-per-hour', 'cooling-tower', 'air-conditioner-btu-calculator'] },
       { name: 'Process & fluid properties', ids: ['residence-time', 'kinematic-viscosity', 'mass-balance'] },
       { name: 'Mechanical', ids: ['torque-power-speed', 'pulley-speed', 'hydraulic-cylinder-force', 'gear-ratio', 'shaft-diameter', 'bearing-life', 'bolt-torque', 'spring-rate', 'chain-length', 'belt-tension', 'press-fit', 'conveyor-belt-capacity'] },
       { name: 'Strength of materials & structures', ids: ['beam-deflection', 'bending-stress', 'area-moment-of-inertia', 'factor-of-safety', 'weld-size'] },
@@ -140,7 +140,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     h1: 'Math calculators',
     intro: 'Free online math calculators for everyday sums, homework and work. Find **percentages** and **percentage change**, calculate the **area** and **volume** of any shape, solve **right triangles** and **quadratic equations**, and work with **logarithms**, **exponents**, **fractions** and **ratios** — step by step.',
     groups: [
-      { name: 'Percentages & ratios', ids: ['percentage', 'percentage-change', 'percent-error', 'ratio', 'fraction-to-decimal', 'average', 'weighted-average', 'fraction-calculator'] },
+      { name: 'Percentages & ratios', ids: ['percentage', 'percentage-change', 'percent-error', 'ratio', 'fraction-to-decimal', 'average', 'weighted-average', 'fraction-calculator', 'mixed-number-to-improper-fraction-calculator'] },
       { name: 'Geometry: 2D shapes', ids: ['circle', 'rectangle', 'triangle-area', 'trapezoid-area', 'polygon', 'ellipse', 'arc-length'] },
       { name: 'Geometry: 3D shapes', ids: ['box-volume', 'cylinder-volume', 'cone', 'sphere', 'pyramid-volume', 'frustum-volume', 'torus', 'hemisphere', 'capsule'] },
       { name: 'Triangles & trigonometry', ids: ['pythagorean-theorem', 'right-triangle-trig', 'law-of-cosines', 'law-of-sines', 'sss-triangle', 'slope', 'angle-converter', 'inverse-trig', 'unit-circle'] },

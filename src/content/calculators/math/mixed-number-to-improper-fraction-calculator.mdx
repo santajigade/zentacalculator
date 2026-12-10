@@ -1,0 +1,93 @@
+---
+title: Mixed Number to Improper Fraction Calculator (and Back)
+description: Convert a mixed number to an improper fraction, or an improper fraction to a mixed number, simplified to lowest terms and shown as a decimal.
+category: math
+intro: "A mixed number such as 3 5/8 is easy to read, but an improper fraction such as 29/8 is easier to multiply, divide and compare. This mixed number to improper fraction calculator converts in both directions, reduces the answer to lowest terms and shows its decimal value.\n\nStudents check homework with it, and cooks, carpenters and machinists use it to turn inch and cup measurements into a single fraction before scaling them."
+keywords: [mixed number to improper fraction calculator, improper fraction to mixed number calculator, convert mixed numbers to improper fractions, mixed fraction to improper fraction, improper fraction calculator, mixed number calculator]
+published: 2026-12-10
+updated: 2026-12-10
+variables:
+  - { id: w, label: Whole number part, default: 3, decimals: 0 }
+  - { id: n, label: Numerator of the fraction part, default: 5, decimals: 0 }
+  - { id: d, label: Denominator of the fraction part, default: 8, min: 1, decimals: 0 }
+  - { id: N, label: Improper fraction numerator (over the same denominator), decimals: 0 }
+  - { id: Ns, label: "Improper fraction in lowest terms, numerator", decimals: 0 }
+  - { id: Ds, label: "Improper fraction in lowest terms, denominator", decimals: 0 }
+  - { id: v, label: Mixed number as a decimal, decimals: 6 }
+  - { id: p, label: "Improper fraction to convert, numerator", default: 22, decimals: 0 }
+  - { id: q, label: "Improper fraction to convert, denominator", default: 6, min: 1, decimals: 0 }
+  - { id: mw, label: Mixed number whole part, decimals: 0 }
+  - { id: mr, label: Mixed number remainder (numerator), decimals: 0 }
+  - { id: mrs, label: Remainder numerator in lowest terms, decimals: 0 }
+  - { id: mqs, label: Remainder denominator in lowest terms, decimals: 0 }
+  - { id: pv, label: Improper fraction as a decimal, decimals: 6 }
+equations:
+  - N = w * d + n * (1 - 2 * step(-w))
+  - Ns = N / gcd(N, d)
+  - Ds = d / gcd(N, d)
+  - v = N / d
+  - mw = sign(p) * floor(abs(p) / q)
+  - mr = mod(abs(p), q)
+  - mrs = mr / gcd(mr, q)
+  - mqs = q / gcd(mr, q)
+  - pv = p / q
+related: [math/fraction-calculator, math/fraction-to-decimal, math/gcf-lcm, math/ratio, math/modulo, math/percentage]
+---
+
+## What is the rule for turning a mixed number into an improper fraction?
+
+Multiply the whole number by the denominator, add the numerator, and keep the denominator:
+
+<p class="formula">a b/c = (a × c + b) / c</p>
+
+The whole number a is a × c pieces of size 1/c, and the fraction adds b more pieces. Going the other way is a division with remainder:
+
+<p class="formula">p/q = (p ÷ q, whole part) and (remainder)/q</p>
+
+Both answers are then reduced by dividing the top and bottom by their greatest common divisor (GCD). The calculator does both directions at once: the first three inputs take a mixed number, the next two take an improper fraction.
+
+## How do 3 5/8 and 22/6 work out?
+
+**Mixed to improper.** For 3 5/8: 3 × 8 = 24, plus 5 gives **29/8**. The GCD of 29 and 8 is 1, so it is already in lowest terms, and 29 ÷ 8 = **3.625**.
+
+**Improper to mixed.** For 22/6: 22 ÷ 6 = 3 remainder 4, so the mixed number is 3 4/6. The remainder fraction 4/6 reduces by its GCD of 2 to **3 2/3**. The improper fraction itself also reduces, by a GCD of 2, to 11/3, and both equal 3.666667.
+
+## Which measurements need this most often?
+
+Inch rulers, drill charts and recipes are where mixed numbers turn up daily. To add, scale or convert them, the improper form is the one to work with. Every row below is computed, with millimetres at exactly 25.4 mm per inch:
+
+| Mixed number (in) | Working | Improper fraction | Decimal (in) | Millimetres |
+|---|---|---|---|---|
+| 1 1/2 | 1 × 2 + 1 = 3 | 3/2 | 1.5 | 38.100 |
+| 2 3/4 | 2 × 4 + 3 = 11 | 11/4 | 2.75 | 69.850 |
+| 3 5/8 | 3 × 8 + 5 = 29 | 29/8 | 3.625 | 92.075 |
+| 5 7/16 | 5 × 16 + 7 = 87 | 87/16 | 5.4375 | 138.112 |
+| 1 3/32 | 1 × 32 + 3 = 35 | 35/32 | 1.0938 | 27.781 |
+| 7 1/8 | 7 × 8 + 1 = 57 | 57/8 | 7.125 | 180.975 |
+| 12 9/16 | 12 × 16 + 9 = 201 | 201/16 | 12.562 | 319.087 |
+| 4 2/3 | 4 × 3 + 2 = 14 | 14/3 | 4.6667 | 118.533 |
+
+The last row is not an inch size but shows the same rule with thirds, as in 4 2/3 cups. To double a recipe that needs 2 3/4 cups, convert to 11/4, multiply by 2 to get 22/4, and convert back: 5 2/4, which reduces to 5 1/2 cups.
+
+## What happens when I go from improper back to mixed?
+
+The division is exact or leaves a remainder, and the remainder becomes the new numerator:
+
+| Improper fraction | Division | Mixed number | Improper in lowest terms |
+|---|---|---|---|
+| 7/2 | 7 ÷ 2 = 3 remainder 1 | 3 1/2 | already lowest |
+| 17/5 | 17 ÷ 5 = 3 remainder 2 | 3 2/5 | already lowest |
+| 45/12 | 45 ÷ 12 = 3 remainder 9 | 3 3/4 | 15/4 |
+| 100/7 | 100 ÷ 7 = 14 remainder 2 | 14 2/7 | already lowest |
+| 64/16 | 64 ÷ 16 = 4 remainder 0 | 4 | 4 (a whole number) |
+| −23/4 | 23 ÷ 4 = 5 remainder 3 | −5 3/4 | already lowest |
+
+64/16 divides exactly, so the result is the whole number 4 and the remainder output reads 0. Note that 45/12 gives 3 9/12, which the lowest terms outputs show as 3 3/4.
+
+## How are negative mixed numbers handled?
+
+The minus sign belongs to the whole mixed number, not only to the whole part. −2 1/4 means −(2 + 1/4), so the calculator multiplies 2 × 4 = 8, adds 1 and applies the sign: **−9/4**, or −2.25. Writing −2 × 4 + 1 = −7 is the usual slip and gives −7/4, which is wrong by half. In the other direction the calculator divides the size of the numerator and puts the sign on the whole part, so −23/4 becomes −5 3/4. Enter the numerator of the fraction part as a positive number and let the whole part carry the sign; for a value between −1 and 0, enter the whole part as 0 and a negative numerator.
+
+## When should you keep the improper form?
+
+Keep the improper fraction while you are still calculating: it multiplies and divides directly, it compares cleanly against other fractions over a common denominator, and it is what an equation or a spreadsheet formula needs. Convert to a mixed number only for the final answer that someone will read, measure or cut, because 5 1/2 cups or 3 5/8 in is how people think about size. If you need the decimal for a calculator or CNC program, take it from the decimal output instead of dividing by hand, and use the fraction calculator when the next step is adding or subtracting two mixed numbers.

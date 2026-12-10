@@ -24,6 +24,6 @@ export default defineConfig({
   integrations: [
     preact(),
     mdx(),
-    sitemap({ filter: (page) => !page.includes('/embed/') && !page.includes('/404') && !isEmptyCategory(page) }),
+    sitemap({ lastmod: new Date(), filter: (page) => !page.includes('/embed/') && !page.includes('/404') && !isEmptyCategory(page) }),
   ],
 });

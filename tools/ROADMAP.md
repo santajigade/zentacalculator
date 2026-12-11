@@ -117,7 +117,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Boiler efficiency (direct method)
 - [ ] Steam table lookup (saturated)
 - [x] Specific gravity ↔ density ↔ °Brix / °Baumé
-- [ ] Viscosity converter (cP, cSt, SSU)
+- [x] Viscosity converter (cP, cSt, SSU) (ssu-to-cst-converter; cP to cSt exists: engineering/kinematic-viscosity)
 - [x] Kinematic ↔ dynamic viscosity
 - [x] Combustion air requirement
 - [x] Flue gas O₂ to excess air
@@ -238,7 +238,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 ## Chemistry
 - [x] Mass ↔ moles ↔ volume (STP) (exists: chemistry/moles)
 - [ ] Molar mass from formula
-- [ ] Empirical formula
+- [x] Empirical formula
 - [x] Limiting reagent
 - [x] Theoretical yield
 - [x] Normality

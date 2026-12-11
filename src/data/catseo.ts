@@ -25,7 +25,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Valves, pumps & heat', ids: ['control-valve-kv-cv', 'valve-authority', 'pump-power', 'npsh-available', 'pump-affinity-laws', 'pressure-to-head', 'fan-affinity-laws', 'compressor-power', 'heat-duty', 'thermal-expansion', 'air-receiver-size', 'compressed-air-leak', 'steam-consumption'] },
       { name: 'Boilers & combustion', ids: ['boiler-efficiency'] },
       { name: 'Heat transfer & HVAC', ids: ['lmtd', 'convection-heat-transfer', 'chiller-tonnage', 'dew-point', 'tank-heater-sizing', 'pipe-heat-loss', 'air-changes-per-hour', 'cooling-tower', 'air-conditioner-btu-calculator'] },
-      { name: 'Process & fluid properties', ids: ['residence-time', 'kinematic-viscosity', 'mass-balance'] },
+      { name: 'Process & fluid properties', ids: ['residence-time', 'kinematic-viscosity', 'ssu-to-cst-converter', 'mass-balance'] },
       { name: 'Mechanical', ids: ['torque-power-speed', 'pulley-speed', 'hydraulic-cylinder-force', 'gear-ratio', 'shaft-diameter', 'bearing-life', 'bolt-torque', 'spring-rate', 'chain-length', 'belt-tension', 'press-fit', 'conveyor-belt-capacity'] },
       { name: 'Strength of materials & structures', ids: ['beam-deflection', 'bending-stress', 'area-moment-of-inertia', 'factor-of-safety', 'weld-size'] },
       { name: 'Safety & reliability', ids: ['pfd-avg', 'availability-mtbf', 'safe-failure-fraction', 'weibull-reliability', 'acceleration-factor', 'proof-test-coverage'] },
@@ -120,7 +120,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     h1: 'Chemistry calculators',
     intro: 'Free online chemistry calculators for students and lab work. Calculate **molarity**, **moles** and **dilutions**, find **pH** and **buffer** pH, apply the **gas laws**, check **percent yield** and **titrations**, and work with **colligative properties** and **electrochemistry** — with formulas and worked examples.',
     groups: [
-      { name: 'Concentration & solutions', ids: ['molarity', 'molality', 'moles', 'dilution', 'mass-percent', 'ppm', 'percent-composition', 'normality', 'solution-preparation', 'brix-specific-gravity'] },
+      { name: 'Concentration & solutions', ids: ['molarity', 'molality', 'moles', 'dilution', 'mass-percent', 'ppm', 'percent-composition', 'empirical-formula-calculator', 'normality', 'solution-preparation', 'brix-specific-gravity'] },
       { name: 'Stoichiometry & reaction yield', ids: ['limiting-reagent', 'theoretical-yield'] },
       { name: 'Vapour pressure, gas solubility & water chemistry', ids: ['raoults-law', 'henrys-law', 'water-hardness', 'dissolved-oxygen-saturation', 'tds-conductivity', 'conductivity-cell-constant', 'chlorine-dose'] },
       { name: 'Acids, bases & analysis', ids: ['ph', 'pka', 'weak-acid-ph', 'henderson-hasselbalch', 'titration', 'beer-lambert'] },

@@ -1,0 +1,211 @@
+---
+title: Empirical Formula Calculator (from Percent Composition)
+description: Find the empirical formula from mass percent or grams of up to four elements, see the mole ratios and multiplier, then the molecular formula from molar mass.
+category: chemistry
+intro: "Combustion analysis and lab reports give a compound's composition as mass percentages, but chemistry is done with formulas. This empirical formula calculator converts the percentage or grams of up to four elements into moles, divides by the smallest amount, finds the whole number multiplier and returns the subscripts of the simplest formula.\n\nChemistry students check homework and lab results with it, and the optional molar mass input gives the molecular formula as well."
+keywords: [empirical formula calculator, empirical formula from percent composition, how to find empirical formula, molecular formula calculator, empirical and molecular formula, mole ratio calculator]
+published: 2026-12-11
+updated: 2026-12-11
+variables:
+  - id: A1
+    label: Element 1
+    default: 12.011
+    options:
+      - { label: 'H (1.008)', value: 1.008 }
+      - { label: 'C (12.011)', value: 12.011 }
+      - { label: 'N (14.007)', value: 14.007 }
+      - { label: 'O (15.999)', value: 15.999 }
+      - { label: 'F (18.998)', value: 18.998 }
+      - { label: 'Na (22.99)', value: 22.99 }
+      - { label: 'Mg (24.305)', value: 24.305 }
+      - { label: 'Al (26.982)', value: 26.982 }
+      - { label: 'Si (28.085)', value: 28.085 }
+      - { label: 'P (30.974)', value: 30.974 }
+      - { label: 'S (32.06)', value: 32.06 }
+      - { label: 'Cl (35.45)', value: 35.45 }
+      - { label: 'K (39.098)', value: 39.098 }
+      - { label: 'Ca (40.078)', value: 40.078 }
+      - { label: 'Mn (54.938)', value: 54.938 }
+      - { label: 'Fe (55.845)', value: 55.845 }
+      - { label: 'Cu (63.546)', value: 63.546 }
+      - { label: 'Zn (65.38)', value: 65.38 }
+      - { label: 'Br (79.904)', value: 79.904 }
+      - { label: 'I (126.9)', value: 126.9 }
+  - { id: p1, label: Element 1 mass percent (or grams), default: 40.92, min: 0 }
+  - id: A2
+    label: Element 2
+    default: 1.008
+    options:
+      - { label: 'H (1.008)', value: 1.008 }
+      - { label: 'C (12.011)', value: 12.011 }
+      - { label: 'N (14.007)', value: 14.007 }
+      - { label: 'O (15.999)', value: 15.999 }
+      - { label: 'F (18.998)', value: 18.998 }
+      - { label: 'Na (22.99)', value: 22.99 }
+      - { label: 'Mg (24.305)', value: 24.305 }
+      - { label: 'Al (26.982)', value: 26.982 }
+      - { label: 'Si (28.085)', value: 28.085 }
+      - { label: 'P (30.974)', value: 30.974 }
+      - { label: 'S (32.06)', value: 32.06 }
+      - { label: 'Cl (35.45)', value: 35.45 }
+      - { label: 'K (39.098)', value: 39.098 }
+      - { label: 'Ca (40.078)', value: 40.078 }
+      - { label: 'Mn (54.938)', value: 54.938 }
+      - { label: 'Fe (55.845)', value: 55.845 }
+      - { label: 'Cu (63.546)', value: 63.546 }
+      - { label: 'Zn (65.38)', value: 65.38 }
+      - { label: 'Br (79.904)', value: 79.904 }
+      - { label: 'I (126.9)', value: 126.9 }
+  - { id: p2, label: Element 2 mass percent (or grams), default: 4.58, min: 0 }
+  - id: A3
+    label: Element 3
+    default: 15.999
+    options:
+      - { label: 'H (1.008)', value: 1.008 }
+      - { label: 'C (12.011)', value: 12.011 }
+      - { label: 'N (14.007)', value: 14.007 }
+      - { label: 'O (15.999)', value: 15.999 }
+      - { label: 'F (18.998)', value: 18.998 }
+      - { label: 'Na (22.99)', value: 22.99 }
+      - { label: 'Mg (24.305)', value: 24.305 }
+      - { label: 'Al (26.982)', value: 26.982 }
+      - { label: 'Si (28.085)', value: 28.085 }
+      - { label: 'P (30.974)', value: 30.974 }
+      - { label: 'S (32.06)', value: 32.06 }
+      - { label: 'Cl (35.45)', value: 35.45 }
+      - { label: 'K (39.098)', value: 39.098 }
+      - { label: 'Ca (40.078)', value: 40.078 }
+      - { label: 'Mn (54.938)', value: 54.938 }
+      - { label: 'Fe (55.845)', value: 55.845 }
+      - { label: 'Cu (63.546)', value: 63.546 }
+      - { label: 'Zn (65.38)', value: 65.38 }
+      - { label: 'Br (79.904)', value: 79.904 }
+      - { label: 'I (126.9)', value: 126.9 }
+  - { id: p3, label: Element 3 mass percent (or grams), default: 54.5, min: 0 }
+  - id: A4
+    label: Element 4
+    default: 14.007
+    options:
+      - { label: 'H (1.008)', value: 1.008 }
+      - { label: 'C (12.011)', value: 12.011 }
+      - { label: 'N (14.007)', value: 14.007 }
+      - { label: 'O (15.999)', value: 15.999 }
+      - { label: 'F (18.998)', value: 18.998 }
+      - { label: 'Na (22.99)', value: 22.99 }
+      - { label: 'Mg (24.305)', value: 24.305 }
+      - { label: 'Al (26.982)', value: 26.982 }
+      - { label: 'Si (28.085)', value: 28.085 }
+      - { label: 'P (30.974)', value: 30.974 }
+      - { label: 'S (32.06)', value: 32.06 }
+      - { label: 'Cl (35.45)', value: 35.45 }
+      - { label: 'K (39.098)', value: 39.098 }
+      - { label: 'Ca (40.078)', value: 40.078 }
+      - { label: 'Mn (54.938)', value: 54.938 }
+      - { label: 'Fe (55.845)', value: 55.845 }
+      - { label: 'Cu (63.546)', value: 63.546 }
+      - { label: 'Zn (65.38)', value: 65.38 }
+      - { label: 'Br (79.904)', value: 79.904 }
+      - { label: 'I (126.9)', value: 126.9 }
+  - { id: p4, label: Element 4 mass percent (or grams), default: 0, min: 0 }
+  - { id: M, label: Molar mass of the compound (optional), suffix: g/mol, default: 176.12, min: 0, help: 'Leave it as it is or clear it if you only need the empirical formula.' }
+  - { id: n1, label: Moles of element 1 per 100 g, suffix: mol, decimals: 4 }
+  - { id: n2, label: Moles of element 2 per 100 g, suffix: mol, decimals: 4 }
+  - { id: n3, label: Moles of element 3 per 100 g, suffix: mol, decimals: 4 }
+  - { id: n4, label: Moles of element 4 per 100 g, suffix: mol, decimals: 4 }
+  - { id: r1, label: Mole ratio of element 1, decimals: 3 }
+  - { id: r2, label: Mole ratio of element 2, decimals: 3 }
+  - { id: r3, label: Mole ratio of element 3, decimals: 3 }
+  - { id: r4, label: Mole ratio of element 4, decimals: 3 }
+  - { id: K, label: Whole number multiplier applied to the ratios, decimals: 0 }
+  - { id: dv, label: Largest gap from a whole number after multiplying, decimals: 3, help: 'Above 0.1 means no multiplier up to 6 fits; check the data.' }
+  - { id: s1, label: Subscript of element 1, decimals: 0 }
+  - { id: s2, label: Subscript of element 2, decimals: 0 }
+  - { id: s3, label: Subscript of element 3, decimals: 0 }
+  - { id: s4, label: Subscript of element 4, decimals: 0 }
+  - { id: Me, label: Empirical formula mass, suffix: g/mol, decimals: 3 }
+  - { id: nf, label: Molecular formula multiplier (molar mass ÷ empirical mass), decimals: 0 }
+equations:
+  - n1 = p1 / A1
+  - n2 = p2 / A2
+  - n3 = p3 / A3
+  - n4 = p4 / A4
+  - r1 = n1 / min(n1 + 1e9 * (1 - step(p1)), n2 + 1e9 * (1 - step(p2)), n3 + 1e9 * (1 - step(p3)), n4 + 1e9 * (1 - step(p4)))
+  - r2 = n2 / min(n1 + 1e9 * (1 - step(p1)), n2 + 1e9 * (1 - step(p2)), n3 + 1e9 * (1 - step(p3)), n4 + 1e9 * (1 - step(p4)))
+  - r3 = n3 / min(n1 + 1e9 * (1 - step(p1)), n2 + 1e9 * (1 - step(p2)), n3 + 1e9 * (1 - step(p3)), n4 + 1e9 * (1 - step(p4)))
+  - r4 = n4 / min(n1 + 1e9 * (1 - step(p1)), n2 + 1e9 * (1 - step(p2)), n3 + 1e9 * (1 - step(p3)), n4 + 1e9 * (1 - step(p4)))
+  - K = step(0.1 - max(abs(1 * r1 - round(1 * r1)), abs(1 * r2 - round(1 * r2)), abs(1 * r3 - round(1 * r3)), abs(1 * r4 - round(1 * r4)))) + (1 - step(0.1 - max(abs(1 * r1 - round(1 * r1)), abs(1 * r2 - round(1 * r2)), abs(1 * r3 - round(1 * r3)), abs(1 * r4 - round(1 * r4))))) * (2 * step(0.1 - max(abs(2 * r1 - round(2 * r1)), abs(2 * r2 - round(2 * r2)), abs(2 * r3 - round(2 * r3)), abs(2 * r4 - round(2 * r4)))) + (1 - step(0.1 - max(abs(2 * r1 - round(2 * r1)), abs(2 * r2 - round(2 * r2)), abs(2 * r3 - round(2 * r3)), abs(2 * r4 - round(2 * r4))))) * (3 * step(0.1 - max(abs(3 * r1 - round(3 * r1)), abs(3 * r2 - round(3 * r2)), abs(3 * r3 - round(3 * r3)), abs(3 * r4 - round(3 * r4)))) + (1 - step(0.1 - max(abs(3 * r1 - round(3 * r1)), abs(3 * r2 - round(3 * r2)), abs(3 * r3 - round(3 * r3)), abs(3 * r4 - round(3 * r4))))) * (4 * step(0.1 - max(abs(4 * r1 - round(4 * r1)), abs(4 * r2 - round(4 * r2)), abs(4 * r3 - round(4 * r3)), abs(4 * r4 - round(4 * r4)))) + (1 - step(0.1 - max(abs(4 * r1 - round(4 * r1)), abs(4 * r2 - round(4 * r2)), abs(4 * r3 - round(4 * r3)), abs(4 * r4 - round(4 * r4))))) * (5 * step(0.1 - max(abs(5 * r1 - round(5 * r1)), abs(5 * r2 - round(5 * r2)), abs(5 * r3 - round(5 * r3)), abs(5 * r4 - round(5 * r4)))) + (1 - step(0.1 - max(abs(5 * r1 - round(5 * r1)), abs(5 * r2 - round(5 * r2)), abs(5 * r3 - round(5 * r3)), abs(5 * r4 - round(5 * r4))))) * (6 * step(0.1 - max(abs(6 * r1 - round(6 * r1)), abs(6 * r2 - round(6 * r2)), abs(6 * r3 - round(6 * r3)), abs(6 * r4 - round(6 * r4)))) + (1 - step(0.1 - max(abs(6 * r1 - round(6 * r1)), abs(6 * r2 - round(6 * r2)), abs(6 * r3 - round(6 * r3)), abs(6 * r4 - round(6 * r4))))))))))
+  - dv = max(abs(K * r1 - round(K * r1)), abs(K * r2 - round(K * r2)), abs(K * r3 - round(K * r3)), abs(K * r4 - round(K * r4)))
+  - s1 = round(K * r1)
+  - s2 = round(K * r2)
+  - s3 = round(K * r3)
+  - s4 = round(K * r4)
+  - Me = s1 * A1 + s2 * A2 + s3 * A3 + s4 * A4
+  - nf = round(M / Me)
+faq:
+  - q: Can I enter grams instead of percentages?
+    a: "Yes. Only the ratios matter, so 2.40 g C, 0.403 g H and 3.20 g O give the same answer as their percentages. The moles shown are then the moles in your sample rather than per 100 g."
+  - q: What if the calculator multiplies by 6 or the gap stays above 0.1?
+    a: "Ratios that need a large multiplier usually mean the percentages were rounded too hard or one element is missing, often oxygen found by difference. Recheck the data, and make sure the percentages add up to about 100."
+related: [chemistry/percent-composition, chemistry/moles, chemistry/mass-percent, chemistry/limiting-reagent, chemistry/theoretical-yield, chemistry/molarity]
+---
+
+## What an empirical formula tells you
+
+An empirical formula gives the simplest whole number ratio of atoms in a compound, not the actual number of atoms in one molecule. Glucose (C₆H₁₂O₆) and formaldehyde (CH₂O) share the empirical formula CH₂O, because 6 : 12 : 6 reduces to 1 : 2 : 1. Composition data can only ever reveal this ratio, since every multiple of a formula has the same mass percentages. To get from the ratio to the real molecule you need one more measurement, the molar mass.
+
+The method has three steps, and the calculator shows the result of each:
+
+1. **Convert mass to moles.** Assume a 100 g sample, so each percentage becomes grams, and divide by the atomic mass: n = mass ÷ A.
+2. **Divide by the smallest number of moles.** The element with the fewest moles becomes 1, and the others become ratios such as 1.333 or 2.
+3. **Multiply to whole numbers.** If any ratio is not close to a whole number, multiply all of them by the smallest integer that makes them whole.
+
+<p class="formula">subscriptᵢ = round(K × nᵢ ÷ n_min) &nbsp;·&nbsp; molecular multiplier = M ÷ M_empirical</p>
+
+Atomic masses in the element lists are the 2024 abridged standard atomic weights published by IUPAC's Commission on Isotopic Abundances and Atomic Weights.
+
+## Vitamin C from its composition
+
+Ascorbic acid analyses as 40.92% carbon, 4.58% hydrogen and 54.50% oxygen, and its molar mass is 176.12 g/mol. These are the calculator defaults.
+
+1. **Moles in 100 g:** C 40.92 ÷ 12.011 = 3.4069 mol, H 4.58 ÷ 1.0080 = 4.5437 mol, O 54.50 ÷ 15.999 = 3.4065 mol.
+2. **Divide by the smallest (3.4065):** C 1.000, H 1.334, O 1.000.
+3. **Multiply:** H sits a third away from a whole number, so doubling is not enough (2.668) and the calculator uses × 3: C 3.000, H 4.001, O 3.000. The empirical formula is **C₃H₄O₃**.
+4. **Molecular formula:** the empirical mass is 3 × 12.011 + 4 × 1.0080 + 3 × 15.999 = 88.062 g/mol, and 176.12 ÷ 88.062 = 2.000, which rounds to 2. Doubling every subscript gives **C₆H₈O₆**.
+
+## Why ratios like 1.333 need a multiplier
+
+Rounding 1.333 down to 1 would give CHO for vitamin C, a different compound. The decimal part of a ratio points to the multiplier:
+
+| Decimal part of the ratio | Example ratio | Multiply by | Result |
+|---|---|---|---|
+| .5 | 1.500 | × 2 | 3 |
+| .33 or .67 | 1.333 | × 3 | 4 |
+| .25 or .75 | 1.250 | × 4 | 5 |
+| .2, .4, .6 or .8 | 1.200 | × 5 | 6 |
+| .17 or .83 | 1.167 | × 6 | 7 |
+
+The calculator tries multipliers from 1 to 6 in turn and keeps the first one that brings every ratio within 0.1 of a whole number. The "largest gap" output shows how close the fit is. Real data rarely lands exactly: rounding the vitamin C percentages to one decimal place leaves a gap of 0.020 after multiplying by 3, still well inside the tolerance, but a gap near 0.1 is a sign to look at the data again.
+
+## The method on real compounds
+
+To test the calculator end to end, each composition below was computed from the known formula, rounded to two decimals, and fed back through the method:
+
+| Compound | Mass percent | Mole ratios | Multiplier | Empirical | Molar mass (g/mol) | Molecular |
+|---|---|---|---|---|---|---|
+| Glucose | C 40.00, H 6.71, O 53.28 | 1.00 : 2.00 : 1.00 | × 1 | CH₂O | 180.16 | C₆H₁₂O₆ |
+| Hematite | Fe 69.94, O 30.06 | 1.00 : 1.50 | × 2 | Fe₂O₃ | 159.69 | Fe₂O₃ |
+| Caffeine | C 49.48, H 5.19, N 28.85, O 16.48 | 4.00 : 5.00 : 2.00 : 1.00 | × 1 | C₄H₅N₂O | 194.19 | C₈H₁₀N₄O₂ |
+| Nicotine | C 74.03, H 8.70, N 17.27 | 5.00 : 7.00 : 1.00 | × 1 | C₅H₇N | 162.24 | C₁₀H₁₄N₂ |
+| Benzene | C 92.26, H 7.74 | 1.00 : 1.00 | × 1 | CH | 78.11 | C₆H₆ |
+| Phosphorus pentoxide | P 43.64, O 56.36 | 1.00 : 2.50 | × 2 | P₂O₅ | 283.89 | P₄O₁₀ |
+| Ethyl acetate | C 54.53, H 9.15, O 36.32 | 2.00 : 4.00 : 1.00 | × 1 | C₂H₄O | 88.11 | C₄H₈O₂ |
+
+Hematite and phosphorus pentoxide show the × 2 case, caffeine and nicotine show four and three element compounds where the empirical formula is half the molecule, and benzene shows how far apart the two formulas can be: CH has a mass of 13.019 g/mol, and the molecule is six of those.
+
+## Before you trust the answer
+
+- The percentages should add up to about 100. If they do not, an element is missing; in combustion analysis oxygen is usually found by difference.
+- Use enough significant figures. Two decimals in the percentages is comfortable; whole number percentages can push hydrogen ratios off.
+- Enter each element only once and leave unused rows at 0.
+- A molecular multiplier that is not close to a whole number (check M ÷ empirical mass in the steps) means the molar mass or the composition is off.
+- For the reverse job, turning a formula into mass percentages, use the percent composition calculator.

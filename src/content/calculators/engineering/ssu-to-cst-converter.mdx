@@ -1,0 +1,103 @@
+---
+title: SSU to cSt Converter (Saybolt Seconds to Centistokes)
+description: Convert Saybolt Universal Seconds (SSU or SUS) to centistokes and back with the ASTM D2161 equations, at any temperature, plus Saybolt Furol seconds.
+category: engineering
+intro: "Older pump manuals, oil data sheets and burner specifications still quote viscosity in Saybolt Universal Seconds, while modern standards use centistokes (mm²/s). This SSU to cSt converter applies the ASTM D2161 equations in both directions, corrects SUS for temperatures other than 100 °F and also gives Saybolt Furol seconds for heavy oils.\n\nMaintenance, lubrication and process engineers use it to match a legacy SUS requirement to an oil sold by its cSt rating."
+keywords: [ssu to cst, sus to cst, saybolt universal seconds to centistokes, cst to ssu, saybolt seconds conversion, ssu to cst converter, saybolt furol to cst, astm d2161]
+published: 2026-12-11
+updated: 2026-12-11
+variables:
+  - { id: nu, label: Kinematic viscosity (cSt = mm²/s), suffix: cSt, default: 32, min: 0 }
+  - { id: T, label: Temperature of the Saybolt reading, family: temperature, unit: F, default: 100, help: 'The standard Saybolt Universal temperature is 100 °F. Enter the same temperature at which the cSt value applies.' }
+  - { id: Su, label: Saybolt Universal viscosity at that temperature, suffix: SUS, min: 0, decimals: 1 }
+  - { id: Su1, label: Saybolt Universal viscosity if measured at 100 °F, suffix: SUS, min: 0, decimals: 1 }
+  - { id: Sf1, label: Saybolt Furol viscosity at 122 °F (valid from 48 cSt), suffix: SFS, min: 0, decimals: 1 }
+  - { id: Sf2, label: Saybolt Furol viscosity at 210 °F (valid from 50 cSt), suffix: SFS, min: 0, decimals: 1 }
+equations:
+  - Su = (1 + 0.000061 * ((T - 273.15) * 1.8 + 32 - 100)) * (4.6324 * nu + (1 + 0.03264 * nu) / ((3930.2 + 262.7 * nu + 23.97 * nu^2 + 1.646 * nu^3) * 0.00001))
+  - Su1 = 4.6324 * nu + (1 + 0.03264 * nu) / ((3930.2 + 262.7 * nu + 23.97 * nu^2 + 1.646 * nu^3) * 0.00001)
+  - Sf1 = 0.4717 * nu + 13924 / (nu^2 - 72.59 * nu + 6816)
+  - Sf2 = 0.4792 * nu + 5610 / (nu^2 + 2130)
+faq:
+  - q: How do I convert SSU to cSt without a calculator?
+    a: "Above 75 cSt (about 350 SUS) divide SUS by 4.632 at 100 °F. Below that the relation curves and a simple divisor overstates the cSt, by about 179% at 35 SUS, so use the full equation or the ASTM D2161 table."
+  - q: Is SSU the same as SUS?
+    a: "Yes. SSU (Seconds Saybolt Universal) and SUS (Saybolt Universal Seconds) are two names for the same unit: the time in seconds a fixed volume of oil takes to drain through the Saybolt Universal orifice at the test temperature."
+related: [engineering/kinematic-viscosity, engineering/reynolds-number, engineering/darcy-weisbach-head-loss, engineering/pump-power, physics/stokes-law, physics/density]
+---
+
+## SUS against cSt across the whole range
+
+Every figure in this table comes from the ASTM D2161 computer equations used by the calculator. The SUS/cSt column is the one to watch:
+
+| cSt | SUS at 100 °F | SUS at 210 °F | SUS per cSt (100 °F) | SFS at 122 °F |
+|---|---|---|---|---|
+| 2 | 32.6 | 32.8 | 16.301 | below range |
+| 3 | 36.0 | 36.2 | 11.984 | below range |
+| 5 | 42.4 | 42.7 | 8.479 | below range |
+| 10 | 58.8 | 59.2 | 5.884 | below range |
+| 20 | 97.8 | 98.5 | 4.891 | below range |
+| 32 | 150.5 | 151.5 | 4.703 | below range |
+| 50 | 232.6 | 234.1 | 4.651 | 26.0 |
+| 75 | 347.8 | 350.2 | 4.638 | 37.4 |
+| 100 | 463.5 | 466.6 | 4.635 | 48.6 |
+| 200 | 926.5 | 932.8 | 4.633 | 94.8 |
+| 500 | 2316.2 | 2331.7 | 4.632 | 235.9 |
+| 1000 | 4632.4 | 4663.5 | 4.632 | 471.7 |
+
+Three things stand out. Thin fluids carry a large fixed offset: at 2 cSt the ratio is 16.3 SUS per cSt, because the Saybolt instrument measures a drain time that never falls much below about 30 s however thin the oil. By 75 cSt the ratio has settled to almost exactly 4.632, and from there the relation is linear. And Furol seconds are roughly a tenth of Universal seconds, which is why heavy fuel oils were quoted in SFS: the Furol orifice keeps drain times practical. The Furol column starts at 48 cSt because that is where the standard's Furol conversion begins.
+
+## The ASTM D2161 equations
+
+At 100 °F, with ν in cSt:
+
+<p class="formula">SUS₁₀₀ = 4.6324 ν + (1.0 + 0.03264 ν) ÷ [(3930.2 + 262.7 ν + 23.97 ν² + 1.646 ν³) × 10⁻⁵]</p>
+
+At any other temperature t in °F the standard multiplies by a small correction:
+
+<p class="formula">SUSₜ = [1 + 0.000061 (t − 100)] × SUS₁₀₀</p>
+
+The correction is only 0.67% at 210 °F and 0.024% at 104 °F (40 °C), so the temperature you enter matters far less than making sure the cSt value belongs to that temperature. For Saybolt Furol seconds the standard gives SFS₁₂₂ = 0.4717 ν + 13924 ÷ (ν² − 72.59 ν + 6816) and SFS₂₁₀ = 0.4792 ν + 5610 ÷ (ν² + 2130). There is no closed form for the reverse direction, so when you type an SUS or SFS value the calculator solves the same equation numerically for ν.
+
+## Worked example: a pump that asks for 150 SUS
+
+A gear pump manual sets a minimum oil viscosity of 150 SUS at 100 °F. Enter 150 in the Saybolt Universal field at 100 °F and the calculator returns **31.89 cSt**. Dividing by 4.632 would give 32.38 cSt, 1.5% high, which in a borderline case could make a suitable oil look too thin.
+
+The default shows the opposite direction. An oil of **32 cSt** at 100 °F is:
+
+1. SUS at 100 °F: 4.6324 × 32 = 148.24, plus the offset term 2.25, giving **150.5 SUS**.
+2. The same oil would read 151.5 SUS if the 32 cSt applied at 210 °F, a correction factor of 1.00671. A real oil is far thinner when hot, so this only applies when the cSt was measured hot.
+3. Saybolt Furol at 122 °F: 17.6 SFS, but 32 cSt is below the 48 cSt start of the Furol range and the result is under the 25.1 s floor, so treat it as out of range and quote SUS instead.
+
+A residual fuel oil specification of 300 SUS at 210 °F works the same way: enter 210 °F and 300 SUS to get 64.2 cSt.
+
+## Data sheet values converted back to cSt
+
+Common SUS figures at 100 °F, solved exactly and by the 4.632 shortcut:
+
+| SUS at 100 °F | cSt (ASTM D2161) | cSt by SUS ÷ 4.632 | Shortcut error |
+|---|---|---|---|
+| 35 | 2.71 | 7.56 | +178.6% |
+| 50 | 7.37 | 10.79 | +46.4% |
+| 100 | 20.52 | 21.59 | +5.2% |
+| 150 | 31.89 | 32.38 | +1.5% |
+| 200 | 42.90 | 43.18 | +0.6% |
+| 300 | 64.64 | 64.77 | +0.2% |
+| 500 | 107.89 | 107.94 | +0.0% |
+| 1,000 | 215.86 | 215.89 | +0.0% |
+
+The shortcut is fine above about 350 SUS and misleading below 100 SUS. At the bottom of the scale the method itself runs out: D2161 limits the Universal equations to 32.0 SUS and above, which corresponds to about 1.82 cSt at 100 °F. For water like fluids, quote cSt only.
+
+## Which number to use
+
+ASTM itself describes the Saybolt conversion as obsolete in the petroleum industry and recommends reporting kinematic viscosity in mm²/s measured by the capillary method of ASTM D445. In practice:
+
+| Situation | What to do |
+|---|---|
+| Old equipment manual quotes SUS or SSU | Convert to cSt at the same temperature, then pick the oil by its cSt rating |
+| Oil data sheet gives cSt at 40 °C and 100 °C | Use cSt directly; convert to SUS only if a customer asks for it |
+| Heavy fuel oil quoted in SFS | Use the Furol output, and check the value is at least 25.1 SFS |
+| Below about 32 SUS (under 2 cSt) | Outside the Saybolt method; use cSt |
+| Viscosity in cP from a rotational viscometer | Convert cP to cSt with the density first, using the kinematic viscosity calculator |
+
+If the conversion feeds a pipe flow or pump calculation, carry the cSt value forward, because the Reynolds number and friction factor need kinematic viscosity in mm²/s, not seconds. For a refresher on how the different instruments work, see this guide to [viscosity measurement](https://www.instrumentationblog.in/viscosity-measurement-explained/).

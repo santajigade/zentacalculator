@@ -7,6 +7,7 @@ from fractions import Fraction
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from page import page
 from ib import intro as _intro
+from svgchart import line_chart, ruler
 D = '2026-12-12'
 DASH = re.compile('[' + chr(0x2013) + chr(0x2014) + ']')
 DONE = []
@@ -120,6 +121,18 @@ for lab, m, x in OPTS[7:]:
     g = lab.split('(')[0].replace('ASME grade', '').strip()
     tab3 += f"| {g} | ±{m + x:g}% | ±{m:g}% | ±{m + x:g}% | ±{(m + x):g} psi / ±{m:g} psi |\n"
 
+# figure: error as % of reading against pointer position (0 to 10 bar gauge)
+gx = [i / 1000 for i in range(50, 1001, 5)]
+line_chart('pressure-gauge-error-vs-reading',
+           'Permissible error as % of reading across a 0 to 10 bar gauge',
+           'Pointer position (% of span)', 'Error (% of reading)',
+           [(lab, [(p * 100, gauge(0, 10, 10 * p, dict(vals)[c])['pr'] * 100) for p in gx])
+            for c, lab in zip(cls, ['Class 0.6', 'Class 1.0', 'Class 1.6', 'Class 2.5', 'ASME grade A'])],
+           xticks=[0, 25, 50, 75, 100], yticks=[0, 4, 8, 12, 16, 20], xlim=(0, 100), ylim=(0, 20),
+           notes=[('vline', 25, 'first quarter ends'), ('vline', 75, 'last quarter starts'),
+                  ('point', 20, 8, '')], legend_xy=(470, 110))
+assert abs(gauge(0, 10, 2, gv)['pr'] - 0.08) < 1e-12
+
 opts_yaml = ''.join(f"      - {{ label: '{lab}', value: {v} }}\n" for lab, v in vals)
 
 P('engineering', 'pressure-gauge-accuracy-calculator', f'''
@@ -153,6 +166,7 @@ equations:
   - pr = err / abs(rd)
   - lo2 = rd - err
   - hi2 = rd + err
+chart: {{ x: rd, y: pr, from: 0.5, to: 10 }}
 faq:
   - q: Is the accuracy class a percentage of the reading?
     a: "No. Both EN 837-1 classes and ASME grades are a percentage of the scale (full scale value or span), so the error in bar or psi is the same everywhere it applies. Relative to the reading it grows as the pointer drops: a class 1.6 gauge of 0 to 10 bar is ±1.6% of reading at 10 bar but ±8% at 2 bar."
@@ -178,6 +192,8 @@ For a 0 to 10 bar gauge, the permissible error as a percentage of the reading at
 | Pointer position | {' | '.join(short)} |
 |---|---|---|---|---|---|
 {tab1}
+![Line chart of pressure gauge permissible error as a percentage of reading against pointer position for classes 0.6, 1.0, 1.6, 2.5 and ASME grade A](/charts/pressure-gauge-error-vs-reading.svg)
+
 Two things stand out. At full scale every EN class delivers exactly its own number, and at one tenth of the scale it delivers ten times that number. And grade A, nominally a 1% gauge, is ±{gauge(0, 10, 2, vA)['pr'] * 100:g}% of reading at 2 bar, worse than class 1.6 at the same point, because the ends of its dial are allowed ±2%.
 
 ## The formula behind the band
@@ -241,6 +257,17 @@ DN, DD, DW, DR = d2f(dx)
 assert Fraction(DN, DD) == Fraction('2.36') and (DN, DD) == (59, 25) and (DW, DR) == (2, 9)
 an, ad, ae = nearest(dx, dden)
 assert (an, ad) == (19, 8) and abs(ae - 0.015) < 1e-12
+
+# figures: ruler for the default and rounding error sawtooth
+ruler('decimal-to-fraction-ruler', '2.36 in on a ruler marked in sixteenths', 2.0, 2.5, 16, dx, an / ad,
+      f'nearest mark {DW} {(an - DW * ad)}/{ad} in', f'{dx:g} in')
+ex = [i / 2000 for i in range(0, 1001)]
+line_chart('decimal-to-fraction-rounding-error',
+           'Rounding error to the nearest ruler mark',
+           'Decimal value (in)', 'Rounding error (mm)',
+           [(f'nearest 1/{dd}', [(x, (round(x * dd) / dd - x) * 25.4) for x in ex]) for dd in (8, 16, 32)],
+           xticks=[0, 0.1, 0.2, 0.3, 0.4, 0.5], yticks=[-1.6, -0.8, 0, 0.8, 1.6], xlim=(0, 0.5), ylim=(-1.6, 1.6),
+           legend_xy=(376, 24), legend_row=True)
 
 # common decimals table
 common = [0.5, 0.25, 0.75, 0.2, 0.125, 0.375, 0.625, 0.875, 0.1, 0.05, 0.0625, 0.3125, 0.6, 0.45]
@@ -338,6 +365,8 @@ With the default value {dx:g}:
 - **Exact.** {dx:g} × 1,000,000 = {round(dx * SC):,}. The GCD of {round(dx * SC):,} and 1,000,000 is {math.gcd(round(dx * SC), SC):,}, so the fraction is **{DN}/{DD}**. As a mixed number: {DN} ÷ {DD} = {DW} remainder {DR}, so **{DW} {DR}/{DD}**. Shorter route: 236/100, GCD 4, same answer.
 - **Nearest 1/16.** {dx:g} × 16 = {dx * 16:g}, which rounds to {round(dx * 16)}. {round(dx * 16)}/16 reduces to **{an}/{ad}**, that is 2 3/8 = {an / ad:g}. The rounding error is {an / ad:g} − {dx:g} = **+{ae:g}**, which on an inch measurement is {ae * 25.4:.3f} mm.
 
+![Inch ruler from 2 to 2 1/2 in marked in sixteenths, showing 2.36 in and the nearest mark at 2 3/8 in](/charts/decimal-to-fraction-ruler.svg)
+
 So a drawing dimension of 2.36 in is exactly 2 9/25 in, but on a tape measure you would mark 2 3/8 in and be {ae * 25.4:.2f} mm long.
 
 ## Common decimals and their fractions
@@ -356,6 +385,8 @@ For inch values that do not land on a mark, the nearest fraction and the size of
 | Decimal | Nearest 1/8 | Nearest 1/16 | Nearest 1/32 | Nearest 1/64 |
 |---|---|---|---|---|
 {tabn}
+![Sawtooth chart of the rounding error in millimetres for decimal inch values from 0 to 0.5 in rounded to the nearest 1/8, 1/16 and 1/32](/charts/decimal-to-fraction-rounding-error.svg)
+
 The worst case for each division is half a step: 1/16 in, for example, can be off by up to 1/32 in, or {25.4 / 32:.2f} mm. If a part must be within ±0.1 mm, no ruler fraction is safe: even 1/64 can miss by up to {25.4 / 128:.2f} mm, so work in decimals or millimetres instead.
 
 ## Repeating decimals need a different method

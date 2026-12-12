@@ -42,6 +42,7 @@ equations:
   - pr = err / abs(rd)
   - lo2 = rd - err
   - hi2 = rd + err
+chart: { x: rd, y: pr, from: 0.5, to: 10 }
 faq:
   - q: Is the accuracy class a percentage of the reading?
     a: "No. Both EN 837-1 classes and ASME grades are a percentage of the scale (full scale value or span), so the error in bar or psi is the same everywhere it applies. Relative to the reading it grows as the pointer drops: a class 1.6 gauge of 0 to 10 bar is ±1.6% of reading at 10 bar but ±8% at 2 bar."
@@ -74,6 +75,8 @@ For a 0 to 10 bar gauge, the permissible error as a percentage of the reading at
 | 75% (7.5 bar) | 0.80% | 1.33% | 2.13% | 3.33% | 1.33% |
 | 90% (9 bar) | 0.67% | 1.11% | 1.78% | 2.78% | 2.22% |
 | 100% (10 bar) | 0.60% | 1.00% | 1.60% | 2.50% | 2.00% |
+
+![Line chart of pressure gauge permissible error as a percentage of reading against pointer position for classes 0.6, 1.0, 1.6, 2.5 and ASME grade A](/charts/pressure-gauge-error-vs-reading.svg)
 
 Two things stand out. At full scale every EN class delivers exactly its own number, and at one tenth of the scale it delivers ten times that number. And grade A, nominally a 1% gauge, is ±10% of reading at 2 bar, worse than class 1.6 at the same point, because the ends of its dial are allowed ±2%.
 

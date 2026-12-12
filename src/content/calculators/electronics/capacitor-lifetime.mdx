@@ -5,7 +5,7 @@ category: electronics
 intro: "Aluminium electrolytic capacitors wear out as their electrolyte slowly dries, and heat speeds this up. This electrolytic capacitor life calculator applies the 10 degree rule to the rated hours and temperature; see this [electrolytic capacitor lifetime calculation](https://www.instrumentationblog.in/electrolytic-capacitor-lifetime-calculation/) and the [failure modes of electrolytic, ceramic and tantalum capacitors](https://www.instrumentationblog.in/electrolytic-vs-ceramic-vs-tantalum-capacitor-failure-modes/).\n\nPower supply designers and maintenance engineers use it to choose capacitor series and plan replacement in drives, UPSs and SMPS units."
 keywords: [capacitor life calculator, electrolytic capacitor lifetime, capacitor life expectancy, 10 degree rule, arrhenius capacitor, capacitor hours at temperature]
 published: 2026-10-27
-updated: 2026-11-23
+updated: 2026-12-12
 variables:
   - { id: L0, label: Rated life, family: seconds, unit: h, default: 2000, min: 0 }
   - { id: T0, label: Rated temperature, suffix: °C, default: 105 }
@@ -38,6 +38,12 @@ For more background, read [Capacitor ESR Explained](https://www.instrumentationb
 ## Electrolytic capacitor life formula
 
 <p class="formula">L = L₀ × 2<sup>(T₀ − T) ÷ 10</sup></p>
+
+## Capacitor life vs temperature chart
+
+![Chart of electrolytic capacitor expected life in years against core temperature for 2,000 h, 5,000 h and 10,000 h capacitors rated at 105 °C](/charts/capacitor-life.svg)
+
+Each line is one capacitor rating. Read across from your core temperature to see the years of 24/7 running. The scale is logarithmic, so the straight lines show the same doubling for every 10 °C. Where a line crosses the dashed 15 year mark, a cooler capacitor stops gaining real life, because seal ageing takes over.
 
 ## Life at different temperatures
 

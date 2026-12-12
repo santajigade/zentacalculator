@@ -15,7 +15,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     h1: 'Engineering calculators',
     intro: 'Free online engineering calculators for process, instrumentation and mechanical engineers. Scale a **4–20 mA** signal, size an **orifice plate** or **control valve**, work out **pipe pressure drop**, convert **tank level to volume** or check a **Pt100** reading — every calculator solves for any value you leave blank and shows the formula and steps. For in-depth articles on field instruments, see [Instrumentation Blog](' + IB + '/).',
     groups: [
-      { name: 'Instrumentation & signals', ids: ['4-20ma-scaling', 'loop-resistance', 'pt100-resistance', 'dp-flow-square-root', 'flow-meter-k-factor', 'instrument-accuracy', 'turndown-ratio', 'rtd-lead-wire-error', 'signal-converter', 'plc-analog-scaling', 'low-flow-cutoff', 'sensor-response-time'] },
+      { name: 'Instrumentation & signals', ids: ['4-20ma-scaling', 'loop-resistance', 'pt100-resistance', 'dp-flow-square-root', 'flow-meter-k-factor', 'instrument-accuracy', 'turndown-ratio', 'rtd-lead-wire-error', 'signal-converter', 'plc-analog-scaling', 'low-flow-cutoff', 'sensor-response-time', 'pressure-gauge-accuracy-calculator'] },
       { name: 'Calibration', ids: ['calibration-error', 'five-point-calibration'] },
       { name: 'Process control & PID tuning', ids: ['ziegler-nichols-pid-tuning', 'lambda-tuning', 'fopdt-step-test'] },
       { name: 'Flow measurement', ids: ['orifice-flow', 'venturi-flow', 'pitot-tube-velocity', 'weir-flow', 'mass-flow-rate', 'gas-flow-correction', 'pipe-flow-velocity', 'reynolds-number', 'rotameter-correction', 'vortex-shedding-frequency'] },
@@ -140,7 +140,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     h1: 'Math calculators',
     intro: 'Free online math calculators for everyday sums, homework and work. Find **percentages** and **percentage change**, calculate the **area** and **volume** of any shape, solve **right triangles** and **quadratic equations**, and work with **logarithms**, **exponents**, **fractions** and **ratios** — step by step.',
     groups: [
-      { name: 'Percentages & ratios', ids: ['percentage', 'percentage-change', 'percent-error', 'ratio', 'fraction-to-decimal', 'average', 'weighted-average', 'fraction-calculator', 'mixed-number-to-improper-fraction-calculator'] },
+      { name: 'Percentages & ratios', ids: ['percentage', 'percentage-change', 'percent-error', 'ratio', 'fraction-to-decimal', 'average', 'weighted-average', 'fraction-calculator', 'mixed-number-to-improper-fraction-calculator', 'decimal-to-fraction-calculator'] },
       { name: 'Geometry: 2D shapes', ids: ['circle', 'rectangle', 'triangle-area', 'trapezoid-area', 'polygon', 'ellipse', 'arc-length'] },
       { name: 'Geometry: 3D shapes', ids: ['box-volume', 'cylinder-volume', 'cone', 'sphere', 'pyramid-volume', 'frustum-volume', 'torus', 'hemisphere', 'capsule'] },
       { name: 'Triangles & trigonometry', ids: ['pythagorean-theorem', 'right-triangle-trig', 'law-of-cosines', 'law-of-sines', 'sss-triangle', 'slope', 'angle-converter', 'inverse-trig', 'unit-circle'] },

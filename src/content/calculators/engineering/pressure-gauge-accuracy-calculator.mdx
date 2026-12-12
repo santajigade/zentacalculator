@@ -1,0 +1,126 @@
+---
+title: Pressure Gauge Accuracy Calculator (EN 837 Class, ASME Grade)
+description: Find the permissible error of a pressure gauge from its range, reading and EN 837-1 class or ASME B40.100 grade, in pressure units and % of reading.
+category: engineering
+intro: "A dial that reads 2.0 bar is only as good as its accuracy class allows. This pressure gauge accuracy calculator turns an EN 837-1 class or an ASME B40.100 grade into the permissible error at your reading, in pressure units and as a percentage of the reading, and gives the band the true pressure lies in.\n\nInstrument technicians and process engineers use it when choosing a gauge range, judging a [calibration](https://www.instrumentationblog.in/pressure-gauge-calibration-procedure/) result or deciding whether a gauge is good enough."
+keywords: [pressure gauge accuracy calculator, pressure gauge accuracy class, en 837-1 accuracy class, asme b40.100 accuracy grade, gauge accuracy percent of span, pressure gauge error calculation, class 1.6 pressure gauge accuracy]
+published: 2026-12-12
+updated: 2026-12-12
+variables:
+  - { id: lo, label: Range start (lowest scale value), family: pressure, unit: bar, imperialUnit: psi, default: 0 }
+  - { id: hi, label: Range end (full scale value), family: pressure, unit: bar, imperialUnit: psi, default: 10 }
+  - { id: rd, label: Gauge reading, family: pressure, unit: bar, imperialUnit: psi, default: 2 }
+  - id: c
+    label: Accuracy class or grade
+    default: 1.6
+    options:
+      - { label: 'EN 837-1 class 0.1 (±0.1%)', value: 0.1 }
+      - { label: 'EN 837-1 class 0.25 (±0.25%)', value: 0.25 }
+      - { label: 'EN 837-1 class 0.6 (±0.6%)', value: 0.6 }
+      - { label: 'EN 837-1 class 1.0 (±1%)', value: 1.0 }
+      - { label: 'EN 837-1 class 1.6 (±1.6%)', value: 1.6 }
+      - { label: 'EN 837-1 class 2.5 (±2.5%)', value: 2.5 }
+      - { label: 'EN 837-1 class 4.0 (±4%)', value: 4.0 }
+      - { label: 'ASME grade 4A (±0.1%)', value: 0.100001 }
+      - { label: 'ASME grade 3A (±0.25%)', value: 0.250001 }
+      - { label: 'ASME grade 2A (±0.5%)', value: 0.5 }
+      - { label: 'ASME grade 1A (±1%)', value: 1.000001 }
+      - { label: 'ASME grade A (±1% middle half, ±2% ends)', value: 101.0 }
+      - { label: 'ASME grade B (±2% middle half, ±3% ends)', value: 102.0 }
+      - { label: 'ASME grade C (±3% middle half, ±4% ends)', value: 103.0 }
+      - { label: 'ASME grade D (±5%)', value: 5.0 }
+  - { id: f, label: Reading position on the scale, family: percent, unit: '%', decimals: 1 }
+  - { id: a, label: Permissible error at this reading (% of span), family: percent, unit: '%', min: 0, decimals: 2 }
+  - { id: err, label: Permissible error (±), family: pressure, unit: bar, imperialUnit: psi, min: 0, decimals: 4 }
+  - { id: pr, label: Permissible error as % of reading, family: percent, unit: '%', min: 0, decimals: 2 }
+  - { id: lo2, label: True pressure could be as low as, family: pressure, unit: bar, imperialUnit: psi, decimals: 4 }
+  - { id: hi2, label: True pressure could be as high as, family: pressure, unit: bar, imperialUnit: psi, decimals: 4 }
+equations:
+  - f = (rd - lo) / (hi - lo)
+  - a = (c - 100 * floor(c / 100) + floor(c / 100) * (step(0.250001 - f) + step(f - 0.75))) / 100
+  - err = a * (hi - lo)
+  - pr = err / abs(rd)
+  - lo2 = rd - err
+  - hi2 = rd + err
+faq:
+  - q: Is the accuracy class a percentage of the reading?
+    a: "No. Both EN 837-1 classes and ASME grades are a percentage of the scale (full scale value or span), so the error in bar or psi is the same everywhere it applies. Relative to the reading it grows as the pointer drops: a class 1.6 gauge of 0 to 10 bar is ±1.6% of reading at 10 bar but ±8% at 2 bar."
+  - q: Does a vacuum or compound gauge use the same rule?
+    a: "The calculator works on the span from range start to range end, so enter −1 and 0 bar for a vacuum gauge, or −1 and 3 bar for a compound one, and the error is the class percentage of that span."
+related: [engineering/instrument-accuracy, engineering/calibration-error, engineering/five-point-calibration, engineering/absolute-gauge-pressure, engineering/turndown-ratio, conversion/pressure-converter]
+---
+
+## What a class 1.6 gauge reading 2 bar really tells you
+
+WIKA defines the accuracy class as the permissible deviation of the display in percent of the full scale value, and gives the example of a 0 to 100 bar gauge in class 1.0, which may be off by 1 bar anywhere on its scale. Apply that to the calculator's default, a 0 to 10 bar gauge in class 1.6 reading 2 bar:
+
+- Span: 10 − 0 = 10 bar, and the pointer sits at **20%** of it.
+- Permissible error: 1.6% × 10 bar = **±0.16 bar**.
+- As a share of the reading: 0.16 ÷ 2 = **±8%**.
+- The true pressure lies between **1.84 and 2.16 bar**.
+
+The same 2 bar on a 0 to 4 bar gauge of the same class has an error of ±0.064 bar, or ±3.2% of reading, simply because the span is smaller.
+
+## Error as a share of the reading across the dial
+
+For a 0 to 10 bar gauge, the permissible error as a percentage of the reading at points along the scale. Every cell is computed with the formula below; ASME grade A uses its wider end-quarter tolerance up to 25% and above 75% of the span:
+
+| Pointer position | Class 0.6 | Class 1.0 | Class 1.6 | Class 2.5 | ASME A |
+|---|---|---|---|---|---|
+| 10% (1 bar) | 6.00% | 10.00% | 16.00% | 25.00% | 20.00% |
+| 20% (2 bar) | 3.00% | 5.00% | 8.00% | 12.50% | 10.00% |
+| 25% (2.5 bar) | 2.40% | 4.00% | 6.40% | 10.00% | 8.00% |
+| 50% (5 bar) | 1.20% | 2.00% | 3.20% | 5.00% | 2.00% |
+| 75% (7.5 bar) | 0.80% | 1.33% | 2.13% | 3.33% | 1.33% |
+| 90% (9 bar) | 0.67% | 1.11% | 1.78% | 2.78% | 2.22% |
+| 100% (10 bar) | 0.60% | 1.00% | 1.60% | 2.50% | 2.00% |
+
+Two things stand out. At full scale every EN class delivers exactly its own number, and at one tenth of the scale it delivers ten times that number. And grade A, nominally a 1% gauge, is ±10% of reading at 2 bar, worse than class 1.6 at the same point, because the ends of its dial are allowed ±2%.
+
+## The formula behind the band
+
+<p class="formula">Error (±) = Class % × (Range end − Range start)</p>
+<p class="formula">Error as % of reading = Error ÷ Reading × 100</p>
+
+For an ASME grade with a different tolerance at the ends, the class % is the middle-half value when the reading lies above 25% and up to 75% of the span, and the end value otherwise. Ashcroft states the A and B grades as lower quarter, middle half and upper quarter values, and Instrumart's example puts it in numbers: a 100 psi grade A gauge is accurate to 2% of span from 0 to 25 psi and from 76 to 100 psi, and to 1% between. The calculator reproduces that: 20 psi gives ±2 psi, 50 psi gives ±1 psi.
+
+## EN 837-1 classes and ASME grades side by side
+
+WIKA lists 4% or 2.5% for plastic case gauges, 1.6% or 1.0% for chrome plated or stainless steel gauges and 0.6%, 0.25% or even 0.1% for test gauges. The [accuracy classes](https://www.instrumentationblog.in/pressure-gauge-accuracy-classes/) in that description follow the gauge construction as much as the application.
+
+ASME B40.100 grades, with values from Ashcroft (4A to B) and Boshart (C and D), worked here for a 0 to 100 psi gauge:
+
+| Grade | Lower quarter | Middle half | Upper quarter | Error at ends / middle |
+|---|---|---|---|---|
+| 4A | ±0.1% | ±0.1% | ±0.1% | ±0.1 psi / ±0.1 psi |
+| 3A | ±0.25% | ±0.25% | ±0.25% | ±0.25 psi / ±0.25 psi |
+| 2A | ±0.5% | ±0.5% | ±0.5% | ±0.5 psi / ±0.5 psi |
+| 1A | ±1% | ±1% | ±1% | ±1 psi / ±1 psi |
+| A | ±2% | ±1% | ±2% | ±2 psi / ±1 psi |
+| B | ±3% | ±2% | ±3% | ±3 psi / ±2 psi |
+| C | ±4% | ±3% | ±4% | ±4 psi / ±3 psi |
+| D | ±5% | ±5% | ±5% | ±5 psi / ±5 psi |
+
+Ashcroft describes 4A as reserved for reference grade test instruments, 3A for secondary reference standards and high accuracy test gauges, 2A for process and industrial applications, 1A for general industrial process measurement, A for standard process monitoring and B for basic indication where precision is not critical. Instrumart notes that the stated accuracy applies at 23 °C (73.4 °F) and 1013 mbar, so the class alone does not cover readings taken at very different temperatures.
+
+## Picking a range that keeps a 6 bar reading tight
+
+Take a line that normally runs at 6 bar. The table compares candidate ranges for class 1.0 and class 1.6 gauges:
+
+| Range | Reading position | Class 1.0 error | Class 1.6 error |
+|---|---|---|---|
+| 0 to 6 bar | 100% | ±0.060 bar (1.00%) | ±0.096 bar (1.60%) |
+| 0 to 8 bar | 75% | ±0.080 bar (1.33%) | ±0.128 bar (2.13%) |
+| 0 to 10 bar | 60% | ±0.100 bar (1.67%) | ±0.160 bar (2.67%) |
+| 0 to 16 bar | 38% | ±0.160 bar (2.67%) | ±0.256 bar (4.27%) |
+| 0 to 25 bar | 24% | ±0.250 bar (4.17%) | ±0.400 bar (6.67%) |
+| 0 to 40 bar | 15% | ±0.400 bar (6.67%) | ±0.640 bar (10.67%) |
+
+A 0 to 6 bar gauge looks best on paper but leaves the pointer on the stop, with no room for upsets or pump starts, and puts it in the end quarter where ASME A and B gauges are loosest. A 0 to 10 bar class 1.0 gauge reads 6 bar to ±0.1 bar, tighter than a class 1.6 gauge on the same range manages.
+
+Before ordering, run through this short list:
+
+- Enter the normal reading, not the maximum, and check the % of reading result against what the reading is used for.
+- Compare classes at your reading, not at full scale; a better class on a much larger range can lose to a worse class on the right range.
+- For ASME A, B and C gauges, keep the normal reading in the middle half of the dial.
+- Check the other [selection factors](https://www.instrumentationblog.in/pressure-gauge-selection-7-factors/) too: medium, temperature, pulsation and over range protection all affect what the gauge shows in service.

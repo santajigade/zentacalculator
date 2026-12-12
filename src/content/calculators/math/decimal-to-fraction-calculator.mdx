@@ -1,0 +1,130 @@
+---
+title: Decimal to Fraction Calculator (Exact and Nearest 1/16)
+description: Convert a decimal to a fraction in lowest terms and as a mixed number, or round it to the nearest 1/2 to 1/64 for rulers, drills and drawings.
+category: math
+intro: "Some decimals hide a simple fraction: 0.375 is 3/8 and 2.36 is 59/25. This decimal to fraction calculator finds the exact fraction in lowest terms, writes it as a mixed number, and also rounds the value to the nearest half, quarter, eighth, sixteenth, thirty second or sixty fourth.\n\nStudents use the exact answer for homework. Carpenters, machinists and anyone reading a tape measure use the rounded one, because a ruler has no 59/25 mark."
+keywords: [decimal to fraction calculator, decimal to fraction, convert decimal to fraction, decimal to inch fraction, decimal to fraction converter, 0.375 as a fraction, decimal to nearest 16th]
+published: 2026-12-12
+updated: 2026-12-12
+variables:
+  - { id: x, label: Decimal number, default: 2.36, decimals: 6 }
+  - id: den
+    label: Round to the nearest
+    default: 16
+    options:
+      - { label: '1/2', value: 2 }
+      - { label: '1/4', value: 4 }
+      - { label: '1/8', value: 8 }
+      - { label: '1/16', value: 16 }
+      - { label: '1/32', value: 32 }
+      - { label: '1/64', value: 64 }
+      - { label: '1/10', value: 10 }
+      - { label: '1/100', value: 100 }
+  - { id: N, label: Exact fraction numerator, decimals: 0 }
+  - { id: Dn, label: Exact fraction denominator, decimals: 0 }
+  - { id: w, label: Mixed number whole part, decimals: 0 }
+  - { id: r, label: Mixed number fraction numerator (over the same denominator), decimals: 0 }
+  - { id: pc, label: As a percentage, family: percent, unit: '%', decimals: 4 }
+  - { id: an, label: Nearest fraction numerator (lowest terms), decimals: 0 }
+  - { id: ad, label: Nearest fraction denominator (lowest terms), decimals: 0 }
+  - { id: ae, label: Rounding error (nearest fraction minus decimal), decimals: 6 }
+equations:
+  - N = round(x * 1000000) / gcd(round(x * 1000000), 1000000)
+  - Dn = 1000000 / gcd(round(x * 1000000), 1000000)
+  - w = sign(N) * floor(abs(N) / Dn)
+  - r = mod(abs(N), Dn)
+  - pc = x
+  - an = round(x * den) / gcd(round(x * den), den)
+  - ad = den / gcd(round(x * den), den)
+  - ae = round(x * den) / den - x
+faq:
+  - q: How many decimal places can I enter?
+    a: "The exact result uses up to six decimal places, so 0.1234567 is treated as 0.123457. Six places covers inch, millimetre and money values; for longer decimals, round them first or use the nearest fraction output."
+  - q: How do I turn a fraction back into a decimal?
+    a: "Divide the numerator by the denominator: 59 ÷ 25 = 2.36. The fraction to decimal converter does this and gives the percentage too."
+related: [math/fraction-to-decimal, math/mixed-number-to-improper-fraction-calculator, math/fraction-calculator, math/gcf-lcm, math/percentage, conversion/length-converter]
+---
+
+## Exact fraction or nearest ruler fraction?
+
+There are two different questions hidden in "what is this decimal as a fraction", and the calculator answers both.
+
+The **exact** fraction is the one that equals the decimal. Count the decimal places, put the digits over 10, 100, 1,000 and so on, and divide top and bottom by their greatest common divisor (GCD):
+
+<p class="formula">x = (x × 10ⁿ) / 10ⁿ, then divide both by GCD(x × 10ⁿ, 10ⁿ)</p>
+
+The **nearest** fraction is the one you can actually mark or measure. Choose a denominator such as 16, multiply, round to a whole number and reduce:
+
+<p class="formula">Nearest = round(x × d) / d, reduced to lowest terms</p>
+
+The calculator always works with n = 6, which gives the same answer as the shortest power of ten because the extra zeros cancel in the GCD.
+
+## 2.36 both ways
+
+With the default value 2.36:
+
+- **Exact.** 2.36 × 1,000,000 = 2,360,000. The GCD of 2,360,000 and 1,000,000 is 40,000, so the fraction is **59/25**. As a mixed number: 59 ÷ 25 = 2 remainder 9, so **2 9/25**. Shorter route: 236/100, GCD 4, same answer.
+- **Nearest 1/16.** 2.36 × 16 = 37.76, which rounds to 38. 38/16 reduces to **19/8**, that is 2 3/8 = 2.375. The rounding error is 2.375 − 2.36 = **+0.015**, which on an inch measurement is 0.381 mm.
+
+So a drawing dimension of 2.36 in is exactly 2 9/25 in, but on a tape measure you would mark 2 3/8 in and be 0.38 mm long.
+
+## Common decimals and their fractions
+
+The working for decimals that come up constantly, each reduced with the GCD shown:
+
+| Decimal | Over 1,000,000 | GCD | Fraction | Percent |
+|---|---|---|---|---|
+| 0.5 | 500,000/1,000,000 | 500,000 | 1/2 | 50% |
+| 0.25 | 250,000/1,000,000 | 250,000 | 1/4 | 25% |
+| 0.75 | 750,000/1,000,000 | 250,000 | 3/4 | 75% |
+| 0.2 | 200,000/1,000,000 | 200,000 | 1/5 | 20% |
+| 0.125 | 125,000/1,000,000 | 125,000 | 1/8 | 12.5% |
+| 0.375 | 375,000/1,000,000 | 125,000 | 3/8 | 37.5% |
+| 0.625 | 625,000/1,000,000 | 125,000 | 5/8 | 62.5% |
+| 0.875 | 875,000/1,000,000 | 125,000 | 7/8 | 87.5% |
+| 0.1 | 100,000/1,000,000 | 100,000 | 1/10 | 10% |
+| 0.05 | 50,000/1,000,000 | 50,000 | 1/20 | 5% |
+| 0.0625 | 62,500/1,000,000 | 62,500 | 1/16 | 6.25% |
+| 0.3125 | 312,500/1,000,000 | 62,500 | 5/16 | 31.25% |
+| 0.6 | 600,000/1,000,000 | 200,000 | 3/5 | 60% |
+| 0.45 | 450,000/1,000,000 | 50,000 | 9/20 | 45% |
+
+Every terminating decimal reduces to a denominator made only of 2s and 5s, which is why 1/16 = 0.0625 stops but 1/3 never does.
+
+## How close the ruler fractions get
+
+For inch values that do not land on a mark, the nearest fraction and the size of the miss in millimetres for each common ruler division:
+
+| Decimal | Nearest 1/8 | Nearest 1/16 | Nearest 1/32 | Nearest 1/64 |
+|---|---|---|---|---|
+| 0.1 in | 1/8 (+0.63 mm) | 1/8 (+0.63 mm) | 3/32 (−0.16 mm) | 3/32 (−0.16 mm) |
+| 0.33 in | 3/8 (+1.14 mm) | 5/16 (−0.44 mm) | 11/32 (+0.35 mm) | 21/64 (−0.05 mm) |
+| 0.47 in | 1/2 (+0.76 mm) | 1/2 (+0.76 mm) | 15/32 (−0.03 mm) | 15/32 (−0.03 mm) |
+| 0.7 in | 3/4 (+1.27 mm) | 11/16 (−0.32 mm) | 11/16 (−0.32 mm) | 45/64 (+0.08 mm) |
+| 0.86 in | 7/8 (+0.38 mm) | 7/8 (+0.38 mm) | 7/8 (+0.38 mm) | 55/64 (−0.02 mm) |
+| 1.23 in | 5/4 (+0.51 mm) | 5/4 (+0.51 mm) | 39/32 (−0.29 mm) | 79/64 (+0.11 mm) |
+
+The worst case for each division is half a step: 1/16 in, for example, can be off by up to 1/32 in, or 0.79 mm. If a part must be within ±0.1 mm, no ruler fraction is safe: even 1/64 can miss by up to 0.20 mm, so work in decimals or millimetres instead.
+
+## Repeating decimals need a different method
+
+A repeating decimal such as 0.333... has no exact power of ten denominator. Typing 0.333333 gives 333333/1000000, which misses 1/3 by 0.00000033. The algebra method finds the true fraction: if the block of k digits repeats from the decimal point, put that block over k nines and reduce.
+
+| Repeating decimal | Repeating block | Working | Fraction |
+|---|---|---|---|
+| 0.333... | 3 | 3/9 | 1/3 |
+| 0.1666... | 6, after a 1 | (16 − 1)/90 = 15/90 | 1/6 |
+| 0.272727... | 27 | 27/99 | 3/11 |
+| 0.142857142857... | 142857 | 142857/999999 | 1/7 |
+
+When the repeat starts later, as in 0.1666..., subtract the part before the repeat from the digits up to the end of the first block, and put the result over as many nines as the block has digits followed by as many zeros as the digits before it.
+
+## Which answer to use
+
+| You need | Use |
+|---|---|
+| Homework or an exact value | The exact fraction or mixed number |
+| A mark on a tape or ruler | Nearest 1/16 (wood) or 1/32 (finer work) |
+| A drill or a machined fit | Nearest 1/64, then check the rounding error |
+| A recipe quantity | Nearest 1/4 or 1/8 |
+| A repeating decimal | The nines method above, not the exact output |

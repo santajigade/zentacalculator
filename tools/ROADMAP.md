@@ -58,7 +58,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Pipe wall thickness (Barlow)
 - [x] Hydrostatic test pressure (ib)
 - [ ] Pressure gauge range selection (ib)
-- [ ] Bourdon gauge accuracy class error (ib)
+- [x] Bourdon gauge accuracy class error (ib) (pressure-gauge-accuracy-calculator)
 
 ## Engineering — Valves, pumps & compressors
 - [ ] Control valve sizing for gas (Cg / Cv)
@@ -289,7 +289,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] LCM of many numbers
 - [x] Fraction calculator (+ − × ÷) — fraction-calculator
 - [x] Mixed number ↔ improper fraction
-- [ ] Decimal to fraction
+- [x] Decimal to fraction (decimal-to-fraction-calculator)
 - [x] Scientific notation
 - [x] Significant figures
 - [x] Rounding (in significant-figures)

@@ -64,7 +64,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] Control valve sizing for gas (Cg / Cv)
 - [ ] Control valve sizing for steam
 - [x] Valve authority
-- [ ] Cavitation index (σ) / choked flow
+- [x] Cavitation index (σ) / choked flow
 - [ ] Actuator thrust / torque sizing (ib)
 - [x] Pump NPSH available (ib)
 - [x] Pump affinity laws
@@ -184,7 +184,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Schmitt trigger thresholds
 - [x] Comparator hysteresis resistors (exists: schmitt-trigger)
 - [x] Photodiode transimpedance amplifier (ib)
-- [ ] Thermocouple amplifier gain
+- [x] Thermocouple amplifier gain
 - [x] Battery internal resistance & runtime (Peukert) (peukerts-law)
 - [x] Antenna length (λ/2, λ/4 dipole)
 - [x] Free-space path loss

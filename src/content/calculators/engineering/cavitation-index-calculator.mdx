@@ -1,0 +1,121 @@
+---
+title: Cavitation Index Calculator (Control Valve σ and Choked Flow)
+description: Calculate the control valve cavitation index σ, the choked flow pressure drop from FL and FF, and check for flashing from inlet, outlet and vapor pressure.
+category: engineering
+intro: "A control valve on hot water can pass its rated flow and still eat its own trim. This cavitation index calculator works out the service σ from inlet, outlet and vapor pressure, compares it with the valve's own σ, and finds the choked flow pressure drop from the recovery factor FL.\n\nValve and process engineers use it to spot [cavitation and flashing](https://www.instrumentationblog.in/control-valve-cavitation-flashing/) before a valve is ordered, and to see how much margin a duty has before [choked flow](https://www.instrumentationblog.in/choked-flow-in-control-valves/) sets in."
+keywords: [cavitation index calculator, control valve cavitation index, sigma cavitation index, choked flow pressure drop, fl liquid pressure recovery factor, ff critical pressure ratio factor, valve flashing check]
+published: 2026-12-14
+updated: 2026-12-14
+variables:
+  - { id: p1, label: Inlet pressure P1 (absolute), family: pressure, unit: bar, imperialUnit: psi, default: 10, min: 0 }
+  - { id: p2, label: Outlet pressure P2 (absolute), family: pressure, unit: bar, imperialUnit: psi, default: 2.5, min: 0 }
+  - { id: pv, label: Vapor pressure of the liquid at inlet temperature (absolute), family: pressure, unit: bar, imperialUnit: psi, default: 0.5, min: 0 }
+  - { id: fl, label: Liquid pressure recovery factor FL, default: 0.9, min: 0, max: 1 }
+  - { id: pc, label: Critical pressure of the liquid (water about 221 bar), family: pressure, unit: bar, imperialUnit: psi, default: 221, min: 0 }
+  - { id: sv, label: Valve σ from the manufacturer (1 ÷ Kc if only Kc is given), default: 1.43, min: 0 }
+  - { id: dp, label: Pressure drop ΔP, family: pressure, unit: bar, imperialUnit: psi, decimals: 4 }
+  - { id: sig, label: Service cavitation index σ, decimals: 3 }
+  - id: r
+    label: Service σ as a share of the valve σ
+    family: percent
+    unit: '%'
+    decimals: 1
+    bands:
+      - { max: 0.75, label: 'At or below 75%: severe cavitation (DeZURIK scale)', color: '#dc2626' }
+      - { max: 0.8, label: '75 to 80%: moderate cavitation (DeZURIK scale)', color: '#f97316' }
+      - { max: 0.85, label: '80 to 85%: mild cavitation (DeZURIK scale)', color: '#eab308' }
+      - { max: 0.9, label: '85 to 90%: onset of cavitation (DeZURIK scale)', color: '#84cc16' }
+      - { max: 1e9, label: 'Above 90%: no cavitation warning (DeZURIK scale)', color: '#16a34a' }
+  - { id: ff, label: Critical pressure ratio factor FF, decimals: 4 }
+  - { id: dpc, label: Choked flow pressure drop, family: pressure, unit: bar, imperialUnit: psi, decimals: 4 }
+  - { id: sch, label: σ at which flow chokes, decimals: 3 }
+  - { id: p2min, label: Lowest outlet pressure before choking, family: pressure, unit: bar, imperialUnit: psi, decimals: 4 }
+  - id: st
+    label: Flow condition
+    decimals: 0
+    bands:
+      - { max: 1.5, label: 'Not choked: flow still rises with ΔP', color: '#16a34a' }
+      - { max: 2.5, label: 'Choked: ΔP is above the choked pressure drop', color: '#f97316' }
+      - { max: 1e9, label: 'Flashing: outlet pressure at or below vapor pressure', color: '#dc2626' }
+equations:
+  - dp = p1 - p2
+  - sig = (p1 - pv) / (p1 - p2)
+  - r = sig / sv
+  - ff = 0.96 - 0.28 * sqrt(pv / pc)
+  - dpc = fl^2 * (p1 - ff * pv)
+  - sch = (p1 - pv) / dpc
+  - p2min = p1 - dpc
+  - st = 1 + step(dp - dpc) + 2 * step(pv - p2 + 0.5)
+chart: { x: p2, y: sig, from: 0.6, to: 9 }
+faq:
+  - q: Can I enter gauge pressures?
+    a: "No. σ and the choked flow equation compare pressures with the vapor pressure, which is always absolute, so add the atmospheric pressure (about 1.013 bar or 14.7 psi at sea level) to gauge readings first."
+  - q: Where do I find the valve σ?
+    a: "From the valve manufacturer, usually as a curve against valve opening. Some makers publish Kc instead; σ is its reciprocal, so a Kc of 0.7 means a valve σ of about 1.43, the calculator's default."
+related: [engineering/control-valve-kv-cv, engineering/valve-authority, engineering/npsh-available, engineering/absolute-gauge-pressure, engineering/pressure-to-head, conversion/pressure-converter]
+---
+
+## Following one valve as the outlet pressure falls
+
+Take a globe valve with FL = 0.9 on a liquid with a vapor pressure of 0.5 bar absolute, fed at 10 bar absolute. Downstream, the pressure is 2.5 bar absolute. With the default values:
+
+- Pressure drop: 10 − 2.5 = **7.5 bar**.
+- Service σ: (10 − 0.5) ÷ 7.5 = **1.267**.
+- Against a valve σ of 1.43: 1.267 ÷ 1.43 = **88.6%**, which is the onset band on the DeZURIK scale.
+- FF = 0.96 − 0.28 × √(0.5 ÷ 221) = **0.9467**.
+- Choked pressure drop: 0.9² × (10 − 0.9467 × 0.5) = **7.717 bar**, so the valve is not choked yet, but only 0.22 bar away from it. The outlet can fall to 2.28 bar absolute before the flow stops rising.
+
+Now lower the outlet pressure step by step and watch σ fall with it:
+
+| P2 (bar a) | ΔP (bar) | σ | σ ÷ valve σ | Flow condition |
+|---|---|---|---|---|
+| 6 | 4.000 | 2.375 | 166% (no warning) | not choked |
+| 5 | 5.000 | 1.900 | 133% (no warning) | not choked |
+| 4 | 6.000 | 1.583 | 111% (no warning) | not choked |
+| 3 | 7.000 | 1.357 | 95% (no warning) | not choked |
+| 2.5 | 7.500 | 1.267 | 89% (onset) | not choked |
+| 2.284 | 7.716 | 1.231 | 86% (onset) | not choked |
+| 2 | 8.000 | 1.188 | 83% (mild) | choked |
+| 1 | 9.000 | 1.056 | 74% (severe) | choked |
+| 0.5 | 9.500 | 1.000 | 70% (severe) | flashing |
+
+![Line chart of cavitation index sigma against outlet pressure from 0 to 10 bar absolute, with the valve sigma, the 90% onset and 75% severe levels and the choking point marked](/charts/cavitation-index-vs-outlet-pressure.svg)
+
+The curve is steep on the left: each extra bar of drop costs less σ than the one before, and the line crosses the onset and severe levels within a couple of bar of each other. Below 2.28 bar absolute the valve is choked, and below 0.5 bar absolute the outlet is at the vapor pressure and the vapor no longer collapses back to liquid, which is flashing.
+
+## The two equations and the numbers they need
+
+<p class="formula">σ = (P1 − Pv) ÷ (P1 − P2)</p>
+<p class="formula">ΔP choked = FL² × (P1 − FF × Pv), with FF = 0.96 − 0.28 × √(Pv ÷ Pc)</p>
+
+The σ definition is the one in ISA-RP75.23, as set out in the DeZURIK cavitation guide; Jon Monsen writes it as (P1 − Pv) ÷ ΔP. A high σ means a comfortable margin, and σ falls toward 1 as the outlet pressure approaches the vapor pressure. All pressures must be absolute: the DeZURIK worked example runs in psia, 300 in and 50 out with a vapor pressure of 29.84 psia, giving σ = 1.08.
+
+RP75.23 names a ladder of levels for a given valve: incipient cavitation, incipient damage, constant cavitation, choking and maximum vibration. The valve's σ for each comes from flow testing, so the service σ only means something against the manufacturer's figure. DeZURIK grades its own valves by the ratio of the two: onset at 90%, mild at 85%, moderate at 80% and severe at 75%, which is the scale the calculator shows.
+
+FF is the critical pressure ratio factor. DeZURIK uses a critical pressure of 3206 psia for water, about 221 bar, which is the default here; other liquids need their own value.
+
+## Recovery factor decides when flow stops rising
+
+Monsen makes the point that FL is a choked flow parameter, not a cavitation parameter. It says how far the pressure recovers after the vena contracta, and a valve that recovers a lot (low FL) chokes at a much smaller drop. Same duty, 10 bar absolute in and 2.5 bar absolute out, with different FL:
+
+| FL | Choked ΔP (bar) | σ at choking | Lowest P2 before choking (bar a) | Choked at 2.5 bar a? |
+|---|---|---|---|---|
+| 0.95 | 8.60 | 1.10 | 1.40 | no |
+| 0.9 | 7.72 | 1.23 | 2.28 | no |
+| 0.8 | 6.10 | 1.56 | 3.90 | yes |
+| 0.7 | 4.67 | 2.04 | 5.33 | yes |
+| 0.6 | 3.43 | 2.77 | 6.57 | yes |
+| 0.5 | 2.38 | 3.99 | 7.62 | yes |
+
+![Line chart of flow relative to the flow at 1 bar pressure drop against pressure drop, for recovery factors 0.9, 0.7 and 0.5, each flattening at its own choked pressure drop](/charts/choked-flow-vs-pressure-drop.svg)
+
+The chart assumes the same Cv for all three valves and follows the simple ISA model: flow grows with √ΔP until the choked drop, then stays flat. A valve with FL 0.5 tops out at 1.54 times its 1 bar flow; one with FL 0.9 reaches 2.78. Monsen notes that real valves round off before the corner, and that noise and damage can begin before the vena contracta reaches FF × Pv, so the corner is a limit, not a safe operating point.
+
+## What to do when σ comes out low
+
+- **Check the inputs first.** Gauge pressures in place of absolute ones, or a vapor pressure at the wrong temperature, move σ more than any valve choice.
+- **Compare with the right valve σ.** Use the maker's figure at the expected opening; a single Kc is a rough stand in.
+- **Move pressure drop out of the valve.** A downstream orifice or a second valve raises P2 for this valve and raises its σ.
+- **Pick a higher FL or a staged anti-cavitation trim** when the drop cannot move; the FL table shows how much the choked drop gains.
+- **Listen and measure.** Monsen quotes noise limits from VDMA 24422 for avoiding cavitation damage: 80 dBA up to 3 inch valves, 85 dBA for 4 to 6 inch, 90 dBA for 8 to 14 inch and 95 dBA from 16 inch.
+- **Treat flashing separately.** When P2 is at or below Pv, harder trim materials and outlet velocity matter more than σ.

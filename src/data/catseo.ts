@@ -22,7 +22,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Pipe & open-channel hydraulics', ids: ['hazen-williams', 'minor-losses', 'manning-equation'] },
       { name: 'Pressure, level & tanks', ids: ['hydrostatic-pressure', 'dp-level-range', 'ultrasonic-level', 'vertical-tank-volume', 'horizontal-tank-volume', 'spherical-tank-volume', 'absolute-gauge-pressure', 'manometer', 'barlow-formula', 'darcy-weisbach-head-loss', 'water-hammer', 'api-gravity', 'cone-bottom-tank-volume', 'tank-drain-time', 'interface-level', 'bubbler-level'] },
       { name: 'Pressure vessels & testing', ids: ['pressure-vessel-thickness', 'hydrostatic-test-pressure'] },
-      { name: 'Valves, pumps & heat', ids: ['control-valve-kv-cv', 'valve-authority', 'pump-power', 'npsh-available', 'pump-affinity-laws', 'pressure-to-head', 'fan-affinity-laws', 'compressor-power', 'heat-duty', 'thermal-expansion', 'air-receiver-size', 'compressed-air-leak', 'steam-consumption'] },
+      { name: 'Valves, pumps & heat', ids: ['control-valve-kv-cv', 'valve-authority', 'pump-power', 'npsh-available', 'pump-affinity-laws', 'pressure-to-head', 'fan-affinity-laws', 'compressor-power', 'heat-duty', 'thermal-expansion', 'air-receiver-size', 'compressed-air-leak', 'steam-consumption', 'cavitation-index-calculator'] },
       { name: 'Boilers & combustion', ids: ['boiler-efficiency'] },
       { name: 'Heat transfer & HVAC', ids: ['lmtd', 'convection-heat-transfer', 'chiller-tonnage', 'dew-point', 'tank-heater-sizing', 'pipe-heat-loss', 'air-changes-per-hour', 'cooling-tower', 'air-conditioner-btu-calculator'] },
       { name: 'Process & fluid properties', ids: ['residence-time', 'kinematic-viscosity', 'ssu-to-cst-converter', 'mass-balance'] },
@@ -75,7 +75,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     groups: [
       { name: 'Resistors & basic circuits', ids: ['led-resistor', 'voltage-divider', 'current-divider', 'resistor-color-code', 'zener-resistor', 'transistor-base-resistor', 'wheatstone-bridge'] },
       { name: 'Capacitors, inductors & AC', ids: ['capacitor-energy', 'capacitors-series-parallel', 'inductor-energy', 'rl-time-constant', 'reactance', 'resonant-frequency', 'rc-filter', 'lc-filter', 'capacitor-lifetime', 'air-core-inductor', 'inductor-al-value', 'decoupling-capacitor'] },
-      { name: 'Timing, amplifiers & signals', ids: ['555-timer', 'op-amp-gain', 'instrumentation-amplifier-gain', 'pwm-duty-cycle', 'adc-resolution', 'snr', 'dbm-to-watts', 'rc-phase-shift-oscillator', 'crystal-load-capacitance', 'uart-baud-rate-error', 'i2c-pull-up-resistor'] },
+      { name: 'Timing, amplifiers & signals', ids: ['555-timer', 'op-amp-gain', 'instrumentation-amplifier-gain', 'pwm-duty-cycle', 'adc-resolution', 'snr', 'dbm-to-watts', 'rc-phase-shift-oscillator', 'crystal-load-capacitance', 'uart-baud-rate-error', 'i2c-pull-up-resistor', 'thermocouple-amplifier-gain-calculator'] },
       { name: 'Op-amp circuits, active filters & comparators', ids: ['summing-amplifier', 'differential-amplifier', 'op-amp-integrator', 'sallen-key-low-pass', 'schmitt-trigger'] },
       { name: 'Power electronics & PCB', ids: ['buck-converter', 'boost-converter', 'mosfet-power-loss', 'heat-sink', 'pcb-trace-width', 'microstrip-impedance', 'battery-charge-time', 'lm317', 'buck-boost-converter', 'flyback-transformer', 'peukerts-law', 'rc-snubber']
       },

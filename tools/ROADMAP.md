@@ -24,7 +24,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 
 ## Engineering — Flow
 - [ ] Orifice plate bore sizing (β from flow & DP) (ib)
-- [ ] Flow nozzle flow
+- [x] Flow nozzle flow
 - [ ] V-cone flow (ib)
 - [x] Rotameter density correction (ib)
 - [ ] Magmeter velocity & minimum conductivity
@@ -139,7 +139,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] Cable size for load current (with derating) (ib)
 - [x] Neutral sizing with harmonics (ib)
 - [ ] MCCB / breaker selection (ib)
-- [ ] Fuse I²t / let-through
+- [x] Fuse I²t / let-through
 - [x] Motor starting voltage dip (ib)
 - [x] Soft starter current (ib)
 - [x] Capacitor bank current & kVAr ↔ µF

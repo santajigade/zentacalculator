@@ -1,0 +1,116 @@
+---
+title: Flow Nozzle Calculator (Long Radius Nozzle, ISO 5167)
+description: Calculate liquid flow through a long radius flow nozzle from differential pressure, with the Reynolds dependent ISO discharge coefficient and limits.
+category: engineering
+intro: "A flow nozzle sits between an orifice plate and a Venturi: a smooth curved inlet, a short throat and a differential pressure that rises with the square of flow. This flow nozzle calculator works out liquid flow through a long radius nozzle, iterating the ISO discharge coefficient against the Reynolds number it produces.\n\nInstrument engineers use it to check a [flow nozzle](https://www.instrumentationblog.in/flow-nozzle-working-principle/) range, set a DP transmitter span and confirm a duty stays inside the equation's limits."
+keywords: [flow nozzle calculator, long radius nozzle flow, flow nozzle discharge coefficient, iso 5167 nozzle, nozzle flow meter calculation, flow nozzle beta ratio, dp flow nozzle]
+published: 2026-12-15
+updated: 2026-12-15
+variables:
+  - { id: D, label: Pipe inner diameter, family: length, unit: mm, imperialUnit: in, default: 100, min: 0 }
+  - { id: d, label: Nozzle throat diameter, family: length, unit: mm, imperialUnit: in, default: 60, min: 0 }
+  - { id: dP, label: Differential pressure, family: pressure, unit: mbar, imperialUnit: inH2O, default: 250, min: 0 }
+  - { id: rho, label: Liquid density, family: density, unit: kgm3, imperialUnit: lbft3, default: 998, min: 0 }
+  - { id: mu, label: Dynamic viscosity, family: viscosity, unit: mPas, default: 1, min: 0 }
+  - { id: b, label: Beta ratio (d ÷ D), decimals: 4 }
+  - { id: R1, label: Reynolds number if C were 1 (used to solve for C), decimals: 0 }
+  - { id: C, label: Discharge coefficient C (long radius), decimals: 4 }
+  - { id: Q, label: Flow rate, family: flow, unit: m3h, imperialUnit: gpm, decimals: 3 }
+  - { id: Re, label: Pipe Reynolds number, decimals: 0 }
+  - id: st
+    label: Inside the limits of the equation?
+    decimals: 0
+    bands:
+      - { max: 1.5, label: 'Yes: β 0.2 to 0.8, Re 10,000 to 10 million, pipe 50 to 630 mm', color: '#16a34a' }
+      - { max: 1e9, label: 'No: β, Reynolds number or pipe size is outside the long radius limits', color: '#f97316' }
+equations:
+  - b = d / D
+  - R1 = rho * d^2 * sqrt(2 * dP / rho) / (sqrt(1 - b^4) * D * mu)
+  - C = (2 * sqrt(0.9965 / 3) * cos(acos(-1.5 * 0.00653 * sqrt(1e6 * b / R1) / 0.9965 * sqrt(3 / 0.9965)) / 3))^2
+  - Q = C / sqrt(1 - b^4) * (pi * d^2 / 4) * sqrt(2 * dP / rho)
+  - Re = 4 * rho * Q / (pi * D * mu)
+  - st = 1 + step(0.2 - b) + step(b - 0.8) + step(1e4 - Re) + step(Re - 1e7) + step(0.05 - D) + step(D - 0.63)
+chart: { x: dP, y: Q, from: 10, to: 1000 }
+faq:
+  - q: Can I use it for steam or gas?
+    a: "Not directly. The equation here is for liquids. Gas and steam flow need an expansibility factor that depends on the pressure ratio and the isentropic exponent, which this calculator does not apply."
+  - q: Which tapping positions does the coefficient assume?
+    a: "The ISO coefficient belongs to the nozzle geometry and tappings defined in ISO 5167-3. A nozzle built or tapped differently needs its own calibration, and a calibration certificate always beats the equation."
+related: [engineering/orifice-flow, engineering/venturi-flow, engineering/reynolds-number, engineering/dp-flow-square-root, engineering/pipe-flow-velocity, engineering/kinematic-viscosity]
+---
+
+## Long radius nozzle flow from 250 mbar
+
+A 60 mm long radius nozzle in a 100 mm pipe reads 250 mbar on a liquid of 998 kg/m³ and 1 mPa·s. The catch is that C depends on the Reynolds number, which depends on the flow you are trying to find, so the calculator iterates:
+
+1. β = 60 ÷ 100 = **0.60**, and the velocity of approach factor 1 ÷ √(1 − β⁴) = 1.0719.
+2. Start with C = 0.99: Q = 0.99 × 1.0719 × (π × 0.06² ÷ 4) × √(2 × 25,000 ÷ 998) = 76.45 m³/h, so Re = 4ρQ ÷ (πDμ) = 269,854.
+3. New C = 0.9965 − 0.00653 × √(10⁶ × 0.60 ÷ 269,854) = 0.9868.
+4. Repeat until nothing changes, which the calculator does in one step by solving the equation exactly as a cubic in √C: **C = 0.9867**, **Re = 268,967** and **Q = 76.20 m³/h**, a pipe velocity of 2.70 m/s.
+
+One pass is almost enough: C barely moves because the Reynolds number sits under a square root. The duty is inside every limit of the equation, which the status line confirms.
+
+## Where the coefficient comes from
+
+<p class="formula">Q = C ÷ √(1 − β⁴) × (π d² ÷ 4) × √(2ΔP ÷ ρ)</p>
+<p class="formula">C = 0.9965 − 0.00653 × (10⁶ β ÷ Re<sub>D</sub>)<sup>0.5</sup></p>
+
+The flow equation is the same Bernoulli form used for an orifice plate; only C changes with the element. The long radius coefficient is the ISO 5167 equation as quoted by LMNO Engineering, which also gives the ISA 1932 nozzle equation:
+
+<p class="formula">C = 0.9900 − 0.2262 β<sup>4.1</sup> − (0.00175 β² − 0.0033 β<sup>4.15</sup>) × (10⁶ ÷ Re<sub>D</sub>)<sup>1.15</sup></p>
+
+Each equation only holds inside its tested range:
+
+| Limit | Long radius nozzle | ISA 1932 nozzle |
+|---|---|---|
+| Pipe diameter D | 50 to 630 mm | 50 to 500 mm |
+| β | 0.2 to 0.8 | 0.3 to 0.8 |
+| Re<sub>D</sub> | 10,000 to 10,000,000 | 70,000 (β below 0.44) or 20,000 (β 0.44 and up) to 10,000,000 |
+| Relative roughness k ÷ D | up to 0.001 | up to 0.00038 |
+
+## Long radius against ISA 1932 at the same bore
+
+Both equations computed side by side; "outside" marks ISA 1932 values beyond its Reynolds or β limits:
+
+| β | LR at Re 20,000 | ISA at Re 20,000 | LR at Re 100,000 | ISA at Re 100,000 | LR at Re 1,000,000 | ISA at Re 1,000,000 |
+|---|---|---|---|---|---|---|
+| 0.3 | 0.9712 | 0.9762 (outside) | 0.9852 | 0.9865 | 0.9929 | 0.9882 |
+| 0.4 | 0.9673 | 0.9662 (outside) | 0.9834 | 0.9818 | 0.9924 | 0.9845 |
+| 0.5 | 0.9639 | 0.9542 | 0.9819 | 0.9733 | 0.9919 | 0.9766 |
+| 0.6 | 0.9607 | 0.9411 | 0.9805 | 0.9588 | 0.9914 | 0.9619 |
+| 0.7 | 0.9579 | 0.9280 | 0.9792 | 0.9361 | 0.9910 | 0.9375 |
+| 0.8 | 0.9552 | 0.9162 | 0.9780 | 0.9020 | 0.9907 | 0.8996 |
+
+Two patterns stand out. The long radius coefficient depends only weakly on β and climbs toward 0.9965 as the Reynolds number grows. The ISA 1932 coefficient falls steadily with β, to about 0.900 at β 0.8, so the two nozzles can differ by 10% at the same throat size. Using the wrong equation is not a rounding error.
+
+![Line chart of discharge coefficient against pipe Reynolds number on a log scale from 10,000 to 10 million, for long radius nozzles at beta 0.4, 0.6 and 0.8 and an ISA 1932 nozzle at beta 0.6, with the worked example marked](/charts/flow-nozzle-discharge-coefficient-vs-reynolds.svg)
+
+The black dot is the worked example, at Re 268,967 and C 0.9867. The chart shows where the Reynolds number matters. Below about 100,000 the long radius curves bend down sharply, while above a million they are nearly flat; the ISA 1932 curve sits lower and flatter across its whole range.
+
+## How the reading moves across the transmitter range
+
+Same 60 mm nozzle, differential pressure from 10 to 1000 mbar:
+
+| ΔP (mbar) | Q (m³/h) | Re<sub>D</sub> | C | Pipe velocity (m/s) |
+|---|---|---|---|---|
+| 10 | 15.05 | 53,129 | 0.9746 | 0.53 |
+| 25 | 23.91 | 84,395 | 0.9791 | 0.85 |
+| 50 | 33.91 | 119,692 | 0.9819 | 1.20 |
+| 100 | 48.07 | 169,674 | 0.9842 | 1.70 |
+| 250 | 76.20 | 268,967 | 0.9867 | 2.70 |
+| 500 | 107.93 | 380,978 | 0.9883 | 3.82 |
+| 1000 | 152.84 | 539,497 | 0.9896 | 5.41 |
+
+Flow follows the square root of ΔP, so 100 times the differential pressure gives only about 10.2 times the flow, while C changes in the third decimal. For this liquid the Reynolds limit of 10,000 is reached at about 2.83 m³/h, near 0.38 mbar, far below anything a DP transmitter resolves well; with a viscous oil the limit arrives much sooner, so check Re whenever the viscosity is high.
+
+## Choosing between the two nozzles
+
+LMNO notes that the equations are for liquids and that gas flow adds an expansibility factor. It also defines the pressure loss as measured from about D upstream to about 6D downstream, which is not the same as the differential pressure. For the trade off between a nozzle, an orifice and a Venturi, see this [comparison of flow nozzle, orifice plate and Venturi](https://www.instrumentationblog.in/flow-nozzle-vs-orifice-plate-vs-venturi/).
+
+| Situation | Better fit | Why |
+|---|---|---|
+| β from 0.2 to 0.3 | Long radius | ISA 1932 starts at β 0.3 |
+| Pipe from 500 to 630 mm | Long radius | ISA 1932 stops at 500 mm |
+| Re from 10,000 to 20,000 | Long radius | Below the ISA 1932 limit at any β |
+| An existing ISA 1932 nozzle | ISA 1932 equation | C must match the installed geometry |
+| A rougher pipe | Long radius | Accepts k ÷ D up to 0.001 against 0.00038 |

@@ -87,7 +87,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Cooling tower range/approach & evaporation
 - [x] Chiller tonnage (TR) from flow & ΔT
 - [x] Air conditioner BTU / room size
-- [ ] Duct size (equal friction)
+- [x] Duct size (equal friction)
 - [x] CFM air changes per hour — air-changes-per-hour
 - [x] Psychrometric: dew point from RH (ib)
 - [x] Relative humidity ↔ absolute humidity (exists: engineering/dew-point)
@@ -313,7 +313,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] Linear regression (least squares)
 - [ ] Correlation coefficient
 - [x] Variance (exists: standard-deviation)
-- [ ] Mean absolute deviation
+- [x] Mean absolute deviation
 - [ ] Percentile / percentile rank
 - [x] Outlier (IQR / Grubbs) (exists: quartiles)
 - [x] Expected value

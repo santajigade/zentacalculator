@@ -1,0 +1,113 @@
+---
+title: Duct Size Calculator (Equal Friction, Round and Rectangular)
+description: Size a round or rectangular air duct by the equal friction method from airflow and friction rate, with velocity, Reynolds number and roughness.
+category: engineering
+intro: "Pick a friction rate, hold it for every run, and the duct sizes fall out of the airflow. This duct size calculator does that for one section: it finds the round diameter that loses exactly the chosen pressure per metre, then the rectangular duct with the same resistance at any aspect ratio.\n\nHVAC designers use it to size mains and branches before checking the index run, and to see how much extra sheet metal a flat duct costs."
+keywords: [duct size calculator, duct sizing calculator, equal friction method, round duct size, rectangular duct size, equivalent duct diameter, hvac duct sizing]
+published: 2026-12-15
+updated: 2026-12-15
+variables:
+  - { id: Q, label: Airflow, family: flow, unit: Ls, imperialUnit: cfm, default: 1000, min: 0 }
+  - { id: S, label: Friction rate (Pa per m of duct), default: 0.85, min: 0 }
+  - { id: ks, label: Duct roughness, family: length, unit: mm, imperialUnit: in, default: 0.09, min: 0 }
+  - { id: rho, label: Air density, family: density, unit: kgm3, imperialUnit: lbft3, default: 1.204, min: 0 }
+  - { id: mu, label: Air dynamic viscosity, family: viscosity, unit: mPas, default: 0.01825, min: 0 }
+  - { id: r, label: Rectangular aspect ratio (long ÷ short side), default: 2, min: 1 }
+  - { id: Dc, label: Round duct diameter, family: length, unit: mm, imperialUnit: in, decimals: 0 }
+  - { id: v, label: Velocity in the round duct, family: velocity, unit: ms, imperialUnit: fts, decimals: 2 }
+  - { id: Re, label: Reynolds number, decimals: 0 }
+  - { id: a, label: Rectangular short side, family: length, unit: mm, imperialUnit: in, decimals: 0 }
+  - { id: b, label: Rectangular long side, family: length, unit: mm, imperialUnit: in, decimals: 0 }
+  - id: st
+    label: Main duct velocity band
+    decimals: 0
+    bands:
+      - { max: 1.5, label: 'Up to 7 m/s: within the comfort system range of 4 to 7 m/s', color: '#16a34a' }
+      - { max: 2.5, label: '7 to 12 m/s: industrial system range', color: '#f97316' }
+      - { max: 1e9, label: 'Above 12 m/s: high speed system range', color: '#dc2626' }
+equations:
+  - Dc = 0.66 * (ks^1.25 * (Q^2 * rho / S)^4.75 + (mu / rho) * Q^9.4 * (rho / S)^5.2)^0.04
+  - v = 4 * Q / (pi * Dc^2)
+  - Re = rho * v * Dc / mu
+  - a = Dc * (1 + r)^0.25 / (1.30 * r^0.625)
+  - b = r * a
+  - st = 1 + step(v - 7) + step(v - 12)
+chart: { x: Q, y: Dc, from: 50, to: 4000 }
+faq:
+  - q: Should I round the diameter up or down?
+    a: "Up to the next size you can buy. A larger duct runs below the design friction rate, so the run has some margin; a smaller one raises the pressure the fan must supply for that section."
+  - q: Is the equivalent diameter the same as the hydraulic diameter?
+    a: "No. The hydraulic diameter is 4 × area ÷ perimeter and does not give the same pressure loss at the same airflow. Use the Huebscher equivalent diameter to swap a round duct for a rectangular one."
+related: [engineering/darcy-weisbach-head-loss, engineering/air-changes-per-hour, engineering/fan-affinity-laws, engineering/minor-losses, engineering/reynolds-number, engineering/pipe-flow-velocity]
+---
+
+## What the equal friction method holds constant
+
+The method fixes one number, the pressure lost per metre of straight duct, and sizes every section to it. Engineering ToolBox lists typical values of 0.1 in H₂O per 100 ft (**0.85 Pa/m**) for supply ducts and 0.08 in H₂O per 100 ft (**0.65 Pa/m**) for returns, and gives main duct velocity limits of 4 to 7 m/s for comfort systems, 8 to 12 m/s for industrial systems and 10 to 18 m/s for high speed systems. Because each branch carries less air at the same friction rate, the velocity falls on its own as the duct splits.
+
+## The diameter equation and the air it assumes
+
+The friction loss in a round duct follows the Darcy equation with the Colebrook friction factor, which has to be solved by iteration. The calculator uses the explicit Swamee and Jain form instead, as given in the San Diego State University pipe flow tools, with g h<sub>f</sub> ÷ L written as S ÷ ρ for air:
+
+<p class="formula">D = 0.66 × [k<sub>s</sub><sup>1.25</sup> (Q² ρ ÷ S)<sup>4.75</sup> + ν Q<sup>9.4</sup> (ρ ÷ S)<sup>5.2</sup>]<sup>0.04</sup></p>
+
+Q is in m³/s, S in Pa/m, k<sub>s</sub> in m and ν = μ ÷ ρ. The defaults are air at 20 °C and 1 atm from the Engineers Edge property table (1.204 kg/m³ and 1.825 × 10⁻⁵ Pa·s) and a galvanized roughness of 0.09 mm, the ASHRAE average for round galvanized duct with longitudinal seams. The rectangular duct then comes from the Huebscher equivalent diameter, which gives the same pressure loss at the same airflow:
+
+<p class="formula">D<sub>e</sub> = 1.30 × (a b)<sup>0.625</sup> ÷ (a + b)<sup>0.25</sup></p>
+
+With b = r × a this solves directly for the short side: a = D<sub>e</sub> × (1 + r)<sup>0.25</sup> ÷ (1.30 × r<sup>0.625</sup>).
+
+## One supply main, step by step
+
+A supply main carries 1,000 L/s at the typical 0.85 Pa/m:
+
+1. Kinematic viscosity: ν = 1.825e-05 ÷ 1.204 = 1.516e-05 m²/s.
+2. Swamee and Jain: **D = 462.6 mm**. Solving the Colebrook equation exactly gives 456.6 mm, a difference of +1.32%.
+3. Velocity: 4 × 1 ÷ (π × 0.4626²) = **5.95 m/s**, and Re = **181,582**, well into turbulent flow.
+4. Rectangular at 2 : 1: a = 304 mm and b = **607 mm**, with an air velocity of 5.42 m/s because its area is larger than the round duct.
+
+The velocity is inside the 4 to 7 m/s comfort range. Size the return for the same airflow at 0.65 Pa/m and it grows to 488 mm.
+
+## How the size and the equation hold up across a system
+
+Same friction rate and roughness, airflow from a small branch to a large main:
+
+| Airflow (L/s) | Swamee and Jain D (mm) | Colebrook D (mm) | Difference | Velocity (m/s) | Re |
+|---|---|---|---|---|---|
+| 100 | 194 | 192 | +0.83% | 3.38 | 43,281 |
+| 250 | 274 | 271 | +1.14% | 4.23 | 76,586 |
+| 500 | 356 | 352 | +1.27% | 5.02 | 117,929 |
+| 1,000 | 463 | 457 | +1.32% | 5.95 | 181,582 |
+| 2,000 | 601 | 593 | +1.30% | 7.05 | 279,582 |
+| 4,000 | 781 | 771 | +1.22% | 8.36 | 430,452 |
+| 8,000 | 1014 | 1003 | +1.07% | 9.91 | 662,707 |
+
+Across this range the explicit equation stays within 1.3% of the iterated Colebrook result, and it always errs slightly large, which is the safe side. The table also shows the method's built in velocity trend: at 0.85 Pa/m, velocity rises with duct size, and the comfort limit of 7 m/s is reached at about 1,940 L/s. Mains bigger than that should be sized on velocity instead, which means a lower friction rate for that section.
+
+![Line chart of friction rate in Pa per metre against airflow from 0 to 4,000 litres per second for round galvanized ducts of 250, 315, 400, 500, 630 and 800 mm, with the 0.85 Pa/m supply rate dashed and the worked example marked](/charts/duct-friction-rate-vs-airflow-round-diameters.svg)
+
+This is a friction chart for six round sizes. Read across the dashed 0.85 Pa/m line to see the airflow each size carries; the black dot is the worked example, which falls between the 400 and 500 mm curves. Each curve rises close to the square of airflow, so a duct pushed to twice its design flow loses about four times the pressure.
+
+## Going rectangular costs metal
+
+The same 1,000 L/s at 0.85 Pa/m in rectangular ducts of equal resistance:
+
+| Aspect ratio | Size (mm) | Velocity (m/s) | Perimeter (m) | Perimeter against round |
+|---|---|---|---|---|
+| 1 : 1 | 423 × 423 | 5.58 | 1.69 | 116% |
+| 1.5 : 1 | 347 × 521 | 5.53 | 1.74 | 119% |
+| 2 : 1 | 304 × 607 | 5.42 | 1.82 | 125% |
+| 3 : 1 | 253 × 760 | 5.20 | 2.03 | 139% |
+| 4 : 1 | 224 × 895 | 4.99 | 2.24 | 154% |
+| 6 : 1 | 189 × 1133 | 4.67 | 2.64 | 182% |
+| 8 : 1 | 168 × 1344 | 4.43 | 3.02 | 208% |
+
+A square duct already needs 16% more perimeter than the 463 mm round duct, and a 4 : 1 duct 54% more, because a flat section has more wall rubbing the air for the same flow area.
+
+![Line chart of rectangular duct perimeter against aspect ratio from 1 to 8 for 1,000 litres per second at 0.85 Pa per metre, compared with the constant perimeter of the equivalent round duct](/charts/rectangular-duct-perimeter-vs-aspect-ratio.svg)
+
+The chart shows the price of a low ceiling void: perimeter, and with it sheet metal, insulation and heat gain, climbs steadily with aspect ratio while the round duct stays flat.
+
+## Where a constant friction rate stops working
+
+Use the result as the first pass, not the final answer. Long runs and fittings add loss that the friction rate alone does not cover, so total the index run and balance the short branches with dampers, which Engineering ToolBox notes can add cost. Flexible duct needs its own roughness: at the top of its fully extended range, 0.9 mm, the same 1,000 L/s needs 499 mm instead of 463 mm. Where noise matters or the main is large, let velocity decide the size and keep the friction rate for the branches.

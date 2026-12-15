@@ -26,6 +26,9 @@ export function listStats(xs: number[]): Record<string, number> {
     data_sumsq: xs.reduce((a, x) => a + x * x, 0),
   };
   if (n > 1) { out.data_var = ss / (n - 1); out.data_sd = Math.sqrt(ss / (n - 1)); }
+  out.data_mad = xs.reduce((a, x) => a + Math.abs(x - mean), 0) / n; // mean absolute deviation about the mean (Excel AVEDEV)
+  { const med = out.data_median, d = xs.map((x) => Math.abs(x - med)).sort((a, b) => a - b), j = (n - 1) * 0.5;
+    out.data_medad = d[Math.floor(j)] + (d[Math.ceil(j)] - d[Math.floor(j)]) * (j - Math.floor(j)); } // median absolute deviation about the median
   out.data_mode = mode; out.data_modecount = top;
   if (xs.every((x) => x > 0)) out.data_gmean = Math.exp(xs.reduce((a, x) => a + Math.log(x), 0) / n);
   return out;

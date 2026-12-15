@@ -59,7 +59,7 @@ related: [conversion/number-to-million]     # build fails if a link is broken
 Special families: `date` (date picker; `default` = days from today, e.g. 0 = today) and `clock` (time picker; `default` = hours, e.g. 17.5 = 17:30).
 
 Top-level `dataset: { label, default }` adds a list box (paste numbers). Equations can then use
-`data_n, data_sum, data_mean, data_median, data_mode, data_modecount, data_min, data_max, data_range, data_q1, data_q3, data_sd, data_sdp, data_var, data_varp, data_gmean, data_sumsq`.
+`data_n, data_sum, data_mean, data_median, data_mode, data_modecount, data_min, data_max, data_range, data_q1, data_q3, data_sd, data_sdp, data_var, data_varp, data_gmean, data_sumsq, data_mad, data_medad`.
 
 Top-level `freedom` overrides how many inputs are needed (default = variables − equations).
 

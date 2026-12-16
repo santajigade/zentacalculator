@@ -1,0 +1,92 @@
+---
+title: Breaker Size Calculator (NEC 125% Rule, Standard Sizes)
+description: Find the minimum breaker rating for continuous and noncontinuous load with the NEC 125% rule, then the next standard breaker size and its loading.
+category: electrical
+intro: "A breaker that trips every afternoon on a perfectly healthy circuit is usually sized for the load and not for how long the load runs. This breaker size calculator applies the NEC rule of 125% of the continuous load plus the noncontinuous load, then picks the next standard ampere rating.\n\nElectricians, designers and students use it to choose a branch or feeder breaker and to see how much headroom that choice leaves."
+keywords: [breaker size calculator, circuit breaker size calculator, what size breaker do i need, breaker sizing, 125 percent rule breaker, continuous load breaker size, standard breaker sizes]
+published: 2026-12-16
+updated: 2026-12-16
+variables:
+  - { id: Ic, label: Continuous load (3 hours or more), family: current, unit: A, default: 36, min: 0 }
+  - { id: In, label: Noncontinuous load, family: current, unit: A, default: 8, min: 0 }
+  - id: f
+    label: Breaker and assembly rating
+    default: 1.25
+    options:
+      - { label: 'Standard (80% application): 125% of continuous load', value: 1.25 }
+      - { label: 'Listed for 100% operation: 100% of continuous load', value: 1 }
+  - { id: R, label: Minimum breaker rating, family: current, unit: A, decimals: 2 }
+  - { id: Bs, label: Next standard breaker size (NEC Table 240.6(A)), family: current, unit: A, decimals: 0 }
+  - { id: I, label: Total load current, family: current, unit: A, decimals: 2 }
+  - { id: Lf, label: Load as a share of the breaker rating, family: percent, unit: '%', decimals: 1 }
+equations:
+  - R = f * Ic + In
+  - Bs = 15 + 5 * step(R - 15) + 5 * step(R - 20) + 5 * step(R - 25) + 5 * step(R - 30) + 5 * step(R - 35) + 5 * step(R - 40) + 5 * step(R - 45) + 10 * step(R - 50) + 10 * step(R - 60) + 10 * step(R - 70) + 10 * step(R - 80) + 10 * step(R - 90) + 10 * step(R - 100) + 15 * step(R - 110) + 25 * step(R - 125) + 25 * step(R - 150) + 25 * step(R - 175) + 25 * step(R - 200) + 25 * step(R - 225) + 50 * step(R - 250) + 50 * step(R - 300) + 50 * step(R - 350) + 50 * step(R - 400) + 50 * step(R - 450) + 100 * step(R - 500) + 100 * step(R - 600) + 100 * step(R - 700) + 200 * step(R - 800) + 200 * step(R - 1000) + 400 * step(R - 1200) + 400 * step(R - 1600) + 500 * step(R - 2000) + 500 * step(R - 2500) + 1000 * step(R - 3000) + 1000 * step(R - 4000) + 1000 * step(R - 5000)
+  - I = Ic + In
+  - Lf = I / Bs
+chart: { x: Ic, y: R, from: 0, to: 100 }
+faq:
+  - q: Does the breaker size tell me the wire size?
+    a: "No. The breaker protects the conductor, so the wire needs its own ampacity check for the insulation, the installation and any derating, and it must suit the breaker you choose. Use the voltage drop calculator as a second check on long runs."
+  - q: My load is in watts. What do I enter?
+    a: "Convert it to current first with the kW to amps calculator, using the supply voltage, the number of phases and the power factor, then split it into the part that runs 3 hours or more and the rest."
+related: [electrical/kw-to-amps, electrical/amps-to-watts, electrical/cable-voltage-drop, electrical/wire-resistance, electrical/motor-starting-current, electronics/fuse-i2t-calculator]
+---
+
+## What sets the minimum breaker rating
+
+The NEC separates loads by how long they run. A **continuous load** is one where the maximum current is expected to continue for 3 hours or more. Section 210.20(A), as quoted by IAEI Magazine, says the rating of the overcurrent device shall not be less than the noncontinuous load plus 125 percent of the continuous load. The same idea appears in other parts of the code for feeders and services.
+
+<p class="formula">Minimum rating = 1.25 × I<sub>continuous</sub> + I<sub>noncontinuous</sub></p>
+
+The 1.25 factor is the same thing as loading a standard breaker to no more than 80% of its rating with continuous current, because 1 ÷ 1.25 = 0.8. The code then lets you round up to a standard ampere rating from Table 240.6(A), never down.
+
+The exception is an assembly in which the breaker is listed for operation at 100 percent of its rating. There the minimum is simply the continuous plus the noncontinuous load. The IAEI article shows both with one 100 A continuous load: the standard approach needs a 125 A device, the 100% rated approach a 100 A device.
+
+## From 44 A of load to a 60 A breaker
+
+A circuit feeds a 36 A heater that runs all shift and 8 A of equipment that only runs now and then:
+
+1. Continuous part: 1.25 × 36 = 45 A.
+2. Add the noncontinuous part: 45 + 8 = **53 A** minimum.
+3. 53 A is not a standard size, so go up to the next one: **60 A**.
+4. The real current is 44 A, so the breaker runs at 44 ÷ 60 = **73.3%** of its rating.
+
+With an assembly listed for 100% operation, the same load needs only 44 A, which is itself a standard size, so a 45 A breaker would do.
+
+## The standard sizes and the gaps between them
+
+Table 240.6(A) lists the standard ampere ratings for fuses and inverse time breakers. The calculator steps through these values from 15 A: 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800 A, then on to 6,000 A. One study guide notes that the 2023 edition added 10 A as a standard breaker rating; the calculator starts at 15 A.
+
+The steps are 5 A wide up to 50 A, then 10 A, then 25 A and wider. That matters more than the 125% factor at some loads: a minimum of 51 A has to go to 60 A.
+
+![Line chart of breaker rating against continuous load from 0 to 100 A, showing the 1.25 times load line, the standard breaker staircase above it, and the lower staircase for a 100% rated assembly, with a 48 A load on a 60 A breaker marked](/charts/breaker-size-vs-continuous-load.svg)
+
+The blue staircase is the breaker you end up with and the green line is the minimum the rule allows. Where a step sits far above the line, as just past 40 A and 80 A, the breaker is larger than the rule needs. The marked point is a 48 A continuous load, which lands exactly on a 60 A breaker with nothing to spare.
+
+## How full the chosen breaker actually runs
+
+For continuous loads alone, computed with both approaches:
+
+| Continuous load (A) | Minimum at 125% (A) | Standard breaker (A) | Loading | 100% rated breaker (A) | Loading |
+|---|---|---|---|---|---|
+| 12 | 15 | 15 | 80% | 15 | 80% |
+| 16 | 20 | 20 | 80% | 20 | 80% |
+| 24 | 30 | 30 | 80% | 25 | 96% |
+| 32 | 40 | 40 | 80% | 35 | 91% |
+| 40 | 50 | 50 | 80% | 40 | 100% |
+| 48 | 60 | 60 | 80% | 50 | 96% |
+| 64 | 80 | 80 | 80% | 70 | 91% |
+| 80 | 100 | 100 | 80% | 80 | 100% |
+| 100 | 125 | 125 | 80% | 100 | 100% |
+| 160 | 200 | 200 | 80% | 175 | 91% |
+| 200 | 250 | 250 | 80% | 200 | 100% |
+| 320 | 400 | 400 | 80% | 350 | 91% |
+
+![Line chart of load as a percentage of breaker rating against continuous load from 5 to 100 A, a sawtooth for the 125% rule that never passes 80% and a second sawtooth for 100% rated assemblies that reaches 100%](/charts/breaker-loading-vs-continuous-load.svg)
+
+With the 125% rule the loading never passes the dashed 80% line, and it often sits far lower just after each step. That spare capacity is real: it is what the rule pays for keeping a standard breaker cool under a long steady load.
+
+## When a 100% rated breaker is worth it
+
+The 100% option is not a setting you choose on any breaker. It needs a breaker and assembly listed for it, which the IAEI article ties to frame size and to a marked enclosure under UL 489, so in practice it shows up on large feeders and services rather than on a 20 A branch circuit. On those, dropping from 125% to 100% can save a full frame size and the larger cable and gear that come with it. For small circuits, use the standard rule, check the wire separately, and if you work to IEC practice see this guide on [how to select the right MCCB rating](https://www.instrumentationblog.in/how-to-select-right-mccb-rating/).

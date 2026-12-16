@@ -1,0 +1,137 @@
+---
+title: Parshall Flume Calculator (Flow from Head, USBR Table)
+description: Calculate Parshall flume free flow from the upstream head for throat widths from 1 inch to 50 feet, and check submergence against the USBR limits.
+category: engineering
+intro: "A Parshall flume turns a single water level into a flow rate, which is why it sits at the inlet of so many treatment plants and irrigation canals. This Parshall flume calculator applies the USBR free flow equation for throat widths from 1 inch to 50 feet.\n\nPlant operators and engineers use it to check a level transmitter's flow reading, to build a head to flow table and to confirm that the downstream level is not drowning the flume."
+keywords: [parshall flume calculator, parshall flume flow calculation, parshall flume formula, parshall flume discharge table, parshall flume equation, flume flow rate, parshall flume submergence]
+published: 2026-12-16
+updated: 2026-12-16
+variables:
+  - id: w
+    label: Throat width
+    default: 2
+    options:
+      - { label: '1 in', value: 0.083333 }
+      - { label: '2 in', value: 0.166667 }
+      - { label: '3 in', value: 0.25 }
+      - { label: '6 in', value: 0.5 }
+      - { label: '9 in', value: 0.75 }
+      - { label: '1 ft', value: 1 }
+      - { label: '2 ft', value: 2 }
+      - { label: '3 ft', value: 3 }
+      - { label: '4 ft', value: 4 }
+      - { label: '5 ft', value: 5 }
+      - { label: '6 ft', value: 6 }
+      - { label: '7 ft', value: 7 }
+      - { label: '8 ft', value: 8 }
+      - { label: '10 ft', value: 10 }
+      - { label: '12 ft', value: 12 }
+      - { label: '15 ft', value: 15 }
+      - { label: '20 ft', value: 20 }
+      - { label: '25 ft', value: 25 }
+      - { label: '30 ft', value: 30 }
+      - { label: '40 ft', value: 40 }
+      - { label: '50 ft', value: 50 }
+  - { id: ha, label: Upstream head ha, family: length, unit: cm, imperialUnit: ft, default: 35, min: 0 }
+  - { id: hb, label: Downstream head hb (0 if not measured), family: length, unit: cm, imperialUnit: ft, default: 21, min: 0 }
+  - { id: C, label: Coefficient C (USBR table 8-6), decimals: 3 }
+  - { id: n, label: Exponent n (USBR table 8-6), decimals: 2 }
+  - { id: Q, label: Free flow rate, family: flow, unit: Ls, imperialUnit: gpm, decimals: 2 }
+  - { id: Qcfs, label: Free flow rate in ft³/s, decimals: 3 }
+  - { id: Qd, label: Daily volume (m³/day), decimals: 0 }
+  - { id: S, label: Submergence hb ÷ ha, family: percent, unit: '%', decimals: 1 }
+  - { id: Sl, label: Free flow submergence limit for this size, family: percent, unit: '%', decimals: 0 }
+  - id: st
+    label: Flow condition
+    decimals: 0
+    bands:
+      - { max: 1.5, label: 'Free flow: the equation applies', color: '#16a34a' }
+      - { max: 2.5, label: 'Submerged: hb ÷ ha is above the limit, the free flow result reads high', color: '#f97316' }
+      - { max: 3.5, label: 'Head below 0.2 ft (61 mm): too low to measure reliably', color: '#f97316' }
+      - { max: 1e9, label: 'Submerged and head below 0.2 ft', color: '#dc2626' }
+equations:
+  - C = 0.338 * (1 - step(abs(w - 0.083333) - 0.001)) + 0.676 * (1 - step(abs(w - 0.166667) - 0.001)) + 0.992 * (1 - step(abs(w - 0.25) - 0.001)) + 2.06 * (1 - step(abs(w - 0.5) - 0.001)) + 3.07 * (1 - step(abs(w - 0.75) - 0.001)) + 3.95 * (1 - step(abs(w - 1) - 0.001)) + 8 * (1 - step(abs(w - 2) - 0.001)) + 12 * (1 - step(abs(w - 3) - 0.001)) + 16 * (1 - step(abs(w - 4) - 0.001)) + 20 * (1 - step(abs(w - 5) - 0.001)) + 24 * (1 - step(abs(w - 6) - 0.001)) + 28 * (1 - step(abs(w - 7) - 0.001)) + 32 * (1 - step(abs(w - 8) - 0.001)) + 39.38 * (1 - step(abs(w - 10) - 0.001)) + 46.75 * (1 - step(abs(w - 12) - 0.001)) + 57.81 * (1 - step(abs(w - 15) - 0.001)) + 76.25 * (1 - step(abs(w - 20) - 0.001)) + 94.69 * (1 - step(abs(w - 25) - 0.001)) + 113.13 * (1 - step(abs(w - 30) - 0.001)) + 150 * (1 - step(abs(w - 40) - 0.001)) + 186.88 * (1 - step(abs(w - 50) - 0.001))
+  - n = 1.55 * (1 - step(abs(w - 0.083333) - 0.001)) + 1.55 * (1 - step(abs(w - 0.166667) - 0.001)) + 1.55 * (1 - step(abs(w - 0.25) - 0.001)) + 1.58 * (1 - step(abs(w - 0.5) - 0.001)) + 1.53 * (1 - step(abs(w - 0.75) - 0.001)) + 1.55 * (1 - step(abs(w - 1) - 0.001)) + 1.55 * (1 - step(abs(w - 2) - 0.001)) + 1.57 * (1 - step(abs(w - 3) - 0.001)) + 1.58 * (1 - step(abs(w - 4) - 0.001)) + 1.59 * (1 - step(abs(w - 5) - 0.001)) + 1.59 * (1 - step(abs(w - 6) - 0.001)) + 1.6 * (1 - step(abs(w - 7) - 0.001)) + 1.61 * (1 - step(abs(w - 8) - 0.001)) + 1.6 * (1 - step(abs(w - 10) - 0.001)) + 1.6 * (1 - step(abs(w - 12) - 0.001)) + 1.6 * (1 - step(abs(w - 15) - 0.001)) + 1.6 * (1 - step(abs(w - 20) - 0.001)) + 1.6 * (1 - step(abs(w - 25) - 0.001)) + 1.6 * (1 - step(abs(w - 30) - 0.001)) + 1.6 * (1 - step(abs(w - 40) - 0.001)) + 1.6 * (1 - step(abs(w - 50) - 0.001))
+  - Q = C * (ha / 0.3048)^n * 0.028316846592
+  - Qcfs = Q / 0.028316846592
+  - Qd = Q * 86400
+  - S = hb / ha
+  - Sl = 0.5 + 0.1 * step(w - 0.3) + 0.1 * step(w - 0.8) + 0.1 * step(w - 8.5)
+  - st = 1 + step(S - Sl) + 2 * step(0.06096 - ha)
+chart: { x: ha, y: Q, from: 6, to: 60 }
+faq:
+  - q: Can I scale the table for a flume with odd dimensions?
+    a: "No. The coefficients belong to the standard Parshall geometry for each throat width. A flume built with different dimensions, or one that has settled out of level, needs its own calibration."
+  - q: Why does the result say submerged when the flume looks fine?
+    a: "Submergence is judged from the two heads, not from how the water looks. Once hb ÷ ha passes the limit for the size, the backwater raises ha and the free flow equation overstates the flow, so the reading needs a submergence correction."
+related: [engineering/weir-flow, engineering/manning-equation, engineering/ultrasonic-level, engineering/flow-meter-k-factor, engineering/pipe-flow-velocity, engineering/residence-time]
+---
+
+## A 2 ft flume at a plant inlet reads 350 mm
+
+An operator compares the flow on the SCADA screen with a hand reading at the flume. The flume has a 2 ft throat, the staff gauge at the upstream head point shows **350 mm**, and a second gauge downstream shows **210 mm**. Here is the check the calculator does:
+
+1. Convert the head to feet, because the USBR coefficients are in feet and ft³/s: 0.35 ÷ 0.3048 = 1.1483 ft.
+2. Look up the 2 ft row in the USBR table: C = 8, n = 1.55.
+3. Q = 8 × 1.1483<sup>1.55</sup> = **9.912 ft³/s**, which is 280.7 L/s or about 24,251 m³ per day.
+4. Submergence: 210 ÷ 350 = 60%, below the 70% limit for a 2 ft flume, so the flow is free and the result stands.
+
+If the SCADA figure is more than a few percent away, the level transmitter is the first suspect. A 350 mm head read just 2 mm high already adds 0.89% to the flow.
+
+## The rating equation behind each throat size
+
+<p class="formula">Q = C × h<sub>a</sub><sup>n</sup> (Q in ft³/s, h<sub>a</sub> in ft)</p>
+
+The USBR Water Measurement Manual gives C and n for each standard throat width in its table 8-6. The calculator works in SI by converting the head to feet and the flow from ft³/s at 0.028316846592 m³ per ft³. A selection of sizes, with the flows computed from the same equation:
+
+| Throat | C | n | Free flow limit hb ÷ ha | Q at ha = 0.2 ft (L/s) | Q at ha = 2 ft (L/s) |
+|---|---|---|---|---|---|
+| 1 in | 0.338 | 1.55 | 50% | 0.8 | 28 |
+| 3 in | 0.992 | 1.55 | 50% | 2.3 | 82 |
+| 6 in | 2.06 | 1.58 | 60% | 4.6 | 174 |
+| 9 in | 3.07 | 1.53 | 60% | 7.4 | 251 |
+| 1 ft | 3.95 | 1.55 | 70% | 9.2 | 328 |
+| 2 ft | 8 | 1.55 | 70% | 18.7 | 663 |
+| 3 ft | 12 | 1.57 | 70% | 27.2 | 1,009 |
+| 4 ft | 16 | 1.58 | 70% | 35.6 | 1,355 |
+| 8 ft | 32 | 1.61 | 70% | 67.9 | 2,766 |
+| 10 ft | 39.38 | 1.6 | 80% | 84.9 | 3,380 |
+| 20 ft | 76.25 | 1.6 | 80% | 164.4 | 6,545 |
+| 50 ft | 186.88 | 1.6 | 80% | 403.0 | 16,042 |
+
+The 0.2 ft column matters because USBR sets 0.2 ft as the minimum head for flumes up to 1 ft: below it, head imprecision and surface tension spoil the measurement. The manual describes the range of standard flumes as running from the 1 in size, with 0.03 ft³/s at 0.2 ft of head, to the 50 ft size with 3,000 ft³/s at 5.7 ft.
+
+![Line chart of Parshall flume free flow in litres per second against upstream head from 0 to 0.6 m for 1, 2, 3 and 4 ft throats, with the 350 mm worked example marked on the 2 ft curve](/charts/parshall-flume-flow-vs-head.svg)
+
+The curves bend upward because n is above 1.5: the flow roughly triples when the head doubles. The marked point is the worked example, 281 L/s at 350 mm. Doubling the throat width roughly doubles the flow at the same head, which is why the C values in the table climb almost in step with the width.
+
+## When the water downstream backs up
+
+A Parshall flume only follows its rating while the water drops freely through the throat. USBR gives the submergence hb ÷ ha at which the flow starts to be reduced: 50% for the 1, 2 and 3 in flumes, 60% for 6 and 9 in, 70% for 1 to 8 ft and 80% for 8 to 50 ft. The table lists the 8 ft size in both of the last two ranges, so the calculator uses the stricter 70% for it.
+
+Back at the plant inlet, suppose a blocked screen downstream lifts hb to 280 mm while ha stays at 350 mm. Submergence becomes 80%, past the 70% limit, and the status line turns orange. The free flow figure of 280.7 L/s is now too high, by an amount this calculator does not estimate. USBR warns that when a flume is used submerged, imprecision in reading the heads raises the discharge error by 4 to 20 percent.
+
+## How much a millimetre of level costs
+
+Because flow goes with h<sub>a</sub><sup>n</sup>, a small level error becomes a larger flow error, and the effect grows as the head falls. For the 2 ft flume (n = 1.55):
+
+| Head (mm) | Flow (L/s) | Flow error from 1 mm | Flow error from 5 mm |
+|---|---|---|---|
+| 61 | 18.7 | 2.55% | 13.0% |
+| 100 | 40.3 | 1.55% | 7.9% |
+| 150 | 75.5 | 1.04% | 5.2% |
+| 250 | 166.6 | 0.62% | 3.1% |
+| 350 | 280.7 | 0.44% | 2.2% |
+| 500 | 487.9 | 0.31% | 1.6% |
+
+![Line chart of percentage flow error against upstream head for a 1 mm and a 5 mm level error on a 2 ft Parshall flume, with the 0.2 ft minimum head marked](/charts/parshall-flume-head-error-vs-head.svg)
+
+The chart shows why low flows are hard to measure. At the 0.2 ft (61 mm) minimum head, 1 mm of level error costs 2.6% of flow; at 350 mm the same millimetre costs only 0.44%. A 5 mm error near the minimum head pushes the flow error past 10%. USBR states that a correctly built, set and maintained flume measures free flow within 3 to 5 percent, plus the head detection error, so the level sensor's error comes on top of the flume's own.
+
+## What to do before trusting the reading
+
+- **Confirm the size and the geometry.** Coefficients are only valid for standard dimensions; measure the throat rather than trusting the drawing.
+- **Zero the level sensor on the flume floor datum,** not on the channel bed, and check it against the staff gauge at more than one flow.
+- **Watch the tailwater.** Record hb now and then, or fit a second sensor, and keep downstream screens and channels clear.
+- **Size for the head, not the pipe.** Pick a throat that keeps the normal head well above 0.2 ft, where the chart shows level errors fade.
+- **Read more** on the [Parshall flume and how it measures open channel flow](https://www.instrumentationblog.in/parshall-flume-open-channel-flow/) and on the wider choice of [open channel flow measurement](https://www.instrumentationblog.in/open-channel-flow-measurement/) methods.

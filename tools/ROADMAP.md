@@ -34,7 +34,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] Steam flow (saturated steam density table)
 - [x] SCFM ↔ ACFM ↔ Nm³/h (exists: engineering/gas-flow-correction)
 - [ ] MMSCFD natural gas converter (ib)
-- [ ] Open channel: Parshall flume
+- [x] Open channel: Parshall flume (parshall-flume-calculator)
 - [x] Manning equation (open channel)
 - [x] Hazen–Williams head loss
 - [x] Minor losses (K factors, fittings)
@@ -138,7 +138,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 ## Electrical
 - [ ] Cable size for load current (with derating) (ib)
 - [x] Neutral sizing with harmonics (ib)
-- [ ] MCCB / breaker selection (ib)
+- [x] MCCB / breaker selection (ib) (breaker-size-calculator, NEC 125% rule)
 - [x] Fuse I²t / let-through
 - [x] Motor starting voltage dip (ib)
 - [x] Soft starter current (ib)

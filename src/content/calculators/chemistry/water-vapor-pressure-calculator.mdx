@@ -1,0 +1,93 @@
+---
+title: Water Vapor Pressure Calculator (IAPWS-IF97, 0 to 374 °C)
+description: Calculate the vapor pressure of water at any temperature from 0 °C to 374 °C, or the boiling point at a pressure, with the IAPWS-IF97 equation.
+category: chemistry
+intro: "The pressure at which water and its vapor sit in balance climbs steeply with temperature, from 0.6 kPa at the freezing point to more than 22 MPa at the critical point. This water vapor pressure calculator uses the IAPWS-IF97 saturation equation, the industrial standard behind steam tables.\n\nChemists, HVAC designers and process engineers use it for humidity, NPSH, distillation and boiling point checks."
+keywords: [water vapor pressure calculator, vapor pressure of water, saturation pressure of water, boiling point at pressure calculator, saturated steam pressure, water vapour pressure table, iapws if97]
+published: 2026-12-17
+updated: 2026-12-17
+variables:
+  - { id: T, label: Water temperature, family: temperature, unit: C, imperialUnit: F, default: 25 }
+  - { id: p, label: Vapor pressure (saturation pressure), family: pressure, unit: kPa, imperialUnit: psi, decimals: 4 }
+  - { id: y, label: Vapor share of moist air at 1 standard atmosphere, family: percent, unit: '%', decimals: 3 }
+  - { id: rv, label: Saturated vapor density (ideal gas) in g/m³, decimals: 3 }
+  - id: st
+    label: Range check
+    decimals: 0
+    bands:
+      - { max: 0.5, label: 'Below 0 °C: outside the IAPWS-IF97 range (over ice, use a frost point method)', color: '#dc2626' }
+      - { max: 1.5, label: 'Within the IAPWS-IF97 saturation range', color: '#16a34a' }
+      - { max: 1e9, label: 'Above the critical point (373.946 °C): no liquid and vapor balance exists', color: '#dc2626' }
+equations:
+  - p = 1000000 * (2 * (14.91510861353 * (T + (-0.23855557567849) / (T - 650.17534844798))^2 + (-4823.2657361591) * (T + (-0.23855557567849) / (T - 650.17534844798)) + 405113.40542057) / (-((-17.073846940092) * (T + (-0.23855557567849) / (T - 650.17534844798))^2 + 12020.82470247 * (T + (-0.23855557567849) / (T - 650.17534844798)) + (-3232555.0322333)) + sqrt(((-17.073846940092) * (T + (-0.23855557567849) / (T - 650.17534844798))^2 + 12020.82470247 * (T + (-0.23855557567849) / (T - 650.17534844798)) + (-3232555.0322333))^2 - 4 * ((T + (-0.23855557567849) / (T - 650.17534844798))^2 + 1167.0521452767 * (T + (-0.23855557567849) / (T - 650.17534844798)) + (-724213.16703206)) * (14.91510861353 * (T + (-0.23855557567849) / (T - 650.17534844798))^2 + (-4823.2657361591) * (T + (-0.23855557567849) / (T - 650.17534844798)) + 405113.40542057))))^4
+  - y = p / 101325
+  - rv = p * 18.01528 / (8.314462618 * T)
+  - st = step(T - 273.15) + step(T - 647.096)
+chart: { x: T, y: p, from: 0, to: 150 }
+faq:
+  - q: Does dissolved salt or another liquid change the result?
+    a: "Yes. The equation is for pure water. Dissolved substances lower the vapor pressure, which you can estimate with the Raoult's law calculator, and a mixture with another volatile liquid needs both components."
+  - q: Why does the result differ slightly from my old steam table?
+    a: "Older tables may come from earlier formulations, and many round to three or four figures. IAPWS-IF97 is the current industrial standard and matches the scientific IAPWS-95 formulation to within a few thousandths of a percent along the saturation line."
+related: [chemistry/raoults-law, chemistry/boiling-point-elevation, engineering/npsh-available, engineering/dew-point, physics/latent-heat, engineering/steam-consumption]
+---
+
+## What is the vapor pressure of water at 25 °C?
+
+At 25 °C the IAPWS-IF97 equation gives **3.1697 kPa**, which is 23.78 mmHg or 31.70 hPa. That is the pressure of water vapor above liquid water in a closed container once nothing more evaporates. The calculator adds two numbers that follow from it:
+
+- **Vapor share of moist air at 1 atm:** 3,169.7 ÷ 101,325 = 3.128%. Saturated air at room temperature is about 3% water vapor by volume, from a simple ideal gas estimate.
+- **Saturated vapor density:** treating the vapor as an ideal gas, ρ = p M ÷ (R T) = 3,169.7 × 18.01528 ÷ (8.314462618 × 298.15) = **23.04 g/m³**, the most water a cubic metre of air can hold at that temperature.
+
+## Where does the equation come from?
+
+IAPWS-IF97, the industrial formulation of the International Association for the Properties of Water and Steam, defines the saturation line with one quadratic in a transformed temperature ϑ:
+
+<p class="formula">ϑ = T + n<sub>9</sub> ÷ (T − n<sub>10</sub>)<br/>A = ϑ² + n<sub>1</sub>ϑ + n<sub>2</sub>, B = n<sub>3</sub>ϑ² + n<sub>4</sub>ϑ + n<sub>5</sub>, C = n<sub>6</sub>ϑ² + n<sub>7</sub>ϑ + n<sub>8</sub><br/>p<sub>s</sub> = [2C ÷ (−B + √(B² − 4AC))]⁴ MPa</p>
+
+T is in kelvin and the ten coefficients come from table 34 of the release, from n<sub>1</sub> = 1167.0521452767 to n<sub>10</sub> = 650.17534844798. The release states the equation covers 273.15 K to the critical temperature of 647.096 K, which is 611.213 Pa to 22.064 MPa. It reproduces the triple point, the normal boiling point and the critical point exactly. The release also tabulates check values such as 3.53658941 kPa at 300 K and 12.3443146 MPa at 600 K; the calculator's equation matches them to every printed figure.
+
+Because the same quadratic can be solved for temperature, the release also gives a backward equation for the boiling point. The calculator does the same job numerically: press × on the temperature and type a pressure.
+
+## How fast does it climb with temperature?
+
+| Temperature (°C) | Vapor pressure (kPa) | (mmHg) | (psia) |
+|---|---|---|---|
+| 0 | 0.6112 | 4.584 | 0.08865 |
+| 10 | 1.228 | 9.212 | 0.1781 |
+| 20 | 2.339 | 17.55 | 0.3393 |
+| 25 | 3.17 | 23.78 | 0.4597 |
+| 30 | 4.247 | 31.85 | 0.6159 |
+| 40 | 7.384 | 55.39 | 1.071 |
+| 50 | 12.35 | 92.64 | 1.791 |
+| 60 | 19.95 | 149.6 | 2.893 |
+| 70 | 31.2 | 234 | 4.525 |
+| 80 | 47.41 | 355.6 | 6.877 |
+| 90 | 70.18 | 526.4 | 10.18 |
+| 100 | 101.4 | 760.7 | 14.71 |
+| 120 | 198.7 | 1,490 | 28.81 |
+| 150 | 476.1 | 3,571 | 69.05 |
+| 200 | 1,555 | 1.166e+04 | 225.5 |
+| 250 | 3,976 | 2.982e+04 | 576.7 |
+| 300 | 8,588 | 6.441e+04 | 1,246 |
+| 350 | 1.653e+04 | 1.24e+05 | 2,397 |
+| 373.946 | 2.206e+04 | 1.655e+05 | 3,200 |
+
+![Line chart of water vapor pressure on a log scale against temperature from 0 to 374 °C, crossing one standard atmosphere at 100 °C and ending at the critical point, with 25 °C marked](/charts/water-vapor-pressure-vs-temperature.svg)
+
+The two dots mark 25 °C and the critical point at 373.946 °C and 22.064 MPa, where the curve ends. On the log scale the curve is close to a straight line at low temperature and then flattens. Near room temperature one extra degree raises the vapor pressure by 6.1%; near 100 °C the same degree adds 3.6%. That is why a few degrees of error in a humidity or NPSH calculation matter more on a cool day than you might expect.
+
+## At what temperature does water boil under pressure?
+
+Water boils when its vapor pressure equals the pressure above it. At 101.325 kPa that is 99.97 °C, the normal boiling point that the release says the equation reproduces exactly. In a vessel at 2 bar absolute the boiling point rises to **120.21 °C**, and at 70 kPa absolute, a low pressure you might meet in a vacuum evaporator or high in the mountains, it drops to 89.9 °C.
+
+![Line chart of the boiling point of water in degrees Celsius against absolute pressure from 0.05 to 10 bar, with 1 atm and 2 bar marked](/charts/water-boiling-point-vs-pressure.svg)
+
+The dots mark 1 standard atmosphere and 2 bar. The chart shows the boiling point rising quickly below 2 bar and then more slowly. Each extra bar near 9 bar buys only a few degrees.
+
+## What trips people up?
+
+- **Gauge pressure.** The saturation curve uses absolute pressure. A boiler at 2 barg is at about 3 bar absolute, not 2.
+- **Ice.** Below 0 °C water vapor over ice has a different, lower pressure, and IAPWS-IF97 does not cover it.
+- **The critical point.** Above 373.946 °C there is no boiling at all; the calculator flags it.
+- **Ideal gas density at high pressure.** The g/m³ figure assumes an ideal gas, which is fine near room temperature and poor near the critical point.

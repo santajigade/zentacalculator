@@ -15,8 +15,8 @@ def _lab(v):
     return f'{v:g}' if abs(v) < 1e4 else f'{v:,.0f}'
 
 
-def line_chart(name, title, xlabel, ylabel, series, xticks, yticks, xlim=None, ylim=None, notes=(), legend_xy=(86, 70), legend_row=False, xlabels=None):
-    """xlabels: optional {tick: text} to label x ticks (for example a log scale).
+def line_chart(name, title, xlabel, ylabel, series, xticks, yticks, xlim=None, ylim=None, notes=(), legend_xy=(86, 70), legend_row=False, xlabels=None, ylabels=None):
+    """xlabels / ylabels: optional {tick: text} to label x or y ticks (for example a log scale).
     series: list of (label, [(x, y), ...]); notes: list of ('hline'|'vline', value, text) or ('point', x, y, text)."""
     xs = [p[0] for _, pts in series for p in pts]
     ys = [p[1] for _, pts in series for p in pts]
@@ -29,7 +29,7 @@ def line_chart(name, title, xlabel, ylabel, series, xticks, yticks, xlim=None, y
          f'<text x="{L}" y="24" font-size="15" font-weight="600" fill="#111">{title}</text>']
     for v in yticks:
         o.append(f'<line x1="{L}" x2="{R}" y1="{_f(Y(v))}" y2="{_f(Y(v))}" stroke="#e5e7eb"/>')
-        o.append(f'<text x="{L - 8}" y="{_f(Y(v) + 4)}" text-anchor="end" fill="#555">{_lab(v)}</text>')
+        o.append(f'<text x="{L - 8}" y="{_f(Y(v) + 4)}" text-anchor="end" fill="#555">{(ylabels or {}).get(v, _lab(v))}</text>')
     for v in xticks:
         o.append(f'<line x1="{_f(X(v))}" x2="{_f(X(v))}" y1="{T}" y2="{B}" stroke="#f1f5f9"/>')
         o.append(f'<text x="{_f(X(v))}" y="{B + 18}" text-anchor="middle" fill="#555">{(xlabels or {}).get(v, _lab(v))}</text>')

@@ -20,7 +20,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Process control & PID tuning', ids: ['ziegler-nichols-pid-tuning', 'lambda-tuning', 'fopdt-step-test'] },
       { name: 'Flow measurement', ids: ['orifice-flow', 'venturi-flow', 'pitot-tube-velocity', 'weir-flow', 'mass-flow-rate', 'gas-flow-correction', 'pipe-flow-velocity', 'reynolds-number', 'rotameter-correction', 'vortex-shedding-frequency', 'flow-nozzle-calculator', 'parshall-flume-calculator'] },
       { name: 'Pipe & open-channel hydraulics', ids: ['hazen-williams', 'minor-losses', 'manning-equation'] },
-      { name: 'Pressure, level & tanks', ids: ['hydrostatic-pressure', 'dp-level-range', 'ultrasonic-level', 'vertical-tank-volume', 'horizontal-tank-volume', 'spherical-tank-volume', 'absolute-gauge-pressure', 'manometer', 'barlow-formula', 'darcy-weisbach-head-loss', 'water-hammer', 'api-gravity', 'cone-bottom-tank-volume', 'tank-drain-time', 'interface-level', 'bubbler-level'] },
+      { name: 'Pressure, level & tanks', ids: ['hydrostatic-pressure', 'dp-level-range', 'ultrasonic-level', 'vertical-tank-volume', 'horizontal-tank-volume', 'spherical-tank-volume', 'absolute-gauge-pressure', 'manometer', 'barlow-formula', 'darcy-weisbach-head-loss', 'water-hammer', 'api-gravity', 'cone-bottom-tank-volume', 'tank-drain-time', 'interface-level', 'bubbler-level', 'dished-end-tank-volume-calculator'] },
       { name: 'Pressure vessels & testing', ids: ['pressure-vessel-thickness', 'hydrostatic-test-pressure'] },
       { name: 'Valves, pumps & heat', ids: ['control-valve-kv-cv', 'valve-authority', 'pump-power', 'npsh-available', 'pump-affinity-laws', 'pressure-to-head', 'fan-affinity-laws', 'compressor-power', 'heat-duty', 'thermal-expansion', 'air-receiver-size', 'compressed-air-leak', 'steam-consumption', 'cavitation-index-calculator'] },
       { name: 'Boilers & combustion', ids: ['boiler-efficiency'] },
@@ -122,7 +122,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     groups: [
       { name: 'Concentration & solutions', ids: ['molarity', 'molality', 'moles', 'dilution', 'mass-percent', 'ppm', 'percent-composition', 'empirical-formula-calculator', 'normality', 'solution-preparation', 'brix-specific-gravity'] },
       { name: 'Stoichiometry & reaction yield', ids: ['limiting-reagent', 'theoretical-yield'] },
-      { name: 'Vapour pressure, gas solubility & water chemistry', ids: ['raoults-law', 'henrys-law', 'water-hardness', 'dissolved-oxygen-saturation', 'tds-conductivity', 'conductivity-cell-constant', 'chlorine-dose'] },
+      { name: 'Vapour pressure, gas solubility & water chemistry', ids: ['raoults-law', 'water-vapor-pressure-calculator', 'henrys-law', 'water-hardness', 'dissolved-oxygen-saturation', 'tds-conductivity', 'conductivity-cell-constant', 'chlorine-dose'] },
       { name: 'Acids, bases & analysis', ids: ['ph', 'pka', 'weak-acid-ph', 'henderson-hasselbalch', 'titration', 'beer-lambert'] },
       { name: 'Electrochemistry', ids: ['nernst-equation', 'faraday-electrolysis', 'cell-potential'] },
       { name: 'Gas laws', ids: ['boyles-law', 'charles-law', 'combined-gas-law', 'gay-lussacs-law', 'avogadros-law', 'daltons-law', 'grahams-law', 'van-der-waals', 'gas-density', 'molar-flow-rate'] },

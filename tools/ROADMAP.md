@@ -39,7 +39,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Hazen–Williams head loss
 - [x] Minor losses (K factors, fittings)
 - [x] Equivalent pipe length
-- [ ] Pipe size for target velocity
+- [x] Pipe size for target velocity (exists: engineering/pipe-flow-velocity)
 - [ ] Flow through restriction orifice
 - [ ] Gas line sizing (velocity limit)
 
@@ -51,7 +51,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] Capacitance level probe
 - [ ] Radar level: dielectric constant & reflection
 - [x] Spherical tank volume (ib)
-- [ ] Horizontal tank with dished/hemispherical heads
+- [x] Horizontal tank with dished/hemispherical heads
 - [x] Cone-bottom tank volume
 - [x] Tank fill / drain time
 - [x] Pressure vessel wall thickness (ASME, simplified)
@@ -115,7 +115,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Residence time
 - [x] Reactor space time / conversion
 - [x] Boiler efficiency (direct method)
-- [ ] Steam table lookup (saturated)
+- [x] Steam table lookup (saturated) (saturation pressure and boiling point: chemistry/water-vapor-pressure-calculator)
 - [x] Specific gravity ↔ density ↔ °Brix / °Baumé
 - [x] Viscosity converter (cP, cSt, SSU) (ssu-to-cst-converter; cP to cSt exists: engineering/kinematic-viscosity)
 - [x] Kinematic ↔ dynamic viscosity
@@ -302,7 +302,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Unit circle / trig values
 - [x] Inverse trig
 - [x] Complex numbers (polar ↔ rectangular)
-- [ ] Log base converter / antilog
+- [x] Log base converter / antilog (exists: math/logarithm)
 - [x] Exponential growth & decay (exists: biology/exponential-population-growth)
 - [ ] Percentage increase/decrease of a value
 - [ ] Ratio to percentage

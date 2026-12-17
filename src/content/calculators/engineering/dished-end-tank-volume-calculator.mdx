@@ -1,0 +1,111 @@
+---
+title: Dished End Tank Volume Calculator (Horizontal Tank with Heads)
+description: Calculate the liquid volume of a horizontal tank with 2:1 ellipsoidal, hemispherical, ASME F&D or flat heads from the level, plus total capacity.
+category: engineering
+intro: "A horizontal vessel is rarely a plain cylinder: the two heads at the ends can hold a tenth or more of its contents. This dished end tank volume calculator adds the partial volume of both heads to the cylindrical shell at any liquid level.\n\nInstrument and process engineers use it to build level to volume tables for a DCS, to check a gauging system and to estimate how much product is left in a vessel."
+keywords: [dished end tank volume calculator, horizontal tank volume with heads, 2:1 ellipsoidal head volume, hemispherical head tank volume, tank volume with dished ends, horizontal vessel partial volume, torispherical head volume]
+published: 2026-12-17
+updated: 2026-12-17
+variables:
+  - { id: D, label: Tank inner diameter, family: length, unit: m, imperialUnit: ft, default: 2.4, min: 0 }
+  - { id: L, label: Straight shell length (tangent to tangent), family: length, unit: m, imperialUnit: ft, default: 6, min: 0 }
+  - id: k
+    label: Head type (head depth ÷ diameter)
+    default: 0.25
+    options:
+      - { label: 'Flat ends', value: 0.0 }
+      - { label: 'ASME F&D (torispherical, approximate)', value: 0.154697 }
+      - { label: '2:1 ellipsoidal', value: 0.25 }
+      - { label: 'Hemispherical', value: 0.5 }
+  - { id: h, label: Liquid level from the bottom, family: length, unit: m, imperialUnit: ft, default: 0.9, min: 0 }
+  - { id: Vs, label: Liquid in the cylindrical shell, family: volume, unit: L, imperialUnit: galUS, decimals: 0 }
+  - { id: Vh, label: Liquid in both heads, family: volume, unit: L, imperialUnit: galUS, decimals: 0 }
+  - { id: V, label: Total liquid volume, family: volume, unit: L, imperialUnit: galUS, decimals: 0 }
+  - { id: Vt, label: Total tank capacity, family: volume, unit: L, imperialUnit: galUS, decimals: 0 }
+  - { id: pct, label: Filled, family: percent, unit: '%', decimals: 1 }
+equations:
+  - Vs = L * ((D/2)^2 * acos((D/2 - h) / (D/2)) - (D/2 - h) * sqrt(D * h - h^2))
+  - Vh = (2 * k) * pi * h^2 * (3 * D/2 - h) / 3
+  - V = Vs + Vh
+  - Vt = pi * (D/2)^2 * L + 4/3 * pi * (D/2)^2 * k * D
+  - pct = V / Vt
+chart: { x: h, y: V, from: 0, to: 2.4 }
+faq:
+  - q: Is the shell length the overall length of the tank?
+    a: "No. Enter the straight cylindrical length between the two tangent lines, where the heads start to curve. The head depth is added on top of it by the head type you choose, so the overall length is the shell length plus two head depths."
+  - q: Can I find the level for a given volume?
+    a: "Yes. Press × on the liquid level and type the volume you want. The calculator solves the level numerically, which is handy for setting high and low level alarms from a volume."
+related: [engineering/horizontal-tank-volume, engineering/vertical-tank-volume, engineering/spherical-tank-volume, engineering/cone-bottom-tank-volume, engineering/dp-level-range, engineering/ultrasonic-level]
+---
+
+## Strapping table for a 2.4 m tank with 2:1 heads
+
+The default vessel is 2.4 m in diameter with a 6 m straight shell and two 2:1 ellipsoidal heads. Every row below comes from the same equations the calculator uses, at steps of one tenth of the diameter:
+
+| Level (mm) | Level (% of D) | Volume (L) | Filled | Of which in the heads (L) |
+|---|---|---|---|---|
+| 0 | 0% | 0 | 0.0% | 0 |
+| 240 | 10% | 1,514 | 4.9% | 101 |
+| 480 | 20% | 4,241 | 13.8% | 376 |
+| 720 | 30% | 7,630 | 24.8% | 782 |
+| 960 | 40% | 11,413 | 37.1% | 1,274 |
+| 1,200 | 50% | 15,381 | 50.0% | 1,810 |
+| 1,440 | 60% | 19,350 | 62.9% | 2,345 |
+| 1,680 | 70% | 23,132 | 75.2% | 2,837 |
+| 1,920 | 80% | 26,521 | 86.2% | 3,243 |
+| 2,160 | 90% | 29,248 | 95.1% | 3,518 |
+| 2,400 | 100% | 30,762 | 100.0% | 3,619 |
+
+Two things stand out. At 10% of the diameter the tank is only 4.9% full, because the bottom is narrow, and at 50% it is exactly half full by symmetry. The heads also fill unevenly: they hold 101 L at 240 mm but 1,810 L at the centre line, more than ten times as much for five times the level.
+
+![Line chart of liquid volume in cubic metres against level from 0 to 2.4 m for the same shell with hemispherical, 2:1 ellipsoidal, ASME F&D and flat heads, with the 0.9 m worked example marked on the 2:1 curve](/charts/dished-end-tank-volume-vs-level.svg)
+
+The four curves share the S shape of a horizontal cylinder and spread apart as the level rises, since the deeper the head, the more it adds. The marked point is the 0.9 m worked example on the 2:1 curve.
+
+## How the head volume is calculated
+
+The shell is a horizontal cylinder, so its liquid cross section is a circular segment:
+
+<p class="formula">V<sub>shell</sub> = L × [R² acos((R − h) ÷ R) − (R − h) √(2Rh − h²)]</p>
+
+For the heads, Crookston and Crookston (Chemical Engineering, 2011) point out that the two heads of a tank with true elliptical ends together make a complete ellipsoid. An ellipsoid is a sphere stretched along the tank axis by a ÷ R, where a is the head depth, so the liquid in both heads is the spherical cap volume scaled by that ratio:
+
+<p class="formula">V<sub>heads</sub> = (a ÷ R) × π h² (3R − h) ÷ 3</p>
+
+Half of this is the per cap formula given by Paul Lutus in his Storage Container Mathematics notes. A true 2:1 head has a depth of R ÷ 2, which is D ÷ 4, and a hemispherical head has a depth of R. Flat ends have no depth, which leaves the plain cylinder.
+
+ASME flanged and dished heads are torispherical, a knuckle and a crown radius, and have no simple closed form; the Chemical Engineering article integrates them numerically. Its table gives each F&D head a capacity of 0.080999 D³. The calculator models that head as an ellipsoid of the same volume, a depth of 0.1547 D, so it is exact when empty, half full and full and close in between. Its shape is not the real head, so treat F&D results as approximate.
+
+## How much the heads add to each reading
+
+The same vessel with each head type, read at 900 mm:
+
+| Head type | Head depth (mm) | One head, full (L) | Tank capacity (L) | Volume at 900 mm (L) | In the heads |
+|---|---|---|---|---|---|
+| Flat ends | 0 | 0 | 27,143 | 9,297 | 0.0% |
+| ASME F&D | 371 | 1,120 | 29,383 | 10,006 | 7.1% |
+| 2:1 ellipsoidal | 600 | 1,810 | 30,762 | 10,442 | 11.0% |
+| Hemispherical | 1,200 | 3,619 | 34,382 | 11,587 | 19.8% |
+
+![Line chart of the percentage of liquid held in the two 2:1 heads against level as a percentage of diameter, for length to diameter ratios of 1.5, 2.5 and 4](/charts/dished-end-tank-head-share-vs-level.svg)
+
+The share of liquid in the heads rises steeply over the lower third and is larger for short, fat vessels. For the default tank (L ÷ D = 2.5) it climbs from 2.3% at 1% of the diameter to a peak of 12.3% at about 73% of the diameter, then eases to 11.8% when full. In litres the missing volume keeps growing all the way up, so a table built for the shell only errs most at high levels, exactly where overfill alarms sit.
+
+## Working through 900 mm by hand
+
+With D = 2.4 m, R = 1.2 m, L = 6 m and 2:1 heads (a = 0.6 m):
+
+1. Shell segment area: 1.2² × acos((1.2 − 0.9) ÷ 1.2) − (1.2 − 0.9) × √(2 × 1.2 × 0.9 − 0.9²) = 1.5495 m².
+2. Shell volume: 1.5495 × 6 = 9.2971 m³ = **9,297 L**.
+3. Heads: (0.6 ÷ 1.2) × π × 0.9² × (3 × 1.2 − 0.9) ÷ 3 = 1.1451 m³ = **1,145 L**.
+4. Total: **10,442 L**, which is 33.9% of the 30,762 L capacity.
+
+Leaving the heads out would under read by 1,145 L, or 11.0% of the true contents. With hemispherical heads the same level holds 11,587 L.
+
+## Checklist before loading the table into a level system
+
+- **Measure the heads, not the drawing title.** The article notes that most "elliptical" heads are fabricated with two radii; that style holds 0.1337164 D³, about 2% more than a true 2:1 head.
+- **Use inside dimensions.** Diameter and shell length are inner, from tangent line to tangent line.
+- **Set the zero at the bottom of the shell.** A transmitter mounted on a nozzle above the bottom reads from a different datum.
+- **Check volume at 50% and 100%.** Half the capacity at the centre line, and the full capacity at the top, are quick checks of any table.
+- **Read more** on converting [tank volume from level measurement](https://www.instrumentationblog.in/tank-volume-from-level-measurement/) and on [automatic tank gauging](https://www.instrumentationblog.in/automatic-tank-gauging-explained/) for custody transfer.

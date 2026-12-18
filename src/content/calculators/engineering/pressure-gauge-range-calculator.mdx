@@ -1,0 +1,96 @@
+---
+title: Pressure Gauge Range Calculator (25 to 75% of Scale Rule)
+description: Choose a pressure gauge range from normal and maximum pressure, check a dial against the 25 to 75% rule and the 50% limit for pulsating service.
+category: engineering
+intro: "A gauge that runs near the top of its dial wears out fast, and one that barely lifts off zero is hard to read. This pressure gauge range calculator turns your normal and maximum operating pressure into the smallest, ideal and largest full scale range, then checks a chosen dial.\n\nInstrument engineers and technicians use it when writing a [gauge specification](https://www.instrumentationblog.in/pressure-gauge-selection-7-factors/) or replacing a failed gauge."
+keywords: [pressure gauge range calculator, pressure gauge range selection, how to select pressure gauge range, pressure gauge full scale, operating pressure percent of scale, pressure gauge sizing, asme b40.100 gauge range]
+published: 2026-12-18
+updated: 2026-12-18
+variables:
+  - { id: P, label: Normal operating pressure, family: pressure, unit: bar, imperialUnit: psi, default: 6, min: 0 }
+  - { id: Pmax, label: Maximum operating pressure, family: pressure, unit: bar, imperialUnit: psi, default: 8, min: 0 }
+  - id: pul
+    label: Service
+    default: 0
+    options:
+      - { label: 'Steady pressure (max up to 75% of scale)', value: 0 }
+      - { label: 'Pulsating pressure (max up to 50% of scale)', value: 1 }
+  - { id: R, label: Gauge full scale range you are checking, family: pressure, unit: bar, imperialUnit: psi, default: 16, min: 0 }
+  - { id: Rmin, label: Smallest range that keeps the maximum inside the limit, family: pressure, unit: bar, imperialUnit: psi, decimals: 2 }
+  - { id: Rid, label: Ideal range (normal pressure at mid-scale), family: pressure, unit: bar, imperialUnit: psi, decimals: 2 }
+  - { id: Rmax, label: Largest range (normal pressure at 25% of scale), family: pressure, unit: bar, imperialUnit: psi, decimals: 2 }
+  - { id: pn, label: Normal pressure on the chosen dial, family: percent, unit: '%', decimals: 1 }
+  - { id: pm, label: Maximum pressure on the chosen dial, family: percent, unit: '%', decimals: 1 }
+  - id: st
+    label: Verdict for the chosen range
+    decimals: 0
+    bands:
+      - { max: 0.5, label: 'Range too small: the maximum pressure goes past the limit', color: '#dc2626' }
+      - { max: 1.5, label: 'Range fits the 25 to 75% window', color: '#16a34a' }
+      - { max: 2.5, label: 'No single range fits: maximum is too far above normal', color: '#dc2626' }
+      - { max: 1e9, label: 'Range too coarse: normal pressure below 25% of scale', color: '#ea580c' }
+equations:
+  - Rmin = Pmax / (0.75 - 0.25 * pul)
+  - Rid = 2 * P
+  - Rmax = 4 * P
+  - pn = P / R
+  - pm = Pmax / R
+  - st = 1 - step(pm - (0.75 - 0.25 * pul)) + 2 * step(0.25 - pn)
+chart: { x: R, y: pm, from: 8, to: 40 }
+faq:
+  - q: What if the pressure can spike above full scale?
+    a: "Ashcroft says gauges can handle 130% to 150% of their range, depending on the range. If spikes can go higher, fit a pressure limiting valve, which is usually set at the full scale range, or another over range protector rather than simply buying a bigger dial."
+related: [engineering/pressure-gauge-accuracy-calculator, engineering/absolute-gauge-pressure, engineering/instrument-accuracy, engineering/turndown-ratio, engineering/water-hammer, engineering/4-20ma-scaling]
+---
+
+## Choosing a dial for a 6 bar pump discharge
+
+A centrifugal pump normally discharges at 6 bar and can reach 8 bar against a closed valve. The pressure is steady. The store has 0 to 10, 0 to 16, 0 to 25 and 0 to 40 bar gauges on the shelf. Here is where the two pressures land on each dial:
+
+| Dial | Normal (6 bar) | Maximum (8 bar) | Verdict |
+|---|---|---|---|
+| 0 to 10 bar | 60.0% | 80.0% | too small: max pressure above the limit |
+| 0 to 16 bar | 37.5% | 50.0% | fits the window |
+| 0 to 25 bar | 24.0% | 32.0% | too coarse: normal pressure under 25% |
+| 0 to 40 bar | 15.0% | 20.0% | too coarse: normal pressure under 25% |
+
+The 10 bar gauge is the tempting choice because it reads the finest, but the closed valve case pushes it to 80% of scale. The 25 and 40 bar gauges are safe but coarse: at 25 bar the normal reading sits at only 24% of the dial. The **0 to 16 bar** gauge puts the normal reading at 37.5% and the maximum at exactly 50%, which are the calculator defaults.
+
+![Line chart of normal and maximum pressure as a share of full scale against gauge ranges from 8 to 40 bar, with the 25% and 75% limits and the 10.7 to 24 bar window marked](/charts/pressure-gauge-share-of-scale-vs-range.svg)
+
+Read the chart from left to right. The blue maximum curve must stay under the 75% line and the green normal curve above the 25% line. Both hold only between the two dashed verticals at 10.7 and 24 bar. The dots mark the 16 bar gauge.
+
+## The rule behind the 25 to 75% window
+
+Ashcroft, following the ASME B40.100 guidelines, recommends that normal operating pressure stay within 25% to 75% of the scale, and that the range be about twice the operating pressure so the needle sits near 12 o'clock. Turned into ranges:
+
+<p class="formula">R<sub>min</sub> = P<sub>max</sub> ÷ 0.75 &nbsp;&nbsp; R<sub>ideal</sub> = 2 × P &nbsp;&nbsp; R<sub>max</sub> = 4 × P</p>
+
+For the pump: R<sub>min</sub> = 8 ÷ 0.75 = **10.67 bar**, R<sub>ideal</sub> = 2 × 6 = **12 bar**, R<sub>max</sub> = 4 × 6 = **24 bar**. Any dial from 10.67 to 24 bar works, and one close to 12 bar is best.
+
+The window matters for accuracy too. The same guide defines accuracy as a percentage of span, so a 1% gauge on a 0 to 40 bar dial can be 0.4 bar out anywhere on the scale. That is 6.7% of a 6 bar reading, against 2.7% for the same grade on a 16 bar dial. The guide lists 0.5% of span for critical processes and 1.0% for general industrial use. To check a specific gauge in more detail, use the [pressure gauge accuracy calculator](/engineering/pressure-gauge-accuracy-calculator/).
+
+## When the needle shakes
+
+Pulsation from reciprocating pumps and compressors fatigues the movement. Ashcroft says the maximum operating pressure should then not exceed 50% of full scale, so R<sub>min</sub> becomes P<sub>max</sub> ÷ 0.5. For the same pump with a pulsating discharge, R<sub>min</sub> is 8 ÷ 0.5 = 16 bar. The 16 bar gauge is now exactly at the limit with no margin: a peak of 8.5 bar would rule it out, and the next dial, 25 bar, would put the normal reading under 25%. Snubbers and liquid filling, covered in [over range and pulsation protection for gauges](https://www.instrumentationblog.in/pressure-gauge-over-range-protection/), help, but they do not change the range rule.
+
+![Line chart of the smallest allowed full scale for steady and pulsating service and the largest allowed full scale, as multiples of normal pressure, against the ratio of maximum to normal pressure from 1 to 3.5](/charts/pressure-gauge-range-window-vs-pressure-ratio.svg)
+
+The chart shows how fast the window closes. The upper limit is always 4 times the normal pressure, while the lower limit grows with the ratio of maximum to normal pressure. For steady service the two meet when the maximum is 3 times the normal pressure; for pulsating service they meet at 2 times. Beyond that no single dial can show the normal reading above 25% and keep the peak under the limit, and the calculator says so. The dot is the pump, at a ratio of 1.33.
+
+## Quick picks for common operating points
+
+The table checks round full scale values of 0.6, 1, 1.6, 2.5, 4, 6, 10, 16, 25, 40, 60, 100, 160, 250, 400 bar against the rule. Every listed range fits; the bold one is closest to twice the normal pressure.
+
+| Normal (bar) | Maximum (bar) | Steady service ranges (bar) | Pulsating service ranges (bar) |
+|---|---|---|---|
+| 0.4 | 0.5 | **1**, 1.6 | **1**, 1.6 |
+| 1.5 | 2 | **4**, 6 | **4**, 6 |
+| 3 | 4 | **6**, 10 | **10** |
+| 6 | 8 | **16** | **16** |
+| 6 | 10 | **16** | none |
+| 10 | 12 | **16**, 25, 40 | **25**, 40 |
+| 40 | 50 | **100**, 160 | **100**, 160 |
+| 100 | 160 | **250**, 400 | **400** |
+
+Where a column says none, the window is narrower than the gap between round values. For 6 bar normal and 10 bar peak with pulsation it runs only from 20 to 24 bar, so a 0 to 20 bar dial would fit if your supplier stocks one. Otherwise cut the pulsation at the source or with a snubber, or ask whether that reading really needs a local dial.

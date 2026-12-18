@@ -57,7 +57,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Pressure vessel wall thickness (ASME, simplified)
 - [x] Pipe wall thickness (Barlow)
 - [x] Hydrostatic test pressure (ib)
-- [ ] Pressure gauge range selection (ib)
+- [x] Pressure gauge range selection (ib)
 - [x] Bourdon gauge accuracy class error (ib) (pressure-gauge-accuracy-calculator)
 
 ## Engineering — Valves, pumps & compressors
@@ -148,7 +148,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Battery bank sizing (Ah for backup)
 - [ ] Substation battery sizing (IEEE 485 simplified) (ib)
 - [x] Solar string sizing (Voc, Vmp vs inverter)
-- [ ] Solar inverter sizing
+- [x] Solar inverter sizing
 - [ ] Energy consumption kWh (plant) (ib)
 - [x] Maximum demand & load factor
 - [ ] Electricity bill with demand charges (India HT tariff)

@@ -15,7 +15,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     h1: 'Engineering calculators',
     intro: 'Free online engineering calculators for process, instrumentation and mechanical engineers. Scale a **4–20 mA** signal, size an **orifice plate** or **control valve**, work out **pipe pressure drop**, convert **tank level to volume** or check a **Pt100** reading — every calculator solves for any value you leave blank and shows the formula and steps. For in-depth articles on field instruments, see [Instrumentation Blog](' + IB + '/).',
     groups: [
-      { name: 'Instrumentation & signals', ids: ['4-20ma-scaling', 'loop-resistance', 'pt100-resistance', 'dp-flow-square-root', 'flow-meter-k-factor', 'instrument-accuracy', 'turndown-ratio', 'rtd-lead-wire-error', 'signal-converter', 'plc-analog-scaling', 'low-flow-cutoff', 'sensor-response-time', 'pressure-gauge-accuracy-calculator'] },
+      { name: 'Instrumentation & signals', ids: ['4-20ma-scaling', 'loop-resistance', 'pt100-resistance', 'dp-flow-square-root', 'flow-meter-k-factor', 'instrument-accuracy', 'turndown-ratio', 'rtd-lead-wire-error', 'signal-converter', 'plc-analog-scaling', 'low-flow-cutoff', 'sensor-response-time', 'pressure-gauge-accuracy-calculator', 'pressure-gauge-range-calculator'] },
       { name: 'Calibration', ids: ['calibration-error', 'five-point-calibration'] },
       { name: 'Process control & PID tuning', ids: ['ziegler-nichols-pid-tuning', 'lambda-tuning', 'fopdt-step-test'] },
       { name: 'Flow measurement', ids: ['orifice-flow', 'venturi-flow', 'pitot-tube-velocity', 'weir-flow', 'mass-flow-rate', 'gas-flow-correction', 'pipe-flow-velocity', 'reynolds-number', 'rotameter-correction', 'vortex-shedding-frequency', 'flow-nozzle-calculator', 'parshall-flume-calculator'] },
@@ -52,7 +52,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Motors & drives', ids: ['three-phase-motor-power', 'motor-starting-current', 'induction-motor-slip', 'voltage-unbalance', 'braking-resistor', 'motor-starting-voltage-dip', 'soft-starter-current', 'motor-winding-resistance-unbalance'] },
       { name: 'Transformers & fault level', ids: ['transformer-size', 'transformer-current', 'transformer-short-circuit', 'transformer-turns-ratio', 'transformer-efficiency', 'autotransformer', 'per-unit', 'ct-burden'] },
       { name: 'Cables, busbars, earthing & power quality', ids: ['cable-voltage-drop', 'wire-resistance', 'busbar-size', 'skin-depth', 'earth-fault-loop-impedance', 'earth-conductor-size', 'earthing-resistance', 'thd', 'neutral-current-harmonics', 'star-delta-transformation', 'breaker-size-calculator'] },
-      { name: 'Solar PV', ids: ['solar-string-sizing'] },
+      { name: 'Solar PV', ids: ['solar-string-sizing', 'solar-inverter-size-calculator'] },
       { name: 'Transmission lines & insulation testing', ids: ['ferranti-effect', 'polarization-index'] },
       { name: 'Lighting', ids: ['lumen-method'] },
       { name: 'Lightning protection', ids: ['rolling-sphere'] },

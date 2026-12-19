@@ -69,7 +69,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Pump NPSH available (ib)
 - [x] Pump affinity laws
 - [x] Pump head from pressure
-- [ ] System curve & duty point
+- [x] System curve & duty point
 - [x] Compressor power (isentropic)
 - [x] Air compressor receiver size
 - [x] Compressed air leak cost
@@ -144,7 +144,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Soft starter current (ib)
 - [x] Capacitor bank current & kVAr ↔ µF
 - [x] Busbar size (current density)
-- [ ] Arc flash incident energy (simplified) (ib)
+- [x] Arc flash incident energy (simplified) (ib)
 - [x] Battery bank sizing (Ah for backup)
 - [ ] Substation battery sizing (IEEE 485 simplified) (ib)
 - [x] Solar string sizing (Voc, Vmp vs inverter)

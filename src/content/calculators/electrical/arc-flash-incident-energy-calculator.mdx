@@ -1,0 +1,81 @@
+---
+title: Arc Flash Incident Energy Calculator (Lee Method)
+description: Estimate arc flash incident energy in cal/cm² and J/cm² with the Lee method, plus the 1.2 cal/cm² arc flash boundary, from voltage, fault current and time.
+category: electrical
+intro: "This arc flash incident energy calculator applies the Lee method: it treats the arc as an open air source and returns the energy reaching a worker at the working distance, in cal/cm² and J/cm², with the distance at which it falls to 1.2 cal/cm².\n\nProtection engineers use it as a quick, conservative screen above 15 kV, where the IEEE 1584 empirical model does not apply, and to see how much faster clearing would cut [arc flash](https://www.instrumentationblog.in/what-is-arc-flash/) exposure."
+keywords: [arc flash incident energy calculator, arc flash calculator, lee method arc flash, ralph lee equation, arc flash boundary calculator, incident energy cal/cm2, arc flash above 15 kV]
+published: 2026-12-19
+updated: 2026-12-19
+variables:
+  - { id: V, label: System voltage (line to line), family: voltage, unit: kV, imperialUnit: kV, default: 33, min: 0 }
+  - { id: I, label: Bolted three phase fault current, family: current, unit: kA, imperialUnit: kA, default: 10, min: 0 }
+  - { id: t, label: Arc clearing time (relay plus breaker), family: seconds, unit: s, imperialUnit: s, default: 0.1, min: 0 }
+  - { id: Dw, label: Working distance, family: length, unit: mm, imperialUnit: in, default: 900, min: 0 }
+  - { id: E, label: Incident energy (cal/cm²), decimals: 2 }
+  - { id: EJ, label: Incident energy (J/cm²), decimals: 1 }
+  - { id: Db, label: Arc flash boundary (1.2 cal/cm²), family: length, unit: m, imperialUnit: ft, decimals: 2 }
+  - id: st
+    label: At the working distance
+    decimals: 0
+    bands:
+      - { max: 0.5, label: 'Below 1.2 cal/cm²: outside the arc flash boundary', color: '#16a34a' }
+      - { max: 1e9, label: 'Above 1.2 cal/cm²: inside the arc flash boundary', color: '#dc2626' }
+equations:
+  - E = 5.12e5 * (V / 1000) * (I / 1000) * t / (Dw * 1000)^2
+  - EJ = E * 4.184
+  - Db = sqrt(5.12e5 * (V / 1000) * (I / 1000) * t / 1.2) / 1000
+  - st = step(E - 1.2)
+chart: { x: t, y: E, from: 0.02, to: 0.5 }
+faq:
+  - q: Why does the Lee method give such high values?
+    a: "It assumes all the arc power is radiated from a point and reaches the worker, with no losses. Nielsen's ABB paper notes that the theoretically derived equations have been proven very conservative. Use it as an upper bound, not as the label value where an empirical model applies."
+related: [electrical/transformer-short-circuit, electrical/earth-fault-loop-impedance, electrical/breaker-size-calculator, electrical/per-unit, electrical/transformer-current, electrical/kva-to-kw]
+---
+
+## What the Lee equation assumes
+
+Ralph Lee's theoretical model treats the arc as a point source in open air whose radiated energy spreads out equally in all directions. The energy that reaches a surface then grows in direct proportion to the time the arc lasts and falls with the square of the distance:
+
+<p class="formula">E = 5.12 × 10<sup>5</sup> × V × I<sub>bf</sub> × t ÷ D² &nbsp;&nbsp; D<sub>B</sub> = √(5.12 × 10<sup>5</sup> × V × I<sub>bf</sub> × t ÷ 1.2)</p>
+
+Multiplying by 4.184 J per calorie turns the constant into about 2.142 × 10<sup>6</sup> for J/cm². E is in cal/cm², V in kV, I<sub>bf</sub> (bolted fault current) in kA, t in seconds and D in mm. D<sub>B</sub> is the distance, in mm, at which E falls to 1.2 cal/cm². That threshold goes back to Lee's curable burn level; Nielsen's ABB paper describes 1.2 cal/cm² as the limit that keeps injury to at most a second degree burn.
+
+Inshaw and Wilson's ABB paper explains where the method still matters: IEEE 1584 sets out an empirical model, and for locations over 15 kV the Lee method is used. Nielsen lists the IEEE 1584-2002 empirical range as 208 V to 15 kV, three phase, with bolted fault currents of 700 A to 106 kA. Below 15 kV the empirical model, which accounts for the arc gap and enclosure, should give the study value. The steps of a boundary study are covered in this [NFPA 70E arc flash boundary calculation](https://www.instrumentationblog.in/nfpa-70e-arc-flash-boundary-calculation/) guide.
+
+## A 33 kV feeder cleared in 100 ms
+
+Take a 33 kV outdoor switchyard with a bolted fault current of 10 kA, a protection scheme that clears in 100 ms and a worker at 900 mm.
+
+E = 5.12 × 10<sup>5</sup> × 33 × 10 × 0.1 ÷ 900² = **20.86 cal/cm²**, or 20.86 × 4.184 = **87.3 J/cm²**.
+
+D<sub>B</sub> = √(5.12 × 10<sup>5</sup> × 33 × 10 × 0.1 ÷ 1.2) = **3,752 mm**, so anyone closer than 3.75 m during a fault is above the burn threshold.
+
+![Line chart of Lee incident energy against working distance from 300 to 4500 mm at 33 kV and 10 kA for clearing times of 50, 100 and 200 ms, with the 1.2 cal/cm2 threshold and the 100 ms boundary marked](/charts/arc-flash-incident-energy-vs-distance.svg)
+
+The curves drop steeply over the first metre and then flatten towards the dashed 1.2 cal/cm² line. Each doubling of the clearing time doubles every point on its curve, but the boundary moves out only by √2, because energy falls with distance squared.
+
+## Clearing time is the lever that matters most
+
+Inshaw and Wilson stress that incident energy is directly proportional to arc clearing time, so reducing the arcing time is very beneficial. The table holds the voltage at 33 kV and the working distance at 900 mm:
+
+| Clearing time | E at 5 kA (cal/cm²) | E at 10 kA (cal/cm²) | E at 20 kA (cal/cm²) | Boundary at 10 kA |
+|---|---|---|---|---|
+| 50 ms | 5.2 | 10.4 | 20.9 | 2.65 m |
+| 100 ms | 10.4 | 20.9 | 41.7 | 3.75 m |
+| 200 ms | 20.9 | 41.7 | 83.4 | 5.31 m |
+| 500 ms | 52.1 | 104.3 | 208.6 | 8.39 m |
+| 1000 ms | 104.3 | 208.6 | 417.2 | 11.87 m |
+
+Going from a 100 ms clearing time to a 500 ms backup time multiplies the incident energy by 5, from 20.9 to 104.3 cal/cm². The fault current has the same linear effect, so a lower fault level from a high impedance transformer helps just as much as faster clearing, provided the protection still operates quickly at the lower current. The [transformer short circuit calculator](/electrical/transformer-short-circuit/) gives the bolted fault current at a transformer secondary.
+
+![Line chart of arc flash boundary in metres against arc clearing time from 0 to 1 s at 33 kV for fault currents of 5, 10 and 20 kA, rising with the square root of time](/charts/arc-flash-boundary-vs-clearing-time.svg)
+
+The boundary grows with the square root of time and current, so it rises fastest at short clearing times. At 20 kA and one second it reaches 16.8 m, so the clearing time used for the study must be the one that actually applies, including any backup protection that might clear the fault.
+
+## Before you put the number on a label
+
+- **Check the voltage.** Under 15 kV, use the IEEE 1584 empirical model; this result is only an upper bound.
+- **Use the clearing time of the device that really clears the fault**, including breaker opening time, at the arcing current, not the bolted current.
+- **Set the working distance for the task.** Inshaw and Wilson note 18 inches for low voltage work, with medium voltage distances set from procedures and equipment configuration.
+- **Remember the open air assumption.** The model has no term for the enclosure, the electrode gap or the arc voltage, so it cannot tell a switchgear cubicle from an outdoor bus.
+- **Recheck after changes** to protection settings, transformer size or source fault level.

@@ -1,0 +1,80 @@
+---
+title: Pump Operating Point Calculator (Pump and System Curve)
+description: Find a centrifugal pump's operating point where its curve meets the system curve, from static head, friction loss and two points on the pump curve.
+category: engineering
+intro: "A centrifugal pump does not deliver its nameplate flow; it delivers whatever flow makes its head equal the head the piping demands. This pump operating point calculator fits a simple pump curve and a system curve, then solves for the flow and head where they cross.\n\nProcess and building services engineers use it to check a pump selection, to predict what throttling a valve or raising a tank will do, and to explain why a pump falls short of its rated flow."
+keywords: [pump operating point calculator, pump duty point calculator, system curve calculator, pump curve and system curve intersection, pump system curve, static head and friction head, pump operating point]
+published: 2026-12-19
+updated: 2026-12-19
+variables:
+  - { id: Hs, label: Static head (lift from suction level to delivery level), family: length, unit: m, imperialUnit: ft, default: 15 }
+  - { id: hf, label: System friction head at a known flow, family: length, unit: m, imperialUnit: ft, default: 20, min: 0 }
+  - { id: Qs, label: Flow at which that friction head applies, family: flow, unit: m3h, imperialUnit: gpm, default: 100, min: 0 }
+  - { id: H0, label: Pump shutoff head (zero flow), family: length, unit: m, imperialUnit: ft, default: 50, min: 0 }
+  - { id: Hr, label: Pump head at its rated flow, family: length, unit: m, imperialUnit: ft, default: 40, min: 0 }
+  - { id: Qp, label: Pump rated flow, family: flow, unit: m3h, imperialUnit: gpm, default: 120, min: 0 }
+  - { id: Q, label: Flow at the operating point, family: flow, unit: m3h, imperialUnit: gpm, decimals: 1 }
+  - { id: H, label: Head at the operating point, family: length, unit: m, imperialUnit: ft, decimals: 2 }
+  - { id: r, label: Operating flow as a share of rated flow, family: percent, unit: '%', decimals: 1 }
+  - { id: Pw, label: Hydraulic power for water (1000 kg/m³), family: power, unit: kW, imperialUnit: hp, decimals: 2 }
+  - id: st
+    label: Result
+    decimals: 0
+    bands:
+      - { max: 0.5, label: 'No crossing: the shutoff head does not exceed the static head, so the pump delivers no flow', color: '#dc2626' }
+      - { max: 1e9, label: 'Operating point found where the two curves cross', color: '#16a34a' }
+equations:
+  - Q = sqrt(max(H0 - Hs, 0) / (hf / Qs^2 + (H0 - Hr) / Qp^2))
+  - H = Hs + hf / Qs^2 * Q^2
+  - r = Q / Qp
+  - Pw = 1000 * 9.80665 * Q * H
+  - st = step(H0 - Hs)
+chart: { x: Hs, y: Q, from: 0, to: 50 }
+faq:
+  - q: My pump curve is not a parabola. Is the result still valid?
+    a: "The calculator fits h = H0 minus cQ², a common form that passes through the shutoff head and one rated point. Near the rated point it is usually close. If the manufacturer's curve droops or rises differently, read the crossing off the real curve, or enter a rated point close to where you expect to operate."
+  - q: Does fluid density change the operating point?
+    a: "No. Head is energy per unit weight, so a pump develops the same head in any fluid of similar viscosity and the curves cross at the same flow. Density changes the pressure and power: the power output here assumes water at 1000 kg/m³."
+related: [engineering/pump-power, engineering/pump-affinity-laws, engineering/darcy-weisbach-head-loss, engineering/npsh-available, engineering/pressure-to-head, engineering/control-valve-kv-cv]
+---
+
+## Seven versions of the same pumping job
+
+The default case is a transfer pump rated 40 m at 120 m³/h with a shutoff head of 50 m. It lifts water 15 m, and the pipework loses 20 m of head at 100 m³/h. Change one thing at a time and the pump settles somewhere else on its curve:
+
+| Change | Static head (m) | Flow (m³/h) | Head (m) | Share of rated flow | Hydraulic power (kW) |
+|---|---|---|---|---|---|
+| As designed | 15 | 114.0 | 41.0 | 95% | 12.7 |
+| Valve throttled (friction doubled) | 15 | 86.3 | 44.8 | 72% | 10.5 |
+| Fouled line (friction up 50%) | 15 | 97.3 | 43.4 | 81% | 11.5 |
+| Larger pipe (friction halved) | 15 | 143.7 | 35.7 | 120% | 14.0 |
+| Tank 10 m higher | 25 | 96.3 | 43.6 | 80% | 11.4 |
+| Tank 10 m lower | 5 | 129.2 | 38.4 | 108% | 13.5 |
+| Tank 35 m higher | 50 | 0.0 | 50.0 | 0% | 0.0 |
+
+Three results stand out. Doubling the friction with a throttled valve cuts the flow from 114.0 to 86.3 m³/h, but the head rises, because the pump moves left along its curve. Lowering the tank by 10 m gains 15.3 m³/h while raising it by 10 m loses 17.6 m³/h: the effect is not symmetric. And at 35 m higher the static head equals the shutoff head, so the pump only churns. Wilo puts it plainly: if the curves do not intersect, the pump is not suitable for the system.
+
+## Where the two curves cross
+
+The system curve starts at the static head and climbs with the square of flow, because Darcy-Weisbach friction grows with velocity squared. The SCU hydraulics text writes it as h = h<sub>s</sub> + KQ², and fits the pump with forms such as h = h<sub>shutoff</sub> + cQ² (c negative). The calculator uses those two forms:
+
+<p class="formula">K = h<sub>f</sub> ÷ Q<sub>s</sub>² &nbsp;&nbsp; c = (H<sub>0</sub> − H<sub>r</sub>) ÷ Q<sub>p</sub>² &nbsp;&nbsp; Q = √((H<sub>0</sub> − H<sub>s</sub>) ÷ (K + c)) &nbsp;&nbsp; H = H<sub>s</sub> + KQ²</p>
+
+For the defaults: K = 20 ÷ 100² = 0.0020 m per (m³/h)², and c = (50 − 40) ÷ 120² = 0.000694. Then Q = √((50 − 15) ÷ (0.0020 + 0.000694)) = **114.0 m³/h**, and H = 15 + 0.0020 × 114.0² = **40.98 m**. That is 95.0% of the rated flow, and the hydraulic power for water is 1000 × 9.80665 × (114.0 ÷ 3600) × 40.98 = **12.72 kW**. Divide by the pump efficiency in the [pump power calculator](/engineering/pump-power/) to size the motor.
+
+![Line chart of a pump head curve falling from 50 m and three rising system curves, as designed, with the valve throttled and with the tank 10 m higher, with the operating points marked where each crosses the pump curve](/charts/pump-operating-point-curves.svg)
+
+The blue pump curve is the same in every case; only the system curve moves. Throttling a valve makes the curve steeper, so the crossing slides up and to the left. A higher tank lifts the whole curve without changing its shape, so the crossing moves left along the pump curve to a lower flow and a higher head.
+
+## Static head takes flow faster than friction does
+
+![Line chart of operating flow against static head from 0 to 50 m for three friction levels, showing flow falling to zero at the 50 m shutoff head](/charts/pump-operating-flow-vs-static-head.svg)
+
+All three lines reach zero at the 50 m shutoff head, marked by the dashed line, however small the friction. The curves also steepen as they approach it, so on a duty where static head is a large share of the shutoff head, a small change in tank level or suction level swings the flow a lot. In the default case friction is 63% of the total head at the operating point. Halving it with a larger pipe gives more flow at low lift, but the gain shrinks as the lift rises. If the pump is too large rather than too small, the [pump affinity laws calculator](/engineering/pump-affinity-laws/) shows what a speed reduction or impeller trim does to the pump curve. The difference between pump types is covered in this comparison of [centrifugal and positive displacement pumps](https://www.instrumentationblog.in/centrifugal-vs-positive-displacement-pump/).
+
+## Mistakes that move the real operating point
+
+- **Using rated flow as the design flow.** The rated point is only one point on the pump curve. The system decides where the pump runs.
+- **Friction measured at one flow, used at another.** The friction head entered must belong to the flow entered next to it. The square law takes care of every other flow.
+- **Forgetting suction conditions.** Static head is delivery level minus suction level. A sump that draws down during pumping raises the static head and cuts the flow, as the second chart shows. Moving right on the curve also raises the NPSH the pump needs; check it with the [NPSH available calculator](/engineering/npsh-available/).
+- **Treating a parallel or series pair as one curve.** Two pumps in parallel add flows at the same head; in series they add heads at the same flow. Build that combined curve first, then fit H<sub>0</sub> and the rated point to it.

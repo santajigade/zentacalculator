@@ -1,0 +1,97 @@
+---
+title: RS-485 Bias Resistor Calculator (Failsafe and Termination)
+description: Size RS-485 failsafe bias resistors, the matching termination resistor and the number of transceivers allowed, and check the idle bus voltage.
+category: electronics
+intro: "When no driver is talking, an RS-485 line terminated at both ends sits at almost 0 V, right inside the receivers' undefined zone. This RS-485 bias resistor calculator sizes the pull-up and pull-down pair, the termination that keeps the line matched, and the idle differential voltage left for your node count.\n\nEmbedded and automation engineers use it when a Modbus RTU network throws framing errors between messages, or when [termination and biasing resistors](https://www.instrumentationblog.in/rs485-termination-biasing-resistors/) are added to an existing bus."
+keywords: [rs485 bias resistor calculator, rs-485 failsafe biasing, rs485 termination resistor, rs485 pull up pull down resistor, modbus bias resistor, rs485 unit load, rs485 idle bus voltage]
+published: 2026-12-20
+updated: 2026-12-20
+variables:
+  - { id: Vs, label: Minimum supply voltage of the bias network, family: voltage, unit: V, default: 4.75, min: 0, help: 'Use the low end of the supply tolerance: 4.75 V for a 5 V rail at minus 5%.' }
+  - { id: Vit, label: Receiver input threshold (worst case), family: voltage, unit: mV, default: 200, help: 'Standard RS-485 receivers switch anywhere within ±200 mV. Full failsafe parts state a much smaller positive threshold in their datasheet.' }
+  - { id: Vn, label: Differential noise allowance, family: voltage, unit: mV, default: 50, min: 0 }
+  - { id: Z0, label: Cable characteristic impedance, family: resistance, unit: ohm, default: 120, min: 1 }
+  - id: ul
+    label: Load of each transceiver
+    default: 1
+    options:
+      - { label: '1 unit load (12 kΩ)', value: 1 }
+      - { label: '1/2 unit load', value: 0.5 }
+      - { label: '1/4 unit load', value: 0.25 }
+      - { label: '1/8 unit load', value: 0.125 }
+  - { id: N, label: Transceivers on the bus, default: 8, min: 0, decimals: 0 }
+  - { id: Rb, label: Bias resistor you fit (each of the pair), family: resistance, unit: ohm, default: 549, min: 1 }
+  - { id: Vreq, label: Idle voltage needed, family: voltage, unit: mV, decimals: 0 }
+  - { id: Rbd, label: Calculated bias resistor (at the loading limit), family: resistance, unit: ohm, decimals: 1 }
+  - { id: RT2, label: Termination at the biased end, family: resistance, unit: ohm, decimals: 1 }
+  - { id: nmax, label: Maximum transceivers with this bias resistor, decimals: 0 }
+  - { id: Vab, label: Idle differential voltage with your node count, family: voltage, unit: mV, decimals: 0 }
+  - id: st
+    label: Result
+    decimals: 0
+    bands:
+      - { max: 0.5, label: 'Fails: idle voltage below the need, or more transceivers than the bias network allows', color: '#dc2626' }
+      - { max: 1e9, label: 'Passes: enough idle voltage within the common mode load limit', color: '#16a34a' }
+equations:
+  - Vreq = Vit + Vn
+  - Rbd = (Vs / Vreq + 1) / (1 / 375 + 4 / Z0)
+  - RT2 = 2 * Rb * Z0 / (2 * Rb - Z0)
+  - nmax = max(0, floor(12000 * (1 / 375 - 1 / Rb) / ul))
+  - Vab = Vs / (1 + Rb * N * ul / 12000 + 2 * Rb * (1 / Z0 + 1 / RT2))
+  - st = step(Vab - Vreq + 1e-9) * step(nmax - N + 0.5)
+chart: { x: N, y: Vab, from: 0, to: 10 }
+faq:
+  - q: Where do the bias resistors go?
+    a: "At one point on the bus, normally at one of the two ends: a pull-up from A to the supply and a pull-down from B to ground, next to that end's termination. Renesas notes that for runs up to about 100 m, biasing at one end is often enough. Biasing several nodes in parallel lowers the effective resistance and eats into the transceiver count."
+  - q: Why is my calculated resistor so much smaller than the 4.7 kOhm or 10 kOhm on many boards?
+    a: "With two 120 Ω terminations the line looks like 60 Ω between A and B, so large pull-ups only produce a few millivolts of idle voltage. Those values work only on short unterminated buses or with receivers that are failsafe by design."
+related: [electronics/i2c-pull-up-resistor, electronics/uart-baud-rate-error, electronics/voltage-divider, electronics/microstrip-impedance, engineering/loop-resistance]
+---
+
+## Eight Modbus nodes and an idle line that chatters
+
+A panel builder wires eight Modbus RTU slaves on a twisted pair with a 120 Ω resistor at each end, as every guide says. The master polls fine, yet the receivers log garbage bytes between frames. The cause is the idle line. With both drivers off, the two terminations pull A and B together, the differential voltage is close to zero, and the standard receivers are free to flip anywhere within ±200 mV. TI's notes on failsafe biasing describe exactly this: a noise free bus would need a threshold of 200 mV, and allowing 50 mV of noise sets the bias target at 250 mV.
+
+The fix is a pull-up on A and a pull-down on B at one end. With the defaults (4.75 V worst case supply, 8 transceivers of 1 unit load, a 549 Ω pair) the bus idles at **254 mV**, above the 250 mV needed, and the biased end needs a **134.7 Ω** termination instead of 120 Ω.
+
+## Two limits that fix the resistor value
+
+The bias resistors have to satisfy two things at once. They must hold A above B by V<sub>AB</sub> across a line loaded by two terminations, and the driver still has to see no more than its rated common mode load, 32 unit loads of 12 kΩ each, or 375 Ω. Solving both together gives the equation in Renesas AN1986 and TI SLYT324:
+
+<p class="formula">R<sub>B</sub> = (V<sub>S</sub> ÷ V<sub>AB</sub> + 1) ÷ (1/375 Ω + 4/Z<sub>0</sub>) &nbsp;&nbsp; R<sub>T2</sub> = 2R<sub>B</sub>Z<sub>0</sub> ÷ (2R<sub>B</sub> − Z<sub>0</sub>) &nbsp;&nbsp; n<sub>UL</sub> = 12 kΩ × (1/375 Ω − 1/R<sub>B</sub>)</p>
+
+For 120 Ω cable the denominator is 1/375 + 4/120 = 0.036, which is where TI's shorthand R<sub>B</sub> = (V<sub>S</sub>/V<sub>AB</sub> + 1) × 27.8 Ω comes from.
+
+Worked through with the defaults:
+
+- V<sub>AB</sub> = 200 + 50 = 250 mV.
+- R<sub>B</sub> = (4.75 ÷ 0.25 + 1) ÷ 0.036 = **555.6 Ω**, matching TI's 556 Ω example. Fit 549 Ω, the E96 value just below, as TI does: going above the calculated value would leave the bus short of voltage at full load.
+- R<sub>T2</sub> = 2 × 549 × 120 ÷ (2 × 549 − 120) = **134.7 Ω**, so that R<sub>T2</sub> in parallel with the two bias resistors in series still looks like 120 Ω.
+- Unit loads left for transceivers: 12000 × (1/375 − 1/549) = 10.14, so **10 transceivers** of 1 UL.
+- Idle voltage with 8 nodes: the line between A and B is 120 Ω in parallel with 134.7 Ω = 63.5 Ω, the transceivers add a common mode path of 12000 ÷ 8 = 1500 Ω on each wire, and solving the divider gives V<sub>AB</sub> = 4.75 ÷ (1 + 549 × 8 ÷ 12000 + 2 × 549 ÷ 63.5) = **254 mV**.
+
+The divider equation is exact for this circuit. At the loading limit it gives back exactly the V<sub>AB</sub> the design equation started from, which the generator checks.
+
+## Bigger resistors, more nodes, less margin
+
+![Line chart of idle differential voltage against the number of 1 unit load transceivers for 470, 549 and 1000 Ohm bias resistors, with the 250 mV requirement as a dashed line and the default of 8 nodes on 549 Ohm marked at 254 mV](/charts/rs485-idle-voltage-vs-transceivers.svg)
+
+Each line stops at the node count its bias resistor allows. A 470 Ω pair gives the most idle voltage but runs out of common mode budget after six nodes; 1 kΩ leaves room for twenty but its line sits under the 250 mV target from the start. Every node pulls the voltage down a little more, because its 12 kΩ input adds load to both wires. The 549 Ω line ends just above 250 mV at its limit, which is the balance the design equation is built around.
+
+| Network | Calculated R<sub>B</sub> | R<sub>B</sub> fitted | R<sub>T2</sub> | Max transceivers | Idle V<sub>AB</sub> with 8 nodes |
+|---|---|---|---|---|---|
+| 5 V, ±200 mV receivers, 1 UL | 556 Ω | 549 Ω | 135 Ω | 10 | 254 mV |
+| 5 V, ±200 mV receivers, 1/8 UL | 556 Ω | 549 Ω | 135 Ω | 81 | 259 mV |
+| 3.3 V, ±200 mV receivers, 1 UL | 367 Ω | 365 Ω | 144 Ω | 0 | not allowed, over the load limit |
+| 3.3 V, failsafe receivers (minus 10 mV), 1/8 UL | 2146 Ω | 2100 Ω | 124 Ω | 210 | 43 mV |
+| 5 V, ±200 mV receivers, 1 kΩ bias | 556 Ω | 1000 Ω | 128 Ω | 20 | 140 mV |
+
+The fifth row shows why bias values are not swapped freely. Raising the pair to 1 kΩ lets more nodes in but drops the idle voltage to 140 mV, under the 250 mV a ±200 mV receiver needs. The third row is worse: at 3.05 V the equation asks for 367 Ω, which is already below the 375 Ω common mode limit by itself, so no bias pair leaves room for even one transceiver.
+
+![Line chart of maximum transceiver count against bias resistor value from 400 to 2000 Ohm for 1, 1/2, 1/4 and 1/8 unit load transceivers](/charts/rs485-max-transceivers-vs-bias-resistor.svg)
+
+The second chart shows the other side. Fractional unit load transceivers multiply the count: at 549 Ω the bias network leaves about 10 unit loads, which is 81 transceivers of 1/8 UL.
+
+## When the bias resistors can be smaller, or go
+
+On a 3.3 V bus with ±200 mV receivers, external biasing simply runs out of room, as the table shows. The answer there is a receiver that is failsafe by design. TI's 2013 note lists a newer transceiver whose positive threshold is minus 10 mV; with 50 mV of noise it needs only 40 mV of bias, and the same equation then allows 2.10 kΩ resistors and 210 transceivers of 1/8 UL from a 3.05 V minimum supply (the fourth row). Enter its threshold as minus 10 mV to see the effect. On a 5 V bus with older receivers, keep the bias pair at or just below the calculated value, put it at one end, and recheck the count whenever nodes are added. For the wider picture of where RS-485 fits against point to point links, see this comparison of [RS-232 and RS-485 in industrial automation](https://www.instrumentationblog.in/rs232-vs-rs485-in-industrial-automation/).

@@ -1,0 +1,102 @@
+---
+title: MMSCFD Converter (Natural Gas to Sm3/h, Nm3/h, kg/h)
+description: Convert natural gas flow in MMSCFD to Sm3/d, Sm3/h, Nm3/h, kmol/h, kg/h and MMBtu/d, with the 14.73 or 14.696 psia base and gas gravity.
+category: engineering
+intro: "Gas plant capacities, pipeline nominations and sales contracts quote flow in million standard cubic feet per day. This MMSCFD converter turns that figure into metric standard and normal cubic metres, molar flow, mass flow and daily energy, using the pressure base you choose and the gas gravity.\n\nProcess engineers use it when a US style datasheet meets a metric flow meter, a compressor curve or an energy balance, and when they need [the meaning of MMSCFD](https://www.instrumentationblog.in/what-is-mmscfd-natural-gas-flow-rate/) spelled out."
+keywords: [mmscfd converter, mmscfd to m3/h, mmscfd to nm3/h, mmscfd to sm3/d, mmscfd to kg/h, mmscfd to mmbtu, million standard cubic feet per day, natural gas flow conversion]
+published: 2026-12-20
+updated: 2026-12-20
+variables:
+  - { id: Q, label: Gas flow, suffix: MMSCFD, default: 25, min: 0 }
+  - id: pb
+    label: Pressure base of the standard cubic foot (at 60 °F)
+    default: 14.73
+    options:
+      - { label: '14.73 psia (EIA and US gas sales)', value: 14.73 }
+      - { label: '14.696 psia (1 atm, 101.325 kPa)', value: 14.696 }
+  - { id: SG, label: Gas specific gravity (air = 1), default: 0.6, min: 0.1, help: 'Molar mass of the gas divided by 28.9647 g/mol for dry air. Pipeline natural gas is usually close to 0.6.' }
+  - { id: HV, label: Gross heating value, suffix: Btu/scf, default: 1036, min: 0, help: 'EIA reports 1,036 Btu per cubic foot as the 2025 US average for gas delivered to consumers. Use the value on your gas analysis.' }
+  - { id: scfd, label: Standard cubic feet per day, suffix: scf/d, decimals: 0 }
+  - { id: Sh, label: 'Standard flow (15 °C, 101.325 kPa)', family: flow, unit: m3h, decimals: 1 }
+  - { id: Sd, label: 'Standard flow per day (15 °C, 101.325 kPa)', suffix: Sm³/d, decimals: 0 }
+  - { id: Nh, label: 'Normal flow (0 °C, 101.325 kPa)', family: flow, unit: m3h, decimals: 1 }
+  - { id: nk, label: Molar flow, suffix: kmol/h, decimals: 2 }
+  - { id: m, label: Mass flow, family: massflow, unit: kgh, imperialUnit: lbh, decimals: 1 }
+  - { id: E, label: Energy flow, suffix: MMBtu/d, decimals: 0 }
+  - { id: Pth, label: Thermal power (gross heating value), family: power, unit: MW, decimals: 2 }
+equations:
+  - scfd = Q * 1e6
+  - nk = Q * 1e6 * pb * 6894.757293168 * 0.028316846592 / (8.314462618 * 288.705555556) / 86400 * 3.6
+  - Sh = nk / 3.6 * 8.314462618 * 288.15 / 101325
+  - Sd = Sh * 86400
+  - Nh = nk / 3.6 * 8.314462618 * 273.15 / 101325
+  - m = nk / 3.6 * SG * 28.9647 / 1000
+  - E = Q * HV
+  - Pth = Q * 1e6 * HV * 1055.05585 / 86400
+chart: { x: SG, y: m, from: 0.55, to: 1.05 }
+faq:
+  - q: Is 1 MMSCFD the same as 1 MMcf/d?
+    a: "In most US usage, yes: both mean one million cubic feet per day at the standard temperature and pressure base of the contract. The S only makes it explicit that the volume is at standard conditions, not at line conditions. Check which pressure base applies before converting."
+  - q: Can I convert MMSCFD to actual cubic metres per hour in the pipe?
+    a: "Not from this page alone. Actual volume depends on line pressure, temperature and compressibility. Convert to Sm³/h here, then use the gas flow correction calculator with the line conditions to get actual m³/h."
+related: [engineering/gas-flow-correction, chemistry/gas-density, chemistry/molar-flow-rate, engineering/mass-flow-rate, conversion/flow-rate-converter, engineering/pipe-flow-velocity]
+---
+
+## What MMSCFD actually counts
+
+MMSCFD stacks two Roman numeral thousands (M × M = one million) in front of standard cubic feet per day. The word that matters is standard. A standard cubic foot is not a volume you can see in the pipe; it is a fixed amount of gas, the amount that would fill one cubic foot at a reference temperature and pressure. That makes MMSCFD a molar flow in disguise, and any conversion to metric units, mass or energy goes through moles.
+
+The US reference temperature is 60 °F. The pressure base is where confusion starts. The EIA has measured gas at 14.73 psia and 60 °F since 1965, and its glossary defines dry gas volumes on that base. Engineering data books often use 14.696 psia, which is exactly one standard atmosphere (101.325 kPa). Metric practice moves the temperature as well: ISO 13443 sets 15 °C and 101.325 kPa as the standard reference conditions for natural gas, and notes that 0 °C at the same pressure is what is commonly called normal.
+
+## Converting 25 MMSCFD step by step
+
+The calculator treats the gas as ideal between reference states, which ISO 13443 describes as accurate to about 0.01% for natural gases. Real gas compressibility at these near atmospheric conditions shifts results by a fraction of a percent at most.
+
+<p class="formula">n = Q × 10⁶ × p<sub>b</sub> × 0.0283168 ÷ (R × 288.706 K) &nbsp;&nbsp; V<sub>S</sub> = nR × 288.15 ÷ 101325 &nbsp;&nbsp; ṁ = n × SG × 28.9647 g/mol</p>
+
+Take the defaults: 25 MMSCFD on the 14.73 psia base, specific gravity 0.6 and 1,036 Btu/scf.
+
+1. One standard cubic foot holds 14.73 × 6894.76 × 0.0283168 ÷ (8.31446 × 288.706) = **1.1981 mol**, or 378.6 scf per lb mol.
+2. Molar flow: 25 × 10⁶ × 1.1981 ÷ 24 = 1,247,975 mol/h = **1,248.0 kmol/h**.
+3. Standard flow at 15 °C: 1,247,975 mol/h × 8.31446 × 288.15 ÷ 101325 = **29,508 Sm³/h**, or 708,196 Sm³/d.
+4. Normal flow at 0 °C scales by 273.15 ÷ 288.15: **27,972 Nm³/h**.
+5. Molar mass is 0.6 × 28.9647 = 17.38 g/mol, so the mass flow is **21,688 kg/h** (47,815 lb/h).
+6. Energy: 25 × 1,036 = **25,900 MMBtu/d**, which is 27,326 GJ/d or **316.3 MW** of gross heat input.
+
+On the 14.696 psia base the same 25 MMSCFD is 29,440 Sm³/h and 21,638 kg/h. The difference, 0.23%, is the ratio of the two pressure bases, and on a long sales contract it is real money.
+
+## Conversion table for common plant and pipeline rates
+
+Computed on the 14.73 psia base with specific gravity 0.6 and 1,036 Btu/scf. Every column scales linearly with flow, so the first row gives the factor per MMSCFD.
+
+| MMSCFD | Sm³/d (15 °C) | Sm³/h (15 °C) | Nm³/h (0 °C) | kg/h | MMBtu/d | MW (gross) |
+|---|---|---|---|---|---|---|
+| 1 | 28,328 | 1,180 | 1,119 | 868 | 1,036 | 12.7 |
+| 5 | 141,639 | 5,902 | 5,594 | 4,338 | 5,180 | 63.3 |
+| 10 | 283,278 | 11,803 | 11,189 | 8,675 | 10,360 | 126.5 |
+| 25 | 708,196 | 29,508 | 27,972 | 21,688 | 25,900 | 316.3 |
+| 50 | 1,416,392 | 59,016 | 55,944 | 43,377 | 51,800 | 632.5 |
+| 100 | 2,832,784 | 118,033 | 111,888 | 86,753 | 103,600 | 1,265.1 |
+| 250 | 7,081,960 | 295,082 | 279,721 | 216,883 | 259,000 | 3,162.7 |
+| 500 | 14,163,921 | 590,163 | 559,442 | 433,767 | 518,000 | 6,325.5 |
+| 1,000 | 28,327,842 | 1,180,327 | 1,118,883 | 867,534 | 1,036,000 | 12,650.9 |
+
+Volume columns do not depend on the gas composition; mass and energy do. A lean gas and a rich associated gas at the same MMSCFD carry the same number of molecules but very different kilograms and heat.
+
+## Heavier gas, more kilograms per standard cubic foot
+
+![Line chart of mass flow for 1 MMSCFD on the 14.73 psia base against gas specific gravity from 0.55 to 1.05, with pure methane and the 0.6 default marked](/charts/mmscfd-mass-flow-vs-specific-gravity.svg)
+
+Mass flow is a straight line through the origin in specific gravity, so a gas at 0.9 carries half as much mass again as one at 0.6 for the same MMSCFD. The vertical dashed line marks 0.5539, pure methane (16.043 ÷ 28.9647). On the 14.696 psia base the line sits only 2.0 kg/h lower at SG 0.6, a small gap next to the effect of composition. That is why compressor and flare studies should take specific gravity from the gas analysis, not from a generic 0.6. For gas density at line conditions, use the [gas density calculator](/chemistry/gas-density/).
+
+## Which reference to write on the datasheet
+
+| Situation | Use | Why |
+|---|---|---|
+| US gas sales, EIA statistics, tariffs | 14.73 psia, 60 °F | The EIA pressure base since 1965 |
+| Process simulation, data book tables | 14.696 psia, 60 °F | Equals 101.325 kPa, one atmosphere |
+| International trade, ISO metering | 15 °C, 101.325 kPa (Sm³) | ISO 13443 standard reference conditions |
+| European and Indian plant specs quoting Nm³ | 0 °C, 101.325 kPa (Nm³) | Called normal conditions in ISO 13443 |
+| Sizing a meter or a line | Actual m³/h at line P and T | Velocity and meter range depend on actual volume |
+
+Whatever the column, write the reference conditions next to the number. An unlabelled m³/h can be off by 5.5% between normal and standard, and much more if it was actual. The [different natural gas flow meters](https://www.instrumentationblog.in/types-of-natural-gas-flow-meters/) all report standard volume only after a pressure and temperature correction.

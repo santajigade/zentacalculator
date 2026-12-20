@@ -33,7 +33,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] Gas flow through orifice (expansibility factor)
 - [ ] Steam flow (saturated steam density table)
 - [x] SCFM ↔ ACFM ↔ Nm³/h (exists: engineering/gas-flow-correction)
-- [ ] MMSCFD natural gas converter (ib)
+- [x] MMSCFD natural gas converter (ib)
 - [x] Open channel: Parshall flume (parshall-flume-calculator)
 - [x] Manning equation (open channel)
 - [x] Hazen–Williams head loss
@@ -194,7 +194,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] Gray code converter (ib)
 - [x] Logic level / pull-up resistor (I2C)
 - [x] UART baud rate error
-- [ ] RS-485 cable length & termination (ib)
+- [x] RS-485 cable length & termination (ib) (built as rs485-bias-resistor-calculator: failsafe bias and termination)
 - [x] Hall-effect current sensor scaling (ib)
 - [x] Shunt resistor current measurement (ib)
 

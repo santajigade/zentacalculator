@@ -31,5 +31,35 @@ export function listStats(xs: number[]): Record<string, number> {
     out.data_medad = d[Math.floor(j)] + (d[Math.ceil(j)] - d[Math.floor(j)]) * (j - Math.floor(j)); } // median absolute deviation about the median
   out.data_mode = mode; out.data_modecount = top;
   if (xs.every((x) => x > 0)) out.data_gmean = Math.exp(xs.reduce((a, x) => a + Math.log(x), 0) / n);
+  Object.assign(out, pairStats(xs));
+  return out;
+}
+
+// Ranks 1..n, ties share their average rank
+function ranks(v: number[]): number[] {
+  const idx = v.map((_, i) => i).sort((a, b) => v[a] - v[b]), out = new Array<number>(v.length);
+  for (let i = 0; i < idx.length;) {
+    let j = i; while (j + 1 < idx.length && v[idx[j + 1]] === v[idx[i]]) j++;
+    for (let k = i; k <= j; k++) out[idx[k]] = (i + j) / 2 + 1;
+    i = j + 1;
+  }
+  return out;
+}
+function sums(x: number[], y: number[]) {
+  const n = x.length, mx = x.reduce((a, b) => a + b, 0) / n, my = y.reduce((a, b) => a + b, 0) / n;
+  let sxx = 0, syy = 0, sxy = 0;
+  for (let i = 0; i < n; i++) { sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; sxy += (x[i] - mx) * (y[i] - my); }
+  return { mx, my, sxx, syy, sxy };
+}
+const corr = (s: { sxx: number; syy: number; sxy: number }) => Math.max(-1, Math.min(1, s.sxy / Math.sqrt(s.sxx * s.syy)));
+
+// The list read as x, y, x, y ... (two pasted columns). Only defined for an even count of at least 3 pairs.
+export function pairStats(xs: number[]): Record<string, number> {
+  const n = xs.length / 2;
+  if (!Number.isInteger(n) || n < 3) return {};
+  const x = xs.filter((_, i) => i % 2 === 0), y = xs.filter((_, i) => i % 2 === 1);
+  const s = sums(x, y), out: Record<string, number> = { data_pairs: n, data_cov: s.sxy / (n - 1) };
+  if (s.sxx > 0) { out.data_slope = s.sxy / s.sxx; out.data_icept = s.my - out.data_slope * s.mx; }
+  if (s.sxx > 0 && s.syy > 0) { out.data_r = corr(s); out.data_rho = corr(sums(ranks(x), ranks(y))); }
   return out;
 }

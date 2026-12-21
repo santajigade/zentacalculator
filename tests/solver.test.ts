@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { compile } from '../src/lib/expr.ts';
 import { compileAll, solve } from '../src/lib/solver.ts';
+import { pairStats } from '../src/lib/stats.ts';
 
 const close = (a: number, b: number, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} != ${b}`);
 
@@ -83,4 +84,12 @@ test('student t cdf matches reference values', () => {
   close(f({ t: -1.3, v: 4.5 }), 0.128098043972017, 1e-9);
   close(f({ t: 0.5, v: 1 }), 0.647583617650433, 1e-9);
   close(f({ t: 0, v: 3 }), 0.5, 1e-12);
+});
+
+test('paired data: Anscombe set I, ties in ranks, odd count', () => {
+  const a = pairStats([10, 8.04, 8, 6.95, 13, 7.58, 9, 8.81, 11, 8.33, 14, 9.96, 6, 7.24, 4, 4.26, 12, 10.84, 7, 4.82, 5, 5.68]);
+  close(a.data_r, 0.81642051634484, 1e-9); close(a.data_slope, 0.5000909090909, 1e-9); close(a.data_icept, 3.0000909090909, 1e-9);
+  close(pairStats([1, 1, 2, 2, 2, 3, 4, 4]).data_rho, 0.948683298050514, 1e-9);
+  assert.equal(pairStats([1, 2, 3, 4, 5]).data_r, undefined);
+  assert.equal(pairStats([1, 5, 2, 5, 3, 5]).data_r, undefined);
 });

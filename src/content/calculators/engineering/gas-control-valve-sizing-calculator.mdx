@@ -1,0 +1,122 @@
+---
+title: Gas Control Valve Sizing Calculator (Cv and Kv)
+description: Size a control valve for gas with the IEC 60534 equation. Get the required Cv and Kv, the expansion factor, the choked outlet pressure and valve loading.
+category: engineering
+intro: "A gas expands as it crosses a control valve, so the liquid Kv formula gives the wrong answer. This gas control valve sizing calculator uses the IEC 60534 compressible flow equation to find the required Kv and Cv, the expansion factor, and the outlet pressure at which the valve chokes.\n\nInstrument and process engineers use it to pick a trim for fuel gas, air, nitrogen or CO₂ service, and to see whether a valve already sits in [choked flow](https://www.instrumentationblog.in/choked-flow-in-control-valves/)."
+keywords: [gas control valve sizing calculator, gas cv calculator, control valve sizing for gas, kv calculation for gas, choked flow control valve, expansion factor y, xt pressure drop ratio, iec 60534 gas sizing]
+published: 2026-12-21
+updated: 2026-12-21
+variables:
+  - { id: Q, label: Gas flow at reference conditions, family: flow, unit: m3h, default: 5000, min: 0, help: 'Standard or normal volume flow, not the actual volume in the pipe. Choose the matching reference temperature below.' }
+  - id: N9
+    label: Reference temperature of that flow (at 1.013 bar)
+    default: 26
+    options:
+      - { label: '15 °C or 60 °F (Sm³/h, scfm)', value: 26 }
+      - { label: '0 °C (Nm³/h)', value: 24.6 }
+  - { id: p1, label: Inlet pressure (absolute), family: pressure, unit: bar, imperialUnit: psi, default: 11, min: 0, help: 'Gauge pressure plus atmospheric pressure, about 1.013 bar or 14.7 psi at sea level.' }
+  - { id: p2, label: Outlet pressure (absolute), family: pressure, unit: bar, imperialUnit: psi, default: 8, min: 0 }
+  - { id: T, label: Inlet gas temperature, family: temperature, unit: C, imperialUnit: F, default: 25, min: 0 }
+  - { id: M, label: Molar mass of the gas, suffix: g/mol, default: 17.38, min: 0.1, help: 'Air 28.96, nitrogen 28.01, CO₂ 44.01. For natural gas multiply the specific gravity by 28.96.' }
+  - { id: k, label: Specific heat ratio k (Cp/Cv), default: 1.31, min: 1, help: '1.40 for air and nitrogen, about 1.3 for natural gas and CO₂.' }
+  - { id: Z, label: Compressibility factor Z at inlet, default: 1, min: 0.1 }
+  - { id: xT, label: Pressure drop ratio factor xT of the valve, default: 0.72, min: 0.01, max: 1, help: 'From the valve data sheet. Typical: globe 0.72, eccentric plug 0.60, butterfly 0.35, segmented ball 0.30.' }
+  - { id: CvR, label: Rated Cv of the valve you are considering, default: 45, min: 0.0001 }
+  - { id: x, label: Pressure drop ratio x, decimals: 4 }
+  - { id: xc, label: Choking ratio (k ÷ 1.4) × xT, decimals: 4 }
+  - { id: Y, label: Expansion factor Y, decimals: 4 }
+  - { id: Kv, label: Required Kv, suffix: m³/h, decimals: 2 }
+  - { id: Cv, label: Required Cv, suffix: US gpm, decimals: 2 }
+  - { id: pc, label: Outlet pressure where flow chokes (absolute), family: pressure, unit: bar, imperialUnit: psi, decimals: 2 }
+  - id: ld
+    label: Share of the rated Cv in use
+    suffix: '%'
+    decimals: 1
+    bands:
+      - { max: 85, label: 'The valve has capacity in reserve', color: '#16a34a' }
+      - { max: 100, label: 'Close to fully open at this flow, little margin', color: '#ca8a04' }
+      - { max: 1e12, label: 'Too small: the valve cannot pass this flow', color: '#dc2626' }
+  - id: st
+    label: Choked (1) or not (0)
+    decimals: 0
+    bands:
+      - { max: 0.5, label: 'Not choked: outlet pressure still affects flow', color: '#16a34a' }
+      - { max: 1, label: 'Choked: lowering the outlet pressure adds no flow', color: '#ea580c' }
+equations:
+  - x = (p1 - p2) / p1
+  - xc = k / 1.4 * xT
+  - Y = 1 - min(x, xc) / (3 * xc)
+  - Kv = Q * 3600 / (N9 * p1 / 1000 * Y) * sqrt(M * T * Z / min(x, xc))
+  - Cv = 1.156 * Kv
+  - pc = p1 * (1 - xc)
+  - ld = Cv / CvR * 100
+  - st = 1 - step(xc - x)
+chart: { x: p2, y: Cv, from: 1, to: 10.5 }
+faq:
+  - q: Can I use this calculator for steam?
+    a: "Only as an approximation. The equation treats the gas as ideal apart from Z, and steam near saturation is better sized by mass flow with the real inlet density from steam tables. Use the valve maker's steam sizing for a purchase decision."
+  - q: Where do I find xT for my valve?
+    a: "In the manufacturer's flow coefficient table, listed against valve size, trim and opening. It changes with travel, so read it at the opening where you expect to run, then recalculate once."
+related: [engineering/control-valve-kv-cv, engineering/valve-authority, engineering/gas-flow-correction, engineering/mmscfd-converter, chemistry/gas-density, engineering/cavitation-index-calculator]
+---
+
+## Past the choke point, a lower outlet pressure buys no flow
+
+![Line chart of natural gas flow through one Kv 27.9 valve against outlet pressure with the inlet at 11 bar absolute, for xT of 0.72, 0.55 and 0.35, each curve turning flat once the gas chokes](/charts/gas-control-valve-flow-vs-outlet-pressure.svg)
+
+Read the chart from right to left. The inlet stays at 11 bar absolute while the outlet pressure falls. Flow climbs steeply at first, then each curve bends and goes flat. That flat part is choked flow: the gas has reached its limiting velocity inside the trim, and nothing downstream can pull more through.
+
+All three curves have the same Kv. What separates them is x<sub>T</sub>, the pressure drop ratio at which the valve chokes on air. The globe valve with flow to open tops out at 6,056 m³/h, the butterfly at only 4,223 m³/h. Two valves with equal Kv are not equal on gas.
+
+## Sizing a natural gas letdown from 11 to 8 bar
+
+The defaults describe a gas train that needs 5,000 m³/h (measured at 15 °C and 1.013 bar) of natural gas at 25 °C, with M = 17.38 g/mol and k = 1.31, the composition Fisher uses in its sizing example. The candidate is a globe valve with a contoured plug, x<sub>T</sub> = 0.72 and a rated Cv of 45.
+
+1. Pressure drop ratio: x = (11 − 8) ÷ 11 = **0.2727**.
+2. Choking ratio: (1.31 ÷ 1.4) × 0.72 = **0.6737**. Since x is smaller, the valve is not choked.
+3. Expansion factor: Y = 1 − 0.2727 ÷ (3 × 0.6737) = **0.8651**.
+4. Kv = 5,000 ÷ (26.0 × 1100 kPa × 0.8651) × √(17.38 × 298.15 × 1 ÷ 0.2727) = **27.86**.
+5. Cv = 1.156 × 27.86 = **32.20**, or **71.6%** of the rated 45.
+
+The choke point sits at 11 × (1 − 0.6737) = **3.59 bar absolute**, far below the 8 bar outlet. Mass flow is about 3,675 kg/h.
+
+## The equation and its two limits
+
+<p class="formula">K<sub>v</sub> = Q ÷ (N<sub>9</sub> p<sub>1</sub> Y) × √(M T<sub>1</sub> Z ÷ x) &nbsp;&nbsp; Y = 1 − x ÷ (3 F<sub>γ</sub> x<sub>T</sub>) &nbsp;&nbsp; F<sub>γ</sub> = k ÷ 1.40</p>
+
+With p<sub>1</sub> in kPa and T<sub>1</sub> in kelvin, IEC 60534-2-1 gives N<sub>9</sub> = 26.0 for a flow stated at 15 °C and 24.6 for one stated at 0 °C. Y corrects for the density the gas loses as it expands. The standard sets two limits: x in the equation never goes above F<sub>γ</sub> x<sub>T</sub>, and Y therefore never falls below 0.667. The factor F<sub>γ</sub> is there because x<sub>T</sub> is measured with air, whose k is 1.40.
+
+We checked the calculator against two published examples. The IEC's CO₂ case (3,800 m³/h, 680 to 310 kPa) gives a Kv of 62.7 before fittings, the same as the standard. Fisher's choked natural gas case (6 million scfh from 214.7 psia) gives a Cv of 1,515 against Fisher's 1,515; the small gap is rounding in N<sub>9</sub>.
+
+## Same duty, five valve styles
+
+Typical x<sub>T</sub> values from IEC 60534-2-1 Table 2, with the Kv and Cv each style needs for the 5,000 m³/h duty:
+
+| Valve style | x<sub>T</sub> | Chokes below | Kv / Cv, outlet 8 bar | Kv / Cv, outlet 2 bar |
+|---|---|---|---|---|
+| Globe, contoured plug, flow to open | 0.72 | 3.59 bar | 27.9 / 32.2 | 23.0 / 26.6 |
+| Eccentric spherical plug, flow to open | 0.60 | 4.82 bar | 28.8 / 33.2 | 25.2 / 29.1 |
+| Globe, contoured plug, flow to close | 0.55 | 5.34 bar | 29.3 / 33.8 | 26.3 / 30.4 |
+| Butterfly, swing-through, 70° open | 0.35 | 7.40 bar | 33.4 / 38.6 | 33.0 / 38.1 |
+| Segmented ball | 0.30 | 7.91 bar | 35.6 / 41.2 | 35.6 / 41.2 |
+
+At a modest drop to 8 bar the styles differ by only 28% from best to worst. At 2 bar all of them are choked, and the segmented ball needs 1.55 times the Kv of the globe valve. A rotary valve has a large Kv for its size, so it can still win, but only after the comparison is made with its own x<sub>T</sub>.
+
+## What input slips do to the answer
+
+| Slip, with everything else at the defaults | Kv | Error |
+|---|---|---|
+| Gauge pressures typed as absolute | 29.7 | +6.6% |
+| Expansion factor Y left out | 24.1 | −13.5% |
+| Flow is really Nm³/h (0 °C) but entered as 15 °C | 27.9 instead of 29.4 | −5.4% |
+| Molar mass of air used for natural gas | 36.0 | +29.1% |
+
+The gauge pressure slip oversizes the valve and grows worse at low pressure. The two negative rows are the dangerous ones, because they leave the valve too small.
+
+## Before you order the valve
+
+- Size at the maximum flow with the lowest inlet pressure, then repeat for minimum flow. The [basic requirements for control valve sizing](https://www.instrumentationblog.in/control-valve-sizing-basic-requirements/) cover the cases to collect.
+- Read x<sub>T</sub> from the maker's table at the expected opening, not from the typical list above. The IEC equation covers x<sub>T</sub> up to 0.84.
+- Add the piping factor if the valve is smaller than the line. In the IEC's CO₂ example, reducers raise the result from 62.7 to 72.2, which is 15% more. This calculator assumes a line size valve.
+- Check Z for heavy or high pressure gas. ISA notes that Z = 1.0 is usually enough, yet its CO₂ example with Z = 0.70 comes out about 20% too large when Z is ignored.
+- If the result is choked, ask the maker for a noise prediction before fixing the trim.

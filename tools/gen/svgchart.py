@@ -96,3 +96,32 @@ def ruler(name, title, lo, hi, den, value, mark, mark_label, value_label):
     o.append('</svg>')
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, name + '.svg'), 'w').write('\n'.join(o))
+
+
+def scatter_panels(name, title, panels, xlabel, ylabel, xlim, ylim, xticks, yticks):
+    """2 x 2 grid of scatter plots on shared scales, each with its own straight line.
+    panels: four of (heading, [(x, y), ...], slope, intercept)."""
+    w, h, gx, gy = 285, 165, 60, 52
+    x0, x1 = xlim
+    y0, y1 = ylim
+    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13">',
+         '<rect width="720" height="510" fill="#fff"/>',
+         f'<text x="62" y="24" font-size="15" font-weight="600" fill="#111">{title}</text>']
+    for i, (head, pts, m, c) in enumerate(panels):
+        ox, oy = 62 + (i % 2) * (w + gx), 62 + (i // 2) * (h + gy)
+        X = lambda x: ox + (x - x0) / (x1 - x0) * w
+        Y = lambda y: oy + h - (y - y0) / (y1 - y0) * h
+        o.append(f'<text x="{ox}" y="{oy - 8}" font-weight="600" fill="#333">{head}</text>')
+        for v in yticks:
+            o.append(f'<line x1="{ox}" x2="{ox + w}" y1="{_f(Y(v))}" y2="{_f(Y(v))}" stroke="#e5e7eb"/>')
+            o.append(f'<text x="{ox - 7}" y="{_f(Y(v) + 4)}" text-anchor="end" fill="#555" font-size="12">{_lab(v)}</text>')
+        for v in xticks:
+            o.append(f'<text x="{_f(X(v))}" y="{oy + h + 16}" text-anchor="middle" fill="#555" font-size="12">{_lab(v)}</text>')
+        o.append(f'<line x1="{_f(X(x0))}" x2="{_f(X(x1))}" y1="{_f(Y(m * x0 + c))}" y2="{_f(Y(m * x1 + c))}" stroke="#ea580c" stroke-width="2"/>')
+        for x, y in pts:
+            o.append(f'<circle cx="{_f(X(x))}" cy="{_f(Y(y))}" r="4.5" fill="#2563eb" fill-opacity=".8"/>')
+        o.append(f'<rect x="{ox}" y="{oy}" width="{w}" height="{h}" fill="none" stroke="#cbd5e1"/>')
+    o.append(f'<text x="377" y="496" text-anchor="middle" fill="#333">{xlabel}</text>')
+    o.append(f'<text transform="translate(18,252) rotate(-90)" text-anchor="middle" fill="#333">{ylabel}</text></svg>')
+    os.makedirs(OUT, exist_ok=True)
+    open(os.path.join(OUT, name + '.svg'), 'w').write('\n'.join(o))

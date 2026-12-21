@@ -1,0 +1,123 @@
+---
+title: Correlation Coefficient Calculator (Pearson r and p-value)
+description: Paste x and y pairs to get the Pearson correlation coefficient, r squared, Spearman rank correlation, t statistic, p-value and best fit line.
+category: statistics
+intro: "The correlation coefficient measures how closely two sets of numbers follow a straight line, from minus 1 through 0 to plus 1. This correlation coefficient calculator takes x and y pairs pasted straight from a spreadsheet and returns Pearson r, r squared, Spearman rank correlation, the p-value and the best fit line.\n\nStudents use it for homework and lab reports, and analysts and engineers use it to check whether two measured variables move together before building a model on them."
+keywords: [correlation coefficient calculator, pearson correlation calculator, r value calculator, r squared calculator, spearman correlation, correlation p-value, coefficient of determination, critical value of r]
+published: 2026-12-21
+updated: 2026-12-21
+dataset:
+  label: Your data as x y pairs (x first, then its y)
+  default: '10 8.04, 8 6.95, 13 7.58, 9 8.81, 11 8.33, 14 9.96, 6 7.24, 4 4.26, 12 10.84, 7 4.82, 5 5.68'
+  placeholder: 'e.g. 1 2.1, 2 3.9, 3 6.2'
+  help: 'Copy two columns from a spreadsheet and paste them here, x in the left column and y in the right. At least 3 pairs are needed, and the count of numbers must be even.'
+variables:
+  - { id: r, label: Pearson correlation coefficient r, decimals: 4 }
+  - { id: r2, label: Coefficient of determination r², decimals: 4 }
+  - { id: rho, label: Spearman rank correlation, decimals: 4 }
+  - { id: n, label: Number of pairs n }
+  - { id: t, label: t statistic (n − 2 degrees of freedom), decimals: 3 }
+  - id: p
+    label: Two sided p-value for r
+    decimals: 5
+    bands:
+      - { max: 0.05, label: 'Significant at the 5% level', color: '#16a34a' }
+      - { max: 1, label: 'Not significant at the 5% level', color: '#ea580c' }
+  - { id: m, label: Slope of the best fit line, decimals: 4 }
+  - { id: c, label: Intercept of the best fit line, decimals: 4 }
+  - { id: cov, label: Sample covariance, decimals: 4 }
+equations:
+  - r = data_r
+  - r2 = r^2
+  - rho = data_rho
+  - n = data_pairs
+  - t = r * sqrt((n - 2) / max(1 - r^2, 0.000000000000001))
+  - p = 2 * (1 - tcdf(abs(t), n - 2))
+  - m = data_slope
+  - c = data_icept
+  - cov = data_cov
+faq:
+  - q: Why is my result blank?
+    a: "Either the count of numbers is odd, so one x has no y, or there are fewer than 3 pairs, or one column is constant. When every x or every y is the same there is no spread to correlate and r is undefined."
+  - q: Does it matter which column is x?
+    a: "Not for r, r², Spearman or the p-value, which are the same either way round. The slope and intercept do change, because the line predicts y from x."
+related: [statistics/p-value, statistics/standard-deviation, statistics/sum-of-squares, statistics/one-sample-t-test, statistics/two-sample-t-test, math/slope]
+---
+
+## How is r worked out from the pairs?
+
+Compare each point with the averages. If x and y tend to be above their means together, the products of the deviations are positive and r is positive. Dividing by the spread of both columns removes the units.
+
+<p class="formula">r = Σ(x − x̄)(y − ȳ) ÷ √( Σ(x − x̄)² × Σ(y − ȳ)² ) &nbsp;&nbsp; t = r √(n − 2) ÷ √(1 − r²)</p>
+
+The calculator opens with 11 pairs from Anscombe's quartet, a teaching data set we return to below. The means are x̄ = 9 and ȳ = 7.5009.
+
+- Σ(x − x̄)² = 110, Σ(y − ȳ)² = 41.2727 and Σ(x − x̄)(y − ȳ) = 55.01
+- r = 55.01 ÷ √(110 × 41.2727) = **0.8164**, so r² = **0.6665**
+- t = 0.8164 × √9 ÷ √(1 − 0.6665) = **4.241** with 9 degrees of freedom, and the two sided p-value is **0.00217**
+- Slope = 55.01 ÷ 110 = **0.5001**, intercept = 7.5009 − 0.5001 × 9 = **3.0001**
+
+An r² of 0.67 means the fitted line accounts for 67% of the variation in y within this sample.
+
+## Is 0.8 a strong correlation?
+
+It depends on whose scale you use. A 2018 guide by Haldun Akoglu in the Turkish Journal of Emergency Medicine sets three published scales side by side, and they disagree:
+
+| Size of r | Psychology (Dancey and Reidy) | Politics (Quinnipiac) | Medicine (Chan) |
+|---|---|---|---|
+| 0.9 | Strong | Very strong | Very strong |
+| 0.7 | Strong | Very strong | Moderate |
+| 0.5 | Moderate | Strong | Fair |
+| 0.3 | Weak | Moderate | Fair |
+| 0.1 | Weak | Negligible | Poor |
+
+The same guide says there are no absolute rules. Report the number itself with n, and add a label only if you name the scale.
+
+## How many pairs before r can be trusted?
+
+![Line chart of the smallest correlation coefficient that is significant at the 5% and 1% levels against the number of pairs from 4 to 60, with the example of r = 0.816 at 11 pairs above both curves](/charts/critical-correlation-coefficient-vs-pairs.svg)
+
+Random numbers can line up by luck, and with few pairs they often do. Anything under a curve is within reach of chance at that level. With 5 pairs even r = 0.85 fails the 5% test. The curves then drop quickly, which brings the opposite problem: in a big sample a tiny r passes.
+
+| Pairs n | r needed at 5% | r needed at 1% | Variation explained at the 5% limit |
+|---|---|---|---|
+| 5 | 0.878 | 0.959 | 77% |
+| 8 | 0.707 | 0.834 | 50% |
+| 11 | 0.602 | 0.735 | 36% |
+| 20 | 0.444 | 0.561 | 20% |
+| 30 | 0.361 | 0.463 | 13% |
+| 50 | 0.279 | 0.361 | 8% |
+| 100 | 0.197 | 0.256 | 4% |
+
+At 100 pairs a correlation can be significant while explaining only 4% of the variation. Significant means unlikely to be zero. It does not mean useful.
+
+The test has conditions, listed in OpenStax Introductory Statistics: a linear relationship, y values spread normally and evenly about the line, independent errors and a random sample.
+
+## What can r not see?
+
+![Four scatter plots with the same fitted line and r of 0.816: ordinary scatter, a curve, a line with one outlier, and a vertical stack with one far point](/charts/anscombe-quartet-same-correlation.svg)
+
+These are Anscombe's four sets. MathWorld lists the same mean of x (9), nearly the same mean of y (7.50) and the same fitted line, y = 3 + 0.5x, for all of them. Only the plots reveal that three of the four break the idea of a line with random scatter.
+
+| Data | Pearson r | Spearman | What the plot shows |
+|---|---|---|---|
+| Set 1 | 0.8164 | 0.8182 | Straight line with ordinary scatter |
+| Set 2 | 0.8162 | 0.6909 | Smooth curve, not a line |
+| Set 3 | 0.8163 | 0.9909 | Exact looking line plus one outlier |
+| Set 4 | 0.8165 | 0.5000 | No trend, one far point sets the line |
+
+Spearman replaces values by ranks, so a single wild reading counts less. In set 3 it is 0.991 against a Pearson r of 0.816. Remove that one point and r jumps above 0.9999. A gap between the two measures is a cheap hint to go and look at the plot.
+
+The reverse also holds: a high r does not prove an instrument is linear. [Sensor linearity](https://www.instrumentationblog.in/what-is-sensor-linearity/) is judged by the largest deviation from the line, and r averages that away.
+
+## Which number should you report?
+
+| Your question | Use | Watch for |
+|---|---|---|
+| Do x and y rise together along a line? | Pearson r with n | Curves and outliers |
+| How much of y does the line explain? | r² | It says nothing about cause |
+| Do they rise together, line or not? | Spearman | Many tied values |
+| Could this be luck? | p-value | Large n makes tiny r significant |
+| How much does y change per unit of x? | Slope | Do not extend past your data |
+
+Whatever you report, plot the pairs first. And correlation alone does not show that x causes y.

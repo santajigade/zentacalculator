@@ -61,7 +61,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Bourdon gauge accuracy class error (ib) (pressure-gauge-accuracy-calculator)
 
 ## Engineering — Valves, pumps & compressors
-- [ ] Control valve sizing for gas (Cg / Cv)
+- [x] Control valve sizing for gas (Cg / Cv)
 - [ ] Control valve sizing for steam
 - [x] Valve authority
 - [x] Cavitation index (σ) / choked flow
@@ -311,7 +311,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] t-test (one sample, two sample)
 - [x] Chi-square test (2x2 test of independence)
 - [ ] Linear regression (least squares)
-- [ ] Correlation coefficient
+- [x] Correlation coefficient
 - [x] Variance (exists: standard-deviation)
 - [x] Mean absolute deviation
 - [ ] Percentile / percentile rank

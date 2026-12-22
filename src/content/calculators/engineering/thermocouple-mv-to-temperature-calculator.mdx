@@ -1,0 +1,97 @@
+---
+title: Thermocouple mV to Temperature Calculator (Type K)
+description: Convert a Type K thermocouple millivolt reading to temperature with the NIST ITS-90 polynomials, including cold junction compensation.
+category: engineering
+intro: "A thermocouple only reports the temperature difference between its two junctions, as a few millivolts. This thermocouple mV to temperature calculator adds the voltage of the cold junction, then converts the total with the NIST ITS-90 Type K polynomials, the same ones behind the printed tables.\n\nInstrument technicians use it to check a transmitter or PLC reading against a millivolt measurement at the terminals, and students use it to see why [cold junction compensation](https://www.instrumentationblog.in/cold-junction-compensation-in-thermocouple/) matters."
+keywords: [thermocouple mv to temperature calculator, type k thermocouple mv to temperature, thermocouple millivolt to temperature, type k thermocouple table, cold junction compensation calculator, nist its-90 thermocouple polynomial, thermocouple voltage to temperature]
+published: 2026-12-22
+updated: 2026-12-22
+variables:
+  - { id: Em, label: Measured thermocouple voltage, family: voltage, unit: mV, default: 16, help: 'The voltage at the instrument terminals, where the thermocouple or its extension wire meets copper. It can be negative if the hot junction is colder than the terminals.' }
+  - { id: Tcj, label: Cold junction (terminal) temperature, family: temperature, unit: C, imperialUnit: F, default: 25, help: 'The temperature of the terminals where the thermocouple wires end. 0 °C means an ice bath reference.' }
+  - { id: Ecj, label: Voltage the cold junction would add (from 0 °C), family: voltage, unit: mV, decimals: 4 }
+  - { id: Et, label: Total voltage referred to 0 °C, family: voltage, unit: mV, decimals: 4 }
+  - { id: T, label: Hot junction temperature, family: temperature, unit: C, imperialUnit: F, decimals: 2 }
+  - { id: T0, label: Reading without cold junction compensation, family: temperature, unit: C, imperialUnit: F, decimals: 2 }
+  - { id: dT, label: Error if the cold junction is ignored, family: tempdiff, unit: K, imperialUnit: F, decimals: 2 }
+equations:
+  - Ecj = step((Tcj - 273.15)) * ((-17.60041369 + (Tcj - 273.15) * (38.92120498 + (Tcj - 273.15) * (0.01855877003 + (Tcj - 273.15) * (-9.945759287e-05 + (Tcj - 273.15) * (3.184094572e-07 + (Tcj - 273.15) * (-5.607284489e-10 + (Tcj - 273.15) * (5.607505906e-13 + (Tcj - 273.15) * (-3.202072e-16 + (Tcj - 273.15) * (9.715114715e-20 + (Tcj - 273.15) * (-1.210472127e-23)))))))))) + 118.598 * exp(-0.000118343 * ((Tcj - 273.15) - 126.969)^2)) / 1e6 + (1 - step((Tcj - 273.15))) * (0 + (Tcj - 273.15) * (39.45012802 + (Tcj - 273.15) * (0.0236223736 + (Tcj - 273.15) * (-0.0003285890678 + (Tcj - 273.15) * (-4.990482878e-06 + (Tcj - 273.15) * (-6.750905917e-08 + (Tcj - 273.15) * (-5.741032743e-10 + (Tcj - 273.15) * (-3.108887289e-12 + (Tcj - 273.15) * (-1.045160937e-14 + (Tcj - 273.15) * (-1.988926688e-17 + (Tcj - 273.15) * (-1.632269749e-20))))))))))) / 1e6
+  - Et = Em + Ecj
+  - T = 273.15 + (1 - step((Et * 1000))) * (0 + (Et * 1000) * (25.173462 + (Et * 1000) * (-1.1662878 + (Et * 1000) * (-1.0833638 + (Et * 1000) * (-0.8977354 + (Et * 1000) * (-0.37342377 + (Et * 1000) * (-0.086632643 + (Et * 1000) * (-0.010450598 + (Et * 1000) * (-0.00051920577))))))))) + step((Et * 1000)) * (1 - step((Et * 1000) - 20.644)) * (0 + (Et * 1000) * (25.08355 + (Et * 1000) * (0.07860106 + (Et * 1000) * (-0.2503131 + (Et * 1000) * (0.0831527 + (Et * 1000) * (-0.01228034 + (Et * 1000) * (0.0009804036 + (Et * 1000) * (-4.41303e-05 + (Et * 1000) * (1.057734e-06 + (Et * 1000) * (-1.052755e-08)))))))))) + step((Et * 1000) - 20.644) * (-131.8058 + (Et * 1000) * (48.30222 + (Et * 1000) * (-1.646031 + (Et * 1000) * (0.05464731 + (Et * 1000) * (-0.0009650715 + (Et * 1000) * (8.802193e-06 + (Et * 1000) * (-3.11081e-08)))))))
+  - T0 = 273.15 + (1 - step((Em * 1000))) * (0 + (Em * 1000) * (25.173462 + (Em * 1000) * (-1.1662878 + (Em * 1000) * (-1.0833638 + (Em * 1000) * (-0.8977354 + (Em * 1000) * (-0.37342377 + (Em * 1000) * (-0.086632643 + (Em * 1000) * (-0.010450598 + (Em * 1000) * (-0.00051920577))))))))) + step((Em * 1000)) * (1 - step((Em * 1000) - 20.644)) * (0 + (Em * 1000) * (25.08355 + (Em * 1000) * (0.07860106 + (Em * 1000) * (-0.2503131 + (Em * 1000) * (0.0831527 + (Em * 1000) * (-0.01228034 + (Em * 1000) * (0.0009804036 + (Em * 1000) * (-4.41303e-05 + (Em * 1000) * (1.057734e-06 + (Em * 1000) * (-1.052755e-08)))))))))) + step((Em * 1000) - 20.644) * (-131.8058 + (Em * 1000) * (48.30222 + (Em * 1000) * (-1.646031 + (Em * 1000) * (0.05464731 + (Em * 1000) * (-0.0009650715 + (Em * 1000) * (8.802193e-06 + (Em * 1000) * (-3.11081e-08)))))))
+  - dT = T - T0
+chart: { x: Em, y: T, from: -5, to: 54 }
+faq:
+  - q: Does it work for Type J, T or other thermocouples?
+    a: "No. Each type has its own alloy pair and its own NIST polynomials, so a Type K conversion applied to a Type J voltage gives the wrong temperature. Use this page only for Type K (chromel and alumel)."
+  - q: My meter already compensates the cold junction. What should I enter?
+    a: "If the meter shows a temperature, it has done the whole job. If you measured raw millivolts with an ordinary multimeter, there is no compensation in that number, so enter the terminal temperature as the cold junction."
+related: [electronics/thermocouple-amplifier-gain-calculator, engineering/pt100-resistance, engineering/rtd-lead-wire-error, engineering/4-20ma-scaling, engineering/sensor-response-time, math/linear-interpolation]
+---
+
+## Type K millivolts at common temperatures
+
+Every number below comes from the NIST ITS-90 reference function for Type K, with the cold junction at 0 °C. The third column is the slope of the curve, the Seebeck coefficient, in microvolts per degree.
+
+| Temperature (°C) | EMF (mV) | Sensitivity (µV/°C) |
+|---|---|---|
+| −200 | −5.891 | 15.3 |
+| −100 | −3.554 | 30.5 |
+| −40 | −1.527 | 36.7 |
+| 0 | 0.000 | 39.5 |
+| 25 | 1.000 | 40.5 |
+| 100 | 4.096 | 41.4 |
+| 200 | 8.138 | 40.0 |
+| 300 | 12.209 | 41.4 |
+| 400 | 16.397 | 42.2 |
+| 500 | 20.644 | 42.6 |
+| 600 | 24.905 | 42.5 |
+| 800 | 33.275 | 41.0 |
+| 1000 | 41.276 | 39.0 |
+| 1200 | 48.838 | 36.5 |
+| 1372 | 54.886 | 33.9 |
+
+These values match the range limits NIST prints with its inverse polynomials: −5.891 mV at −200 °C, 20.644 mV at 500 °C and 54.886 mV at 1372 °C. If your reading falls outside −5.891 to 54.886 mV, it is outside what the Type K functions cover and the result is not valid.
+
+![Line chart of the Type K Seebeck coefficient from −200 to 1372 °C, rising from about 15 µV/°C at −200 °C to about 42 µV/°C between 400 and 600 °C, then falling to about 34 µV/°C at 1372 °C](/charts/type-k-thermocouple-sensitivity.svg)
+
+The sensitivity is anything but constant. It peaks near 527 °C at 42.6 µV/°C, has a small dip around 200 °C, and drops to 33.9 µV/°C at the top of the range. Below zero it falls away steeply, which is why a millivolt of error costs far more degrees at −200 °C than at 500 °C.
+
+## A straight line is not good enough
+
+A tempting shortcut is to divide the millivolts by one fixed slope. The chart uses the chord from 0 to 1000 °C, 41.28 µV/°C, which is exact at both ends.
+
+![Line chart of the error made by converting Type K millivolts with one fixed slope of 41.28 µV/°C, from 0 to 1200 °C, with the error swinging from about −4 °C near 285 °C to about +6 °C near 770 °C and growing fast above 1000 °C, with the IEC 60584 class 2 tolerance band drawn for comparison](/charts/type-k-thermocouple-linear-conversion-error.svg)
+
+Between the two exact points the shortcut reads 4.2 °C low near 285 °C and 6.3 °C high near 770 °C, and past 1000 °C it falls away, to −16.8 °C at 1200 °C. Compare that with the sensor itself: TC Direct's table for IEC 60584-1 gives a class 2 Type K tolerance of ±2.5 °C up to 333 °C and ±0.0075 × |t| above it, and class 1 is ±1.5 °C up to 375 °C. The straight line breaks the class 2 limit at 72 of the 201 points we checked between 0 and 1000 °C, so the arithmetic alone could be the largest error in the loop. Removing that error is the job of the polynomials.
+
+## Reading 16.000 mV with the terminals at 25 °C
+
+The defaults describe a common bench check: a multimeter across the thermocouple terminals shows 16.000 mV, and the terminal block sits at 25 °C.
+
+1. Voltage the cold junction hides: E(25 °C) = **1.0002 mV**, from the forward reference function.
+2. Total voltage as if the cold junction were at 0 °C: 16.000 + 1.0002 = **17.0002 mV**.
+3. That total falls in NIST's 0 to 20.644 mV band, so the second inverse polynomial applies and gives **414.27 °C**.
+
+Reading the 16.000 mV directly would give 390.59 °C, which is 23.68 °C low. The error is close to the terminal temperature itself, a little less because the curve is steeper at 414 °C than at 25 °C. Note that you add voltages, not degrees.
+
+## The two polynomials behind the result
+
+<p class="formula">E = Σ c<sub>i</sub> t<sup>i</sup> + a<sub>0</sub> e<sup>a<sub>1</sub>(t − 126.9686)²</sup> &nbsp;&nbsp; t = Σ d<sub>i</sub> E<sup>i</sup></p>
+
+The first, the reference function, turns a temperature into millivolts. For Type K above 0 °C it carries an extra exponential term. NIST lists coefficients c<sub>0</sub> to c<sub>10</sub> for −270 to 0 °C and c<sub>0</sub> to c<sub>9</sub> for 0 to 1372 °C. The calculator uses it only for the cold junction.
+
+The second, the inverse function, turns the total millivolts back into temperature. NIST gives it in three bands, −5.891 to 0 mV, 0 to 20.644 mV and 20.644 to 54.886 mV, each a polynomial of order 8 or 9. It is an approximation of the reference function, accurate to within −0.05 to +0.06 °C by NIST's own figures. We fed every tenth of a degree from −200 to 1372 °C through both functions and the largest round trip error was 0.054 °C.
+
+## Small slips, large errors at 414 °C
+
+Each row changes one thing in the worked example and shows what the instrument would then report against the true 414.27 °C.
+
+| What went wrong | Reported | Error |
+|---|---|---|
+| Cold junction ignored (reading the 16.000 mV alone) | 390.6 °C | −23.7 °C |
+| Copper wire from a junction box at 40 °C, CJC at 25 °C | 399.8 °C | −14.5 °C |
+| Cold junction sensor reading 3 °C high | 417.1 °C | +2.9 °C |
+| Fixed 40.5 µV/°C slope instead of the NIST curve | 419.9 °C | +5.6 °C |
+
+For scale, the class 2 tolerance at this temperature is ±3.1 °C. The junction box case is the one that hides best: the cold junction is wherever the thermocouple alloy ends, so plain copper run from a warm box moves it away from the compensating sensor. Run [thermocouple extension wire](https://www.instrumentationblog.in/thermocouple-extension-wire/) of the matching type all the way to the instrument, and [check the polarity](https://www.instrumentationblog.in/thermocouple-polarity-identification/) at each joint, because a reversed pair of extension leads at a warm box adds its own error.

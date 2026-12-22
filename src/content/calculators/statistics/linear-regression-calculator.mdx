@@ -1,0 +1,125 @@
+---
+title: Linear Regression Calculator (Least Squares Line)
+description: Paste x and y pairs to fit a least squares line. Get slope, intercept, r squared, standard errors, and confidence and prediction intervals.
+category: statistics
+intro: "Linear regression fits the straight line that keeps the squared vertical gaps from the points as small as possible. This linear regression calculator takes x and y pairs pasted from a spreadsheet and returns the slope, intercept and r squared, their standard errors, and a predicted y with its confidence and prediction intervals.\n\nStudents check homework with it, and engineers and analysts use it to build calibration lines and to see how far they can trust a prediction."
+keywords: [linear regression calculator, least squares regression line calculator, line of best fit calculator, regression equation calculator, prediction interval calculator, standard error of slope, confidence interval regression, simple linear regression]
+published: 2026-12-22
+updated: 2026-12-22
+dataset:
+  label: Your data as x y pairs (x first, then its y)
+  default: '65 175, 67 133, 71 185, 71 163, 66 126, 75 198, 67 153, 70 163, 71 159, 69 151, 69 159'
+  placeholder: 'e.g. 1 2.1, 2 3.9, 3 6.2'
+  help: 'Copy two columns from a spreadsheet and paste them here, x in the left column and y in the right. At least 3 pairs are needed, and the count of numbers must be even.'
+variables:
+  - { id: x0, label: x value to predict y at, default: 73 }
+  - id: cl
+    label: Confidence level
+    default: 0.95
+    options:
+      - { label: '90%', value: 0.9 }
+      - { label: '95%', value: 0.95 }
+      - { label: '99%', value: 0.99 }
+  - { id: m, label: Slope b, decimals: 6 }
+  - { id: c, label: Intercept a, decimals: 6 }
+  - { id: r2, label: Coefficient of determination r², decimals: 4 }
+  - { id: n, label: Number of pairs n }
+  - { id: se, label: Residual standard error s, decimals: 4 }
+  - { id: sm, label: Standard error of the slope, decimals: 4 }
+  - { id: sc, label: Standard error of the intercept, decimals: 4 }
+  - { id: tc, label: Critical t value (n − 2 degrees of freedom), decimals: 4 }
+  - { id: mlo, label: "Slope, lower confidence limit", decimals: 4 }
+  - { id: mhi, label: "Slope, upper confidence limit", decimals: 4 }
+  - { id: yh, label: Predicted y at x, decimals: 4 }
+  - { id: cil, label: "Mean y at x, lower confidence limit", decimals: 3 }
+  - { id: cih, label: "Mean y at x, upper confidence limit", decimals: 3 }
+  - { id: pil, label: "One new y at x, lower prediction limit", decimals: 3 }
+  - { id: pih, label: "One new y at x, upper prediction limit", decimals: 3 }
+  - id: ext
+    label: x inside the range of your data (0) or outside (1)
+    decimals: 0
+    bands:
+      - { max: 0.5, label: 'Inside the data: interpolation', color: '#16a34a' }
+      - { max: 1e12, label: 'Outside the data: extrapolation, treat with care', color: '#ea580c' }
+equations:
+  - m = data_slope
+  - c = data_icept
+  - r2 = data_sxy^2 / (data_sxx * data_syy)
+  - n = data_pairs
+  - se = sqrt((data_syy - m * data_sxy) / (n - 2))
+  - sm = se / sqrt(data_sxx)
+  - sc = se * sqrt(1 / n + data_xbar^2 / data_sxx)
+  - tc = tinv(1 - (1 - cl) / 2, n - 2)
+  - mlo = m - tc * sm
+  - mhi = m + tc * sm
+  - yh = c + m * x0
+  - cil = yh - tc * se * sqrt(1 / n + (x0 - data_xbar)^2 / data_sxx)
+  - cih = yh + tc * se * sqrt(1 / n + (x0 - data_xbar)^2 / data_sxx)
+  - pil = yh - tc * se * sqrt(1 + 1 / n + (x0 - data_xbar)^2 / data_sxx)
+  - pih = yh + tc * se * sqrt(1 + 1 / n + (x0 - data_xbar)^2 / data_sxx)
+  - ext = step(data_xmin - x0) + step(x0 - data_xmax)
+faq:
+  - q: Can I force the line through the origin?
+    a: "Not here. This calculator always fits an intercept. Forcing a = 0 is only sensible when theory says y must be zero at x = 0, and then the slope, r² and intervals follow different formulas."
+related: [statistics/correlation-coefficient-calculator, statistics/sum-of-squares, statistics/standard-deviation, statistics/p-value, math/slope, math/linear-interpolation]
+---
+
+## The least squares line in three sums
+
+Everything comes from three sums of deviations from the means x̄ and ȳ: S<sub>xx</sub> = Σ(x − x̄)², S<sub>yy</sub> = Σ(y − ȳ)² and S<sub>xy</sub> = Σ(x − x̄)(y − ȳ).
+
+<p class="formula">b = S<sub>xy</sub> ÷ S<sub>xx</sub> &nbsp;&nbsp; a = ȳ − b x̄ &nbsp;&nbsp; s = √((S<sub>yy</sub> − b S<sub>xy</sub>) ÷ (n − 2)) &nbsp;&nbsp; SE(b) = s ÷ √S<sub>xx</sub></p>
+
+The default data are the 11 students in OpenStax Introductory Statistics (Example 12.6): third exam score out of 80 as x, final exam score out of 200 as y.
+
+- x̄ = 69.1818, ȳ = 160.4545, S<sub>xx</sub> = 81.6364, S<sub>yy</sub> = 4326.7273, S<sub>xy</sub> = 394.0909
+- Slope b = 394.0909 ÷ 81.6364 = **4.827394**
+- Intercept a = 160.4545 − 4.827394 × 69.1818 = **−173.513363**
+- r² = 394.0909² ÷ (81.6364 × 4326.7273) = **0.4397**
+- Residual sum of squares = 4326.7273 − 4.827394 × 394.0909 = 2424.30, so s = √(2424.30 ÷ 9) = **16.4124**
+- SE(b) = 16.4124 ÷ √81.6364 = **1.8165**. With t = 2.2622 for 9 degrees of freedom, the 95% interval for the slope is **0.72 to 8.94**.
+
+These match OpenStax, which reports y = −173.51 + 4.83x, r² = 0.4397 and s = 16.41237711. Each extra point on the third exam goes with 4.83 more final exam points on average, but the slope interval is wide because 11 students is a small sample.
+
+## Why the prediction band is wider than the confidence band
+
+At x = 73 the line gives 178.89. OpenStax gets 179.08 because it plugs in the rounded coefficients, −173.51 + 4.83 × 73. Rounding the slope to two decimals moves the answer by 0.19 points here, so keep the full precision when you predict.
+
+A predicted value needs a range. Penn State's STAT 501 gives two, which differ only by a "1 +" under the square root:
+
+<p class="formula">ŷ ± t s √(1/n + (x<sub>0</sub> − x̄)² ÷ S<sub>xx</sub>) for the mean y &nbsp;&nbsp; ŷ ± t s √(1 + 1/n + (x<sub>0</sub> − x̄)² ÷ S<sub>xx</sub>) for one new y</p>
+
+The confidence interval answers "where is the average final score of all students who scored x<sub>0</sub>?" The prediction interval answers "where will one more student's score fall?" The second adds the scatter of individuals, s², so it can never shrink below about ±t × s however much data you collect.
+
+![Scatter plot of the 11 exam score pairs with the fitted line, a narrow 95% confidence band that pinches at the mean of x and widens outward, and a much wider 95% prediction band, drawn from x = 55 to 85 with the data range from 65 to 75 marked](/charts/linear-regression-confidence-prediction-bands.svg)
+
+Both bands are narrowest at x̄ = 69.18 and flare outward, slowly inside the data and quickly beyond it. The 95% limits at a few x values:
+
+| x | Predicted y | 95% confidence interval (mean y) | 95% prediction interval (one y) |
+|---|---|---|---|
+| 60 (outside the data) | 116.1 | 76.8 to 155.5 | 62.0 to 170.2 |
+| 65 (inside the data) | 140.3 | 119.8 to 160.8 | 97.9 to 182.7 |
+| 69.18 (mean of x) | 160.5 | 149.3 to 171.6 | 121.7 to 199.2 |
+| 73 (inside the data) | 178.9 | 159.6 to 198.2 | 137.1 to 220.7 |
+| 75 (inside the data) | 188.5 | 162.1 to 214.9 | 143.0 to 234.1 |
+| 80 (outside the data) | 212.7 | 166.8 to 258.5 | 153.7 to 271.7 |
+| 90 (outside the data) | 261.0 | 174.7 to 347.2 | 167.0 to 354.9 |
+
+The confidence interval is 22.4 points wide at the mean of x and 172.5 points wide at x = 90. OpenStax warns against predicting at 50 or 90 here, since the data only run from 65 to 75; at x = 90 the line even predicts more than the 200 points the exam allows. The calculator flags any x outside your data for that reason.
+
+## Residuals show what the summary numbers hide
+
+A residual is a point's vertical distance from the line, y − ŷ. Plot them against x before you trust s, r² or any interval.
+
+![Residual plot of the 11 exam score points against x with the zero line and dashed lines at plus and minus two residual standard errors, showing one point at x = 65 well above +2s](/charts/linear-regression-residual-plot.svg)
+
+The student who scored 65 on the third exam and 175 on the final sits 34.7 points above the line, 2.1 times s. Refit without that point and the slope rises from 4.83 to 7.39, r² from 0.44 to 0.83, and s falls from 16.4 to 9.3. One student out of eleven shifts every number, which is a reason to check that point, not a licence to delete it.
+
+## When a straight line fit is the wrong tool
+
+- **Curved residuals.** A U shape or an arch in the residual plot means the relationship bends. Transform a variable or fit a curve instead.
+- **A fan shape.** If residuals spread wider as x grows, s is not one number and the intervals are too narrow at one end. STAT 501 notes that the prediction interval depends strongly on normally distributed errors.
+- **x measured with large error.** Least squares assumes the error sits in y. For a calibration, put the reference standard on x and the instrument under test on y.
+- **Prediction beyond the data.** Inside the range of x you interpolate; outside it you are assuming the line keeps going.
+
+If the residuals look like random scatter of even width, report the line with its standard errors and the interval that matches your question, usually at 95%, the level the NIST/SEMATECH e-Handbook says is most often chosen.

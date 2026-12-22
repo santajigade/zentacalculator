@@ -15,7 +15,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     h1: 'Engineering calculators',
     intro: 'Free online engineering calculators for process, instrumentation and mechanical engineers. Scale a **4–20 mA** signal, size an **orifice plate** or **control valve**, work out **pipe pressure drop**, convert **tank level to volume** or check a **Pt100** reading — every calculator solves for any value you leave blank and shows the formula and steps. For in-depth articles on field instruments, see [Instrumentation Blog](' + IB + '/).',
     groups: [
-      { name: 'Instrumentation & signals', ids: ['4-20ma-scaling', 'loop-resistance', 'pt100-resistance', 'dp-flow-square-root', 'flow-meter-k-factor', 'instrument-accuracy', 'turndown-ratio', 'rtd-lead-wire-error', 'signal-converter', 'plc-analog-scaling', 'low-flow-cutoff', 'sensor-response-time', 'pressure-gauge-accuracy-calculator', 'pressure-gauge-range-calculator'] },
+      { name: 'Instrumentation & signals', ids: ['4-20ma-scaling', 'loop-resistance', 'pt100-resistance', 'dp-flow-square-root', 'flow-meter-k-factor', 'instrument-accuracy', 'turndown-ratio', 'rtd-lead-wire-error', 'signal-converter', 'plc-analog-scaling', 'low-flow-cutoff', 'sensor-response-time', 'pressure-gauge-accuracy-calculator', 'pressure-gauge-range-calculator', 'thermocouple-mv-to-temperature-calculator'] },
       { name: 'Calibration', ids: ['calibration-error', 'five-point-calibration'] },
       { name: 'Process control & PID tuning', ids: ['ziegler-nichols-pid-tuning', 'lambda-tuning', 'fopdt-step-test'] },
       { name: 'Flow measurement', ids: ['orifice-flow', 'venturi-flow', 'pitot-tube-velocity', 'weir-flow', 'mass-flow-rate', 'gas-flow-correction', 'pipe-flow-velocity', 'reynolds-number', 'rotameter-correction', 'vortex-shedding-frequency', 'flow-nozzle-calculator', 'parshall-flume-calculator', 'mmscfd-converter'] },
@@ -162,7 +162,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Descriptive statistics', ids: ['mean-median-mode', 'standard-deviation', 'quartiles', 'coefficient-of-variation', 'geometric-mean', 'sum-of-squares', 'standard-error', 'mean-absolute-deviation-calculator'] },
       { name: 'Distributions', ids: ['z-score', 'normal-distribution', 'empirical-rule', 'binomial-probability', 'poisson-probability', 'exponential-distribution', 'uniform-distribution', 'geometric-distribution', 'hypergeometric-distribution'] },
       { name: 'Hypothesis tests & p-values', ids: ['one-sample-t-test', 'two-sample-t-test', 'p-value', 'chi-square-test'] },
-      { name: 'Correlation & regression', ids: ['correlation-coefficient-calculator'] },
+      { name: 'Correlation & regression', ids: ['correlation-coefficient-calculator', 'linear-regression-calculator'] },
       { name: 'Inference & surveys', ids: ['confidence-interval', 'margin-of-error', 'sample-size', 'relative-risk'] },
       { name: 'Probability & counting', ids: ['probability', 'odds-probability', 'permutations', 'combinations', 'bayes-theorem', 'expected-value', 'birthday-paradox'] },
       { name: 'Quality & measurement', ids: ['process-capability', 'control-chart', 'six-sigma', 'measurement-uncertainty'] },

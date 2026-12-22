@@ -15,8 +15,9 @@ def _lab(v):
     return f'{v:g}' if abs(v) < 1e4 else f'{v:,.0f}'
 
 
-def line_chart(name, title, xlabel, ylabel, series, xticks, yticks, xlim=None, ylim=None, notes=(), legend_xy=(86, 70), legend_row=False, xlabels=None, ylabels=None):
-    """xlabels / ylabels: optional {tick: text} to label x or y ticks (for example a log scale).
+def line_chart(name, title, xlabel, ylabel, series, xticks, yticks, xlim=None, ylim=None, notes=(), legend_xy=(86, 70), legend_row=False, xlabels=None, ylabels=None, dots=(), colors=None):
+    """dots: optional [(x, y), ...] drawn as small markers (data points under fitted curves).
+    xlabels / ylabels: optional {tick: text} to label x or y ticks (for example a log scale).
     series: list of (label, [(x, y), ...]); notes: list of ('hline'|'vline', value, text) or ('point', x, y, text)."""
     xs = [p[0] for _, pts in series for p in pts]
     ys = [p[1] for _, pts in series for p in pts]
@@ -48,9 +49,15 @@ def line_chart(name, title, xlabel, ylabel, series, xticks, yticks, xlim=None, y
             x, y, txt = a
             o.append(f'<circle cx="{_f(X(x))}" cy="{_f(Y(y))}" r="5" fill="#111"/>')
             o.append(f'<text x="{_f(X(x) + 9)}" y="{_f(Y(y) - 8)}" fill="#111" font-size="12">{txt}</text>')
+    for x, y in dots:
+        o.append(f'<circle cx="{_f(X(x))}" cy="{_f(Y(y))}" r="4.5" fill="#111" fill-opacity=".75"/>')
     lx, ly = legend_xy
+    k = -1
     for i, (lab, pts) in enumerate(series):
-        c = COLORS[i % len(COLORS)]
+        c = colors[i] if colors else COLORS[i % len(COLORS)]
+        if colors:  # explicit colours: legend rows only for labelled series, no gaps
+            k += 1 if lab else 0
+            i = k
         pts = [(x, y) for x, y in pts if y0 - 1e-9 <= y <= y1 + 1e-9]
         o.append(f'<polyline fill="none" stroke="{c}" stroke-width="2.5" stroke-linejoin="round" points="' +
                  ' '.join(f'{_f(X(x))},{_f(Y(y))}' for x, y in pts) + '"/>')

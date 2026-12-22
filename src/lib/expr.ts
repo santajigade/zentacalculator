@@ -59,6 +59,13 @@ function tcdf(t: number, v: number): number {
   const p = 0.5 * ibeta(v / 2, 0.5, v / (v + t * t));
   return t > 0 ? 1 - p : p;
 }
+// Inverse of tcdf: the t with P(T <= t) = p (bisection, for confidence and prediction intervals)
+function tinv(p: number, v: number): number {
+  if (!(v > 0) || !(p > 0 && p < 1)) return NaN;
+  let lo = -1e3, hi = 1e3;
+  for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (tcdf(m, v) < p) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
 
 
 // Calendar helpers on day numbers (days since 1970-01-01, UTC)
@@ -94,7 +101,7 @@ const FUNCS: Record<string, (...a: number[]) => number> = {
   gamma, fact: (n) => gamma(n + 1),
   nCr: (n, k) => (k < 0 || k > n ? 0 : Number.isInteger(n) && Number.isInteger(k) ? exactComb(n, k) : Math.exp(lnGamma(n + 1) - lnGamma(k + 1) - lnGamma(n - k + 1))),
   nPr: (n, k) => (k < 0 || k > n ? 0 : Number.isInteger(n) && Number.isInteger(k) ? exactPerm(n, k) : Math.exp(lnGamma(n + 1) - lnGamma(n - k + 1))),
-  erf, normcdf: (z) => 0.5 * (1 + erf(z / Math.SQRT2)), tcdf,
+  erf, normcdf: (z) => 0.5 * (1 + erf(z / Math.SQRT2)), tcdf, tinv,
   yearsBetween, monthsBetween, workdays,
   weekday: (d) => (((Math.floor(d) + 4) % 7) + 7) % 7, // 0 = Sunday (days since 1970-01-01)
   gcd: (a, b) => { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) [a, b] = [b, a % b]; return a; },

@@ -58,7 +58,8 @@ export function pairStats(xs: number[]): Record<string, number> {
   const n = xs.length / 2;
   if (!Number.isInteger(n) || n < 3) return {};
   const x = xs.filter((_, i) => i % 2 === 0), y = xs.filter((_, i) => i % 2 === 1);
-  const s = sums(x, y), out: Record<string, number> = { data_pairs: n, data_cov: s.sxy / (n - 1) };
+  const s = sums(x, y), out: Record<string, number> = { data_pairs: n, data_cov: s.sxy / (n - 1),
+    data_xbar: s.mx, data_ybar: s.my, data_sxx: s.sxx, data_syy: s.syy, data_sxy: s.sxy, data_xmin: Math.min(...x), data_xmax: Math.max(...x) };
   if (s.sxx > 0) { out.data_slope = s.sxy / s.sxx; out.data_icept = s.my - out.data_slope * s.mx; }
   if (s.sxx > 0 && s.syy > 0) { out.data_r = corr(s); out.data_rho = corr(sums(ranks(x), ranks(y))); }
   return out;

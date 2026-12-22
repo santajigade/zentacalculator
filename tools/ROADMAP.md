@@ -7,7 +7,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 
 ## Engineering — Instrumentation & signals
 - [x] RTD lead wire error (2/3/4-wire) (ib)
-- [ ] Thermocouple mV ↔ °C (Type K, J, T — NIST polynomials) (ib)
+- [x] Thermocouple mV ↔ °C (Type K, J, T, NIST polynomials) (ib) (Type K done: thermocouple-mv-to-temperature-calculator; J and T still open)
 - [ ] Pt1000 / Ni1000 / Cu10 resistance tables
 - [ ] HART loop minimum resistance check (ib)
 - [ ] Transmitter re-ranging / turndown accuracy
@@ -310,7 +310,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 ## Statistics
 - [x] t-test (one sample, two sample)
 - [x] Chi-square test (2x2 test of independence)
-- [ ] Linear regression (least squares)
+- [x] Linear regression (least squares)
 - [x] Correlation coefficient
 - [x] Variance (exists: standard-deviation)
 - [x] Mean absolute deviation

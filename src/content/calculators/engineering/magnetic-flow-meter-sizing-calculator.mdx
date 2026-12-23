@@ -1,0 +1,106 @@
+---
+title: Magnetic Flow Meter Sizing Calculator (Magmeter Velocity)
+description: Size a magmeter from flow rate and bore. Get the velocity in the meter, the bore range for your velocity window and the flow span of the chosen size.
+category: engineering
+intro: "A magnetic flow meter measures the voltage induced in a conductive liquid as it moves through a magnetic field, so what it really sees is velocity. This magnetic flow meter sizing calculator turns your flow rate and meter bore into the velocity in the meter, and shows the bore range that keeps the flow inside a chosen velocity window.\n\nInstrument engineers use it when a line size meter would run too slowly, as explained in [magmeter sizing and installation](https://www.instrumentationblog.in/magnetic-flow-meter-sizing-installation/)."
+keywords: [magnetic flow meter sizing calculator, magmeter sizing, mag meter sizing, electromagnetic flow meter sizing, magmeter velocity, flow meter velocity range, magmeter size selection, slurry magmeter velocity]
+published: 2026-12-23
+updated: 2026-12-23
+variables:
+  - { id: Q, label: Flow rate, family: flow, unit: m3h, imperialUnit: gpm, default: 30, min: 0 }
+  - { id: D, label: Meter bore (inner diameter), family: length, unit: mm, imperialUnit: in, default: 150, min: 0 }
+  - { id: vlo, label: Lowest velocity you accept, family: velocity, unit: ms, imperialUnit: fts, default: 0.6, min: 0 }
+  - { id: vhi, label: Highest velocity you accept, family: velocity, unit: ms, imperialUnit: fts, default: 6.1, min: 0 }
+  - { id: v, label: Velocity in the meter, family: velocity, unit: ms, imperialUnit: fts }
+  - id: fl
+    label: Velocity check (−1 too slow, 0 inside, 1 too fast)
+    decimals: 0
+    bands:
+      - { max: -0.5, label: 'Below the window: consider a smaller meter', color: '#ea580c' }
+      - { max: 0.5, label: 'Inside the velocity window', color: '#16a34a' }
+      - { max: 1e12, label: 'Above the window: consider a larger meter', color: '#dc2626' }
+  - { id: dmin, label: Smallest bore for this flow (at the highest velocity), family: length, unit: mm, imperialUnit: in }
+  - { id: dmax, label: Largest bore for this flow (at the lowest velocity), family: length, unit: mm, imperialUnit: in }
+  - { id: qlo, label: Flow at the lowest velocity in this bore, family: flow, unit: m3h, imperialUnit: gpm }
+  - { id: qhi, label: Flow at the highest velocity in this bore, family: flow, unit: m3h, imperialUnit: gpm }
+equations:
+  - v = 4 * Q / (pi * D^2)
+  - fl = step(v - vhi) - step(vlo - v)
+  - dmin = sqrt(4 * Q / (pi * vhi))
+  - dmax = sqrt(4 * Q / (pi * vlo))
+  - qlo = vlo * pi * D^2 / 4
+  - qhi = vhi * pi * D^2 / 4
+chart: { x: D, y: v, from: 40, to: 300 }
+faq:
+  - q: Does the meter bore equal the nominal pipe size?
+    a: "Close, but not exactly. The liner and the meter design set the real bore, so take it from the data sheet for a final check. Nominal size is fine for a first pass."
+  - q: Does a magmeter work on any liquid?
+    a: "Only on conductive ones. Each design has a minimum conductivity in its data sheet; ABB's small FXL5000, for example, needs at least 50 µS/cm."
+related: [engineering/pipe-flow-velocity, engineering/turndown-ratio, engineering/low-flow-cutoff, engineering/flow-meter-k-factor, engineering/4-20ma-scaling, conversion/flow-rate-converter]
+---
+
+## A 150 mm line that runs too slow for its meter
+
+A water treatment plant doses 30 m³/h through a 150 mm line, and the first idea is a line size magmeter. Before ordering, work out how fast the liquid will move through the meter, because the electrode signal grows with velocity, not with flow.
+
+- Bore area: π × 0.150² ÷ 4 = 0.01767 m²
+- Flow: 30 m³/h ÷ 3600 = 0.00833 m³/s
+- Velocity in a DN 150 meter: 0.00833 ÷ 0.01767 = **0.472 m/s**
+
+Emerson's Rosemount 8700M data sheet gives 0.6 to 6.1 m/s as the preferred velocity range for ordinary liquid service, and at 0.47 m/s this flow sits below it. The meter would still read, but in the slow end of its range, where any fixed zero offset is a bigger share of the reading.
+
+The calculator then turns the window around and asks which bores keep 30 m³/h inside it:
+
+- Smallest bore (at 6.1 m/s): √(4 × 0.00833 ÷ (π × 6.1)) = **41.7 mm**
+- Largest bore (at 0.6 m/s): √(4 × 0.00833 ÷ (π × 0.6)) = **133.0 mm**
+
+A DN 100 meter with reducers puts the same flow at **1.06 m/s**, comfortably inside. In that bore the window covers 17.0 to 172 m³/h, against 38 to 388 m³/h for the line size meter, so the smaller meter also leaves room for the flow to fall later. Emerson's sizing note says it may be necessary to select a sensor larger or smaller than the adjacent piping for exactly this reason.
+
+## The one equation behind magmeter sizing
+
+<p class="formula">v = 4 Q ÷ (π D²) &nbsp;&nbsp; D = √(4 Q ÷ (π v))</p>
+
+Q is the volumetric flow in m³/s, D the meter bore in m and v the average velocity in m/s. Halving the bore makes the velocity four times higher, which is why one size step changes the picture so much. The working principle in [how an electromagnetic flow meter works](https://www.instrumentationblog.in/electromagnetic-flow-meter-working-principle/) explains why the signal follows velocity: the induced voltage is proportional to the field strength, the electrode spacing and the average velocity.
+
+![Line chart of the average velocity of 30 m³/h in a magmeter against bore from 35 to 210 mm, falling steeply from about 8.7 m/s at 35 mm to 0.27 m/s at 200 mm, with dashed lines at 6.1, 3.1, 0.9 and 0.6 m/s and points marking DN 100 at 1.06 m/s and DN 150 at 0.47 m/s](/charts/magmeter-velocity-vs-bore-30-m3h.svg)
+
+The curve shows how narrow the useful band of sizes is for one flow. Read across from a velocity limit to the curve and down to the bore axis: everything between 42 and 133 mm suits clean water, while the abrasive slurry band between the two middle lines covers a much shorter stretch of the curve.
+
+## Velocity of 30 m³/h across common sizes
+
+The table checks each nominal size against the three liquid service windows in Emerson's sizing table, using the nominal size as the bore.
+
+| Meter size | Velocity (m/s) | Clean liquid, 0.6 to 6.1 m/s | Abrasive slurry, 0.9 to 3.1 m/s | Non-abrasive slurry, 1.5 to 4.6 m/s |
+|---|---|---|---|---|
+| DN 25 | 16.98 | too fast | too fast | too fast |
+| DN 40 | 6.63 | too fast | too fast | too fast |
+| DN 50 | 4.24 | inside | too fast | inside |
+| DN 65 | 2.51 | inside | inside | inside |
+| DN 80 | 1.66 | inside | inside | inside |
+| DN 100 | 1.06 | inside | inside | too slow |
+| DN 125 | 0.68 | inside | too slow | too slow |
+| DN 150 | 0.47 | too slow | too slow | too slow |
+| DN 200 | 0.27 | too slow | too slow | too slow |
+
+## Slurries narrow the window
+
+The same data sheet sets tighter windows for slurries, with an abrasive slurry ceiling of only 3.1 m/s. For 30 m³/h that leaves:
+
+| Service | Velocity window (m/s) | Bore range for 30 m³/h | Standard sizes that fit |
+|---|---|---|---|
+| Preferred service (clean liquids) | 0.6 to 6.1 | 42 to 133 mm | DN 50, DN 65, DN 80, DN 100, DN 125 |
+| Abrasive slurries | 0.9 to 3.1 | 59 to 109 mm | DN 65, DN 80, DN 100 |
+| Non-abrasive slurries | 1.5 to 4.6 | 48 to 84 mm | DN 50, DN 65, DN 80 |
+
+So a lime or sand slurry at this flow points to a DN 65 to DN 100 meter, and a 150 mm meter would run at less than a third of the slurry minimum. Emerson adds that operation outside these guidelines may also give acceptable performance, so treat the windows as sizing targets rather than hard limits; the full measuring range of the 8700M runs from 0 to 12 m/s.
+
+## Choosing the size
+
+| What the calculator shows | What to do |
+|---|---|
+| Velocity below the window at the normal flow | Try one or two sizes smaller with concentric reducers, and check the extra pressure drop the pump can afford |
+| Velocity inside the window at normal flow, but the minimum flow falls below it | Size for the minimum flow you must measure well; the maximum usually still fits |
+| Velocity above the window | Go one size larger, especially on abrasive slurry where wear grows with speed |
+| Line size meter already inside the window | Keep line size and avoid reducers |
+
+When you do reduce, keep the change in diameter modest; ABB's FXL5000 data sheet asks for the diameter difference at the transition to be kept to a minimum. On plastic or lined pipe, check the earthing too: [grounding rings for magnetic flow meters](https://www.instrumentationblog.in/magnetic-flow-meter-grounding-rings/) covers when they are needed.

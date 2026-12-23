@@ -3,10 +3,40 @@ export function parseList(text: string): number[] {
   return (text.match(/-?\d*\.?\d+(?:[eE][-+]?\d+)?/g) ?? []).map(Number).filter(Number.isFinite);
 }
 
+// The sorted list of the latest listStats call, read by the pctl / prank / below functions of expr.ts.
+export const SORTED: { s: number[] } = { s: [] };
+
+// p-th quantile (p as a fraction) by Hyndman and Fan method 6 (NIST, Excel PERCENTILE.EXC, clamped) or 7 (Excel PERCENTILE.INC, R default)
+export function quantile(s: number[], p: number, m: number): number {
+  const n = s.length;
+  if (!n) return NaN;
+  if (n === 1) return s[0];
+  let h = Math.round(m) === 6 ? (n + 1) * p : (n - 1) * p + 1; // 1-based position
+  h = Math.min(n, Math.max(1, h));
+  const k = Math.floor(h), d = h - k;
+  return k >= n ? s[n - 1] : s[k - 1] + d * (s[k] - s[k - 1]);
+}
+
+// Inverse of quantile: the fraction p at which value x sits (ties take the middle of their run)
+export function rankOf(s: number[], x: number, m: number): number {
+  const n = s.length;
+  if (n < 2) return NaN;
+  let h: number;
+  if (x <= s[0]) h = 1;
+  else if (x >= s[n - 1]) h = n;
+  else {
+    let lo = 0; while (s[lo + 1] <= x) lo++; // s[lo] <= x < s[lo + 1]
+    if (s[lo] === x) { let a = lo; while (a > 0 && s[a - 1] === x) a--; h = (a + lo) / 2 + 1; }
+    else h = lo + 1 + (x - s[lo]) / (s[lo + 1] - s[lo]);
+  }
+  return Math.round(m) === 6 ? h / (n + 1) : (h - 1) / (n - 1);
+}
+
 export function listStats(xs: number[]): Record<string, number> {
   const n = xs.length;
   if (!n) return {};
   const s = [...xs].sort((a, b) => a - b);
+  SORTED.s = s;
   const sum = xs.reduce((a, b) => a + b, 0);
   const mean = sum / n;
   const ss = xs.reduce((a, x) => a + (x - mean) ** 2, 0);
@@ -24,6 +54,7 @@ export function listStats(xs: number[]): Record<string, number> {
     data_q1: q(0.25), data_q3: q(0.75),
     data_varp: ss / n, data_sdp: Math.sqrt(ss / n),
     data_sumsq: xs.reduce((a, x) => a + x * x, 0),
+    data_key: s.reduce((a, x, i) => a + x * (i + 1.618), 0), // changes whenever the sorted list changes, so results recompute
   };
   if (n > 1) { out.data_var = ss / (n - 1); out.data_sd = Math.sqrt(ss / (n - 1)); }
   out.data_mad = xs.reduce((a, x) => a + Math.abs(x - mean), 0) / n; // mean absolute deviation about the mean (Excel AVEDEV)

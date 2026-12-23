@@ -18,7 +18,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Instrumentation & signals', ids: ['4-20ma-scaling', 'loop-resistance', 'pt100-resistance', 'dp-flow-square-root', 'flow-meter-k-factor', 'instrument-accuracy', 'turndown-ratio', 'rtd-lead-wire-error', 'signal-converter', 'plc-analog-scaling', 'low-flow-cutoff', 'sensor-response-time', 'pressure-gauge-accuracy-calculator', 'pressure-gauge-range-calculator', 'thermocouple-mv-to-temperature-calculator'] },
       { name: 'Calibration', ids: ['calibration-error', 'five-point-calibration'] },
       { name: 'Process control & PID tuning', ids: ['ziegler-nichols-pid-tuning', 'lambda-tuning', 'fopdt-step-test'] },
-      { name: 'Flow measurement', ids: ['orifice-flow', 'venturi-flow', 'pitot-tube-velocity', 'weir-flow', 'mass-flow-rate', 'gas-flow-correction', 'pipe-flow-velocity', 'reynolds-number', 'rotameter-correction', 'vortex-shedding-frequency', 'flow-nozzle-calculator', 'parshall-flume-calculator', 'mmscfd-converter'] },
+      { name: 'Flow measurement', ids: ['orifice-flow', 'venturi-flow', 'pitot-tube-velocity', 'weir-flow', 'mass-flow-rate', 'gas-flow-correction', 'pipe-flow-velocity', 'reynolds-number', 'rotameter-correction', 'vortex-shedding-frequency', 'flow-nozzle-calculator', 'parshall-flume-calculator', 'mmscfd-converter', 'magnetic-flow-meter-sizing-calculator'] },
       { name: 'Pipe & open-channel hydraulics', ids: ['hazen-williams', 'minor-losses', 'manning-equation'] },
       { name: 'Pressure, level & tanks', ids: ['hydrostatic-pressure', 'dp-level-range', 'ultrasonic-level', 'vertical-tank-volume', 'horizontal-tank-volume', 'spherical-tank-volume', 'absolute-gauge-pressure', 'manometer', 'barlow-formula', 'darcy-weisbach-head-loss', 'water-hammer', 'api-gravity', 'cone-bottom-tank-volume', 'tank-drain-time', 'interface-level', 'bubbler-level', 'dished-end-tank-volume-calculator'] },
       { name: 'Pressure vessels & testing', ids: ['pressure-vessel-thickness', 'hydrostatic-test-pressure'] },
@@ -159,7 +159,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     h1: 'Statistics calculators',
     intro: 'Free online statistics and probability calculators. Paste a data set to get the **mean, median, mode**, **standard deviation** and **quartiles**, find **z-scores** and **normal distribution** probabilities, calculate **confidence intervals**, **margin of error** and **sample size**, and work out **binomial**, **Poisson**, **permutation** and **combination** problems.',
     groups: [
-      { name: 'Descriptive statistics', ids: ['mean-median-mode', 'standard-deviation', 'quartiles', 'coefficient-of-variation', 'geometric-mean', 'sum-of-squares', 'standard-error', 'mean-absolute-deviation-calculator'] },
+      { name: 'Descriptive statistics', ids: ['mean-median-mode', 'standard-deviation', 'quartiles', 'coefficient-of-variation', 'geometric-mean', 'sum-of-squares', 'standard-error', 'mean-absolute-deviation-calculator', 'percentile-calculator'] },
       { name: 'Distributions', ids: ['z-score', 'normal-distribution', 'empirical-rule', 'binomial-probability', 'poisson-probability', 'exponential-distribution', 'uniform-distribution', 'geometric-distribution', 'hypergeometric-distribution'] },
       { name: 'Hypothesis tests & p-values', ids: ['one-sample-t-test', 'two-sample-t-test', 'p-value', 'chi-square-test'] },
       { name: 'Correlation & regression', ids: ['correlation-coefficient-calculator', 'linear-regression-calculator'] },

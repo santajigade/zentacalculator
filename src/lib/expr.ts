@@ -1,6 +1,8 @@
 // Tiny, safe math-expression parser (no eval). Compiles a string like
 // "P * (1 + r/n)^(n*t)" into a function of a variable map.
 
+import { SORTED, quantile, rankOf } from './stats.ts';
+
 export type Scope = Record<string, number>;
 type Node =
   | { t: 'num'; v: number }
@@ -101,6 +103,9 @@ const FUNCS: Record<string, (...a: number[]) => number> = {
   gamma, fact: (n) => gamma(n + 1),
   nCr: (n, k) => (k < 0 || k > n ? 0 : Number.isInteger(n) && Number.isInteger(k) ? exactComb(n, k) : Math.exp(lnGamma(n + 1) - lnGamma(k + 1) - lnGamma(n - k + 1))),
   nPr: (n, k) => (k < 0 || k > n ? 0 : Number.isInteger(n) && Number.isInteger(k) ? exactPerm(n, k) : Math.exp(lnGamma(n + 1) - lnGamma(n - k + 1))),
+  // percentiles of the pasted data list (see stats.ts): p and the result of prank / below are fractions
+  pctl: (p, m) => quantile(SORTED.s, p, m), prank: (x, m) => rankOf(SORTED.s, x, m),
+  below: (x) => (SORTED.s.length ? SORTED.s.filter((v) => v < x).length / SORTED.s.length : NaN),
   erf, normcdf: (z) => 0.5 * (1 + erf(z / Math.SQRT2)), tcdf, tinv,
   yearsBetween, monthsBetween, workdays,
   weekday: (d) => (((Math.floor(d) + 4) % 7) + 7) % 7, // 0 = Sunday (days since 1970-01-01)

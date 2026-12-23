@@ -27,7 +27,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Flow nozzle flow
 - [ ] V-cone flow (ib)
 - [x] Rotameter density correction (ib)
-- [ ] Magmeter velocity & minimum conductivity
+- [x] Magmeter velocity & minimum conductivity (magnetic-flow-meter-sizing-calculator)
 - [ ] Ultrasonic transit-time flow (ib)
 - [x] Vortex shedding frequency (Strouhal)
 - [ ] Gas flow through orifice (expansibility factor)
@@ -314,7 +314,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Correlation coefficient
 - [x] Variance (exists: standard-deviation)
 - [x] Mean absolute deviation
-- [ ] Percentile / percentile rank
+- [x] Percentile / percentile rank (percentile-calculator)
 - [x] Outlier (IQR / Grubbs) (exists: quartiles)
 - [x] Expected value
 - [x] Bayes' theorem

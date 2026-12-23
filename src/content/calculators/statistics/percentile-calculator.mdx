@@ -1,0 +1,96 @@
+---
+title: Percentile Calculator (Percentile and Percentile Rank)
+description: Find any percentile of a data list, or the percentile rank of a value, with the Excel and R method or the NIST method. Paste numbers and get it.
+category: statistics
+intro: "A percentile is the value below which a given share of the data falls: the 90th percentile of test scores is the score that about nine in ten students did not beat. This percentile calculator finds any percentile of a pasted list and also works backwards, giving the percentile rank of a value.\n\nTeachers and students use it for score reports, and engineers and analysts for response times, sizes and other skewed data where the mean says little."
+keywords: [percentile calculator, percentile rank calculator, how to calculate percentile, 90th percentile calculator, percentile formula, percentile of a data set, excel percentile inc, nist percentile]
+published: 2026-12-23
+updated: 2026-12-23
+dataset:
+  label: Your data
+  default: '52, 58, 61, 64, 67, 70, 71, 73, 75, 78, 80, 83, 86, 90, 97'
+  placeholder: 'e.g. 12, 15, 9, 22, 18'
+  help: 'Paste numbers separated by commas, spaces or new lines, for example a column copied from a spreadsheet.'
+variables:
+  - { id: p, label: Percentile to find, family: percent, unit: '%', default: 90, min: 0, max: 100 }
+  - { id: x, label: Value to rank, default: 75 }
+  - id: m
+    label: Method
+    default: 7
+    options:
+      - { label: 'Method 7: Excel PERCENTILE.INC, R default', value: 7 }
+      - { label: 'Method 6: NIST handbook, (n + 1)p', value: 6 }
+  - { id: n, label: Number of values n, decimals: 0 }
+  - { id: pv, label: Percentile value, decimals: 4 }
+  - { id: pr, label: Percentile rank of the value, family: percent, unit: '%', decimals: 2 }
+  - { id: bl, label: Share of values strictly below the value, family: percent, unit: '%', decimals: 2 }
+equations:
+  - n = data_n
+  - pv = pctl(p, m)
+  - pr = prank(x, m)
+  - bl = below(x)
+chart: { x: p, y: pv, from: 0, to: 100 }
+faq:
+  - q: Is the 50th percentile the median?
+    a: "Yes. Both methods give the ordinary median at p = 50%, so the choice of method only matters away from the middle."
+  - q: Can a percentile be a number that is not in my data?
+    a: "Yes. When the position falls between two sorted values, both methods interpolate between them, so the 90th percentile here is a score nobody actually got."
+  - q: Why is the percentile rank of the largest value 100% with method 7 but not with method 6?
+    a: "Method 7 maps the smallest value to 0% and the largest to 100%. Method 6 maps them to 1 ÷ (n + 1) and n ÷ (n + 1), because it treats the sample as a draw from a larger population that has values beyond both ends."
+related: [statistics/quartiles, statistics/mean-median-mode, statistics/z-score, statistics/normal-distribution, statistics/standard-deviation, statistics/empirical-rule]
+---
+
+## Same 15 scores, two answers for each percentile
+
+The default data are 15 exam scores out of 100. Hyndman and Fan counted nine ways that statistical packages estimate a percentile, and the NIST/SEMATECH e-Handbook singles out two in everyday use: method 7, which the handbook says is used by Excel and is the default in R, and method 6, the handbook's own rule and the default in NIST's Dataplot. Here is what each gives:
+
+| Percentile | Method 7 (Excel, R) | Method 6 (NIST) | Difference |
+|---|---|---|---|
+| 5th | 56.20 | 52.00 | −4.20 |
+| 10th | 59.20 | 55.60 | −3.60 |
+| 25th | 65.50 | 64.00 | −1.50 |
+| 50th | 73.00 | 73.00 | +0.00 |
+| 75th | 81.50 | 83.00 | +1.50 |
+| 90th | 88.40 | 92.80 | +4.40 |
+| 95th | 92.10 | 97.00 | +4.90 |
+| 99th | 96.02 | 97.00 | +0.98 |
+
+The two agree exactly at the median and differ by up to 4.90 points elsewhere in this table. NIST notes that the methods give fairly similar but not identical results, particularly for small samples, and with 15 values the gap is large enough to change a reported cut-off.
+
+## How each method finds the 90th percentile
+
+Both methods sort the data, turn p into a position h along the sorted list, and interpolate between the two neighbours. They differ only in the position:
+
+<p class="formula">Method 7: h = (n − 1) p + 1 &nbsp;&nbsp; Method 6: h = (n + 1) p &nbsp;&nbsp; value = x<sub>k</sub> + d (x<sub>k+1</sub> − x<sub>k</sub>), with k = ⌊h⌋ and d = h − k</p>
+
+For p = 0.90 and n = 15, with the sorted scores 52, 58, 61, 64, 67, 70, 71, 73, 75, 78, 80, 83, 86, 90, 97:
+
+- **Method 7:** h = 14 × 0.9 + 1 = 13.6, so k = 13 and d = 0.6. The 13th and 14th values are 86 and 90, giving 86 + 0.6 × (90 − 86) = **88.40**.
+- **Method 6:** h = 16 × 0.9 = 14.4, so k = 14 and d = 0.4. The 14th and 15th values are 90 and 97, giving 90 + 0.4 × (97 − 90) = **92.80**.
+
+Method 6 lands higher because n + 1 stretches the positions outward. It also runs out of data sooner: any p above n ÷ (n + 1) = 93.75% is set to the maximum, and any p below 1 ÷ (n + 1) to the minimum, as the handbook states.
+
+![Line chart of the percentile value against p from 0 to 100% for the 15 exam scores, with method 7 and method 6 curves that cross at the median, method 6 lower below it and higher above it, and points marking the 90th percentile at 88.4 and 92.8](/charts/percentile-method-r6-vs-r7.svg)
+
+The chart shows the pattern: method 6 sits below method 7 in the lower half and above it in the upper half, and it flattens onto the minimum and maximum near both ends while method 7 reaches them only at 0% and 100%.
+
+## Checking against NIST's own example
+
+The handbook works the 90th percentile of 12 silicon wafer resistivity readings. Running those 12 numbers through the same code as this calculator gives 95.1981 ohm·cm by method 6 and 95.1957 by method 7, matching the 95.1981 and 95.1957 that NIST and Dataplot report. Paste the readings into the box above to see the same results.
+
+## Percentile rank works the other way
+
+A percentile rank answers the reverse question: given a score of 75, what share of the class is it ahead of? The calculator finds where 75 sits in the sorted list (position 9) and maps that position back through the method's rule:
+
+- **Method 7:** (9 − 1) ÷ (15 − 1) = **57.14%**
+- **Method 6:** 9 ÷ (15 + 1) = **56.25%**
+- **Strictly below:** 8 of 15 scores are lower than 75, so **53.33%**
+
+Each rank is the exact inverse of its method, so feeding 57.14% back into method 7 returns 75. The plain count is the simplest to explain to a student, while the interpolated ranks are consistent with the percentile values above. For a value between two data points, the rank is interpolated in the same way.
+
+## Which percentile to report
+
+- **Say which method you used.** A cut-off at the 90th percentile of 15 scores is 88.4 or 92.8 depending on the rule; a reader cannot reproduce it without knowing.
+- **Match the tool others will check with.** If colleagues will recompute in Excel or R, use method 7.
+- **Follow the standard if there is one.** Work that cites the NIST/SEMATECH e-Handbook uses method 6.
+- **Distrust extreme percentiles from small samples.** With 15 values, method 6 cannot estimate anything above the 93.8th percentile, and method 7 only interpolates toward the largest value. A 99th percentile needs far more data than 15 points.

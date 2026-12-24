@@ -74,7 +74,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Air compressor receiver size
 - [x] Compressed air leak cost
 - [x] Fan affinity laws & fan power
-- [ ] Safety relief valve sizing (API 520 liquid, simplified)
+- [x] Safety relief valve sizing (API 520 liquid, simplified)
 
 ## Engineering — Heat transfer & HVAC
 - [x] LMTD heat exchanger
@@ -325,7 +325,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Hypergeometric distribution
 - [x] Geometric distribution
 - [x] P-value from z / t
-- [ ] Moving average
+- [x] Moving average
 - [x] Process capability (Cp, Cpk)
 - [x] Control chart limits (X-bar, R)
 - [x] Six sigma DPMO / sigma level

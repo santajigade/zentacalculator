@@ -4,7 +4,7 @@ export function parseList(text: string): number[] {
 }
 
 // The sorted list of the latest listStats call, read by the pctl / prank / below functions of expr.ts.
-export const SORTED: { s: number[] } = { s: [] };
+export const SORTED: { s: number[]; x: number[] } = { s: [], x: [] }; // s sorted, x in the order pasted
 
 // p-th quantile (p as a fraction) by Hyndman and Fan method 6 (NIST, Excel PERCENTILE.EXC, clamped) or 7 (Excel PERCENTILE.INC, R default)
 export function quantile(s: number[], p: number, m: number): number {
@@ -32,11 +32,23 @@ export function rankOf(s: number[], x: number, m: number): number {
   return Math.round(m) === 6 ? h / (n + 1) : (h - 1) / (n - 1);
 }
 
+// Moving averages of the last k values of the list in pasted order (k rounded; NaN when k < 1 or k > n)
+export function movingAvg(x: number[], k: number, kind: 's' | 'w' | 'e'): number {
+  k = Math.round(k); const n = x.length;
+  if (!(k >= 1) || k > n) return NaN;
+  if (kind === 's') return x.slice(n - k).reduce((a, b) => a + b, 0) / k;
+  if (kind === 'w') { let s = 0; for (let i = 0; i < k; i++) s += (i + 1) * x[n - k + i]; return s / (k * (k + 1) / 2); }
+  // EMA seeded with the SMA of the first k values, then e = a x + (1 - a) e with a = 2 / (k + 1)
+  const a = 2 / (k + 1); let e = x.slice(0, k).reduce((p, b) => p + b, 0) / k;
+  for (let i = k; i < n; i++) e = a * x[i] + (1 - a) * e;
+  return e;
+}
+
 export function listStats(xs: number[]): Record<string, number> {
   const n = xs.length;
   if (!n) return {};
   const s = [...xs].sort((a, b) => a - b);
-  SORTED.s = s;
+  SORTED.s = s; SORTED.x = xs;
   const sum = xs.reduce((a, b) => a + b, 0);
   const mean = sum / n;
   const ss = xs.reduce((a, x) => a + (x - mean) ** 2, 0);
@@ -55,6 +67,8 @@ export function listStats(xs: number[]): Record<string, number> {
     data_varp: ss / n, data_sdp: Math.sqrt(ss / n),
     data_sumsq: xs.reduce((a, x) => a + x * x, 0),
     data_key: s.reduce((a, x, i) => a + x * (i + 1.618), 0), // changes whenever the sorted list changes, so results recompute
+    data_okey: xs.reduce((a, x, i) => a + x * (i + 1.618), 0), // the same for the pasted order (moving averages)
+    data_last: xs[n - 1],
   };
   if (n > 1) { out.data_var = ss / (n - 1); out.data_sd = Math.sqrt(ss / (n - 1)); }
   out.data_mad = xs.reduce((a, x) => a + Math.abs(x - mean), 0) / n; // mean absolute deviation about the mean (Excel AVEDEV)

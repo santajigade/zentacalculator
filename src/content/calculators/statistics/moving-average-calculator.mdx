@@ -1,0 +1,112 @@
+---
+title: Moving Average Calculator (SMA, WMA and EMA)
+description: Paste a series and get the latest simple, weighted and exponential moving average for any period, with the smoothing factor and how the EMA is seeded.
+category: statistics
+intro: "A moving average smooths a series by averaging a sliding window of its most recent values, so the trend shows through the day to day noise. This moving average calculator takes a pasted list in time order and returns the latest simple, linearly weighted and exponential moving averages for the period you choose.\n\nTraders use it on closing prices, analysts on weekly sales, and engineers on noisy process readings."
+keywords: [moving average calculator, simple moving average calculator, exponential moving average calculator, ema calculator, sma calculator, weighted moving average calculator, moving average formula, ema smoothing factor]
+published: 2026-12-24
+updated: 2026-12-24
+dataset:
+  label: Your series, oldest first
+  default: '48.2, 48.9, 49.5, 49.1, 50.3, 51, 50.6, 51.8, 52.4, 52, 53.1, 52.7, 51.9, 50.8, 50.2, 49.6, 50.4, 51.3, 52.6, 53.5'
+  placeholder: 'e.g. 12, 15, 9, 22, 18'
+  help: 'Paste values in time order, oldest first, separated by commas, spaces or new lines.'
+variables:
+  - { id: k, label: Period (number of values in the window), default: 5, min: 1, decimals: 0 }
+  - { id: n, label: Number of values n, decimals: 0 }
+  - { id: xl, label: Latest value }
+  - { id: s, label: Simple moving average (SMA) }
+  - { id: w, label: Weighted moving average (WMA) }
+  - { id: em, label: Exponential moving average (EMA) }
+  - { id: a, label: EMA smoothing factor α = 2 ÷ (k + 1), decimals: 4 }
+  - { id: gs, label: Latest value above the SMA, family: percent, unit: '%', decimals: 2 }
+equations:
+  - n = data_n
+  - xl = data_last
+  - s = sma(k)
+  - w = wma(k)
+  - em = ema(k)
+  - a = 2 / (k + 1)
+  - gs = xl / s - 1
+chart: { x: k, y: s, from: 1, to: 20 }
+faq:
+  - q: Why does my EMA differ from my charting app?
+    a: "Usually the seed. This calculator starts the EMA from the SMA of the first k values; some tools start from the first value instead. The table above shows the gap fading but not vanishing on a short series."
+  - q: What period should I use?
+    a: "Shorter periods follow the data closely but keep more noise; longer ones are smoother but later. Wealthsimple lists 50 and 200 days as popular for prices, and TradingView notes 12 and 26 day EMAs for MACD."
+related: [statistics/mean-median-mode, statistics/standard-deviation, statistics/linear-regression-calculator, statistics/control-chart, statistics/percentile-calculator, math/average]
+---
+
+## Twenty days, three averages
+
+The default series is 20 daily readings, oldest first. With a 5 day window the calculator returns, for day 20:
+
+- **SMA:** (49.6 + 50.4 + 51.3 + 52.6 + 53.5) ÷ 5 = **51.48**
+- **WMA:** (1 × 49.6 + 2 × 50.4 + 3 × 51.3 + 4 × 52.6 + 5 × 53.5) ÷ 15 = **52.15**
+- **EMA:** α = 2 ÷ (5 + 1) = 0.3333; yesterday's EMA was 51.411, so 0.3333 × 53.5 + 0.6667 × 51.411 = **52.11**
+
+The latest value, 53.5, is 3.92% above the SMA. All three averages sit below it because the series has climbed for four days, and each average still carries older, lower values.
+
+The last eight days side by side:
+
+| Day | Value | SMA 5 | WMA 5 | EMA 5 |
+|---|---|---|---|---|
+| 13 | 51.9 | 52.42 | 52.40 | 52.13 |
+| 14 | 50.8 | 52.10 | 51.86 | 51.69 |
+| 15 | 50.2 | 51.74 | 51.23 | 51.19 |
+| 16 | 49.6 | 51.04 | 50.51 | 50.66 |
+| 17 | 50.4 | 50.58 | 50.30 | 50.57 |
+| 18 | 51.3 | 50.46 | 50.54 | 50.82 |
+| 19 | 52.6 | 50.82 | 51.25 | 51.41 |
+| 20 | 53.5 | 51.48 | 52.15 | 52.11 |
+
+![Line chart of 20 daily values from 48.2 to 53.5 with dots, and the 5 day SMA, WMA and EMA lines from day 5, all following the rise to day 11, the dip to day 16 and the final climb, with the EMA and WMA turning before the SMA; day 20 SMA 51.48, EMA 52.11](/charts/moving-average-sma-wma-ema-5-day.svg)
+
+Follow the dip after day 11: the WMA and EMA turn down and back up sooner than the SMA, which waits until the high values have dropped out of its window.
+
+## The three formulas
+
+<p class="formula">SMA = (x<sub>t</sub> + x<sub>t−1</sub> + … + x<sub>t−k+1</sub>) ÷ k &nbsp;&nbsp; WMA = Σ i · x<sub>i</sub> ÷ (k (k + 1) ÷ 2) &nbsp;&nbsp; EMA<sub>t</sub> = α x<sub>t</sub> + (1 − α) EMA<sub>t−1</sub>, α = 2 ÷ (k + 1)</p>
+
+In the WMA the newest value gets weight k, the oldest weight 1. The EMA has no window edge at all: every past value keeps a share that shrinks by (1 − α) each period. This is the same arithmetic as a first order low pass filter, which is why an EMA on sensor data behaves like the [damping setting on a pressure transmitter](https://www.instrumentationblog.in/pressure-transmitter-damping-response-time/) or an [RC low pass filter](https://www.instrumentationblog.in/rc-low-pass-high-pass-filter/).
+
+![Line chart of the weight given to each value by age for 5 period averages: SMA flat at 0.2 for the five newest values then zero, WMA falling in a straight line from 0.33 to 0.07, EMA falling as a curve from 0.33 and never reaching zero](/charts/moving-average-weights-by-age.svg)
+
+The weight chart explains the lag. Average the age of the values, weighted as drawn, and the SMA is centred 2 periods back, the WMA 1.33 and the EMA 2. The EMA and SMA have the same centre of mass, but the EMA puts a third of its weight on the newest value, so a fresh move shows up at once.
+
+## Lag and smoothing factor by period
+
+| Period k | EMA α | SMA lag (periods) | WMA lag (periods) | EMA lag (periods) |
+|---|---|---|---|---|
+| 3 | 0.5000 | 1 | 0.67 | 1 |
+| 5 | 0.3333 | 2 | 1.33 | 2 |
+| 10 | 0.1818 | 4.5 | 3.00 | 4.5 |
+| 20 | 0.0952 | 9.5 | 6.33 | 9.5 |
+| 50 | 0.0392 | 24.5 | 16.33 | 24.5 |
+| 200 | 0.0100 | 99.5 | 66.33 | 99.5 |
+
+A 200 day SMA describes the price of about 99.5 days ago. TradingView puts it plainly: all moving averages tend to suffer from recurring lag.
+
+## How the EMA starts
+
+The EMA needs a starting value. Oracle's documentation says the first EMA is arbitrary and can be the first data value or, often, a simple moving average; Wealthsimple's worked example seeds with the SMA. This calculator uses the SMA of the first 5 values, 49.20. Seeding with the first value instead gives:
+
+| Day | EMA, seeded with SMA | EMA, seeded with first value | Difference |
+|---|---|---|---|
+| 5 | 49.200 | 49.362 | +0.1617 |
+| 6 | 49.800 | 49.908 | +0.1078 |
+| 8 | 50.644 | 50.692 | +0.0479 |
+| 10 | 51.486 | 51.508 | +0.0213 |
+| 15 | 51.192 | 51.195 | +0.0028 |
+| 20 | 52.107 | 52.108 | +0.0004 |
+
+The seed's influence shrinks by (1 − α) = 0.6667 each day, so after 15 updates a 5 day EMA has nearly forgotten it. A 20 day EMA keeps 0.905 of the old value at each step, so its seed fades far more slowly. Give an EMA at least a few times k values before trusting it.
+
+## Which average to use
+
+| You want | Use | Why |
+|---|---|---|
+| A plain, easy to check average of the last k values | SMA | Equal weights, no seed, identical in every tool |
+| A quicker reaction with a hard window | WMA | Linear weights, old values drop out after k periods |
+| The quickest reaction and a running update | EMA | One multiply per new value, no list to keep |
+| Comparison with someone else's chart | Same type, period and seed | Different seeds give different early values |

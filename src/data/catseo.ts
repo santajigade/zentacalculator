@@ -22,7 +22,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Pipe & open-channel hydraulics', ids: ['hazen-williams', 'minor-losses', 'manning-equation'] },
       { name: 'Pressure, level & tanks', ids: ['hydrostatic-pressure', 'dp-level-range', 'ultrasonic-level', 'vertical-tank-volume', 'horizontal-tank-volume', 'spherical-tank-volume', 'absolute-gauge-pressure', 'manometer', 'barlow-formula', 'darcy-weisbach-head-loss', 'water-hammer', 'api-gravity', 'cone-bottom-tank-volume', 'tank-drain-time', 'interface-level', 'bubbler-level', 'dished-end-tank-volume-calculator'] },
       { name: 'Pressure vessels & testing', ids: ['pressure-vessel-thickness', 'hydrostatic-test-pressure'] },
-      { name: 'Valves, pumps & heat', ids: ['control-valve-kv-cv', 'gas-control-valve-sizing-calculator', 'valve-authority', 'pump-power', 'npsh-available', 'pump-affinity-laws', 'pressure-to-head', 'fan-affinity-laws', 'compressor-power', 'heat-duty', 'thermal-expansion', 'air-receiver-size', 'compressed-air-leak', 'steam-consumption', 'cavitation-index-calculator', 'pump-operating-point-calculator'] },
+      { name: 'Valves, pumps & heat', ids: ['control-valve-kv-cv', 'gas-control-valve-sizing-calculator', 'valve-authority', 'pump-power', 'npsh-available', 'pump-affinity-laws', 'pressure-to-head', 'fan-affinity-laws', 'compressor-power', 'heat-duty', 'thermal-expansion', 'air-receiver-size', 'compressed-air-leak', 'steam-consumption', 'cavitation-index-calculator', 'pump-operating-point-calculator', 'relief-valve-sizing-calculator'] },
       { name: 'Boilers & combustion', ids: ['boiler-efficiency'] },
       { name: 'Heat transfer & HVAC', ids: ['lmtd', 'convection-heat-transfer', 'chiller-tonnage', 'dew-point', 'tank-heater-sizing', 'pipe-heat-loss', 'air-changes-per-hour', 'cooling-tower', 'air-conditioner-btu-calculator', 'duct-size-calculator'] },
       { name: 'Process & fluid properties', ids: ['residence-time', 'kinematic-viscosity', 'ssu-to-cst-converter', 'mass-balance'] },
@@ -159,7 +159,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     h1: 'Statistics calculators',
     intro: 'Free online statistics and probability calculators. Paste a data set to get the **mean, median, mode**, **standard deviation** and **quartiles**, find **z-scores** and **normal distribution** probabilities, calculate **confidence intervals**, **margin of error** and **sample size**, and work out **binomial**, **Poisson**, **permutation** and **combination** problems.',
     groups: [
-      { name: 'Descriptive statistics', ids: ['mean-median-mode', 'standard-deviation', 'quartiles', 'coefficient-of-variation', 'geometric-mean', 'sum-of-squares', 'standard-error', 'mean-absolute-deviation-calculator', 'percentile-calculator'] },
+      { name: 'Descriptive statistics', ids: ['mean-median-mode', 'standard-deviation', 'quartiles', 'coefficient-of-variation', 'geometric-mean', 'sum-of-squares', 'standard-error', 'mean-absolute-deviation-calculator', 'percentile-calculator', 'moving-average-calculator'] },
       { name: 'Distributions', ids: ['z-score', 'normal-distribution', 'empirical-rule', 'binomial-probability', 'poisson-probability', 'exponential-distribution', 'uniform-distribution', 'geometric-distribution', 'hypergeometric-distribution'] },
       { name: 'Hypothesis tests & p-values', ids: ['one-sample-t-test', 'two-sample-t-test', 'p-value', 'chi-square-test'] },
       { name: 'Correlation & regression', ids: ['correlation-coefficient-calculator', 'linear-regression-calculator'] },

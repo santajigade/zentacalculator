@@ -1,0 +1,142 @@
+---
+title: Relief Valve Sizing Calculator (API 520 Liquid, API 526 Orifice)
+description: Size a liquid relief valve to API 520 Part I. Get the required orifice area, relieving pressure and the API 526 letter from D to T that covers it.
+category: engineering
+intro: "A liquid relief valve must pass the full relieving flow while the pressure rises no further than the allowed overpressure. This relief valve sizing calculator applies the API 520 Part I liquid equation to find the effective orifice area, then picks the smallest API 526 orifice letter that covers it.\n\nProcess and instrument engineers use it for a first sizing pass on pump discharge, thermal and blocked outlet cases, before the vendor confirms with certified coefficients."
+keywords: [relief valve sizing calculator, psv sizing calculator, api 520 liquid relief valve sizing, prv sizing, safety relief valve sizing, api 526 orifice letter, relief valve orifice area, liquid relief valve calculation]
+published: 2026-12-24
+updated: 2026-12-24
+variables:
+  - { id: Q, label: Required relieving flow, family: flow, unit: m3h, imperialUnit: gpm, default: 25, min: 0 }
+  - { id: rho, label: Liquid density at relieving conditions, family: density, unit: kgm3, imperialUnit: lbft3, default: 1000, min: 0 }
+  - { id: Ps, label: Set pressure (gauge), family: pressure, unit: bar, imperialUnit: psi, default: 10, min: 0 }
+  - { id: op, label: Allowable overpressure, family: percent, unit: '%', default: 10, min: 0 }
+  - { id: Pb, label: Total backpressure at the outlet (gauge), family: pressure, unit: bar, imperialUnit: psi, default: 0, min: 0 }
+  - { id: Kd, label: Discharge coefficient Kd, default: 0.65, min: 0, help: '0.65 for preliminary sizing of a relief valve, 0.62 for a rupture disk alone, or the certified value from the vendor.' }
+  - { id: Kw, label: Backpressure correction Kw, default: 1, min: 0, help: '1.0 for conventional and pilot operated valves; balanced bellows valves take a value below 1 at higher backpressure.' }
+  - { id: Kc, label: Rupture disk combination factor Kc, default: 1, min: 0, help: '1.0 with no rupture disk, 0.9 with an uncertified rupture disk upstream of the valve.' }
+  - { id: Kv, label: Viscosity correction Kv, default: 1, min: 0, help: '1.0 for water-like liquids; see the table below for viscous ones.' }
+  - { id: P1, label: Relieving pressure (gauge), family: pressure, unit: bar, imperialUnit: psi }
+  - { id: dP, label: Pressure drop across the valve, family: pressure, unit: bar, imperialUnit: psi }
+  - { id: A, label: Required effective orifice area, family: area, unit: mm2, imperialUnit: in2 }
+  - id: L
+    label: Smallest API 526 orifice letter that covers it
+    decimals: 0
+    bands:
+      - { max: 1.5, label: 'D orifice (0.110 in², 71 mm²)', color: '#16a34a' }
+      - { max: 2.5, label: 'E orifice (0.196 in², 126 mm²)', color: '#16a34a' }
+      - { max: 3.5, label: 'F orifice (0.307 in², 198 mm²)', color: '#16a34a' }
+      - { max: 4.5, label: 'G orifice (0.503 in², 325 mm²)', color: '#16a34a' }
+      - { max: 5.5, label: 'H orifice (0.785 in², 506 mm²)', color: '#16a34a' }
+      - { max: 6.5, label: 'J orifice (1.287 in², 830 mm²)', color: '#16a34a' }
+      - { max: 7.5, label: 'K orifice (1.838 in², 1186 mm²)', color: '#16a34a' }
+      - { max: 8.5, label: 'L orifice (2.853 in², 1841 mm²)', color: '#16a34a' }
+      - { max: 9.5, label: 'M orifice (3.600 in², 2323 mm²)', color: '#16a34a' }
+      - { max: 10.5, label: 'N orifice (4.340 in², 2800 mm²)', color: '#16a34a' }
+      - { max: 11.5, label: 'P orifice (6.380 in², 4116 mm²)', color: '#16a34a' }
+      - { max: 12.5, label: 'Q orifice (11.050 in², 7129 mm²)', color: '#16a34a' }
+      - { max: 13.5, label: 'R orifice (16.000 in², 10323 mm²)', color: '#16a34a' }
+      - { max: 14.5, label: 'T orifice (26.000 in², 16774 mm²)', color: '#16a34a' }
+      - { max: 1e12, label: 'Larger than a T orifice: split the flow between valves', color: '#dc2626' }
+  - { id: As, label: Effective area of that letter, family: area, unit: mm2, imperialUnit: in2 }
+  - { id: u, label: Share of the letter area needed, family: percent, unit: '%', decimals: 1 }
+equations:
+  - P1 = Ps * (1 + op)
+  - dP = P1 - Pb
+  - A = Q / (Kd * Kw * Kc * Kv) * sqrt(rho / (2 * dP))
+  - L = 1 + step(A - 7.09676e-05) + step(A - 0.00012645136) + step(A - 0.00019806412) + step(A - 0.00032451548) + step(A - 0.0005064506) + step(A - 0.00083032092) + step(A - 0.00118580408) + step(A - 0.00184064148) + step(A - 0.002322576) + step(A - 0.0027999944) + step(A - 0.0041161208) + step(A - 0.007129018) + step(A - 0.01032256) + step(A - 0.01677416)
+  - As = 7.09676e-05 + step(A - 7.09676e-05) * 5.548376e-05 + step(A - 0.00012645136) * 7.161276e-05 + step(A - 0.00019806412) * 0.00012645136 + step(A - 0.00032451548) * 0.00018193512 + step(A - 0.0005064506) * 0.00032387032 + step(A - 0.00083032092) * 0.00035548316 + step(A - 0.00118580408) * 0.0006548374 + step(A - 0.00184064148) * 0.00048193452 + step(A - 0.002322576) * 0.0004774184 + step(A - 0.0027999944) * 0.0013161264 + step(A - 0.0041161208) * 0.0030128972 + step(A - 0.007129018) * 0.003193542 + step(A - 0.01032256) * 0.0064516
+  - u = A / As
+chart: { x: Q, y: A, from: 0, to: 100 }
+faq:
+  - q: Can I use this for steam or gas?
+    a: "No. Vapours and gases use the separate critical and subcritical flow equations of API 520 Part I, with compressibility and the ratio of specific heats. This page covers liquids only."
+  - q: Is the API 526 letter area the real bore of the valve?
+    a: "No. The letters give the effective area to use with the API 520 equations and an effective Kd of 0.65. A vendor's actual area and certified coefficient are different numbers that must be used together."
+related: [engineering/control-valve-kv-cv, engineering/hydrostatic-test-pressure, engineering/pressure-vessel-thickness, engineering/orifice-flow, engineering/water-hammer, engineering/pump-power]
+---
+
+## What area does a 25 m³/h water relief need at 10 bar g?
+
+Take a positive displacement pump on water whose discharge can be blocked. The relief valve must pass the full 25 m³/h, set at 10 bar g, with 10% allowable overpressure and discharge to an open drain, so there is no backpressure. The calculator works in SI base units:
+
+- Relieving pressure: P1 = 10 × (1 + 0.1) = **11.0 bar g**
+- Pressure drop across the valve: 11.0 − 0 = 11.0 bar = 1,100,000 Pa
+- Flow: 25 ÷ 3600 = 0.006944 m³/s
+- Area: 0.006944 ÷ 0.65 × √(1000 ÷ (2 × 1,100,000)) = **227.8 mm²** (0.3531 in²)
+
+The smallest API 526 letter that covers 228 mm² is **G**, with 325 mm², so the valve uses 70% of its effective area. Put an uncertified rupture disk in front (Kc 0.9) and the need grows to 253.1 mm², which still fits the G letter.
+
+## Which equation does API 520 use for liquids?
+
+API 520 Part I sizes a liquid relief valve in metric units as
+
+<p class="formula">A = 11.78 Q ÷ (K<sub>d</sub> K<sub>w</sub> K<sub>c</sub> K<sub>v</sub>) × √(G ÷ (P<sub>1</sub> − P<sub>2</sub>))</p>
+
+with A in mm², Q in L/min, G the specific gravity and the pressures in kPa. Strip the unit conversions out and it is the plain orifice equation the calculator uses:
+
+<p class="formula">A = Q ÷ (K<sub>d</sub> K<sub>w</sub> K<sub>c</sub> K<sub>v</sub>) × √(ρ ÷ (2 ΔP))</p>
+
+with Q in m³/s, ρ in kg/m³ and ΔP in Pa. The open source fluids library traces the 11.78 constant to water at 999.01 kg/m³, and the two forms agree here: the metric API form gives 227.8 mm² for the same case. P1 is the set pressure plus the allowable overpressure, and P2 the backpressure, both gauge. The [guide to PSV sizing](https://www.instrumentationblog.in/safety-relief-valve-psv-sizing/) covers how the governing case sets the relieving flow.
+
+![Line chart of required effective area against water flow from 0 to 60 m³/h for set pressures of 5, 10 and 20 bar g, three straight lines from the origin, with dashed lines at the API 526 E, F, G, H and J areas and a point at 25 m³/h and 10 bar g at 228 mm²](/charts/relief-valve-area-vs-flow-api-526-letters.svg)
+
+Area grows in direct proportion to flow but only with the inverse square root of pressure, so doubling the set pressure from 5 to 10 bar g trims the area by about 29%, not half. Read where each line crosses a dashed letter to see the flow at which the next size is needed.
+
+## How do the letters compare across flows and pressures?
+
+Required area in mm², with the API 526 letter in brackets, for water at 10% overpressure and no backpressure:
+
+| Flow | 3 bar g | 5 bar g | 10 bar g | 20 bar g | 40 bar g |
+|---|---|---|---|---|---|
+| 5 m³/h | 83 (E) | 64 (D) | 46 (D) | 32 (D) | 23 (D) |
+| 10 m³/h | 166 (F) | 129 (F) | 91 (E) | 64 (D) | 46 (D) |
+| 25 m³/h | 416 (H) | 322 (G) | 228 (G) | 161 (F) | 114 (E) |
+| 50 m³/h | 832 (K) | 644 (J) | 456 (H) | 322 (G) | 228 (G) |
+| 100 m³/h | 1663 (L) | 1289 (L) | 911 (K) | 644 (J) | 456 (H) |
+
+The 14 letters themselves, from the API 526 table as listed by Neutrium:
+
+| Letter | Effective area (in²) | Effective area (mm²) |
+|---|---|---|
+| D | 0.110 | 71 |
+| E | 0.196 | 126 |
+| F | 0.307 | 198 |
+| G | 0.503 | 325 |
+| H | 0.785 | 506 |
+| J | 1.287 | 830 |
+| K | 1.838 | 1186 |
+| L | 2.853 | 1841 |
+| M | 3.600 | 2323 |
+| N | 4.340 | 2800 |
+| P | 6.380 | 4116 |
+| Q | 11.050 | 7129 |
+| R | 16.000 | 10323 |
+| T | 26.000 | 16774 |
+
+Neutrium notes these are the minimum effective areas a valve must have to meet API 526 and that they must be used with the API 520 Part I equations.
+
+## When does viscosity change the answer?
+
+For viscous liquids the standard applies Kv from the Reynolds number through the valve. The 10th edition uses Kv = (1 + 170 ÷ Re)<sup>−0.5</sup> for Re above 80, and recommends Kv = 1 when the viscosity is below 0.1 Pa·s. Earlier editions used a longer curve fit:
+
+| Reynolds number | Kv, 10th edition | Kv, earlier editions | Extra area needed (10th edition) |
+|---|---|---|---|
+| 100 | 0.609 | 0.616 | +64.3% |
+| 300 | 0.799 | 0.816 | +25.2% |
+| 1,000 | 0.925 | 0.913 | +8.2% |
+| 3,000 | 0.973 | 0.954 | +2.8% |
+| 10,000 | 0.992 | 0.978 | +0.8% |
+| 100,000 | 0.999 | 0.997 | +0.1% |
+
+![Line chart of the viscosity correction Kv against Reynolds number from 100 to 100,000 on a log scale for the 10th edition and the earlier formula, both rising from about 0.6 to 1.0, with a dashed line at Kv 0.95 reached near Re 1,574](/charts/api-520-viscosity-correction-kv-vs-reynolds.svg)
+
+The chart shows the correction stays within 5% above a Reynolds number of about 1,574, and is under 1% above 8,373. Since Re depends on the area, size first with Kv = 1, compute Re, then resize. The library's run of API 520 example 5 (6,814 L/min of a 0.9 specific gravity liquid at 1,724 kPa g design pressure, 10% overpressure, 20% built-up backpressure and Kw 0.97) gives 3,066 mm² before the viscosity step, matching the standard, whose final answer after the Kv step is 3,122 mm², a P letter.
+
+## Before you hand the sizing on
+
+- **Use gauge pressures on both sides.** P1 and the backpressure must be on the same basis; the atmosphere cancels out of the drop.
+- **Check Kw for bellows valves.** Conventional and pilot operated valves take 1.0, but a balanced bellows valve at 16.5% to 50% backpressure takes Kw = 1.165 − 0.01 × backpressure in percent, per LMNO's summary of the standard.
+- **Do not mix effective and actual areas.** Use the vendor's actual area only with the vendor's certified Kd.
+- **Account for a rupture disk.** Kc 0.9 applies when the combination is not certified; see [how a rupture disc works](https://www.instrumentationblog.in/rupture-disc-explained/) for where it sits.
+- **Use the density at relieving temperature** for hot or light liquids.

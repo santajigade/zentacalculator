@@ -1,0 +1,97 @@
+---
+title: LCM of Multiple Numbers Calculator (with GCF of a List)
+description: Find the least common multiple and greatest common factor of 3, 4 or more numbers at once. Paste a list and get the LCM, GCF and product in one step.
+category: math
+intro: "The least common multiple of a list is the smallest whole number that every number in the list divides exactly. This LCM of multiple numbers calculator takes 3, 4 or as many whole numbers as you paste and returns their LCM and greatest common factor together.\n\nStudents use it to find a common denominator for several fractions; planners and technicians use it to see when repeating cycles, such as maintenance intervals or gear teeth, line up again."
+keywords: [lcm of multiple numbers calculator, lcm of 3 numbers calculator, lcm calculator, least common multiple of three numbers, gcf of multiple numbers, hcf and lcm of 3 numbers, lcm of a list, common denominator calculator]
+published: 2026-12-25
+updated: 2026-12-25
+dataset:
+  label: Your whole numbers
+  default: '12, 18, 30'
+  placeholder: 'e.g. 8, 12, 20, 45'
+  help: 'Separate the numbers with commas, spaces or new lines. Decimals are rounded to whole numbers and signs are ignored.'
+variables:
+  - { id: n, label: How many numbers, decimals: 0 }
+  - { id: l, label: Least common multiple (LCM), decimals: 0 }
+  - { id: g, label: Greatest common factor (GCF / HCF), decimals: 0 }
+  - { id: pr, label: Product of all the numbers, decimals: 0 }
+  - { id: k, label: LCM ÷ smallest number (cycles of the shortest interval), decimals: 0 }
+equations:
+  - n = data_n
+  - l = data_lcm
+  - g = data_gcd
+  - pr = data_prod
+  - k = l / round(data_min)
+faq:
+  - q: What if one of the numbers is 0?
+    a: "The LCM is then 0, because 0 is the only multiple of 0. The GCF ignores the zero and is the GCF of the other numbers."
+  - q: How large can the numbers be?
+    a: "The result is exact up to 9,007,199,254,740,991, the largest whole number a browser stores exactly. Past that the LCM shows as not available rather than a rounded value."
+related: [math/gcf-lcm, math/fraction-calculator, math/modulo, math/factorial, math/ratio, math/decimal-to-fraction-calculator]
+---
+
+## Three jobs, one shared day
+
+A workshop checks filters every 12 days, lubricates a gearbox every 18 days and calibrates a sensor every 30 days. All three were done today. When do they next fall on the same day?
+
+The answer is the least common multiple of 12, 18, 30: **180 days**. In that time the filter check comes round 15 times, the gearbox 10 times and the calibration 6 times. The calculator's last line, LCM ÷ smallest number, is that 15: the number of short cycles before everything lines up.
+
+Their greatest common factor, **6**, answers the opposite question: the longest interval that divides all three schedules, so a 6 day inspection round would land on every one of them.
+
+## The prime factor method, step by step
+
+Write each number as a product of primes. The LCM takes the **highest** power of every prime that appears anywhere; the GCF takes the **lowest** power present in all of them:
+
+<p class="formula">LCM = ∏ p<sup>max(e)</sup> &nbsp;&nbsp; GCF = ∏ p<sup>min(e)</sup></p>
+
+| Number | Prime factors | Power of 2 | Power of 3 | Power of 5 |
+|---|---|---|---|---|
+| 12 | 2<sup>2</sup> × 3 | 2 | 1 | 0 |
+| 18 | 2 × 3<sup>2</sup> | 1 | 2 | 0 |
+| 30 | 2 × 3 × 5 | 1 | 1 | 1 |
+| LCM: highest power | 2<sup>2</sup> × 3<sup>2</sup> × 5 = 180 | 2 | 2 | 1 |
+| GCF: lowest power | 2 × 3 × 5 = 6 | 1 | 1 | 0 |
+
+The calculator does it a quicker way that needs no factoring: it runs Euclid's algorithm along the list. LCM(12, 18) = 12 × 18 ÷ GCF(12, 18) = 216 ÷ 6 = 36, then LCM(36, 30) = 36 × 30 ÷ GCF(36, 30) = 1080 ÷ 6 = 180. The order of the numbers does not change the result.
+
+![Line chart of LCM(12, b) for b from 1 to 36 shown as dots joined by a line, jumping between the straight product line 12 × b and much lower values, with b = 18 marked at an LCM of 36 against a product of 216](/charts/lcm-of-12-and-b-vs-product.svg)
+
+The chart shows how much a shared factor matters. When b has no factor in common with 12 (b = 5, 7, 11, 13, ...) the dots touch the product line. When b shares a 2, a 3 or both, the LCM drops well below it, and when b divides or is a multiple of 12 it falls furthest.
+
+## The product rule breaks after two numbers
+
+For two numbers, GCF × LCM equals their product. Many people carry that rule over to three numbers, and it fails:
+
+| Numbers | GCF | LCM | GCF × LCM | Product |
+|---|---|---|---|---|
+| 12 and 18 | 6 | 36 | 216 | 216 |
+| 18 and 30 | 6 | 90 | 540 | 540 |
+| 12 and 30 | 6 | 60 | 360 | 360 |
+| 12, 18 and 30 | 6 | 180 | 1080 | 6480 |
+
+For the full list, 6 × 180 = 1080, while the product is 6480. So never find a three number LCM by dividing the product by the GCF; that gives 1080, which is a common multiple but not the least one.
+
+## How quickly an LCM grows
+
+Add numbers with new prime factors and the LCM grows fast. The LCM of every whole number from 1 to n (OEIS sequence A003418) shows it well:
+
+| n | LCM of 1 to n | ln(LCM) ÷ n |
+|---|---|---|
+| 5 | 60 | 0.819 |
+| 10 | 2,520 | 0.783 |
+| 15 | 360,360 | 0.853 |
+| 20 | 232,792,560 | 0.963 |
+| 25 | 26,771,144,400 | 0.960 |
+| 30 | 2,329,089,562,800 | 0.949 |
+
+![Line chart of the natural log of the LCM of 1 to n for n from 1 to 100, climbing in flat steps that stay close to the straight line y = n](/charts/lcm-1-to-n-growth-ln-vs-n.svg)
+
+The steps in the chart appear only when n reaches a prime or a prime power, since only those bring a new factor. OEIS notes that the prime number theorem makes ln(LCM) ÷ n tend to 1; at n = 100 it is 0.940. In practice this means the LCM of 1 to 40 is the last one a browser can hold exactly, which is why the calculator stops rather than round past that size.
+
+## Using the answer
+
+- **Adding fractions:** the LCM of the denominators is the least common denominator. For 1/12 + 1/18 + 1/30, rewrite each over 180.
+- **Schedules and gears:** the LCM is the repeat period; LCM ÷ each interval tells you how many cycles each one runs before they meet again.
+- **Cutting or packing:** the GCF is the largest equal piece or group size that divides every quantity with nothing left over.
+- **A result equal to the product** means no two numbers share a factor; if that period is too long, changing one interval to share a factor with the others is the quickest way to shorten it.

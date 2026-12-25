@@ -75,6 +75,14 @@ export function listStats(xs: number[]): Record<string, number> {
   { const med = out.data_median, d = xs.map((x) => Math.abs(x - med)).sort((a, b) => a - b), j = (n - 1) * 0.5;
     out.data_medad = d[Math.floor(j)] + (d[Math.ceil(j)] - d[Math.floor(j)]) * (j - Math.floor(j)); } // median absolute deviation about the median
   out.data_mode = mode; out.data_modecount = top;
+  { // GCF and LCM of the whole list as whole numbers (values rounded, signs dropped; LCM NaN past 2^53 where doubles lose exactness)
+    const g2 = (a: number, b: number) => { while (b) [a, b] = [b, a % b]; return a; };
+    const ints = xs.map((x) => Math.abs(Math.round(x)));
+    let g = 0, l = 1;
+    for (const v of ints) { g = g2(g, v); l = v === 0 || l === 0 ? 0 : l / g2(l, v) * v; }
+    out.data_gcd = g; out.data_lcm = l > Number.MAX_SAFE_INTEGER ? NaN : l;
+    out.data_prod = ints.reduce((a, b) => a * b, 1);
+  }
   if (xs.every((x) => x > 0)) out.data_gmean = Math.exp(xs.reduce((a, x) => a + Math.log(x), 0) / n);
   Object.assign(out, pairStats(xs));
   return out;

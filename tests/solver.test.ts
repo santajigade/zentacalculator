@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { compile } from '../src/lib/expr.ts';
 import { compileAll, solve } from '../src/lib/solver.ts';
-import { pairStats } from '../src/lib/stats.ts';
+import { pairStats, listStats } from '../src/lib/stats.ts';
 
 const close = (a: number, b: number, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} != ${b}`);
 
@@ -92,4 +92,11 @@ test('paired data: Anscombe set I, ties in ranks, odd count', () => {
   close(pairStats([1, 1, 2, 2, 2, 3, 4, 4]).data_rho, 0.948683298050514, 1e-9);
   assert.equal(pairStats([1, 2, 3, 4, 5]).data_r, undefined);
   assert.equal(pairStats([1, 5, 2, 5, 3, 5]).data_r, undefined);
+});
+
+test('gcd and lcm of a list', () => {
+  const s = listStats([12, 18, 30]);
+  assert.equal(s.data_gcd, 6); assert.equal(s.data_lcm, 180); assert.equal(s.data_prod, 6480);
+  assert.equal(listStats([4, 6, 8, 10, 12]).data_lcm, 120);
+  assert.equal(listStats([7, 0]).data_lcm, 0);
 });

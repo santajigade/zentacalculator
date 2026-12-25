@@ -9,7 +9,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] RTD lead wire error (2/3/4-wire) (ib)
 - [x] Thermocouple mV ↔ °C (Type K, J, T, NIST polynomials) (ib) (Type K done: thermocouple-mv-to-temperature-calculator; J and T still open)
 - [ ] Pt1000 / Ni1000 / Cu10 resistance tables
-- [ ] HART loop minimum resistance check (ib)
+- [x] HART loop minimum resistance check (ib) (exists: loop-resistance)
 - [ ] Transmitter re-ranging / turndown accuracy
 - [x] Calibration error & as-found / as-left tolerance (ib)
 - [x] 5-point calibration table generator (ib)
@@ -41,7 +41,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Equivalent pipe length
 - [x] Pipe size for target velocity (exists: engineering/pipe-flow-velocity)
 - [ ] Flow through restriction orifice
-- [ ] Gas line sizing (velocity limit)
+- [x] Gas line sizing (velocity limit)
 
 ## Engineering — Pressure, level & tanks
 - [x] Manometer (U-tube, inclined) (ib)
@@ -286,7 +286,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Geometric sequence & series
 - [ ] Prime factorization
 - [ ] Prime number checker
-- [ ] LCM of many numbers
+- [x] LCM of many numbers
 - [x] Fraction calculator (+ − × ÷) — fraction-calculator
 - [x] Mixed number ↔ improper fraction
 - [x] Decimal to fraction (decimal-to-fraction-calculator)
@@ -304,7 +304,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Complex numbers (polar ↔ rectangular)
 - [x] Log base converter / antilog (exists: math/logarithm)
 - [x] Exponential growth & decay (exists: biology/exponential-population-growth)
-- [ ] Percentage increase/decrease of a value
+- [x] Percentage increase/decrease of a value (exists: percentage-change)
 - [ ] Ratio to percentage
 
 ## Statistics

@@ -18,7 +18,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Instrumentation & signals', ids: ['4-20ma-scaling', 'loop-resistance', 'pt100-resistance', 'dp-flow-square-root', 'flow-meter-k-factor', 'instrument-accuracy', 'turndown-ratio', 'rtd-lead-wire-error', 'signal-converter', 'plc-analog-scaling', 'low-flow-cutoff', 'sensor-response-time', 'pressure-gauge-accuracy-calculator', 'pressure-gauge-range-calculator', 'thermocouple-mv-to-temperature-calculator'] },
       { name: 'Calibration', ids: ['calibration-error', 'five-point-calibration'] },
       { name: 'Process control & PID tuning', ids: ['ziegler-nichols-pid-tuning', 'lambda-tuning', 'fopdt-step-test'] },
-      { name: 'Flow measurement', ids: ['orifice-flow', 'venturi-flow', 'pitot-tube-velocity', 'weir-flow', 'mass-flow-rate', 'gas-flow-correction', 'pipe-flow-velocity', 'reynolds-number', 'rotameter-correction', 'vortex-shedding-frequency', 'flow-nozzle-calculator', 'parshall-flume-calculator', 'mmscfd-converter', 'magnetic-flow-meter-sizing-calculator'] },
+      { name: 'Flow measurement', ids: ['orifice-flow', 'venturi-flow', 'pitot-tube-velocity', 'weir-flow', 'mass-flow-rate', 'gas-flow-correction', 'pipe-flow-velocity', 'reynolds-number', 'rotameter-correction', 'vortex-shedding-frequency', 'flow-nozzle-calculator', 'parshall-flume-calculator', 'mmscfd-converter', 'magnetic-flow-meter-sizing-calculator', 'gas-line-sizing-calculator'] },
       { name: 'Pipe & open-channel hydraulics', ids: ['hazen-williams', 'minor-losses', 'manning-equation'] },
       { name: 'Pressure, level & tanks', ids: ['hydrostatic-pressure', 'dp-level-range', 'ultrasonic-level', 'vertical-tank-volume', 'horizontal-tank-volume', 'spherical-tank-volume', 'absolute-gauge-pressure', 'manometer', 'barlow-formula', 'darcy-weisbach-head-loss', 'water-hammer', 'api-gravity', 'cone-bottom-tank-volume', 'tank-drain-time', 'interface-level', 'bubbler-level', 'dished-end-tank-volume-calculator'] },
       { name: 'Pressure vessels & testing', ids: ['pressure-vessel-thickness', 'hydrostatic-test-pressure'] },
@@ -145,7 +145,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Geometry: 3D shapes', ids: ['box-volume', 'cylinder-volume', 'cone', 'sphere', 'pyramid-volume', 'frustum-volume', 'torus', 'hemisphere', 'capsule'] },
       { name: 'Triangles & trigonometry', ids: ['pythagorean-theorem', 'right-triangle-trig', 'law-of-cosines', 'law-of-sines', 'sss-triangle', 'slope', 'angle-converter', 'inverse-trig', 'unit-circle'] },
       { name: 'Coordinate geometry, vectors & interpolation', ids: ['distance-midpoint', 'vector', 'complex-number', 'linear-interpolation', 'circle-three-points'] },
-      { name: 'Algebra & numbers', ids: ['quadratic-equation', 'cubic-equation', 'exponent', 'square-root', 'logarithm', 'factorial', 'gcf-lcm', 'arithmetic-sequence', 'geometric-sequence', 'modulo', 'scientific-notation', 'significant-figures'] },
+      { name: 'Algebra & numbers', ids: ['quadratic-equation', 'cubic-equation', 'exponent', 'square-root', 'logarithm', 'factorial', 'gcf-lcm', 'lcm-multiple-numbers-calculator', 'arithmetic-sequence', 'geometric-sequence', 'modulo', 'scientific-notation', 'significant-figures'] },
       { name: 'Systems of linear equations', ids: ['system-of-equations', 'system-of-3-equations', 'matrix-determinant'] },
     ],
     faq: [

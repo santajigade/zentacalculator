@@ -1,0 +1,108 @@
+---
+title: Gas Line Sizing Calculator (Velocity and Erosional Limit)
+description: Size a gas pipe from normal flow, pressure and temperature. Get actual flow, gas density, the minimum bore for your velocity limit and the API RP 14E check.
+category: engineering
+intro: "A gas line sized by velocity must carry the actual volume at line pressure and temperature, not the normal cubic metres on the flow sheet. This gas line sizing calculator converts normal flow to actual flow, finds the gas density, and returns the smallest inside diameter that keeps the velocity under your limit and under the API RP 14E erosional velocity.\n\nProcess and piping engineers use it for a first pass on headers, fuel gas lines and compressor piping before a full pressure drop check."
+keywords: [gas line sizing calculator, gas pipe sizing calculator, gas pipeline sizing, gas velocity in pipe, erosional velocity calculator, api rp 14e erosional velocity, process gas line sizing, nm3/h to actual m3/h]
+published: 2026-12-25
+updated: 2026-12-25
+variables:
+  - { id: Qn, label: 'Gas flow at normal conditions (0 °C, 1.01325 bar a)', family: flow, unit: m3h, default: 5000, min: 0, help: 'Normal cubic metres per hour (Nm³/h). The page assumes Z = 1 at normal conditions.' }
+  - { id: M, label: Molar mass of the gas (g/mol), default: 16.043, min: 0, help: 'Methane 16.043, air 28.96. For a mixture use the mole weighted average.' }
+  - { id: Pg, label: Line pressure (gauge), family: pressure, unit: bar, imperialUnit: psi, default: 10, min: 0 }
+  - { id: T, label: Gas temperature, family: temperature, unit: C, imperialUnit: F, default: 30 }
+  - { id: Z, label: Compressibility factor Z at line conditions, default: 1, min: 0, help: '1 for an ideal gas. Real gases at high pressure are often below 1; take Z from an equation of state or a chart.' }
+  - { id: vm, label: Your velocity limit, family: velocity, unit: ms, imperialUnit: fts, default: 20, min: 0 }
+  - { id: C, label: API RP 14E C factor, default: 100, min: 0, help: '100 for continuous and 125 for intermittent service are the conservative values for solids free fluids.' }
+  - { id: Di, label: Inside diameter of the pipe you are checking, family: length, unit: mm, imperialUnit: in, default: 100, min: 0 }
+  - { id: rho, label: Gas density at line conditions, family: density, unit: kgm3, imperialUnit: lbft3 }
+  - { id: Qa, label: Actual flow at line conditions, family: flow, unit: m3h, imperialUnit: cfm }
+  - { id: ve, label: Erosional velocity (API RP 14E), family: velocity, unit: ms, imperialUnit: fts }
+  - { id: dv, label: Minimum inside diameter for your velocity limit, family: length, unit: mm, imperialUnit: in }
+  - { id: de, label: Minimum inside diameter for the erosional velocity, family: length, unit: mm, imperialUnit: in }
+  - { id: d, label: Minimum inside diameter (larger of the two), family: length, unit: mm, imperialUnit: in }
+  - { id: v, label: Velocity in the pipe you are checking, family: velocity, unit: ms, imperialUnit: fts }
+  - { id: ue, label: That velocity as a share of the erosional velocity, family: percent, unit: '%', decimals: 1 }
+equations:
+  - rho = (Pg + 101325) * M / 1000 / (Z * 8.314462618 * T)
+  - Qa = Qn * (101325 / (Pg + 101325)) * (T / 273.15) * Z
+  - ve = C * 0.3048 / sqrt(rho / 16.01846337)
+  - dv = sqrt(4 * Qa / (pi * vm))
+  - de = sqrt(4 * Qa / (pi * ve))
+  - d = max(dv, de)
+  - v = 4 * Qa / (pi * Di^2)
+  - ue = v / ve
+chart: { x: Qn, y: d, from: 0, to: 20000 }
+faq:
+  - q: Does this give the pressure drop too?
+    a: "No. It sizes by velocity only. Once you have a candidate bore, check the pressure drop over the real length and fittings, especially for long or low pressure lines where friction, not velocity, usually decides."
+  - q: Can I use a higher C factor than 100?
+    a: "The Umbrex summary of API RP 14E mentions 150 to 200 for continuous and up to 250 for intermittent service, but only for solids free, corrosion controlled service and as a justified choice, not a default."
+related: [engineering/pipe-flow-velocity, engineering/gas-flow-correction, engineering/mmscfd-converter, engineering/gas-control-valve-sizing-calculator, engineering/reynolds-number, chemistry/gas-density]
+---
+
+## Normal cubic metres are not what flows in the pipe
+
+Flow sheets give gas in normal cubic metres per hour (Nm³/h, at 0 °C and 1.01325 bar a), the same idea as the [MMSCFD rates used for natural gas](https://www.instrumentationblog.in/what-is-mmscfd-natural-gas-flow-rate/). Velocity depends on the volume at line conditions, so the first step is the ideal gas law with a compressibility factor:
+
+<p class="formula">Q<sub>a</sub> = Q<sub>n</sub> × (P<sub>n</sub> ÷ P) × (T ÷ T<sub>n</sub>) × Z &nbsp;&nbsp; ρ = P M ÷ (Z R T)</p>
+
+with P and T absolute, R = 8.314462618 J/(mol·K) and M in kg/mol. The minimum bore for a velocity limit v follows from continuity, D = √(4 Q<sub>a</sub> ÷ (π v)). API RP 14E adds a second ceiling, the erosional velocity v<sub>e</sub> = C ÷ √ρ, which Umbrex stresses is written in US units: v<sub>e</sub> in ft/s and ρ in lb/ft³. In SI that becomes v<sub>e</sub> = 1.2199 × C ÷ √ρ, with ρ in kg/m³. The calculator takes the larger of the two diameters.
+
+## Sizing 5,000 Nm³/h of methane at 10 bar g
+
+Methane (M = 16.043 g/mol) at 10 bar g and 30 °C, Z = 1, a 20 m/s limit and C = 100:
+
+- Absolute pressure: 10 bar + 1.01325 bar = **11.01325 bar a**; temperature 303.15 K
+- Density: 1,101,325 × 0.016043 ÷ (8.314462618 × 303.15) = **7.010 kg/m³**
+- Actual flow: 5,000 × (1.01325 ÷ 11.01325) × (303.15 ÷ 273.15) = **510.5 m³/h** (0.14182 m³/s)
+- Erosional velocity: 1.2199 × 100 ÷ √7.010 = **46.1 m/s**
+- Bore for 20 m/s: √(4 × 0.14182 ÷ (π × 20)) = **95.0 mm**; bore for the erosional velocity 62.6 mm
+
+So the velocity limit governs and the line needs at least **95.0 mm** inside diameter. A pipe with a 100 mm bore would run at 18.1 m/s, which is 39% of the erosional velocity and inside the 20 m/s limit, so it is the candidate to take on to the pressure drop check.
+
+## Pressure shrinks the pipe
+
+The same 5,000 Nm³/h of methane at 30 °C, with the 20 m/s limit and C = 100:
+
+| Line pressure (bar g) | Density (kg/m³) | Actual flow (m³/h) | Erosional velocity (m/s) | Minimum bore (mm) |
+|---|---|---|---|---|
+| 0.5 | 0.96 | 3,716 | 124.3 | 256 |
+| 2 | 1.92 | 1,866 | 88.1 | 182 |
+| 5 | 3.83 | 935 | 62.4 | 129 |
+| 10 | 7.01 | 511 | 46.1 | 95 |
+| 20 | 13.37 | 268 | 33.4 | 69 |
+| 40 | 26.10 | 137 | 23.9 | 49 |
+| 70 | 45.20 | 79 | 18.1 | 39 |
+
+Raising the pressure from 2 to 20 bar g cuts the actual volume, and with it the bore, roughly by the square root of the absolute pressure ratio. That is why low pressure fuel gas and vent headers end up so much larger than high pressure lines carrying the same mass.
+
+![Line chart of minimum inside diameter against normal gas flow from 0 to 20,000 Nm³/h for methane at 2, 10 and 40 bar g, three curves rising with the square root of flow, the 2 bar g curve highest, with a marked point at 5,000 Nm³/h and 10 bar g at 95 mm](/charts/gas-line-minimum-diameter-vs-flow.svg)
+
+Each curve rises with the square root of flow: doubling the flow needs only about 41% more bore. The gap between the curves shows how much the pressure matters at any flow.
+
+Minimum bore in mm for methane at 30 °C and 20 m/s, C = 100 (an asterisk marks sizes set by the erosional limit):
+
+| Flow (Nm³/h) | 2 bar g | 5 bar g | 10 bar g | 20 bar g | 40 bar g | 70 bar g |
+|---|---|---|---|---|---|---|
+| 1,000 | 81 | 58 | 42 | 31 | 22 | 18* |
+| 2,000 | 115 | 81 | 60 | 44 | 31 | 25* |
+| 5,000 | 182 | 129 | 95 | 69 | 49 | 39* |
+| 10,000 | 257 | 182 | 134 | 97 | 70 | 56* |
+| 20,000 | 363 | 257 | 190 | 138 | 98 | 79* |
+
+## Where the API RP 14E limit takes over
+
+The erosional velocity falls as density rises, while a fixed velocity limit does not. For methane at 30 °C with Z = 1, the C = 100 erosional velocity drops to 20 m/s at about **57 bar g**; with C = 125 the crossover moves out to about 90 bar g. Below those pressures the 20 m/s limit is the tighter one. At 70 bar g the erosional velocity is 18.1 m/s, so it sets the size.
+
+![Line chart of API RP 14E erosional velocity of methane against line pressure from 0 to 100 bar g for C = 100 and C = 125, both curves falling steeply at low pressure and flattening, with a dashed 20 m/s line crossing the C = 100 curve near 57 bar g](/charts/gas-erosional-velocity-vs-pressure-api-rp-14e.svg)
+
+Read the chart from the dashed line: wherever a curve sits above it, your own velocity limit governs. Real methane at these pressures has Z below 1, which raises the density and pulls the crossover to a lower pressure, so enter a realistic Z for high pressure lines. Umbrex also notes the screen gives no erosion rate or remaining wall life; it is a screening limit, not a guarantee.
+
+## Common slips in gas line sizing
+
+- **Sizing on normal flow.** Using 5,000 m³/h directly instead of the 511 m³/h actual flow would oversize this line badly.
+- **Gauge pressure in the gas law.** Density and actual flow need absolute pressure; at 0.5 bar g the error from forgetting the atmosphere is a factor of three.
+- **SI density in the US form of API RP 14E.** C ÷ √ρ only works with lb/ft³; with kg/m³ the answer is about 0.82 times too high (the factor 1 ÷ 1.2199).
+- **Stopping at velocity.** A line that passes the velocity check can still lose too much pressure over a long run; [calculate the pressure drop in the pipe](https://www.instrumentationblog.in/calculate-pressure-drop-in-pipes/) before choosing the schedule.
+- **Using the nominal size as the bore.** Compare the result with the actual inside diameter of the pipe schedule, not the nominal size.

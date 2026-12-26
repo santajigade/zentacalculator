@@ -1,0 +1,112 @@
+---
+title: Capacitance Level Probe Calculator (Rod in a Stilling Well)
+description: Work out the capacitance of a rod level probe from rod and well diameter, length, level and dielectric constant, or find the level from a reading.
+category: engineering
+intro: "A rod probe and the metal well or tank wall around it form a coaxial capacitor whose value grows as liquid with a higher dielectric constant replaces the vapour. This capacitance level probe calculator gives the empty, full and present capacitance, the pF per metre and the level from a measured value, following the principle of [capacitance level measurement](https://www.instrumentationblog.in/capacitance-level-measurement/).\n\nInstrument engineers use it to check that a liquid gives enough span before buying a probe and to sanity check readings during commissioning."
+keywords: [capacitance level probe calculator, capacitance level sensor calculation, capacitive level transmitter calculation, coaxial capacitance level, capacitance per metre level probe, dielectric constant level measurement, rf capacitance level]
+published: 2026-12-26
+updated: 2026-12-26
+variables:
+  - { id: d, label: Probe rod outside diameter, family: length, unit: mm, imperialUnit: in, default: 20, min: 0 }
+  - { id: Dw, label: Inside diameter of the stilling well or coaxial tube, family: length, unit: mm, imperialUnit: in, default: 100, min: 0, help: 'Must be larger than the rod. For a rod in the middle of a round metal tank, use the tank inside diameter.' }
+  - { id: L, label: Active probe length, family: length, unit: m, imperialUnit: ft, default: 2, min: 0 }
+  - { id: h, label: Liquid level above the probe tip, family: length, unit: m, imperialUnit: ft, default: 1.2, min: 0 }
+  - { id: er, label: Dielectric constant of the liquid, default: 2.1, min: 1, help: 'From ABB list of dielectric constants: hexane 1.9, diesel fuel 2.1, toluene 2.4, glycerol 13.2, ethanol 16.2, acetone 21.5, methanol 33.0.' }
+  - { id: eg, label: Dielectric constant of the vapour space, default: 1, min: 1, help: '1 for air or vapour at low pressure.' }
+  - { id: k, label: Capacitance per metre with vacuum between the electrodes, family: capacitance, unit: pF, decimals: 2 }
+  - { id: C, label: Probe capacitance at this level, family: capacitance, unit: pF, decimals: 1 }
+  - { id: Ce, label: Capacitance with the tank empty, family: capacitance, unit: pF, decimals: 1 }
+  - { id: Cf, label: Capacitance with the probe fully covered, family: capacitance, unit: pF, decimals: 1 }
+  - { id: dC, label: Span from empty to full, family: capacitance, unit: pF, decimals: 1 }
+  - { id: s, label: Capacitance change per metre of level, family: capacitance, unit: pF, decimals: 2 }
+  - { id: f, label: Level as a share of the active length, family: percent, unit: '%', decimals: 1 }
+equations:
+  - k = 2 * pi * 8.8541878188e-12 / ln(Dw / d)
+  - C = k * (er * h + eg * (L - h))
+  - Ce = k * eg * L
+  - Cf = k * er * L
+  - dC = Cf - Ce
+  - s = k * (er - eg)
+  - f = h / L
+chart: { x: h, y: C, from: 0, to: 2 }
+faq:
+  - q: Does this work for water and other conductive liquids?
+    a: "Not directly. The model assumes a bare rod in a liquid that does not conduct. With a conductive liquid the rod must be insulated, and the coating, not the liquid, then sets most of the capacitance, so use the probe maker's data."
+related: [engineering/ultrasonic-level, engineering/dp-level-range, engineering/interface-level, engineering/4-20ma-scaling, physics/parallel-plate-capacitor, electronics/capacitors-series-parallel]
+---
+
+## Span per metre for seven liquids
+
+The first question for any capacitance probe is whether the liquid gives enough signal. For a 20 mm rod centred in a 100 mm metal stilling well, 2 m active length, with dielectric constants from ABB's list of dielectric constants:
+
+| Liquid | Dielectric constant | Change per metre (pF/m) | Span over 2 m (pF) | Full ÷ empty |
+|---|---|---|---|---|
+| Hexane | 1.9 | 31.1 | 62 | 1.9 |
+| Diesel fuel | 2.1 | 38.0 | 76 | 2.1 |
+| Toluene | 2.4 | 48.4 | 97 | 2.4 |
+| Glycerol | 13.2 | 421.7 | 843 | 13.2 |
+| Ethanol | 16.2 | 525.4 | 1051 | 16.2 |
+| Acetone | 21.5 | 708.6 | 1417 | 21.5 |
+| Methanol | 33 | 1106.1 | 2212 | 33.0 |
+
+Hydrocarbons such as hexane, diesel and toluene give only 31 to 48 pF per metre, about one probe capacitance doubling from empty to full. Alcohols and acetone give ten times more. ABB adds that a dielectric constant depends on frequency, temperature and moisture, so treat any listed value as a starting point, as the article on [dielectric constant in level measurement](https://www.instrumentationblog.in/dielectric-constant-level-measurement/) also explains.
+
+## The coaxial capacitor behind the probe
+
+A rod of diameter d inside a tube of inside diameter D is a cylindrical capacitor. Per metre of length, with vacuum between the electrodes, it holds k = 2π ε<sub>0</sub> ÷ ln(D ÷ d), where ε<sub>0</sub> = 8.8541878188 × 10<sup>−12</sup> F/m (CODATA 2022). The wetted part and the vapour part act as two capacitors in parallel, so they simply add:
+
+<p class="formula">C = k × [ε<sub>r</sub> h + ε<sub>g</sub> (L − h)] &nbsp;&nbsp; k = 2π ε<sub>0</sub> ÷ ln(D ÷ d)</p>
+
+Because C is a straight line in h, the level follows from a reading as h = (C − C<sub>empty</sub>) ÷ [k (ε<sub>r</sub> − ε<sub>g</sub>)]. Leave the level blank and enter a capacitance to use the calculator that way.
+
+## Diesel at 1.2 m, worked through
+
+Rod 20 mm, well 100 mm, active length 2 m, diesel with ε<sub>r</sub> = 2.1, vapour ε<sub>g</sub> = 1, level 1.2 m:
+
+- ln(100 ÷ 20) = 1.6094, so k = 2π × 8.8541878188 × 10<sup>−12</sup> ÷ 1.6094 = **34.57 pF/m**
+- Empty: 34.57 × 1 × 2 = **69.1 pF**; full: 34.57 × 2.1 × 2 = **145.2 pF**
+- At 1.2 m: 34.57 × (2.1 × 1.2 + 1 × 0.8) = **114.8 pF**
+- Span 76.0 pF, or **38.02 pF per metre**; the level is 60% of the active length
+
+![Line chart of probe capacitance against liquid level from 0 to 2 m for a 20 mm rod in diesel inside 40, 100 and 200 mm wells, three straight rising lines with the 40 mm well steepest, and the 1.2 m point in the 100 mm well marked at 115 pF](/charts/capacitance-level-probe-capacitance-vs-level.svg)
+
+The lines are straight, which is why a two point calibration (empty and full) is enough. Their slope, not their height, is the useful signal: the tighter the well, the steeper the line.
+
+## Rod and well diameter
+
+Since k depends on ln(D ÷ d), the geometry matters but only logarithmically. For the same 20 mm rod in diesel over 2 m:
+
+| Well inside diameter (mm) | D ÷ d | k (pF/m) | Change per metre (pF/m) | Span (pF) |
+|---|---|---|---|---|
+| 30 | 1.5 | 137.2 | 150.9 | 302 |
+| 40 | 2 | 80.3 | 88.3 | 177 |
+| 50 | 2.5 | 60.7 | 66.8 | 134 |
+| 80 | 4 | 40.1 | 44.1 | 88 |
+| 100 | 5 | 34.6 | 38.0 | 76 |
+| 150 | 7.5 | 27.6 | 30.4 | 61 |
+| 200 | 10 | 24.2 | 26.6 | 53 |
+
+Going from a 200 mm to a 50 mm well raises the sensitivity from 26.6 to 66.8 pF/m. A rod hanging in a large tank sees a much weaker field, which is why low dielectric liquids are usually measured with a coaxial probe or a stilling well.
+
+## When the dielectric constant drifts
+
+The transmitter only sees capacitance, so it reads level correctly only if the liquid keeps the dielectric constant it was calibrated on. With empty and full set on diesel at 2.1, the indicated level is h × (ε<sub>actual</sub> − ε<sub>g</sub>) ÷ (ε<sub>cal</sub> − ε<sub>g</sub>). At a true 1.2 m:
+
+| Real dielectric constant | Capacitance (pF) | Indicated level (m) | Error (mm) |
+|---|---|---|---|
+| 1.9 | 106.5 | 0.982 | −218 |
+| 2 | 110.6 | 1.091 | −109 |
+| 2.2 | 118.9 | 1.309 | +109 |
+| 2.4 | 127.2 | 1.527 | +327 |
+
+![Line chart of indicated minus true level against the real dielectric constant from 1.8 to 2.6 for a probe calibrated on 2.1, three straight lines for true levels of 0.5, 1.2 and 2.0 m crossing zero at 2.1, the 2.0 m line steepest](/charts/capacitance-level-error-vs-dielectric-constant.svg)
+
+A change from 2.1 to 2.2, which is the difference between diesel and heavy fuel oil in ABB's list, already reads +109 mm high at 1.2 m, and the error grows with level. The low dielectric case is the sensitive one: a 10% rise in ε<sub>r</sub> gives +229 mm on diesel but only +130 mm on glycerol at 13.2, because the error scales with the change divided by (ε<sub>r</sub> − 1).
+
+## Commissioning checklist
+
+- Check the span: with the numbers above, confirm the transmitter can resolve the pF per metre you need for your required level accuracy.
+- Calibrate on the real product, empty and full, rather than on water or a listed value; the [calibration of a capacitance level transmitter](https://www.instrumentationblog.in/capacitance-type-level-transmitter-calibration/) follows the same two point idea.
+- Expect a product or temperature change to shift the reading in proportion to level, as the error table shows.
+- Keep the rod centred and the well clean; build up on the rod adds capacitance the transmitter reads as level.
+- For conductive liquids, switch to an insulated probe and the maker's sizing data.

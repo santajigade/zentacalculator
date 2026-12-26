@@ -48,7 +48,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Absolute ↔ gauge ↔ vacuum pressure (ib)
 - [x] Bubbler (purge) level (ib)
 - [x] Interface level by DP (ib)
-- [ ] Capacitance level probe
+- [x] Capacitance level probe (capacitance-level-probe-calculator)
 - [ ] Radar level: dielectric constant & reflection
 - [x] Spherical tank volume (ib)
 - [x] Horizontal tank with dished/hemispherical heads
@@ -305,7 +305,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Log base converter / antilog (exists: math/logarithm)
 - [x] Exponential growth & decay (exists: biology/exponential-population-growth)
 - [x] Percentage increase/decrease of a value (exists: percentage-change)
-- [ ] Ratio to percentage
+- [x] Ratio to percentage (ratio-to-percentage-calculator)
 
 ## Statistics
 - [x] t-test (one sample, two sample)

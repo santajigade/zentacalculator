@@ -1,0 +1,90 @@
+---
+title: Ratio to Percentage Calculator (Two or Three Parts)
+description: Convert a ratio such as 3:2 or 1:2:4 into percentages of the whole, and see each part as a percentage of the other. Works with decimals too.
+category: math
+intro: "A ratio says how big each part is compared with the others; a percentage says how big each part is compared with the whole. This ratio to percentage calculator turns a ratio of two or three parts into the share of each part, and also gives A as a percentage of B.\n\nStudents, cooks, lab staff and anyone splitting costs or mixing products use it to read a ratio as a split that adds up to 100%."
+keywords: [ratio to percentage calculator, convert ratio to percentage, ratio as a percentage, 3:2 ratio percentage, ratio to percent, part to whole ratio percentage, three part ratio percentage]
+published: 2026-12-26
+updated: 2026-12-26
+variables:
+  - { id: a, label: Part A, default: 3, min: 0 }
+  - { id: b, label: Part B, default: 2, min: 0 }
+  - { id: c, label: Part C (leave 0 for a two part ratio), default: 0, min: 0 }
+  - { id: T, label: Total number of parts, decimals: 4 }
+  - { id: pa, label: A as a share of the whole, family: percent, unit: '%', decimals: 2 }
+  - { id: pb, label: B as a share of the whole, family: percent, unit: '%', decimals: 2 }
+  - { id: pc, label: C as a share of the whole, family: percent, unit: '%', decimals: 2 }
+  - { id: ab, label: A as a percentage of B, family: percent, unit: '%', decimals: 2 }
+  - { id: ba, label: B as a percentage of A, family: percent, unit: '%', decimals: 2 }
+equations:
+  - T = a + b + c
+  - pa = a / (a + b + c)
+  - pb = b / (a + b + c)
+  - pc = c / (a + b + c)
+  - ab = a / b
+  - ba = b / a
+chart: { x: a, y: pa, from: 0, to: 20 }
+faq:
+  - q: Can the parts be decimals or large numbers?
+    a: "Yes. 1.5:1 gives the same percentages as 3:2, and 300:200 does too, because only the proportions between the parts matter."
+related: [math/ratio, math/percentage, math/percentage-change, math/fraction-calculator, math/decimal-to-fraction-calculator, statistics/odds-probability]
+---
+
+## What does a ratio of 3:2 mean as a percentage?
+
+A ratio of 3:2 means 3 parts of A for every 2 parts of B, so 5 parts in all. A is 3 of those 5 parts, **60%** of the whole, and B is 2 of 5, **40%**. That is the answer most people want when they ask for a ratio as a percentage: a split that adds up to 100%.
+
+There is a second reading. A is 3 ÷ 2 = **150%** of B, and B is 2 ÷ 3 = **66.67%** of A. Both are correct; they answer different questions, so the calculator shows them side by side.
+
+## How is the split worked out?
+
+Add the parts to get the total, then divide each part by that total:
+
+<p class="formula">share of A = A ÷ (A + B + C) × 100% &nbsp;&nbsp; A as % of B = A ÷ B × 100%</p>
+
+For the default 3:2 (C = 0): total = 3 + 2 + 0 = 5; A = 3 ÷ 5 = 0.60 = **60.00%**; B = 2 ÷ 5 = **40.00%**; A ÷ B = 1.5 = **150.00%**. The order matters: 2:3 swaps the shares to 40% and 60%.
+
+![Line chart of the share of the whole for A and for B against A ÷ B from 0 to 10, the share of A rising steeply then flattening towards 100% and the share of B falling towards 0, crossing at 50% where the ratio is 1:1, with 3:2 marked at 60% and 40%](/charts/ratio-to-percentage-share-vs-ratio.svg)
+
+The chart shows why large ratios feel less different than they look: 4:1 is already 80%, while 9:1 only reaches 90%. Each extra part of A adds less to its share.
+
+## Which reading do you need?
+
+Use the **share of the whole** when the ratio describes a mixture or a split: ingredients, a two way cost split, a class of students by group. Use **A as a percentage of B** when you compare one quantity against another as a base, such as this year against last year or one product against a reference.
+
+![Line chart of two percentages against A ÷ B from 0 to 3: A as a percentage of B is a straight line up to 300%, while A as a share of the whole curves and stays below 75%, with 3:2 marked at 150% and 60%](/charts/ratio-percent-of-part-vs-percent-of-whole.svg)
+
+The two lines start together for small ratios and separate fast. At 3:2 they are 150% and 60%, which is why mixing them up gives such different answers.
+
+## How do common ratios convert?
+
+| Ratio A:B | A share of whole | B share of whole | A as % of B |
+|---|---|---|---|
+| 1:1 | 50.00% | 50.00% | 100.0% |
+| 1:2 | 33.33% | 66.67% | 50.0% |
+| 2:1 | 66.67% | 33.33% | 200.0% |
+| 1:3 | 25.00% | 75.00% | 33.3% |
+| 3:1 | 75.00% | 25.00% | 300.0% |
+| 2:3 | 40.00% | 60.00% | 66.7% |
+| 3:2 | 60.00% | 40.00% | 150.0% |
+| 1:4 | 20.00% | 80.00% | 25.0% |
+| 4:1 | 80.00% | 20.00% | 400.0% |
+| 3:7 | 30.00% | 70.00% | 42.9% |
+| 7:3 | 70.00% | 30.00% | 233.3% |
+| 1:9 | 10.00% | 90.00% | 11.1% |
+| 9:1 | 90.00% | 10.00% | 900.0% |
+| 16:9 | 64.00% | 36.00% | 177.8% |
+
+Reading the table backwards turns a percentage split into a ratio: 60% and 40% is 60:40, which divides down by 20 to 3:2; 37.5% and 62.5% is 3:5.
+
+## What about three parts?
+
+The method is the same: add every part. For 1:2:4, the total is 7, so the shares are 14.29%, 28.57% and 57.14%. Rounded to one decimal place they add to 100.0%, so a rounded split can be off by a tenth, which is not an error in the ratio. With 1:1:1 each part is 33.33% and the rounded figures add to 99.99%.
+
+## Where do ratio percentages go wrong?
+
+- **Dividing one part by the other** when you wanted the split: 3:2 is 60% and 40%, not 150%.
+- **Swapping the order:** 2:3 and 3:2 give opposite shares; keep A as the first number of the ratio.
+- **Forgetting a part:** in 1:2:4, B is 2 of 7 parts, 28.6%, not 2 of 3.
+- **Adding percentages of a part:** "A is 50% more than B" is the ratio 3:2, but that does not make A 50% of the whole.
+- **Forcing rounded shares to 100%** by changing one of them without saying so; report the rounding instead.

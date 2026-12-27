@@ -30,7 +30,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Magmeter velocity & minimum conductivity (magnetic-flow-meter-sizing-calculator)
 - [ ] Ultrasonic transit-time flow (ib)
 - [x] Vortex shedding frequency (Strouhal)
-- [ ] Gas flow through orifice (expansibility factor)
+- [x] Gas flow through orifice (expansibility factor) (orifice-expansibility-factor-calculator)
 - [ ] Steam flow (saturated steam density table)
 - [x] SCFM ↔ ACFM ↔ Nm³/h (exists: engineering/gas-flow-correction)
 - [x] MMSCFD natural gas converter (ib)
@@ -133,7 +133,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] MTTF ↔ FIT ↔ failure rate converter (FIT table in availability-mtbf; life-test FIT: acceleration-factor)
 - [x] Weibull reliability
 - [ ] Hazardous area: temperature class check (ib)
-- [ ] IS loop entity parameters (Uo/Io/Co/Lo) check
+- [x] IS loop entity parameters (Uo/Io/Co/Lo) check (intrinsic-safety-entity-parameter-calculator)
 
 ## Electrical
 - [ ] Cable size for load current (with derating) (ib)
@@ -281,7 +281,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Hexagon / octagon (exists: math/polygon)
 - [x] Prism / pyramid / frustum volume
 - [x] Torus / capsule / hemisphere (torus done)
-- [ ] Surface area of shapes
+- [x] Surface area of shapes (exists: math/sphere, math/cone, math/cylinder-volume, math/box-volume)
 - [x] Arithmetic sequence
 - [x] Geometric sequence & series
 - [ ] Prime factorization

@@ -1,0 +1,120 @@
+---
+title: Orifice Expansibility Factor Calculator (ISO 5167-2 Gas)
+description: Find the expansibility factor ε for gas flow through an orifice plate from β, pressure, differential pressure and isentropic exponent, plus the mass flow.
+category: engineering
+intro: "A gas speeds up and expands as it passes the bore of an orifice plate, so its density at the vena contracta is lower than upstream. This orifice expansibility factor calculator gives the ISO 5167-2 correction ε and applies it to the [orifice plate flow equation](https://www.instrumentationblog.in/orifice-plate-flow-measurement/).\n\nInstrument and process engineers use it when sizing a gas or steam orifice, checking a DP flow computer configuration, or judging whether ε can be left at 1 for a low differential."
+keywords: [orifice expansibility factor calculator, expansibility factor orifice, iso 5167 expansibility factor, expansion factor orifice plate gas, epsilon orifice calculation, gas orifice flow calculator, orifice plate gas flow expansibility]
+published: 2026-12-27
+updated: 2026-12-27
+variables:
+  - { id: d, label: Orifice bore diameter, family: length, unit: mm, imperialUnit: in, default: 60, min: 0 }
+  - { id: Dp, label: Pipe inside diameter, family: length, unit: mm, imperialUnit: in, default: 100, min: 0 }
+  - { id: p1, label: Upstream pressure (absolute), family: pressure, unit: bar, imperialUnit: psi, default: 5, min: 0, help: 'Absolute pressure at the upstream tapping. Add atmospheric pressure to a gauge reading.' }
+  - { id: dp, label: Differential pressure, family: pressure, unit: mbar, imperialUnit: inH2O, default: 500, min: 0 }
+  - { id: k, label: Isentropic exponent of the gas (κ), default: 1.4, min: 1, help: 'From gas property data at flowing conditions. An ideal diatomic gas has 7/5 = 1.4.' }
+  - { id: rho, label: Gas density at upstream conditions, family: density, unit: kgm3, default: 6, min: 0 }
+  - { id: C, label: Discharge coefficient, default: 0.6, min: 0, help: 'From the Reader-Harris/Gallagher equation in ISO 5167-2 or the plate sizing sheet.' }
+  - { id: beta, label: Diameter ratio β, decimals: 4 }
+  - { id: r, label: Pressure ratio p2 ÷ p1, decimals: 4 }
+  - { id: eps, label: "Expansibility factor ε (ISO 5167-2:2003)", decimals: 4 }
+  - { id: eps89, label: ε by the older 1989 equation (for comparison), decimals: 4 }
+  - { id: qm, label: Mass flow rate with ε applied, family: massflow, unit: kgh, imperialUnit: lbh, decimals: 1 }
+  - { id: qml, label: Mass flow rate if ε were taken as 1, family: massflow, unit: kgh, imperialUnit: lbh, decimals: 1 }
+  - { id: over, label: Overstatement if ε is ignored, family: percent, unit: '%', decimals: 2 }
+equations:
+  - beta = d / Dp
+  - r = (p1 - dp) / p1
+  - eps = 1 - (0.351 + 0.256 * beta^4 + 0.93 * beta^8) * (1 - r^(1 / k))
+  - eps89 = 1 - (0.41 + 0.35 * beta^4) * (dp / p1) / k
+  - qml = C / sqrt(1 - beta^4) * pi / 4 * d^2 * sqrt(2 * dp * rho)
+  - qm = qml * eps
+  - over = 1 / eps - 1
+chart: { x: dp, y: eps, from: 0, to: 1000 }
+faq:
+  - q: Should ε be used for water or other liquids?
+    a: "No. A liquid barely changes density across the plate, so ε is 1. The fluids library documentation also notes the equation should not be used for liquids."
+  - q: Which pressure goes into the density?
+    a: "The upstream one. ISO 5167 takes ρ1 at the upstream tapping, and ε then corrects for the expansion to the throat, so do not use an average of upstream and downstream density as well."
+related: [engineering/orifice-flow, engineering/dp-flow-square-root, engineering/flow-nozzle-calculator, engineering/venturi-flow, chemistry/gas-density, engineering/reynolds-number]
+---
+
+## Why a gas needs a correction that a liquid does not
+
+The basic orifice equation is derived for an incompressible fluid: density stays at its upstream value all the way through the bore. A gas does not behave like that. As it accelerates into the vena contracta its pressure falls by roughly the differential you measure, and it expands. The flow through the plate is therefore a little lower than the incompressible equation predicts, and ε, always slightly below 1, is the factor that brings it down. The bigger the differential compared with the line pressure, the more the gas expands and the further ε falls.
+
+## The ISO 5167-2 equation for orifice plates
+
+ISO 5167-2:2003 gives ε as an empirical function of the diameter ratio, the pressure ratio and the isentropic exponent:
+
+<p class="formula">ε = 1 − (0.351 + 0.256 β<sup>4</sup> + 0.93 β<sup>8</sup>) × [1 − (p<sub>2</sub> ÷ p<sub>1</sub>)<sup>1/κ</sup>]</p>
+
+It then enters the mass flow equation as a plain multiplier:
+
+<p class="formula">q<sub>m</sub> = C ÷ √(1 − β<sup>4</sup>) × ε × (π ÷ 4) d<sup>2</sup> × √(2 Δp ρ<sub>1</sub>)</p>
+
+The fluids library documentation, which implements the 2003 standard, says the equation was determined for p<sub>2</sub> ÷ p<sub>1</sub> ≥ 0.80 with air, steam and natural gas. The older ASME MFC-3M-1989 form, ε = 1 − (0.41 + 0.35 β<sup>4</sup>) Δp ÷ (κ p<sub>1</sub>), is still found in older flow computers and sizing sheets, so the calculator shows both.
+
+## A 60 mm bore at 5 bar
+
+Gas at 5 bar absolute in a 100 mm pipe, 60 mm bore, 500 mbar differential, κ = 1.4, ρ<sub>1</sub> = 6 kg/m³, C = 0.6:
+
+1. β = 60 ÷ 100 = **0.60**, and p<sub>2</sub> ÷ p<sub>1</sub> = (5 − 0.5) ÷ 5 = **0.90**
+2. Coefficient: 0.351 + 0.256 × 0.6<sup>4</sup> + 0.93 × 0.6<sup>8</sup> = 0.39980
+3. Bracket: 1 − 0.90<sup>1/1.4</sup> = 0.07250
+4. ε = 1 − 0.39980 × 0.07250 = **0.9710**
+5. Without ε the equation gives 5070.6 kg/h; with it, **4923.7 kg/h**, so ignoring ε would read **2.98%** high
+
+The 1989 equation gives 0.9675 for the same case, 0.35 percentage points lower.
+
+![Line chart of the expansibility factor against Δp ÷ p1 from 0 to 20% for β 0.3, 0.6 and 0.75, three lines falling from 1 almost in a straight line, the 0.75 line steepest, with the worked example marked at 10% and ε 0.9710](/charts/orifice-expansibility-vs-pressure-ratio.svg)
+
+The curves are nearly straight, so ε falls in proportion to Δp ÷ p<sub>1</sub>. The 20% edge of the chart is the 0.80 pressure ratio limit; a larger β makes the drop a little steeper because of the β<sup>4</sup> and β<sup>8</sup> terms.
+
+## ε across β and pressure ratio
+
+For κ = 1.4:
+
+| β | p2/p1 = 0.98 | 0.95 | 0.90 | 0.85 | 0.80 |
+|---|---|---|---|---|---|
+| 0.2 | 0.9950 | 0.9874 | 0.9745 | 0.9615 | 0.9482 |
+| 0.4 | 0.9949 | 0.9871 | 0.9740 | 0.9607 | 0.9472 |
+| 0.5 | 0.9947 | 0.9867 | 0.9731 | 0.9594 | 0.9454 |
+| 0.6 | 0.9943 | 0.9856 | 0.9710 | 0.9562 | 0.9411 |
+| 0.7 | 0.9933 | 0.9832 | 0.9662 | 0.9489 | 0.9313 |
+| 0.75 | 0.9925 | 0.9811 | 0.9619 | 0.9424 | 0.9226 |
+
+Pressure ratio matters far more than β. Going from β 0.2 to 0.75 at a ratio of 0.90 moves ε by 1.26 percentage points; going from 0.98 to 0.80 at β 0.6 moves it by 5.32.
+
+The isentropic exponent has a smaller but real effect. At β 0.6 and a ratio of 0.90:
+
+| κ | ε | Flow overstated if ε is ignored |
+|---|---|---|
+| 1.67 | 0.9756 | 2.51% |
+| 1.4 | 0.9710 | 2.98% |
+| 1.3 | 0.9689 | 3.21% |
+| 1.2 | 0.9664 | 3.48% |
+| 1.1 | 0.9635 | 3.79% |
+
+A gas with a lower κ expands more for the same pressure drop, so its ε is lower. Taking κ = 1.4 for a gas whose real value is 1.3 shifts ε here by 0.21 percentage points.
+
+![Line chart of ε against β from 0.1 to 0.75 at Δp ÷ p1 of 10% and κ 1.4, comparing the ISO 5167-2:2003 equation with the ASME MFC-3M-1989 equation, the 2003 line sitting above the 1989 line until the two cross near β 0.73, both falling at large β](/charts/orifice-expansibility-2003-vs-1989.svg)
+
+The two equations stay within about 0.4 percentage points of each other over the usual β range, with the 2003 value higher until they cross near β 0.73. That is small, but it is a bias, not scatter, so a flow computer and a sizing sheet that use different editions will not agree exactly.
+
+## When to apply ε and when it is safe to leave at 1
+
+At β 0.6 and κ 1.4, ignoring ε overstates the flow by:
+
+| Δp ÷ p1 | ε | Overstatement | Decision for 0.2% accuracy |
+|---|---|---|---|
+| 0.5% | 0.9986 | 0.14% | Ignore it |
+| 1% | 0.9971 | 0.29% | Apply it |
+| 2% | 0.9943 | 0.58% | Apply it |
+| 5% | 0.9856 | 1.46% | Apply it |
+| 10% | 0.9710 | 2.98% | Apply it |
+| 20% | 0.9411 | 6.26% | Apply it |
+
+- **Low differential on a high pressure line** (Δp ÷ p<sub>1</sub> under 0.5%): the error is about 0.14%, small enough to ignore for most plant indication.
+- **Δp above about 1% of p<sub>1</sub>**, which is easy to reach on a low pressure gas line with a large differential range: apply ε, and recalculate it live if p<sub>1</sub> or Δp swing.
+- **Ratios below 0.80**: the equation is outside the range it was fitted for; choose a smaller differential range or a larger bore.
+- **Liquids**: ε is 1 by definition.

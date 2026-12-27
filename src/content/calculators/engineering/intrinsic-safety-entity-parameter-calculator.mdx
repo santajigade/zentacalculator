@@ -1,0 +1,106 @@
+---
+title: Intrinsic Safety Entity Parameter Calculator (Uo, Co, Lo)
+description: "Check an intrinsically safe loop: compare barrier Uo, Io, Po, Co and Lo with the field device and cable, and find the longest cable the loop allows."
+category: engineering
+intro: "An intrinsically safe loop is acceptable only if the barrier or isolator cannot deliver more voltage, current or power than the field device is rated for, and the device plus cable store no more energy than the barrier allows. This intrinsic safety entity parameter calculator runs the five comparisons and gives the maximum cable length.\n\nInstrument designers and inspectors use it to fill in loop verification sheets and to see how much cable a barrier will take."
+keywords: [intrinsic safety entity parameter calculator, entity parameters calculation, intrinsically safe loop calculation, uo io po co lo check, is loop verification, barrier cable length calculation, entity concept intrinsic safety]
+published: 2026-12-27
+updated: 2026-12-27
+variables:
+  - { id: Uo, label: Barrier maximum output voltage Uo, family: voltage, unit: V, default: 28, min: 0 }
+  - { id: Io, label: Barrier maximum output current Io, family: current, unit: mA, default: 93, min: 0 }
+  - { id: Po, label: Barrier maximum output power Po, family: power, unit: mW, default: 650, min: 0 }
+  - { id: Co, label: Barrier maximum external capacitance Co, family: capacitance, unit: nF, default: 83, min: 0, help: 'For the gas group of the area, from the barrier certificate or control drawing.' }
+  - { id: Lo, label: Barrier maximum external inductance Lo, family: inductance, unit: mH, default: 4, min: 0 }
+  - { id: Ui, label: Field device maximum input voltage Ui, family: voltage, unit: V, default: 30, min: 0 }
+  - { id: Ii, label: Field device maximum input current Ii, family: current, unit: mA, default: 100, min: 0 }
+  - { id: Pd, label: Field device maximum input power Pi, family: power, unit: mW, default: 750, min: 0 }
+  - { id: Ci, label: Field device internal capacitance Ci, family: capacitance, unit: nF, default: 15, min: 0, help: 'With several devices on one loop, add their Ci values.' }
+  - { id: Li, label: Field device internal inductance Li, family: inductance, unit: mH, default: 0.01, min: 0, help: 'With several devices on one loop, add their Li values.' }
+  - { id: len, label: Cable length, family: length, unit: m, imperialUnit: ft, default: 300, min: 0 }
+  - { id: cpm, label: Cable capacitance per metre (pF/m), default: 200, min: 0, help: 'From the cable data sheet. 200 pF/m is the worst case value quoted for IEC/EN 60079-14 when no data are available.' }
+  - { id: lpm, label: Cable inductance per metre (µH/m), default: 1, min: 0, help: '1 µH/m (1 mH/km) is the worst case value quoted for IEC/EN 60079-14.' }
+  - { id: dU, label: Voltage margin Ui − Uo (must not be negative), family: voltage, unit: V, decimals: 2 }
+  - { id: dI, label: Current margin Ii − Io (must not be negative), family: current, unit: mA, decimals: 1 }
+  - { id: dP, label: Power margin Pi − Po (must not be negative), family: power, unit: mW, decimals: 0 }
+  - { id: Ct, label: Ci plus cable capacitance, family: capacitance, unit: nF, decimals: 2 }
+  - { id: dC, label: Capacitance margin Co − (Ci + Cc), family: capacitance, unit: nF, decimals: 2 }
+  - { id: Lt, label: Li plus cable inductance, family: inductance, unit: mH, decimals: 3 }
+  - { id: dL, label: Inductance margin Lo − (Li + Lc), family: inductance, unit: mH, decimals: 3 }
+  - { id: lmax, label: Longest cable the loop allows, family: length, unit: m, imperialUnit: ft, decimals: 0 }
+  - { id: rc, label: Ci as a share of Co, family: percent, unit: '%', decimals: 2 }
+  - { id: rl, label: Li as a share of Lo, family: percent, unit: '%', decimals: 2 }
+equations:
+  - dU = Ui - Uo
+  - dI = Ii - Io
+  - dP = Pd - Po
+  - Ct = Ci + cpm * 1e-12 * len
+  - dC = Co - Ct
+  - Lt = Li + lpm * 1e-6 * len
+  - dL = Lo - Lt
+  - lmax = min((Co - Ci) / (cpm * 1e-12), (Lo - Li) / (lpm * 1e-6))
+  - rc = Ci / Co
+  - rl = Li / Lo
+chart: { x: len, y: dC, from: 0, to: 600 }
+faq:
+  - q: Is a positive margin on every line enough to sign off the loop?
+    a: "It covers the entity comparison only. The certificates, gas group, temperature class, earthing of the barrier and the control drawing of the associated apparatus must also be checked."
+related: [engineering/loop-resistance, engineering/4-20ma-scaling, electronics/zener-resistor, electrical/cable-voltage-drop, engineering/pfd-avg]
+---
+
+## One transmitter, 300 m from the barrier
+
+Take a pressure transmitter in a hazardous area, wired back over 300 m of instrument cable to a barrier in the control room. The barrier certificate gives Uo 28 V, Io 93 mA, Po 650 mW, Co 83 nF and Lo 4 mH for the gas group of the area. The transmitter certificate gives Ui 30 V, Ii 100 mA, Pi 750 mW, Ci 15 nF and Li 10 µH. The cable has no data sheet to hand, so it gets the worst case values that Phoenix Contact quotes for IEC/EN 60079-14: 200 nF/km and 1 mH/km, that is 200 pF/m and 1 µH/m. These figures are an illustration; use the numbers on your own certificates.
+
+The question is simple: is the combination intrinsically safe, and how much longer could the cable be?
+
+## The five comparisons
+
+The entity method compares what the barrier can deliver with what the device can take, and what the device plus cable can store with what the barrier allows:
+
+<p class="formula">Ui ≥ Uo &nbsp; Ii ≥ Io &nbsp; Pi ≥ Po &nbsp; Ci + C<sub>cable</sub> ≤ Co &nbsp; Li + L<sub>cable</sub> ≤ Lo</p>
+
+Phoenix Contact states that if the five conditions are met, the combination of equipment, associated equipment and conductors is intrinsically safe. With several field devices on one loop, IAEI notes that their Ci values are added, and the same for Li. For our loop:
+
+| Check | Condition | Field side | Barrier | Margin |
+|---|---|---|---|---|
+| Voltage | Ui ≥ Uo | 30 V | 28 V | +2 V |
+| Current | Ii ≥ Io | 100 mA | 93 mA | +7 mA |
+| Power | Pi ≥ Po | 750 mW | 650 mW | +100 mW |
+| Capacitance | Ci + Cc ≤ Co | 15 + 60 = 75 nF | 83 nF | +8 nF |
+| Inductance | Li + Lc ≤ Lo | 0.01 + 0.3 = 0.31 mH | 4 mH | +3.69 mH |
+
+Every margin is positive, so the loop passes. Voltage, current and power do not depend on the cable at all; they are a property of the pair of certificates. Capacitance is where the cable bites: 60 nF of cable on top of 15 nF in the transmitter leaves only 8 nF to spare, while inductance has 3.69 mH in hand.
+
+## How long can the cable be?
+
+Solving the two energy conditions for length gives the limit set by each:
+
+<p class="formula">length ≤ (Co − Ci) ÷ c<sub>cable</sub> &nbsp;&nbsp; length ≤ (Lo − Li) ÷ l<sub>cable</sub></p>
+
+For this loop that is (83 − 15) nF ÷ 200 pF/m = **340 m** by capacitance and (4 − 0.01) mH ÷ 1 µH/m = **3990 m** by inductance, so capacitance sets the limit at **340 m**. Real cable data usually help; Phoenix notes manufacturer values are usually lower than the worst case:
+
+| Cable capacitance | pF/m | Limit by capacitance (m) | Loop limit (m) |
+|---|---|---|---|
+| 60 pF/ft (ANSI/UL 913 value) | 197 | 345 | 345 |
+| 200 pF/m (IEC/EN 60079-14 worst case) | 200 | 340 | 340 |
+| 150 pF/m | 150 | 453 | 453 |
+| 120 pF/m | 120 | 567 | 567 |
+| 100 pF/m | 100 | 680 | 680 |
+| 80 pF/m | 80 | 850 | 850 |
+
+![Line chart of transmitter plus cable capacitance against cable length from 0 to 1000 m for cables of 200, 120 and 80 pF per metre, three rising lines starting at 15 nF and crossing the barrier Co line at 83 nF at about 340, 567 and 850 m, with the 300 m example marked at 75 nF](/charts/is-entity-cable-capacitance-vs-length.svg)
+
+Each line starts at the transmitter's own Ci and climbs with the cable. Where it crosses the dashed Co line is the longest cable that type allows, so swapping a 200 pF/m assumption for a measured 80 pF/m more than doubles the reach. The US value of 60 pF/ft that IAEI cites from ANSI/UL 913 works out at 197 pF/m, close to the IEC worst case.
+
+## The 1% condition that can halve the budget
+
+Pepperl+Fuchs points out that the control drawing of the associated apparatus may reduce Co and Lo when both Ci and Li are greater than 1% of Co and Lo, which is often called the 50% rule. In our loop Ci is 18.1% of Co but Li is only 0.25% of Lo, so the condition is not met. A transmitter with Li = 50 µH would push Li to 1.25% of Lo; if its barrier's drawing then halved Co to 41.5 nF, the same 300 m cable would leave −33.5 nF and the loop would fail, with the reach falling to 132 m. The calculator shows both percentages so you can see at once whether the drawing needs checking.
+
+## What to record in the loop file
+
+- The certificate numbers of the barrier and every field device, and the gas group the Co and Lo values belong to.
+- The five values on each side and the margins, as in the table above.
+- The cable type with its pF/m and µH/m, stating whether they are data sheet or worst case values, and the routed length rather than the drawing length.
+- The Ci and Li percentages and, if both exceed 1%, the reduced Co and Lo from the control drawing.
+- For background on why the energy limit works, see [explosion proof versus intrinsically safe instruments](https://www.instrumentationblog.in/explosion-proof-vs-intrinsically-safe-instruments/).

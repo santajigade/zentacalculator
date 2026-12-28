@@ -40,7 +40,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Minor losses (K factors, fittings)
 - [x] Equivalent pipe length
 - [x] Pipe size for target velocity (exists: engineering/pipe-flow-velocity)
-- [ ] Flow through restriction orifice
+- [x] Flow through restriction orifice
 - [x] Gas line sizing (velocity limit)
 
 ## Engineering — Pressure, level & tanks
@@ -132,7 +132,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Proof test coverage effect
 - [x] MTTF ↔ FIT ↔ failure rate converter (FIT table in availability-mtbf; life-test FIT: acceleration-factor)
 - [x] Weibull reliability
-- [ ] Hazardous area: temperature class check (ib)
+- [x] Hazardous area: temperature class check (ib)
 - [x] IS loop entity parameters (Uo/Io/Co/Lo) check (intrinsic-safety-entity-parameter-calculator)
 
 ## Electrical

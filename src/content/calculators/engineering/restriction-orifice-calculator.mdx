@@ -1,0 +1,106 @@
+---
+title: Restriction Orifice Calculator for Gas Flow (Choked and Subcritical)
+description: Find gas mass flow through a restriction orifice from bore, upstream and downstream pressure, temperature and gas data, and see whether the flow is choked.
+category: engineering
+intro: "A restriction orifice is a plate with a small hole that limits how much gas can pass, on a purge line, a vent or a bypass. This restriction orifice calculator works out the mass flow through the bore, checks whether the flow is choked and gives the downstream pressure at which choking starts.\n\nProcess and instrument engineers use it to set a nitrogen purge rate, check what a depressuring line can pass, or see how much a change in line pressure moves the flow."
+keywords: [restriction orifice calculator, restriction orifice sizing, choked flow orifice calculator, gas flow through orifice calculator, critical flow orifice, orifice gas flow rate, purge orifice flow calculator]
+published: 2026-12-28
+updated: 2026-12-28
+variables:
+  - { id: d, label: Orifice bore diameter, family: length, unit: mm, imperialUnit: in, default: 5, min: 0 }
+  - { id: p1, label: Upstream pressure (absolute), family: pressure, unit: bar, imperialUnit: psi, default: 10, min: 0, help: 'Absolute pressure. Add atmospheric pressure to a gauge reading.' }
+  - { id: p2, label: Downstream pressure (absolute), family: pressure, unit: bar, imperialUnit: psi, default: 1.5, min: 0 }
+  - { id: T, label: Upstream gas temperature, family: temperature, unit: C, imperialUnit: F, default: 20 }
+  - { id: M, label: Molar mass of the gas (g/mol), default: 28.013, min: 0, help: 'Nitrogen 28.013, air 28.96, methane 16.04, hydrogen 2.016.' }
+  - { id: k, label: Heat capacity ratio κ = cp ÷ cv, default: 1.404, min: 1.001 }
+  - { id: Z, label: Compressibility factor Z, default: 1, min: 0, help: 'Use 1 for an ideal gas at low pressure.' }
+  - { id: C, label: Discharge coefficient, default: 0.72, min: 0 }
+  - { id: rc, label: Critical pressure ratio p2 ÷ p1, decimals: 4 }
+  - { id: p2c, label: Downstream pressure at which choking starts, family: pressure, unit: bar, imperialUnit: psi, decimals: 3 }
+  - { id: chk, label: "Flow choked? (1 = yes, 0 = no)", decimals: 0 }
+  - { id: rho, label: Upstream gas density, family: density, unit: kgm3, decimals: 3 }
+  - { id: m, label: Mass flow rate, family: massflow, unit: kgh, imperialUnit: lbh, decimals: 2 }
+  - { id: mc, label: Choked (maximum) mass flow at this upstream state, family: massflow, unit: kgh, imperialUnit: lbh, decimals: 2 }
+equations:
+  - rc = (2 / (k + 1))^(k / (k - 1))
+  - p2c = rc * p1
+  - chk = step(rc - p2 / p1)
+  - rho = p1 * M / 1000 / (Z * 8.314462618 * T)
+  - m = C * pi / 4 * d^2 * sqrt(2 * rho * p1 * k / (k - 1) * (max(p2 / p1, rc)^(2 / k) - max(p2 / p1, rc)^((k + 1) / k)))
+  - mc = C * pi / 4 * d^2 * sqrt(k * rho * p1 * (2 / (k + 1))^((k + 1) / (k - 1)))
+chart: { x: p2, y: m, from: 0, to: 10 }
+faq:
+  - q: Can I size the bore for a flow I want?
+    a: "Yes. Enter a trial bore, read the mass flow and scale: in choked flow the mass flow is proportional to the bore area, so the new bore is the old bore times the square root of wanted flow over calculated flow. Check the result again because a different bore does not change the choking test."
+  - q: Does the gauge on the downstream side matter in choked flow?
+    a: "For an ideal nozzle no, the flow is fixed by upstream conditions. A thin plate keeps passing a little more gas as the downstream pressure falls, so treat the choked value as an estimate and keep margin."
+related: [engineering/orifice-flow, engineering/orifice-expansibility-factor-calculator, engineering/gas-control-valve-sizing-calculator, engineering/relief-valve-sizing-calculator, chemistry/gas-density, physics/ideal-gas-law]
+---
+
+## Critical pressure ratio for common gases
+
+Everything about a gas restriction orifice turns on one number: the ratio of downstream to upstream absolute pressure at which the gas reaches sonic speed in the bore. Below that ratio the flow is choked and lowering the downstream pressure further does not push more gas through an ideal nozzle. The ratio depends only on the heat capacity ratio κ. The κ values below are those listed in the Wikipedia article on choked flow, and the last two columns are computed here; the Pu ÷ Pd figures match the article's table:
+
+| Gas | κ | Critical p2 ÷ p1 | Minimum p1 ÷ p2 to choke | Choking limit for p1 = 10 bar a |
+|---|---|---|---|---|
+| Dry air | 1.400 | 0.528 | 1.893 | 5.28 bar a |
+| Nitrogen | 1.404 | 0.528 | 1.895 | 5.28 bar a |
+| Hydrogen | 1.410 | 0.527 | 1.899 | 5.27 bar a |
+| Carbon monoxide | 1.404 | 0.528 | 1.895 | 5.28 bar a |
+| Methane | 1.307 | 0.544 | 1.837 | 5.44 bar a |
+| Ammonia | 1.310 | 0.544 | 1.838 | 5.44 bar a |
+| Carbon dioxide | 1.300 | 0.546 | 1.832 | 5.46 bar a |
+| Helium | 1.660 | 0.488 | 2.049 | 4.88 bar a |
+| Propane | 1.131 | 0.578 | 1.729 | 5.78 bar a |
+| Butane | 1.096 | 0.586 | 1.708 | 5.86 bar a |
+
+Across these gases the critical ratio runs from 0.488 (helium) to 0.586 (butane). The quick rule follows from it: if the upstream absolute pressure is roughly twice the downstream pressure or more, the flow is choked. An Eng-Tips FAQ by Milton Beychok puts the needed pressure ratio at about 1.7 to 1.9 for κ from about 1.09 to 1.41.
+
+## A nitrogen purge at 10 bar a into a 1.5 bar a header
+
+A 5 mm orifice feeds nitrogen at 10 bar absolute and 20 °C into a header held at 1.5 bar absolute. Take M = 28.013 g/mol, κ = 1.404, Z = 1 and C = 0.72, the "about 0.72" that the Eng-Tips FAQ gives for its choked flow equation.
+
+1. Critical ratio: (2 ÷ 2.404)<sup>1.404/0.404</sup> = **0.5276**, so choking starts below p2 = 0.5276 × 10 = **5.276 bar a**
+2. Actual ratio 1.5 ÷ 10 = 0.15, which is below the critical ratio, so the flow is **choked**
+3. Upstream density: ρ = p M ÷ (Z R T) = 1000000 × 0.028013 ÷ (8.3145 × 293.15) = **11.493 kg/m³**
+4. Bore area: π ÷ 4 × 0.005² = 19.635 mm²
+5. Mass flow: 0.72 × 1.9635e-05 × √(1.404 × 11.493 × 1000000 × 0.33460) = 0.03285 kg/s = **118.3 kg/h**
+
+Doubling the upstream pressure to 20 bar a doubles the density as well, so the choked flow becomes 236.5 kg/h, exactly twice. Heating the nitrogen to 120 °C lowers it to 102.1 kg/h, and the same plate on methane at the same pressures passes 87.3 kg/h.
+
+## Two equations and the switch between them
+
+For a perfect gas through a nozzle the critical ratio and the choked mass flow are:
+
+<p class="formula">r<sub>c</sub> = (2 ÷ (κ + 1))<sup>κ/(κ − 1)</sup> &nbsp;&nbsp; ṁ<sub>choked</sub> = C A √(κ ρ<sub>1</sub> p<sub>1</sub> (2 ÷ (κ + 1))<sup>(κ + 1)/(κ − 1)</sup>)</p>
+
+Above the critical ratio the calculator uses the subcritical isentropic form:
+
+<p class="formula">ṁ = C A √(2 ρ<sub>1</sub> p<sub>1</sub> κ ÷ (κ − 1) × [r<sup>2/κ</sup> − r<sup>(κ + 1)/κ</sup>]), &nbsp; r = p<sub>2</sub> ÷ p<sub>1</sub></p>
+
+with ρ<sub>1</sub> = p<sub>1</sub> M ÷ (Z R T<sub>1</sub>). At r = r<sub>c</sub> both expressions give the same flow, so the calculator simply evaluates the second one with r never allowed to fall below r<sub>c</sub>. Wikipedia sums up the choked case: the mass flow "depends only on the temperature and pressure and hence the density of the gas on the upstream side", and it can still be raised by raising the upstream pressure.
+
+## How the flow responds to the downstream pressure
+
+![Line chart of nitrogen mass flow through a 5 mm orifice against downstream pressure from 0 to 15 bar absolute, for upstream pressures of 5, 10 and 15 bar absolute; each curve is flat at low downstream pressure and falls to zero as the downstream pressure reaches the upstream pressure, with the 10 bar curve flat below 5.28 bar a and the example marked at 118.3 kg/h](/charts/restriction-orifice-flow-vs-downstream-pressure.svg)
+
+Each curve is flat on the left: in that region the header pressure can swing and the purge rate holds. Only when the downstream pressure climbs past about half the upstream pressure does the flow start to fall, for example to 110.2 kg/h at 7 bar a for the 10 bar a case. That flat region is why restriction orifices are popular for purges and bleeds. In the choked region flow scales with bore area, so at 10 bar a and 20 °C a single plate covers a wide range:
+
+| Bore | Area | Nitrogen flow | Normal flow (0 °C, 1.01325 bar) |
+|---|---|---|---|
+| 1 mm | 0.79 mm² | 4.7 kg/h | 3.8 Nm³/h |
+| 2 mm | 3.14 mm² | 18.9 kg/h | 15.1 Nm³/h |
+| 3 mm | 7.07 mm² | 42.6 kg/h | 34.1 Nm³/h |
+| 5 mm | 19.63 mm² | 118.3 kg/h | 94.6 Nm³/h |
+| 8 mm | 50.27 mm² | 302.7 kg/h | 242.2 Nm³/h |
+| 10 mm | 78.54 mm² | 473.0 kg/h | 378.5 Nm³/h |
+| 15 mm | 176.71 mm² | 1064.3 kg/h | 851.6 Nm³/h |
+
+Going from 5 mm to 10 mm multiplies the area, and the flow, by 4.
+
+## Mistakes that make a restriction orifice pass the wrong flow
+
+- **Gauge pressures in the ratio.** The choking test needs absolute pressures. 1 bar g into atmosphere is 2.01 ÷ 1.01, just past the nitrogen threshold, while the gauge numbers would suggest an infinite ratio.
+- **Treating a thin plate as an ideal nozzle.** Wikipedia notes that Cunningham (1951) found choked flow does not truly occur across a standard thin square-edged orifice; the flow keeps creeping up as the downstream pressure falls. Use a measured or supplier discharge coefficient when the number matters.
+- **Forgetting Z at high pressure.** At high pressure many gases depart from Z = 1, and the density, hence the flow, moves with it.
+- **Ignoring what sits downstream.** A plate that chokes creates noise and a cold jet, and the piping around it deserves the same thought as the bore; see the notes on [restriction orifice and blowdown valve spacing](https://www.instrumentationblog.in/restriction-orifice-blowdown-valve-spacing/).

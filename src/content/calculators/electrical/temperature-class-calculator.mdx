@@ -1,0 +1,94 @@
+---
+title: Temperature Class Calculator for Hazardous Areas (T1 to T6)
+description: Find the T class a gas needs from its ignition temperature, check equipment surface temperature, and get the dust limit from cloud and layer ignition data.
+category: electrical
+intro: "Equipment in a hazardous area must never get hot enough to ignite the gas or dust around it. This temperature class calculator turns an ignition temperature into the required T class, checks a maximum surface temperature against it, and applies the dust limit, with the background in this guide to [temperature classes in hazardous areas](https://www.instrumentationblog.in/temperature-classes-in-hazardous-areas/).\n\nElectrical, instrument and safety engineers use it when selecting motors, lights and transmitters, reviewing an equipment register, or checking dusty areas."
+keywords: [temperature class calculator, t class hazardous area, t1 t2 t3 t4 t5 t6 temperature class, autoignition temperature t class, atex temperature class, dust maximum surface temperature, gas group temperature class check]
+published: 2026-12-28
+updated: 2026-12-28
+variables:
+  - { id: Ta, label: Autoignition temperature of the gas, family: temperature, unit: C, imperialUnit: F, default: 230 }
+  - { id: Ts, label: Maximum surface temperature of the equipment, family: temperature, unit: C, imperialUnit: F, default: 160, help: 'From the marking or certificate. For a T marking use its limit, for example 200 °C for T3.' }
+  - { id: Tcl, label: Dust cloud minimum ignition temperature, family: temperature, unit: C, imperialUnit: F, default: 400 }
+  - { id: Tl, label: Dust layer ignition temperature (5 mm layer), family: temperature, unit: C, imperialUnit: F, default: 300 }
+  - { id: n, label: Required T class for the gas (7 means none is low enough), decimals: 0 }
+  - { id: Tlim, label: Surface temperature limit of that class, family: temperature, unit: C, imperialUnit: F, decimals: 0 }
+  - { id: me, label: T class the equipment surface temperature fits (0 means none), decimals: 0 }
+  - { id: gm, label: Gas margin (ignition minus surface temperature), family: tempdiff, unit: K, imperialUnit: F, decimals: 1 }
+  - { id: Tmax, label: Dust limit min(2/3 cloud MIT; layer ignition minus 75 K), family: temperature, unit: C, imperialUnit: F, decimals: 1 }
+  - { id: dm, label: Dust margin (dust limit minus surface temperature), family: tempdiff, unit: K, imperialUnit: F, decimals: 1 }
+equations:
+  - n = 1 + step(450 - (Ta - 273.15) + 1e-6) + step(300 - (Ta - 273.15) + 1e-6) + step(200 - (Ta - 273.15) + 1e-6) + step(135 - (Ta - 273.15) + 1e-6) + step(100 - (Ta - 273.15) + 1e-6) + step(85 - (Ta - 273.15) + 1e-6)
+  - Tlim = 273.15 + 450 - 150 * step(n - 1.5) - 100 * step(n - 2.5) - 65 * step(n - 3.5) - 35 * step(n - 4.5) - 15 * step(n - 5.5)
+  - me = step(450 - (Ts - 273.15) + 1e-6) + step(300 - (Ts - 273.15) + 1e-6) + step(200 - (Ts - 273.15) + 1e-6) + step(135 - (Ts - 273.15) + 1e-6) + step(100 - (Ts - 273.15) + 1e-6) + step(85 - (Ts - 273.15) + 1e-6)
+  - gm = Ta - Ts
+  - Tmax = 273.15 + min(2 / 3 * (Tcl - 273.15), Tl - 273.15 - 75)
+  - dm = Tmax - Ts
+chart: { x: Ta, y: Tlim, from: 90, to: 600 }
+faq:
+  - q: Where do I find the ignition temperature of a gas or dust?
+    a: "From the safety data sheet or a recognised database. The HSA guidance on dusts points to the GESTIS-STAUB-EX database and NFPA 652 for dust data, and laboratory tests can give values for your own material."
+  - q: What if the dust layer is thicker than 5 mm?
+    a: "The layer rule in this calculator is only for layers up to 5 mm. Cortem notes that the standard gives a more stringent method for thicker layers, so a thicker layer needs that assessment or a lower limit."
+related: [engineering/intrinsic-safety-entity-parameter-calculator, electrical/arc-flash-incident-energy-calculator, electronics/heat-sink, conversion/temperature-converter, electrical/rolling-sphere]
+---
+
+## What does each temperature class allow?
+
+A T class is a promise about the hottest surface of the equipment, inside or out, that can touch the atmosphere. Phoenix Contact and Beckhoff list the same six limits, and Phoenix gives example gases for each:
+
+| Class | Maximum surface temperature | Gas ignition temperature it covers | Examples given by Phoenix Contact |
+|---|---|---|---|
+| T1 | 450 °C | above 450 °C | Carbon monoxide, methane, hydrogen |
+| T2 | 300 °C | above 300 up to 450 °C | Acetylene, butane, ethylene |
+| T3 | 200 °C | above 200 up to 300 °C | Gasoline, hydrogen sulfide, cyclohexane |
+| T4 | 135 °C | above 135 up to 200 °C | Acetaldehyde, diethyl ether |
+| T5 | 100 °C | above 100 up to 135 °C | None listed |
+| T6 | 85 °C | above 85 up to 100 °C | Carbon disulfide |
+
+Phoenix states the rule plainly: a device may only be used if the temperature of its class is lower than the ignition temperature of the gas, which is why T6 equipment can be used with every gas. The class numbers count down in temperature, so a higher number is the safer, more restrictive marking.
+
+## Which class does a gas with a 230 °C ignition temperature need?
+
+The calculator walks down the six limits and stops at the first one strictly below the ignition temperature. For 230 °C: 450 and 300 are too hot, 200 is below, so the gas needs **T3**, limit **200 °C**. In equation form, with t<sub>ign</sub> in °C:
+
+<p class="formula">T number = 1 + count of limits {450, 300, 200, 135, 100, 85} that are ≥ t<sub>ign</sub></p>
+
+The equipment side runs the other way. A device with a certified maximum surface temperature of 160 °C stays under the 450, 300 and 200 °C limits, so it fits **T3**. Since T3 is at least T3, the device passes, with a gas margin of 230 − 160 = **70 K**.
+
+![Staircase chart of the highest permitted temperature class limit against gas autoignition temperature from 80 to 600 °C, flat at 85, 100, 135, 200, 300 and 450 °C with steps just after each limit, always below a dashed diagonal where surface temperature equals ignition temperature; the 230 °C example is marked at 200 °C](/charts/temperature-class-limit-vs-ignition-temperature.svg)
+
+The staircase shows how much headroom the classes throw away. A gas igniting at 299 °C still lands on the 200 °C step, almost 100 K below its own ignition point, while one at 301 °C jumps to 300 °C. When equipment just misses a class, the actual certified surface temperature compared with the gas is the number worth asking for. Gases igniting at 85 °C or below fall off the bottom of the chart; the calculator shows 7, meaning no class is low enough.
+
+## Why is there no T class for dust?
+
+Phoenix notes that for dusts no distinction is made between T1 to T6; Group III equipment is marked with its maximum surface temperature instead, and deposits must be taken into account. Dust has two ignition temperatures, one for a cloud and one for a layer lying on a hot surface, and the Cortem guide gives the limit as the lower of the two:
+
+<p class="formula">T<sub>max</sub> = min( ⅔ × T<sub>cloud</sub> ; T<sub>layer, 5 mm</sub> − 75 K )</p>
+
+The equipment's maximum surface temperature must be lower than T<sub>max</sub>. For an example dust with a cloud ignition temperature of 400 °C and a 5 mm layer ignition temperature of 300 °C: two thirds of 400 is 266.7 °C, the layer gives 300 − 75 = 225 °C, so **T<sub>max</sub> = 225 °C** and the 160 °C device has **65 K** to spare. The grid below shows which rule governs for other combinations (values in °C):
+
+| Cloud MIT | Layer 200 °C | Layer 250 °C | Layer 300 °C | Layer 400 °C |
+|---|---|---|---|---|
+| 300 °C | 125 (layer) | 175 (layer) | 200 (cloud) | 200 (cloud) |
+| 400 °C | 125 (layer) | 175 (layer) | 225 (layer) | 267 (cloud) |
+| 500 °C | 125 (layer) | 175 (layer) | 225 (layer) | 325 (layer) |
+| 600 °C | 125 (layer) | 175 (layer) | 225 (layer) | 325 (layer) |
+
+![Line chart of dust maximum surface temperature against 5 mm layer ignition temperature for cloud ignition temperatures of 300, 400 and 500 °C; each line rises with slope one and then flattens at two thirds of its cloud temperature, with the example marked at 225 °C](/charts/dust-maximum-surface-temperature.svg)
+
+Each line climbs while the layer rule governs and goes flat once the two-thirds cloud rule takes over. For the 400 °C cloud the switch is at a layer temperature of 337.5 °C; any dust whose layer ignites lower than that is limited by its layer. The layer rule holds only up to 5 mm; thicker deposits need the more stringent method in the standard.
+
+## How should the result be read?
+
+| Gas ignition (°C) | Surface temperature (°C) | Gas needs | Equipment fits | Gas check | Dust limit (°C) | Dust check |
+|---|---|---|---|---|---|---|
+| 230 | 160 | T3 (200 °C) | T3 | pass | 225 | pass |
+| 230 | 210 | T3 (200 °C) | T2 | fail | 225 | pass |
+| 500 | 280 | T1 (450 °C) | T2 | pass | 375 | pass |
+| 90 | 80 | T6 (85 °C) | T6 | pass | 125 | pass |
+
+- **Both checks pass:** record the class, the margins and the source of each ignition temperature.
+- **Gas check fails:** look for equipment with a lower certified surface temperature or a higher T number; the class is not something to negotiate.
+- **Dust check fails:** reduce the surface temperature, keep layers below 5 mm by housekeeping, or get a lower rated device.
+- **Area classification first:** the T class sits alongside the zone and gas group; see [hazardous area classification by zone](https://www.instrumentationblog.in/hazardous-area-classification-zone/).

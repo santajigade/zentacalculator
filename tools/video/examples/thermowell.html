@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../style.css"></head><body>
+<div id="bg"></div><div id="grid"></div><div id="vig"></div>
+<div class="brand"><img src="logo.svg">Zenta Calculator</div><div class="tag">Temperature</div>
+<div id="pb"><div id="pbf"></div></div>
+
+<!-- S1 0-5 -->
+<div class="el kick" style="top:300px" data-in="0.3" data-out="4.6">Thermowell design</div>
+<div class="el h1" style="top:356px" data-in="0.5" data-out="4.6">Why do thermowells <span class="grad">break in fast flow?</span></div>
+<div class="el p" style="top:560px" data-in="1.1" data-out="4.6">The flow shakes them. The design job is to stay well away from resonance.</div>
+<svg class="el" style="top:760px" width="936" height="440" viewBox="0 0 936 440" data-in="0.9" data-out="4.6" data-a="scale">
+ <defs><linearGradient id="w1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#555d92"/><stop offset=".5" stop-color="#b7bde6"/><stop offset="1" stop-color="#454b7c"/></linearGradient>
+ <linearGradient id="fl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14204a"/><stop offset=".5" stop-color="#1d3170"/><stop offset="1" stop-color="#14204a"/></linearGradient></defs>
+ <rect x="0" y="120" width="936" height="260" fill="url(#fl1)" rx="4"/>
+ <rect x="0" y="100" width="936" height="22" fill="#3a4170"/><rect x="0" y="378" width="936" height="22" fill="#3a4170"/>
+ <g id="s1flow"></g>
+ <g id="well1"><rect x="430" y="40" width="76" height="62" rx="8" fill="#6b73a8"/><path d="M440,100 L496,100 L488,300 Q468,318 448,300 Z" fill="url(#w1)"/></g>
+ <text x="530" y="70" font-size="26" font-weight="700" fill="#ffffff">Thermowell</text>
+</svg>
+
+<!-- S2 5-12.5 -->
+<div class="el h2" style="top:190px" data-in="5.1" data-out="12.1">Vortices peel off <span class="grad">left, right, left</span></div>
+<svg class="el" style="top:350px" width="936" height="470" viewBox="0 0 936 470" data-in="5.4" data-out="12.1">
+ <defs><radialGradient id="cyl" cx=".4" cy=".35"><stop offset="0" stop-color="#d7dbff"/><stop offset=".6" stop-color="#7d84b8"/><stop offset="1" stop-color="#3a4170"/></radialGradient>
+ <clipPath id="c2"><rect width="936" height="470" rx="30"/></clipPath></defs>
+ <g clip-path="url(#c2)"><rect width="936" height="470" fill="#101a3e"/><g id="sl"></g><g id="vx"></g></g>
+ <circle id="cyl" cx="230" cy="235" r="52" fill="url(#cyl)"/>
+ <text x="906" y="450" text-anchor="end" font-size="26" font-weight="700" fill="#ffffff">Tip seen from above, B = 19 mm</text>
+ <text x="30" y="46" font-size="22" font-weight="700" letter-spacing="3" fill="#9aa1ff">FLOW  →</text>
+</svg>
+<div class="el glass formula" style="top:860px;text-align:center;font-size:46px;font-weight:700" data-in="6.0" data-out="12.1">f<sub>s</sub> = <i>0.22</i> × V ÷ B</div>
+<div class="el p" style="top:1020px" data-in="6.6" data-out="12.1">Every vortex gives the well a push. <b>0.22</b> is the Strouhal number the standard allows as a conservative value.</div>
+
+<!-- S3 12.5-17.5 -->
+<div class="el h2" style="top:190px" data-in="12.6" data-out="17.1">Two frequencies <span class="grad">to keep apart</span></div>
+<div class="el glass" style="top:300px;padding:32px 36px" data-in="12.8" data-out="17.1">
+ <div class="tile" style="padding:0"><div class="l">Push from the flow <span style="text-transform:none;letter-spacing:1px">· 4 m/s, 19 mm tip</span></div><div class="v" style="color:#ffcf85"><span data-count="46.3" data-dec="1" data-cs="13.0">0</span><small>Hz</small></div></div>
+ <svg width="864" height="110" style="margin-top:8px"><path id="w_s" fill="none" stroke="#ffb547" stroke-width="4"/></svg>
+</div>
+<div class="el glass" style="top:640px;padding:32px 36px" data-in="13.6" data-out="17.1">
+ <div class="tile" style="padding:0"><div class="l">Natural frequency <span style="text-transform:none;letter-spacing:1px">· 250 mm, 316 steel</span></div><div class="v" style="color:#b9a2ff"><span data-count="221.1" data-dec="1" data-cs="13.8">0</span><small>Hz</small></div></div>
+ <svg width="864" height="110" style="margin-top:8px"><path id="w_n" fill="none" stroke="#a78bfa" stroke-width="4"/></svg>
+</div>
+<div class="el p" style="top:990px" data-in="14.6" data-out="17.1">Modelled as a cantilever, the natural frequency falls with <b style="white-space:nowrap">1 ÷ L²</b>.</div>
+
+<!-- S4 17.5-22.5 -->
+<div class="el h2" style="top:190px" data-in="17.6" data-out="22.1">The check: <span class="grad">stay below 0.8</span></div>
+<div class="el glass" style="top:320px;padding:40px 40px 34px" data-in="17.8" data-out="22.1">
+ <div class="tile" style="padding:0"><div class="l">Transverse ratio <span style="text-transform:none;letter-spacing:1px">f<sub>s</sub> ÷ f<sub>n</sub></span></div></div>
+ <div style="position:relative;height:58px;margin:22px 0 12px;background:rgba(255,255,255,.07);border-radius:30px">
+  <div id="bar1" style="position:absolute;left:0;top:0;bottom:0;border-radius:30px;background:linear-gradient(90deg,#4f5bff,#8f98ff)"></div>
+  <div style="position:absolute;left:80%;top:-12px;bottom:-12px;width:5px;border-radius:3px;background:#f87171"></div></div>
+ <div style="display:flex;justify-content:space-between;font:800 40px Inter"><span id="r1" style="color:#8f98ff">0.000</span><span style="color:#f87171;font-size:28px;font-weight:700">LIMIT 0.8</span></div>
+ <div class="tile" style="padding:0;margin-top:40px"><div class="l">In-line ratio <span style="text-transform:none;letter-spacing:1px">2 f<sub>s</sub> ÷ f<sub>n</sub></span></div></div>
+ <div style="position:relative;height:58px;margin:22px 0 12px;background:rgba(255,255,255,.07);border-radius:30px">
+  <div id="bar2" style="position:absolute;left:0;top:0;bottom:0;border-radius:30px;background:linear-gradient(90deg,#8b5cf6,#c4a2ff)"></div>
+  <div style="position:absolute;left:80%;top:-12px;bottom:-12px;width:5px;border-radius:3px;background:#f87171"></div></div>
+ <div style="display:flex;justify-content:space-between;font:800 40px Inter"><span id="r2" style="color:#c4a2ff">0.000</span><span style="color:#f87171;font-size:28px;font-weight:700">LIMIT 0.8</span></div>
+</div>
+<div class="el" style="top:900px;display:flex;align-items:center;gap:26px" data-in="19.6" data-out="22.1" data-a="scale"><span class="badge">✓ PASS</span><span class="p">on the frequency check at 4 m/s</span></div>
+
+<!-- S5 22.5-27.5 -->
+<div class="el h2" style="top:190px" data-in="22.6" data-out="27.1">Length is <span class="grad">the lever</span></div>
+<div class="el glass" style="top:300px;padding:24px 18px 10px" data-in="22.8" data-out="27.1">
+ <svg width="900" height="600" viewBox="0 0 900 600"><g id="axes"></g><g id="lines"></g><g id="labels"></g><g id="pts"></g></svg>
+</div>
+<div class="el p" style="top:990px" data-in="24.6" data-out="27.1">Double the length and the safe velocity drops to <b style="color:#ffb547">a quarter</b>: 15.3 m/s at 250 mm, 3.8 m/s at 500 mm.</div>
+
+<!-- S6 27.5-32.5 -->
+<div class="el kick" style="top:360px" data-in="27.6">Free online calculator</div>
+<div class="el h1" style="top:416px" data-in="27.8">Thermowell Wake Frequency <span class="grad">Calculator</span></div>
+<div class="el p" style="top:620px" data-in="28.3">A fast screening check with the formulas, a worked example and charts, before the full ASME PTC 19.3 TW run.</div>
+<div class="el" style="top:880px" data-in="28.8" data-a="scale"><div class="url">zentacalculator.com/engineering/<br>thermowell-wake-frequency-calculator</div></div>
+
+<div id="thumb"><div class="tb"></div>
+ <div class="brand"><img src="logo.svg">Zenta Calculator</div>
+ <div style="position:absolute;top:200px;left:72px" class="kick">Thermowell design check</div>
+ <div class="tt" style="top:250px">Thermowell<br>Wake Frequency<br><span class="grad">Calculator</span></div>
+ <svg style="position:absolute;left:72px;top:640px" width="936" height="330" viewBox="0 0 936 330">
+  <defs><radialGradient id="tcy" cx=".4" cy=".35"><stop offset="0" stop-color="#eef0ff"/><stop offset=".6" stop-color="#8f96c8"/><stop offset="1" stop-color="#3a4170"/></radialGradient></defs>
+  <rect width="936" height="330" rx="30" fill="#14204f"/>
+  <g stroke="rgba(170,200,255,.45)" stroke-width="3" stroke-dasharray="34 24" fill="none"><path d="M0,40 C150,40 180,30 230,28 S600,40 936,40"/><path d="M0,95 C120,95 170,70 230,66 S600,92 936,95"/><path d="M0,235 C120,235 170,260 230,264 S600,238 936,235"/><path d="M0,290 C150,290 180,300 230,302 S600,290 936,290"/></g>
+  <path transform="translate(330,120) scale(0.7,1)" d="M0.0,0.0L0.2,0.0L0.5,0.1L0.7,0.1L0.9,0.2L1.1,0.4L1.3,0.5L1.4,0.7L1.6,0.9L1.7,1.2L1.8,1.4L1.9,1.7L1.9,2.0L2.0,2.3L1.9,2.6L1.9,2.9L1.8,3.2L1.7,3.5L1.5,3.8L1.4,4.2L1.1,4.5L0.9,4.7L0.6,5.0L0.3,5.3L-0.1,5.5L-0.5,5.7L-0.9,5.9L-1.3,6.1L-1.8,6.2L-2.2,6.3L-2.7,6.3L-3.3,6.3L-3.8,6.3L-4.3,6.2L-4.9,6.1L-5.4,6.0L-6.0,5.7L-6.5,5.5L-7.0,5.2L-7.6,4.8L-8.1,4.4L-8.6,4.0L-9.0,3.5L-9.4,3.0L-9.8,2.4L-10.2,1.8L-10.5,1.1L-10.8,0.4L-11.0,-0.3L-11.2,-1.0L-11.4,-1.8L-11.4,-2.6L-11.5,-3.4L-11.4,-4.3L-11.3,-5.1L-11.2,-5.9L-11.0,-6.8L-10.7,-7.6L-10.3,-8.5L-9.9,-9.3L-9.4,-10.1L-8.9,-10.9L-8.3,-11.6L-7.6,-12.3L-6.9,-13.0L-6.1,-13.6L-5.3,-14.2L-4.4,-14.8L-3.5,-15.3L-2.5,-15.7L-1.5,-16.0L-0.4,-16.3L0.7,-16.6L1.8,-16.7L2.9,-16.8L4.1,-16.8L5.2,-16.7L6.4,-16.5L7.6,-16.3L8.7,-15.9L9.9,-15.5L11.0,-15.0L12.1,-14.4L13.2,-13.8L14.3,-13.0L15.3,-12.2L16.3,-11.3L17.2,-10.3L18.0,-9.3L18.8,-8.1L19.5,-7.0L20.1,-5.7L20.7,-4.4L21.2,-3.1L21.6,-1.7L21.9,-0.3L22.1,1.2L22.2,2.6L22.2,4.1L22.1,5.7L21.9,7.2L21.6,8.7L21.1,10.2L20.6,11.7L20.0,13.1L19.3,14.6L18.5,16.0L17.5,17.3L16.5,18.6L15.4,19.8L14.2,21.0L12.9,22.1L11.5,23.1L10.0,24.0L8.5,24.8L6.9,25.5L5.2,26.2L3.5,26.7L1.8,27.1L-0.0,27.4L-1.8,27.6L-3.7,27.6L-5.5,27.5L-7.4,27.3L-9.2,27.0L-11.1,26.5L-12.9,26.0L-14.7,25.2L-16.5,24.4L-18.2,23.4L-19.9,22.4L-21.5,21.2L-23.0,19.9L-24.4,18.4L-25.8,16.9L-27.0,15.3L-28.2,13.6L-29.2,11.8L-30.2,9.9L-31.0,7.9L-31.7,5.9L-32.2,3.8L-32.6,1.7L-32.9,-0.4L-33.0,-2.6L-33.0,-4.8L-32.8,-7.0L-32.5,-9.3L-32.1,-11.5L-31.5,-13.6L-30.7,-15.8L-29.8,-17.9L-28.7,-20.0L-27.5,-22.0L-26.2,-23.9L-24.7,-25.7L-23.1,-27.5L-21.4,-29.1L-19.5,-30.7L-17.6,-32.1L-15.5,-33.4L-13.4,-34.5L-11.1,-35.6L-8.8,-36.5L-6.4,-37.2L-4.0,-37.8L-1.5,-38.2L1.0,-38.4L3.6,-38.5L6.1,-38.4L8.7,-38.1L11.3,-37.7L13.8,-37.1L16.3,-36.3L18.8,-35.4L21.2,-34.2L23.5,-32.9L25.8,-31.5L28.0,-29.9L30.1,-28.1L32.0,-26.2L33.9,-24.2L35.6,-22.0L37.2,-19.8L38.6,-17.4L39.9,-14.9L41.0,-12.3L41.9,-9.6L42.7,-6.8L43.3,-4.0L43.7,-1.2L43.9,1.7L43.9,4.7L43.8,7.6L43.4,10.5L42.8,13.4L42.1,16.3L41.1,19.1L39.9,21.9L38.6,24.6" fill="none" stroke="#c4a2ff" stroke-width="5" stroke-linecap="round" opacity="1"/><path transform="translate(430,210) scale(-0.85,1)" d="M0.0,0.0L0.2,0.0L0.5,0.1L0.7,0.1L0.9,0.2L1.1,0.4L1.3,0.5L1.4,0.7L1.6,0.9L1.7,1.2L1.8,1.4L1.9,1.7L1.9,2.0L2.0,2.3L1.9,2.6L1.9,2.9L1.8,3.2L1.7,3.5L1.5,3.8L1.4,4.2L1.1,4.5L0.9,4.7L0.6,5.0L0.3,5.3L-0.1,5.5L-0.5,5.7L-0.9,5.9L-1.3,6.1L-1.8,6.2L-2.2,6.3L-2.7,6.3L-3.3,6.3L-3.8,6.3L-4.3,6.2L-4.9,6.1L-5.4,6.0L-6.0,5.7L-6.5,5.5L-7.0,5.2L-7.6,4.8L-8.1,4.4L-8.6,4.0L-9.0,3.5L-9.4,3.0L-9.8,2.4L-10.2,1.8L-10.5,1.1L-10.8,0.4L-11.0,-0.3L-11.2,-1.0L-11.4,-1.8L-11.4,-2.6L-11.5,-3.4L-11.4,-4.3L-11.3,-5.1L-11.2,-5.9L-11.0,-6.8L-10.7,-7.6L-10.3,-8.5L-9.9,-9.3L-9.4,-10.1L-8.9,-10.9L-8.3,-11.6L-7.6,-12.3L-6.9,-13.0L-6.1,-13.6L-5.3,-14.2L-4.4,-14.8L-3.5,-15.3L-2.5,-15.7L-1.5,-16.0L-0.4,-16.3L0.7,-16.6L1.8,-16.7L2.9,-16.8L4.1,-16.8L5.2,-16.7L6.4,-16.5L7.6,-16.3L8.7,-15.9L9.9,-15.5L11.0,-15.0L12.1,-14.4L13.2,-13.8L14.3,-13.0L15.3,-12.2L16.3,-11.3L17.2,-10.3L18.0,-9.3L18.8,-8.1L19.5,-7.0L20.1,-5.7L20.7,-4.4L21.2,-3.1L21.6,-1.7L21.9,-0.3L22.1,1.2L22.2,2.6L22.2,4.1L22.1,5.7L21.9,7.2L21.6,8.7L21.1,10.2L20.6,11.7L20.0,13.1L19.3,14.6L18.5,16.0L17.5,17.3L16.5,18.6L15.4,19.8L14.2,21.0L12.9,22.1L11.5,23.1L10.0,24.0L8.5,24.8L6.9,25.5L5.2,26.2L3.5,26.7L1.8,27.1L-0.0,27.4L-1.8,27.6L-3.7,27.6L-5.5,27.5L-7.4,27.3L-9.2,27.0L-11.1,26.5L-12.9,26.0L-14.7,25.2L-16.5,24.4L-18.2,23.4L-19.9,22.4L-21.5,21.2L-23.0,19.9L-24.4,18.4L-25.8,16.9L-27.0,15.3L-28.2,13.6L-29.2,11.8L-30.2,9.9L-31.0,7.9L-31.7,5.9L-32.2,3.8L-32.6,1.7L-32.9,-0.4L-33.0,-2.6L-33.0,-4.8L-32.8,-7.0L-32.5,-9.3L-32.1,-11.5L-31.5,-13.6L-30.7,-15.8L-29.8,-17.9L-28.7,-20.0L-27.5,-22.0L-26.2,-23.9L-24.7,-25.7L-23.1,-27.5L-21.4,-29.1L-19.5,-30.7L-17.6,-32.1L-15.5,-33.4L-13.4,-34.5L-11.1,-35.6L-8.8,-36.5L-6.4,-37.2L-4.0,-37.8L-1.5,-38.2L1.0,-38.4L3.6,-38.5L6.1,-38.4L8.7,-38.1L11.3,-37.7L13.8,-37.1L16.3,-36.3L18.8,-35.4L21.2,-34.2L23.5,-32.9L25.8,-31.5L28.0,-29.9L30.1,-28.1L32.0,-26.2L33.9,-24.2L35.6,-22.0L37.2,-19.8L38.6,-17.4L39.9,-14.9L41.0,-12.3L41.9,-9.6L42.7,-6.8L43.3,-4.0L43.7,-1.2L43.9,1.7L43.9,4.7L43.8,7.6L43.4,10.5L42.8,13.4L42.1,16.3L41.1,19.1L39.9,21.9L38.6,24.6" fill="none" stroke="#c4a2ff" stroke-width="5" stroke-linecap="round" opacity="0.95"/><path transform="translate(540,112) scale(1.0,1)" d="M0.0,0.0L0.2,0.0L0.5,0.1L0.7,0.1L0.9,0.2L1.1,0.4L1.3,0.5L1.4,0.7L1.6,0.9L1.7,1.2L1.8,1.4L1.9,1.7L1.9,2.0L2.0,2.3L1.9,2.6L1.9,2.9L1.8,3.2L1.7,3.5L1.5,3.8L1.4,4.2L1.1,4.5L0.9,4.7L0.6,5.0L0.3,5.3L-0.1,5.5L-0.5,5.7L-0.9,5.9L-1.3,6.1L-1.8,6.2L-2.2,6.3L-2.7,6.3L-3.3,6.3L-3.8,6.3L-4.3,6.2L-4.9,6.1L-5.4,6.0L-6.0,5.7L-6.5,5.5L-7.0,5.2L-7.6,4.8L-8.1,4.4L-8.6,4.0L-9.0,3.5L-9.4,3.0L-9.8,2.4L-10.2,1.8L-10.5,1.1L-10.8,0.4L-11.0,-0.3L-11.2,-1.0L-11.4,-1.8L-11.4,-2.6L-11.5,-3.4L-11.4,-4.3L-11.3,-5.1L-11.2,-5.9L-11.0,-6.8L-10.7,-7.6L-10.3,-8.5L-9.9,-9.3L-9.4,-10.1L-8.9,-10.9L-8.3,-11.6L-7.6,-12.3L-6.9,-13.0L-6.1,-13.6L-5.3,-14.2L-4.4,-14.8L-3.5,-15.3L-2.5,-15.7L-1.5,-16.0L-0.4,-16.3L0.7,-16.6L1.8,-16.7L2.9,-16.8L4.1,-16.8L5.2,-16.7L6.4,-16.5L7.6,-16.3L8.7,-15.9L9.9,-15.5L11.0,-15.0L12.1,-14.4L13.2,-13.8L14.3,-13.0L15.3,-12.2L16.3,-11.3L17.2,-10.3L18.0,-9.3L18.8,-8.1L19.5,-7.0L20.1,-5.7L20.7,-4.4L21.2,-3.1L21.6,-1.7L21.9,-0.3L22.1,1.2L22.2,2.6L22.2,4.1L22.1,5.7L21.9,7.2L21.6,8.7L21.1,10.2L20.6,11.7L20.0,13.1L19.3,14.6L18.5,16.0L17.5,17.3L16.5,18.6L15.4,19.8L14.2,21.0L12.9,22.1L11.5,23.1L10.0,24.0L8.5,24.8L6.9,25.5L5.2,26.2L3.5,26.7L1.8,27.1L-0.0,27.4L-1.8,27.6L-3.7,27.6L-5.5,27.5L-7.4,27.3L-9.2,27.0L-11.1,26.5L-12.9,26.0L-14.7,25.2L-16.5,24.4L-18.2,23.4L-19.9,22.4L-21.5,21.2L-23.0,19.9L-24.4,18.4L-25.8,16.9L-27.0,15.3L-28.2,13.6L-29.2,11.8L-30.2,9.9L-31.0,7.9L-31.7,5.9L-32.2,3.8L-32.6,1.7L-32.9,-0.4L-33.0,-2.6L-33.0,-4.8L-32.8,-7.0L-32.5,-9.3L-32.1,-11.5L-31.5,-13.6L-30.7,-15.8L-29.8,-17.9L-28.7,-20.0L-27.5,-22.0L-26.2,-23.9L-24.7,-25.7L-23.1,-27.5L-21.4,-29.1L-19.5,-30.7L-17.6,-32.1L-15.5,-33.4L-13.4,-34.5L-11.1,-35.6L-8.8,-36.5L-6.4,-37.2L-4.0,-37.8L-1.5,-38.2L1.0,-38.4L3.6,-38.5L6.1,-38.4L8.7,-38.1L11.3,-37.7L13.8,-37.1L16.3,-36.3L18.8,-35.4L21.2,-34.2L23.5,-32.9L25.8,-31.5L28.0,-29.9L30.1,-28.1L32.0,-26.2L33.9,-24.2L35.6,-22.0L37.2,-19.8L38.6,-17.4L39.9,-14.9L41.0,-12.3L41.9,-9.6L42.7,-6.8L43.3,-4.0L43.7,-1.2L43.9,1.7L43.9,4.7L43.8,7.6L43.4,10.5L42.8,13.4L42.1,16.3L41.1,19.1L39.9,21.9L38.6,24.6" fill="none" stroke="#c4a2ff" stroke-width="5" stroke-linecap="round" opacity="0.85"/><path transform="translate(650,222) scale(-1.1,1)" d="M0.0,0.0L0.2,0.0L0.5,0.1L0.7,0.1L0.9,0.2L1.1,0.4L1.3,0.5L1.4,0.7L1.6,0.9L1.7,1.2L1.8,1.4L1.9,1.7L1.9,2.0L2.0,2.3L1.9,2.6L1.9,2.9L1.8,3.2L1.7,3.5L1.5,3.8L1.4,4.2L1.1,4.5L0.9,4.7L0.6,5.0L0.3,5.3L-0.1,5.5L-0.5,5.7L-0.9,5.9L-1.3,6.1L-1.8,6.2L-2.2,6.3L-2.7,6.3L-3.3,6.3L-3.8,6.3L-4.3,6.2L-4.9,6.1L-5.4,6.0L-6.0,5.7L-6.5,5.5L-7.0,5.2L-7.6,4.8L-8.1,4.4L-8.6,4.0L-9.0,3.5L-9.4,3.0L-9.8,2.4L-10.2,1.8L-10.5,1.1L-10.8,0.4L-11.0,-0.3L-11.2,-1.0L-11.4,-1.8L-11.4,-2.6L-11.5,-3.4L-11.4,-4.3L-11.3,-5.1L-11.2,-5.9L-11.0,-6.8L-10.7,-7.6L-10.3,-8.5L-9.9,-9.3L-9.4,-10.1L-8.9,-10.9L-8.3,-11.6L-7.6,-12.3L-6.9,-13.0L-6.1,-13.6L-5.3,-14.2L-4.4,-14.8L-3.5,-15.3L-2.5,-15.7L-1.5,-16.0L-0.4,-16.3L0.7,-16.6L1.8,-16.7L2.9,-16.8L4.1,-16.8L5.2,-16.7L6.4,-16.5L7.6,-16.3L8.7,-15.9L9.9,-15.5L11.0,-15.0L12.1,-14.4L13.2,-13.8L14.3,-13.0L15.3,-12.2L16.3,-11.3L17.2,-10.3L18.0,-9.3L18.8,-8.1L19.5,-7.0L20.1,-5.7L20.7,-4.4L21.2,-3.1L21.6,-1.7L21.9,-0.3L22.1,1.2L22.2,2.6L22.2,4.1L22.1,5.7L21.9,7.2L21.6,8.7L21.1,10.2L20.6,11.7L20.0,13.1L19.3,14.6L18.5,16.0L17.5,17.3L16.5,18.6L15.4,19.8L14.2,21.0L12.9,22.1L11.5,23.1L10.0,24.0L8.5,24.8L6.9,25.5L5.2,26.2L3.5,26.7L1.8,27.1L-0.0,27.4L-1.8,27.6L-3.7,27.6L-5.5,27.5L-7.4,27.3L-9.2,27.0L-11.1,26.5L-12.9,26.0L-14.7,25.2L-16.5,24.4L-18.2,23.4L-19.9,22.4L-21.5,21.2L-23.0,19.9L-24.4,18.4L-25.8,16.9L-27.0,15.3L-28.2,13.6L-29.2,11.8L-30.2,9.9L-31.0,7.9L-31.7,5.9L-32.2,3.8L-32.6,1.7L-32.9,-0.4L-33.0,-2.6L-33.0,-4.8L-32.8,-7.0L-32.5,-9.3L-32.1,-11.5L-31.5,-13.6L-30.7,-15.8L-29.8,-17.9L-28.7,-20.0L-27.5,-22.0L-26.2,-23.9L-24.7,-25.7L-23.1,-27.5L-21.4,-29.1L-19.5,-30.7L-17.6,-32.1L-15.5,-33.4L-13.4,-34.5L-11.1,-35.6L-8.8,-36.5L-6.4,-37.2L-4.0,-37.8L-1.5,-38.2L1.0,-38.4L3.6,-38.5L6.1,-38.4L8.7,-38.1L11.3,-37.7L13.8,-37.1L16.3,-36.3L18.8,-35.4L21.2,-34.2L23.5,-32.9L25.8,-31.5L28.0,-29.9L30.1,-28.1L32.0,-26.2L33.9,-24.2L35.6,-22.0L37.2,-19.8L38.6,-17.4L39.9,-14.9L41.0,-12.3L41.9,-9.6L42.7,-6.8L43.3,-4.0L43.7,-1.2L43.9,1.7L43.9,4.7L43.8,7.6L43.4,10.5L42.8,13.4L42.1,16.3L41.1,19.1L39.9,21.9L38.6,24.6" fill="none" stroke="#c4a2ff" stroke-width="5" stroke-linecap="round" opacity="0.7"/><path transform="translate(770,104) scale(1.2,1)" d="M0.0,0.0L0.2,0.0L0.5,0.1L0.7,0.1L0.9,0.2L1.1,0.4L1.3,0.5L1.4,0.7L1.6,0.9L1.7,1.2L1.8,1.4L1.9,1.7L1.9,2.0L2.0,2.3L1.9,2.6L1.9,2.9L1.8,3.2L1.7,3.5L1.5,3.8L1.4,4.2L1.1,4.5L0.9,4.7L0.6,5.0L0.3,5.3L-0.1,5.5L-0.5,5.7L-0.9,5.9L-1.3,6.1L-1.8,6.2L-2.2,6.3L-2.7,6.3L-3.3,6.3L-3.8,6.3L-4.3,6.2L-4.9,6.1L-5.4,6.0L-6.0,5.7L-6.5,5.5L-7.0,5.2L-7.6,4.8L-8.1,4.4L-8.6,4.0L-9.0,3.5L-9.4,3.0L-9.8,2.4L-10.2,1.8L-10.5,1.1L-10.8,0.4L-11.0,-0.3L-11.2,-1.0L-11.4,-1.8L-11.4,-2.6L-11.5,-3.4L-11.4,-4.3L-11.3,-5.1L-11.2,-5.9L-11.0,-6.8L-10.7,-7.6L-10.3,-8.5L-9.9,-9.3L-9.4,-10.1L-8.9,-10.9L-8.3,-11.6L-7.6,-12.3L-6.9,-13.0L-6.1,-13.6L-5.3,-14.2L-4.4,-14.8L-3.5,-15.3L-2.5,-15.7L-1.5,-16.0L-0.4,-16.3L0.7,-16.6L1.8,-16.7L2.9,-16.8L4.1,-16.8L5.2,-16.7L6.4,-16.5L7.6,-16.3L8.7,-15.9L9.9,-15.5L11.0,-15.0L12.1,-14.4L13.2,-13.8L14.3,-13.0L15.3,-12.2L16.3,-11.3L17.2,-10.3L18.0,-9.3L18.8,-8.1L19.5,-7.0L20.1,-5.7L20.7,-4.4L21.2,-3.1L21.6,-1.7L21.9,-0.3L22.1,1.2L22.2,2.6L22.2,4.1L22.1,5.7L21.9,7.2L21.6,8.7L21.1,10.2L20.6,11.7L20.0,13.1L19.3,14.6L18.5,16.0L17.5,17.3L16.5,18.6L15.4,19.8L14.2,21.0L12.9,22.1L11.5,23.1L10.0,24.0L8.5,24.8L6.9,25.5L5.2,26.2L3.5,26.7L1.8,27.1L-0.0,27.4L-1.8,27.6L-3.7,27.6L-5.5,27.5L-7.4,27.3L-9.2,27.0L-11.1,26.5L-12.9,26.0L-14.7,25.2L-16.5,24.4L-18.2,23.4L-19.9,22.4L-21.5,21.2L-23.0,19.9L-24.4,18.4L-25.8,16.9L-27.0,15.3L-28.2,13.6L-29.2,11.8L-30.2,9.9L-31.0,7.9L-31.7,5.9L-32.2,3.8L-32.6,1.7L-32.9,-0.4L-33.0,-2.6L-33.0,-4.8L-32.8,-7.0L-32.5,-9.3L-32.1,-11.5L-31.5,-13.6L-30.7,-15.8L-29.8,-17.9L-28.7,-20.0L-27.5,-22.0L-26.2,-23.9L-24.7,-25.7L-23.1,-27.5L-21.4,-29.1L-19.5,-30.7L-17.6,-32.1L-15.5,-33.4L-13.4,-34.5L-11.1,-35.6L-8.8,-36.5L-6.4,-37.2L-4.0,-37.8L-1.5,-38.2L1.0,-38.4L3.6,-38.5L6.1,-38.4L8.7,-38.1L11.3,-37.7L13.8,-37.1L16.3,-36.3L18.8,-35.4L21.2,-34.2L23.5,-32.9L25.8,-31.5L28.0,-29.9L30.1,-28.1L32.0,-26.2L33.9,-24.2L35.6,-22.0L37.2,-19.8L38.6,-17.4L39.9,-14.9L41.0,-12.3L41.9,-9.6L42.7,-6.8L43.3,-4.0L43.7,-1.2L43.9,1.7L43.9,4.7L43.8,7.6L43.4,10.5L42.8,13.4L42.1,16.3L41.1,19.1L39.9,21.9L38.6,24.6" fill="none" stroke="#c4a2ff" stroke-width="5" stroke-linecap="round" opacity="0.55"/><path transform="translate(880,232) scale(-1.3,1)" d="M0.0,0.0L0.2,0.0L0.5,0.1L0.7,0.1L0.9,0.2L1.1,0.4L1.3,0.5L1.4,0.7L1.6,0.9L1.7,1.2L1.8,1.4L1.9,1.7L1.9,2.0L2.0,2.3L1.9,2.6L1.9,2.9L1.8,3.2L1.7,3.5L1.5,3.8L1.4,4.2L1.1,4.5L0.9,4.7L0.6,5.0L0.3,5.3L-0.1,5.5L-0.5,5.7L-0.9,5.9L-1.3,6.1L-1.8,6.2L-2.2,6.3L-2.7,6.3L-3.3,6.3L-3.8,6.3L-4.3,6.2L-4.9,6.1L-5.4,6.0L-6.0,5.7L-6.5,5.5L-7.0,5.2L-7.6,4.8L-8.1,4.4L-8.6,4.0L-9.0,3.5L-9.4,3.0L-9.8,2.4L-10.2,1.8L-10.5,1.1L-10.8,0.4L-11.0,-0.3L-11.2,-1.0L-11.4,-1.8L-11.4,-2.6L-11.5,-3.4L-11.4,-4.3L-11.3,-5.1L-11.2,-5.9L-11.0,-6.8L-10.7,-7.6L-10.3,-8.5L-9.9,-9.3L-9.4,-10.1L-8.9,-10.9L-8.3,-11.6L-7.6,-12.3L-6.9,-13.0L-6.1,-13.6L-5.3,-14.2L-4.4,-14.8L-3.5,-15.3L-2.5,-15.7L-1.5,-16.0L-0.4,-16.3L0.7,-16.6L1.8,-16.7L2.9,-16.8L4.1,-16.8L5.2,-16.7L6.4,-16.5L7.6,-16.3L8.7,-15.9L9.9,-15.5L11.0,-15.0L12.1,-14.4L13.2,-13.8L14.3,-13.0L15.3,-12.2L16.3,-11.3L17.2,-10.3L18.0,-9.3L18.8,-8.1L19.5,-7.0L20.1,-5.7L20.7,-4.4L21.2,-3.1L21.6,-1.7L21.9,-0.3L22.1,1.2L22.2,2.6L22.2,4.1L22.1,5.7L21.9,7.2L21.6,8.7L21.1,10.2L20.6,11.7L20.0,13.1L19.3,14.6L18.5,16.0L17.5,17.3L16.5,18.6L15.4,19.8L14.2,21.0L12.9,22.1L11.5,23.1L10.0,24.0L8.5,24.8L6.9,25.5L5.2,26.2L3.5,26.7L1.8,27.1L-0.0,27.4L-1.8,27.6L-3.7,27.6L-5.5,27.5L-7.4,27.3L-9.2,27.0L-11.1,26.5L-12.9,26.0L-14.7,25.2L-16.5,24.4L-18.2,23.4L-19.9,22.4L-21.5,21.2L-23.0,19.9L-24.4,18.4L-25.8,16.9L-27.0,15.3L-28.2,13.6L-29.2,11.8L-30.2,9.9L-31.0,7.9L-31.7,5.9L-32.2,3.8L-32.6,1.7L-32.9,-0.4L-33.0,-2.6L-33.0,-4.8L-32.8,-7.0L-32.5,-9.3L-32.1,-11.5L-31.5,-13.6L-30.7,-15.8L-29.8,-17.9L-28.7,-20.0L-27.5,-22.0L-26.2,-23.9L-24.7,-25.7L-23.1,-27.5L-21.4,-29.1L-19.5,-30.7L-17.6,-32.1L-15.5,-33.4L-13.4,-34.5L-11.1,-35.6L-8.8,-36.5L-6.4,-37.2L-4.0,-37.8L-1.5,-38.2L1.0,-38.4L3.6,-38.5L6.1,-38.4L8.7,-38.1L11.3,-37.7L13.8,-37.1L16.3,-36.3L18.8,-35.4L21.2,-34.2L23.5,-32.9L25.8,-31.5L28.0,-29.9L30.1,-28.1L32.0,-26.2L33.9,-24.2L35.6,-22.0L37.2,-19.8L38.6,-17.4L39.9,-14.9L41.0,-12.3L41.9,-9.6L42.7,-6.8L43.3,-4.0L43.7,-1.2L43.9,1.7L43.9,4.7L43.8,7.6L43.4,10.5L42.8,13.4L42.1,16.3L41.1,19.1L39.9,21.9L38.6,24.6" fill="none" stroke="#c4a2ff" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  <circle cx="200" cy="165" r="62" fill="url(#tcy)"/>
+ </svg>
+ <div class="chip" style="top:1010px"><b>0.209</b><span>frequency ratio,<br>safely below 0.8 ✓</span></div>
+ <div class="site"><span>zentacalculator.com</span><span class="free">FREE</span></div>
+</div>
+<script>window.DUR=32.5;</script><script src="../engine.js"></script>
+<script>
+const NS='http://www.w3.org/2000/svg';const mk=(p,tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e;};
+// S1 flow streaks
+const f1=document.getElementById('s1flow');const F1=[];for(let i=0;i<34;i++){F1.push([mk(f1,'line',{stroke:'rgba(160,190,255,.5)','stroke-width':3,'stroke-linecap':'round'}),((i*0.618034)%1)*960,128+((i*0.7548777)%1)*244]);}
+// S2 potential flow streamlines around the cylinder (R=52 at 230,235)
+const sl=document.getElementById('sl');const SL=[];const Rc=52,cx=230,cy=235;
+for(let j=0;j<11;j++){const y0=25+j*42;let x=-20,y=y0,pts=[[x,y]];
+ for(let s=0;s<600&&x<960;s++){const dx=x-cx,dy=y-cy,r2=dx*dx+dy*dy;let u=1-Rc*Rc*(dx*dx-dy*dy)/(r2*r2),v=-Rc*Rc*2*dx*dy/(r2*r2);
+    const n=Math.hypot(u,v)||1;x+=2.5*u/n;y+=2.5*v/n;pts.push([x,y]);}
+ if(Math.abs(y0-cy)<40)continue;
+ const d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+ SL.push(mk(sl,'path',{d,fill:'none',stroke:'rgba(140,170,255,.3)','stroke-width':2,'stroke-dasharray':'30 26','stroke-linecap':'round'}));}
+// vortices: spirals
+const vx=document.getElementById('vx');const VX=[];
+function spiral(r){let d='';for(let a=0;a<=Math.PI*4.2;a+=0.15){const rr=r*a/(Math.PI*4.2);d+=(a?'L':'M')+(Math.cos(a)*rr).toFixed(1)+','+(Math.sin(a)*rr).toFixed(1);}return d;}
+for(let i=0;i<8;i++)VX.push(mk(vx,'path',{d:spiral(46),fill:'none',stroke:'#8f98ff','stroke-width':4,'stroke-linecap':'round'}));
+// S5 chart
+const cx0=128,cx1=870,cy0=40,cy1=520,Xc=L=>cx0+(L-150)/450*(cx1-cx0),Yc=v=>cy1-v/60*(cy1-cy0);
+const ax=document.getElementById('axes');
+for(let v=0;v<=60;v+=10){mk(ax,'line',{x1:cx0,x2:cx1,y1:Yc(v),y2:Yc(v),stroke:'rgba(255,255,255,.08)'});const t=mk(ax,'text',{x:cx0-14,y:Yc(v)+8,'text-anchor':'end','font-size':26,fill:'#e4e7ff'});t.textContent=v;}
+for(const L of [150,200,300,400,500,600]){const t=mk(ax,'text',{x:Xc(L),y:cy1+36,'text-anchor':'middle','font-size':26,fill:'#e4e7ff'});t.textContent=L;}
+mk(ax,'text',{x:(cx0+cx1)/2,y:cy1+74,'text-anchor':'middle','font-size':27,'font-weight':600,fill:'#ffffff'}).textContent='Unsupported length L (mm)';
+mk(ax,'text',{transform:`translate(30,${(cy0+cy1)/2}) rotate(-90)`,'text-anchor':'middle','font-size':27,'font-weight':600,fill:'#ffffff'}).textContent='Velocity where fs = 0.8 fn (m/s)';
+const BL=1.8751040687,E=193e9,RHO=8000,NS_=0.22,d=0.0066;
+const fn=(B,L)=>BL*BL/(2*Math.PI*L*L)*Math.sqrt(E*(B*B+d*d)/(16*RHO));const vmax=(Bmm,Lmm)=>0.8*fn(Bmm/1000,Lmm/1000)*(Bmm/1000)/NS_;
+const cols={16:'#5eead4',19:'#ffb547',22:'#c084fc'};const lg=document.getElementById('lines'),lb=document.getElementById('labels');let k=0;
+for(const B of [22,19,16]){let dd='';for(let L=150;L<=600;L+=5){dd+=(L===150?'M':'L')+Xc(L).toFixed(1)+','+Yc(Math.min(vmax(B,L),60)).toFixed(1);}
+ mk(lg,'path',{d:dd,fill:'none',stroke:cols[B],'stroke-width':B===19?6:4,'stroke-linecap':'round','data-draw':23.2+k*0.25,'data-dd':1.5});
+ const yy=80+k*40;mk(lb,'line',{x1:560,x2:596,y1:yy-8,y2:yy-8,stroke:cols[B],'stroke-width':5,'stroke-linecap':'round'});const t=mk(lb,'text',{x:610,y:yy,'font-size':27,'font-weight':800,fill:cols[B]});t.textContent='Tip '+B+' mm'+(B===19?' (example)':'');k++;}
+const pg=document.getElementById('pts');const P=[];
+for(const [L,lab,dx,dy] of [[250,'15.3 m/s at 250 mm',0,0],[500,'3.8 m/s at 500 mm',-10,-26]]){const v=vmax(19,L);const g=mk(pg,'g',{opacity:0});if(L===250){mk(g,'line',{x1:Xc(L)+8,y1:Yc(v)-8,x2:Xc(320),y2:Yc(30)+8,stroke:'rgba(255,255,255,.6)','stroke-width':2});}mk(g,'circle',{cx:Xc(L),cy:Yc(v),r:11,fill:'#fff',stroke:'#ffb547','stroke-width':5});
+ const t=mk(g,'text',L===250?{x:Xc(320)+4,y:Yc(30),'font-size':26,'font-weight':800,fill:'#fff'}:{x:Xc(L)+dx,y:Yc(v)+dy,'font-size':26,'font-weight':800,fill:'#fff','text-anchor':dx<0?'middle':'start'});t.textContent=lab;P.push(g);}
+window.custom=t=>{
+ F1.forEach(([l,x0,y])=>{const x=((x0+t*300)%980)-20;l.setAttribute('x1',x);l.setAttribute('x2',x+22);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('opacity',(x>425&&x<505&&y<305)?0:1);});
+ document.getElementById('well1').setAttribute('transform',`rotate(${Math.sin(t*9)*1.4} 468 100)`);
+ SL.forEach(p=>p.setAttribute('stroke-dashoffset',-t*140));
+ const T=0.9,ph=t/T;
+ VX.forEach((g,i)=>{const age=((ph-i)%8+8)%8;const n=Math.floor(ph-age+1e-6);const s=(n%2===0)?1:-1;const x=300+age*86,y=235+s*(38+age*5);
+  g.setAttribute('transform',`translate(${x},${y}) rotate(${-s*t*260}) scale(${(0.55+age*0.09)*(s>0?1:-1)},1)`);g.setAttribute('opacity',Math.max(0,Math.min(1,age*3))*Math.max(0,1-age/8));});
+ document.getElementById('cyl').setAttribute('cx',230+Math.sin(t*2*Math.PI/T)*0); 
+ document.getElementById('cyl').setAttribute('cy',235+Math.sin(ph*Math.PI)*3);
+ // waves: shown slowed, relative frequency kept (221.1/46.3 = 4.78)
+ const wave=(id,cyc,amp,t0)=>{let d='';const q=eo((t-t0)/1.2);for(let x=0;x<=864*q;x+=3){d+=(x?'L':'M')+x+','+(55+amp*Math.sin(2*Math.PI*cyc*x/864-t*3)).toFixed(1);}document.getElementById(id).setAttribute('d',d||'M0,55');};
+ wave('w_s',1.5,38,13.2);wave('w_n',1.5*221.1/46.3,38,14.0);
+ const k1=eo((t-18.3)/1.3),k2=eo((t-18.7)/1.3);
+ document.getElementById('bar1').style.width=(20.94*k1)+'%';document.getElementById('bar2').style.width=(41.89*k2)+'%';
+ document.getElementById('r1').textContent=(0.209*k1).toFixed(3);document.getElementById('r2').textContent=(0.419*k2).toFixed(3);
+ P.forEach((g,i)=>g.setAttribute('opacity',eo((t-24.5-i*0.4)/0.4)));
+};
+render(0);
+</script></body></html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../style.css"></head><body>
+<div id="bg"></div><div id="grid"></div><div id="vig"></div>
+<div class="brand"><img src="logo.svg">Zenta Calculator</div><div class="tag">Flow measurement</div>
+<div id="pb"><div id="pbf"></div></div>
+
+<!-- S1 0-5 -->
+<div class="el kick" style="top:330px" data-in="0.3" data-out="4.6">Transit-time ultrasonic</div>
+<div class="el h1" style="top:386px" data-in="0.5" data-out="4.6">How does an ultrasonic flow meter <span class="grad">measure flow?</span></div>
+<div class="el p" style="top:672px" data-in="1.1" data-out="4.6">Two sound pulses. One time difference far too small to see.</div>
+<svg class="el" style="top:830px;left:0;right:0" width="1080" height="420" data-in="0.8" data-out="4.6" data-a="scale"><g id="rings"></g></svg>
+
+<!-- S2 5-12.5 -->
+<div class="el h2" style="top:190px" data-in="5.1" data-out="12.1">Sound rides with the flow, and <span class="grad">fights against it</span></div>
+<svg class="el" style="top:380px" width="936" height="430" viewBox="0 0 936 430" data-in="5.4" data-out="12.1">
+ <defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4170"/><stop offset=".5" stop-color="#7c84b8"/><stop offset="1" stop-color="#2a2f55"/></linearGradient>
+  <linearGradient id="fluid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14204a"/><stop offset=".5" stop-color="#1d3170"/><stop offset="1" stop-color="#14204a"/></linearGradient>
+  <radialGradient id="glowA"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffb547"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowB"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#b48cff"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></radialGradient>
+  <clipPath id="clipF"><rect x="0" y="84" width="936" height="262"/></clipPath>
+ </defs>
+ <rect x="0" y="84" width="936" height="262" fill="url(#fluid)"/>
+ <g id="streaks" clip-path="url(#clipF)"></g>
+ <g id="profile"></g>
+ <rect x="0" y="60" width="936" height="24" fill="url(#wall)"/><rect x="0" y="346" width="936" height="24" fill="url(#wall)"/>
+ <line x1="300" y1="84" x2="562" y2="346" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="10 9"/>
+ <g id="emitA"></g><g id="emitB"></g>
+ <rect x="262" y="12" width="76" height="50" rx="12" fill="#4f5bff"/><text x="300" y="45" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">A</text>
+ <rect x="524" y="368" width="76" height="50" rx="12" fill="#4f5bff"/><text x="562" y="401" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">B</text>
+ <text x="912" y="44" text-anchor="end" font-size="24" font-weight="700" letter-spacing="3" fill="#9aa1ff">FLOW  →</text>
+ <text x="350" y="300" font-size="24" font-weight="600" fill="rgba(255,255,255,.6)">45°</text>
+ <circle id="pA" r="26" fill="url(#glowA)" opacity="0"/><circle id="pB" r="26" fill="url(#glowB)" opacity="0"/>
+</svg>
+<div class="el glass" style="top:860px;height:330px;padding:30px 36px" data-in="5.9" data-out="12.1">
+ <div style="font:700 25px Inter;letter-spacing:2px;color:#e4e7ff;text-transform:uppercase">Arrival times, zoomed in</div>
+ <svg width="864" height="250" viewBox="0 0 864 250" style="margin-top:6px">
+  <line x1="20" y1="150" x2="844" y2="150" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+  <g id="ticks"></g>
+  <g id="mA" opacity="0"><line id="mAl" y1="58" y2="150" stroke="#ffb547" stroke-width="4"/><circle id="mAc" cy="150" r="10" fill="#ffb547"/><text id="mAt" y="44" text-anchor="middle" font-size="27" font-weight="800" fill="#ffb547">190.70 µs</text><text id="mAs" y="226" text-anchor="middle" font-size="25" font-weight="600" fill="#ffffff">A → B, with flow</text></g>
+  <g id="mB" opacity="0"><line id="mBl" y1="58" y2="150" stroke="#b48cff" stroke-width="4"/><circle id="mBc" cy="150" r="10" fill="#b48cff"/><text id="mBt" y="44" text-anchor="middle" font-size="27" font-weight="800" fill="#b48cff">191.07 µs</text><text id="mBs" y="226" text-anchor="middle" font-size="25" font-weight="600" fill="#ffffff">B → A, against</text></g>
+  <g id="br" opacity="0"><path id="brp" fill="none" stroke="#fff" stroke-width="2.5"/><text id="brt" y="112" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">Δt = 370 ns</text></g>
+ </svg>
+</div>
+
+<!-- S3 12.5-17.5 -->
+<div class="el kick" style="top:300px" data-in="12.6" data-out="17.1">The whole measurement rests on</div>
+<div class="el" style="top:350px;font:800 250px/1 'Inter Display',Inter;letter-spacing:-8px" data-in="12.8" data-out="17.1" data-a="scale"><span class="grad"><span data-count="370" data-cs="12.9" data-cd="1.6">0</span> ns</span></div>
+<div class="el p" style="top:660px" data-in="13.6" data-out="17.1">That is <b>0.19%</b> of a 191 µs trip across a 200 mm water line.</div>
+<div class="el glass" style="top:860px;padding:40px 44px;display:flex;gap:34px;align-items:center" data-in="14.4" data-out="17.1">
+ <div style="font:800 76px 'Inter Display';color:#ffb547;white-space:nowrap">111 m</div>
+ <div class="p" style="font-size:31px">is how far light travels in those 370 ns. The meter's clock has to resolve it.</div>
+</div>
+
+<!-- S4 17.5-22.5 -->
+<div class="el h2" style="top:190px" data-in="17.6" data-out="22.1">From two times <span class="grad">to flow rate</span></div>
+<div class="el glass formula" style="top:300px" data-in="17.9" data-out="22.1">v = L ÷ (2 cos θ) × Δt ÷ (t<sub>up</sub> × t<sub>down</sub>)<br>Q = <i>k</i> × v × π D² ÷ 4 &nbsp;<span style="color:#d6daf5;font-size:30px">(k = 0.933, 1/7 power law)</span></div>
+<div class="el tiles" style="top:520px" data-in="18.4" data-out="22.1">
+ <div class="glass tile"><div class="l">Path velocity</div><div class="v"><span data-count="2.031" data-dec="3" data-cs="18.6">0</span><small>m/s</small></div></div>
+ <div class="glass tile"><div class="l">Mean velocity</div><div class="v"><span data-count="1.895" data-dec="3" data-cs="18.8">0</span><small>m/s</small></div></div>
+ <div class="glass tile"><div class="l">Flow rate</div><div class="v" style="color:#ffcf85"><span data-count="214.3" data-dec="1" data-cs="19.0">0</span><small>m³/h</small></div></div>
+ <div class="glass tile"><div class="l">Speed of sound</div><div class="v"><span data-count="1481.7" data-dec="1" data-cs="19.2">0</span><small>m/s</small></div></div>
+</div>
+<div class="el p" style="top:960px" data-in="19.8" data-out="22.1">The sound speed matches water at 20 °C, so the reading checks itself.</div>
+
+<!-- S5 22.5-27.5 -->
+<div class="el h2" style="top:190px" data-in="22.6" data-out="27.1">Small pipes are <span class="grad">the hard part</span></div>
+<div class="el glass" style="top:300px;padding:24px 18px 10px" data-in="22.8" data-out="27.1">
+ <svg width="900" height="600" viewBox="0 0 900 600" id="chart">
+  <g id="axes"></g><g id="lines"></g><g id="labels"></g>
+  <circle id="ex" r="11" fill="#fff" stroke="#ffb547" stroke-width="5" opacity="0"/>
+  <line id="exl" stroke="rgba(255,255,255,.6)" stroke-width="2" opacity="0"/><text id="ext" font-size="27" font-weight="800" fill="#fff" opacity="0">Example: 370 ns at 1.89 m/s</text>
+ </svg>
+</div>
+<div class="el p" style="top:990px" data-in="24.4" data-out="27.1">A <b>50 mm</b> line at 0.1 m/s leaves only <b style="color:#ffb547">4.9 ns</b> to measure.</div>
+
+<!-- S6 27.5-32.5 -->
+<div class="el kick" style="top:360px" data-in="27.6">Free online calculator</div>
+<div class="el h1" style="top:416px" data-in="27.8">Ultrasonic Flow Meter <span class="grad">Calculator</span></div>
+<div class="el p" style="top:620px" data-in="28.3">Transit times in. Velocity, flow rate and speed of sound out, with the formula and a worked example.</div>
+<div class="el" style="top:840px" data-in="28.8" data-a="scale"><div class="url">zentacalculator.com/engineering/<br>ultrasonic-flow-meter-calculator</div></div>
+
+<div id="thumb"><div class="tb"></div>
+ <div class="brand"><img src="logo.svg">Zenta Calculator</div>
+ <div style="position:absolute;top:200px;left:72px" class="kick">Flow measurement explained</div>
+ <div class="tt" style="top:250px">Ultrasonic<br>Flow Meter<br><span class="grad">Calculator</span></div>
+ <svg style="position:absolute;left:72px;top:640px" width="936" height="330" viewBox="0 0 936 330">
+  <defs><linearGradient id="tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5290"/><stop offset=".5" stop-color="#aab1e8"/><stop offset="1" stop-color="#3a4170"/></linearGradient>
+  <linearGradient id="tf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16245a"/><stop offset=".5" stop-color="#2a45a0"/><stop offset="1" stop-color="#16245a"/></linearGradient>
+  <radialGradient id="tg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffb547"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+  <radialGradient id="tg2"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#b48cff"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></radialGradient></defs>
+  <rect x="0" y="70" width="936" height="200" fill="url(#tf)"/><rect x="0" y="50" width="936" height="22" fill="url(#tw)"/><rect x="0" y="268" width="936" height="22" fill="url(#tw)"/>
+  <g stroke="rgba(170,200,255,.6)" stroke-width="4" stroke-linecap="round"><line x1="40" y1="110" x2="90" y2="110"/><line x1="140" y1="170" x2="215" y2="170"/><line x1="60" y1="230" x2="110" y2="230"/><line x1="660" y1="120" x2="730" y2="120"/><line x1="760" y1="180" x2="850" y2="180"/><line x1="640" y1="235" x2="700" y2="235"/></g>
+  <line x1="370" y1="72" x2="566" y2="268" stroke="#fff" stroke-width="4" stroke-dasharray="12 10"/>
+  <rect x="332" y="4" width="76" height="48" rx="12" fill="#4f5bff"/><rect x="528" y="288" width="76" height="40" rx="12" fill="#4f5bff"/>
+  <circle cx="430" cy="132" r="34" fill="url(#tg)"/><circle cx="512" cy="214" r="34" fill="url(#tg2)"/>
+ </svg>
+ <div class="chip" style="top:1010px"><b>Δt = 370 ns</b><span>decides the<br>flow rate</span></div>
+ <div class="site"><span>zentacalculator.com</span><span class="free">FREE</span></div>
+</div>
+<script>window.DUR=32.5;</script><script src="../engine.js"></script>
+<script>
+const NS='http://www.w3.org/2000/svg';const mk=(p,tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e;};
+// S1 rings
+const rg=document.getElementById('rings');const R=[];for(let i=0;i<7;i++)R.push(mk(rg,'circle',{cx:540,cy:420,fill:'none',stroke:'#8f98ff','stroke-width':3}));
+// S2 streaks and profile
+const prof=y=>{const r=Math.abs((y-215)/131);return Math.pow(Math.max(0,1-r),1/7);};
+const st=document.getElementById('streaks');const S=[];
+for(let i=0;i<46;i++){const y=90+((i*0.7548777)%1)*250;S.push([mk(st,'line',{stroke:'rgba(160,190,255,.55)','stroke-width':3,'stroke-linecap':'round'}),((i*0.618034)%1)*960,y]);}
+const pg=document.getElementById('profile');
+for(let y=104;y<=326;y+=24){const L=110*prof(y);mk(pg,'line',{x1:30,y1:y,x2:30+L,y2:y,stroke:'#5eead4','stroke-width':3});mk(pg,'path',{d:`M${30+L-10},${y-7} L${30+L},${y} L${30+L-10},${y+7}`,fill:'none',stroke:'#5eead4','stroke-width':3});}
+mk(pg,'line',{x1:30,y1:96,x2:30,y2:334,stroke:'#5eead4','stroke-width':3});
+const eA=document.getElementById('emitA'),eB=document.getElementById('emitB');const EA=[],EB=[];
+for(let i=0;i<3;i++){EA.push(mk(eA,'circle',{cx:300,cy:84,fill:'none',stroke:'#ffb547','stroke-width':3}));EB.push(mk(eB,'circle',{cx:562,cy:346,fill:'none',stroke:'#b48cff','stroke-width':3}));}
+// timeline
+const X=us=>20+(us-190.5)/(0.7)*824;const tk=document.getElementById('ticks');
+for(let v=190.5;v<=191.2001;v+=0.1){mk(tk,'line',{x1:X(v),x2:X(v),y1:143,y2:157,stroke:'rgba(255,255,255,.35)','stroke-width':2});}
+const xa=X(190.70),xb=X(191.07);
+for(const [id,x] of [['mA',xa],['mB',xb]]){['l','c'].forEach(s=>{const e=document.getElementById(id+s);e.setAttribute(s==='l'?'x1':'cx',x);if(s==='l')e.setAttribute('x2',x);});document.getElementById(id+'t').setAttribute('x',x);document.getElementById(id+'s').setAttribute('x',x);}
+document.getElementById('brp').setAttribute('d',`M${xa},128 L${xa},120 L${xb},120 L${xb},128`);document.getElementById('brt').setAttribute('x',(xa+xb)/2);
+// chart
+const cx0=128,cx1=870,cy0=40,cy1=520,Xc=v=>cx0+v/5*(cx1-cx0),Yc=n=>cy1-n/2500*(cy1-cy0);
+const ax=document.getElementById('axes');
+for(let n=0;n<=2500;n+=500){mk(ax,'line',{x1:cx0,x2:cx1,y1:Yc(n),y2:Yc(n),stroke:'rgba(255,255,255,.08)'});const t=mk(ax,'text',{x:cx0-14,y:Yc(n)+8,'text-anchor':'end','font-size':26,fill:'#e4e7ff'});t.textContent=n;}
+for(let v=0;v<=5;v++){const t=mk(ax,'text',{x:Xc(v),y:cy1+36,'text-anchor':'middle','font-size':26,fill:'#e4e7ff'});t.textContent=v;}
+const xl=mk(ax,'text',{x:(cx0+cx1)/2,y:cy1+74,'text-anchor':'middle','font-size':27,'font-weight':600,fill:'#ffffff'});xl.textContent='Mean flow velocity (m/s), water at 20 °C, 45° path';
+const yl=mk(ax,'text',{transform:`translate(30,${(cy0+cy1)/2}) rotate(-90)`,'text-anchor':'middle','font-size':27,'font-weight':600,fill:'#ffffff'});yl.textContent='Time difference Δt (ns)';
+const K=0.933,C=1482,TH=Math.PI/4;
+function dt(Dmm,vm){const L=Dmm/1000/Math.sin(TH),vp=vm/K;return (L/(C-vp*Math.cos(TH))-L/(C+vp*Math.cos(TH)))*1e9;}
+const cols={50:'#5eead4',100:'#8f98ff',200:'#ffb547',500:'#c084fc'};const lg=document.getElementById('lines'),lb=document.getElementById('labels');let k=0;
+for(const D of [500,200,100,50]){let d='';for(let i=0;i<=50;i++){const v=i*0.1;d+=(i?'L':'M')+Xc(v).toFixed(1)+','+Yc(dt(D,v)).toFixed(1);}
+ mk(lg,'path',{d,fill:'none',stroke:cols[D],'stroke-width':D===200?6:4,'stroke-linecap':'round','data-draw':23.2+k*0.25,'data-dd':1.4});
+ const yEnd=Yc(dt(D,5));const t=mk(lb,'text',{x:cx1-8,y:Math.min(yEnd-14,cy1-14),'text-anchor':'end','font-size':27,'font-weight':800,fill:cols[D],'data-in':24.4+k*0.1});t.textContent=D+' mm';k++;}
+// fix 50/100 label overlap
+const ex=document.getElementById('ex'),ext=document.getElementById('ext');ex.setAttribute('cx',Xc(1.8948));ex.setAttribute('cy',Yc(370));ext.setAttribute('x',Xc(0.3));ext.setAttribute('y',Yc(1760));const exl=document.getElementById('exl');exl.setAttribute('x1',Xc(1.8948)+8);exl.setAttribute('y1',Yc(370)-8);exl.setAttribute('x2',Xc(1.3));exl.setAttribute('y2',Yc(1700));
+window.custom=t=>{
+ R.forEach((c,i)=>{const a=((t*0.45+i/7)%1);c.setAttribute('r',40+a*520);c.setAttribute('opacity',(1-a)*0.5);});
+ S.forEach(([l,x0,y])=>{const sp=330*prof(y);const x=((x0+t*sp)%980)-20;l.setAttribute('x1',x);l.setAttribute('x2',x+16+sp*0.08);l.setAttribute('y1',y);l.setAttribute('y2',y);});
+ const pa=(t-6.0)/1.6,pb=(t-7.9)/1.75;
+ const set=(c,x,y,o)=>{c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('opacity',o);};
+ const a=clamp(pa),b=clamp(pb);
+ set(document.getElementById('pA'),300+262*eio(a),84+262*eio(a),pa>-0.05&&pa<1.12?1:0);
+ set(document.getElementById('pB'),562-262*eio(b),346-262*eio(b),pb>-0.05&&pb<1.12?1:0);
+ EA.forEach((c,i)=>{const q=(t-6.0+i*0.15)/0.9;c.setAttribute('r',q>0&&q<1?10+q*60:0);c.setAttribute('opacity',q>0&&q<1?1-q:0);});
+ EB.forEach((c,i)=>{const q=(t-7.9+i*0.15)/0.9;c.setAttribute('r',q>0&&q<1?10+q*60:0);c.setAttribute('opacity',q>0&&q<1?1-q:0);});
+ document.getElementById('mA').setAttribute('opacity',eo((t-7.6)/0.4));document.getElementById('mB').setAttribute('opacity',eo((t-9.65)/0.4));
+ document.getElementById('br').setAttribute('opacity',eo((t-10.3)/0.5));
+ const q=eo((t-24.6)/0.5);ex.setAttribute('opacity',q);ext.setAttribute('opacity',q);document.getElementById('exl').setAttribute('opacity',q);
+};
+render(0);
+</script></body></html>

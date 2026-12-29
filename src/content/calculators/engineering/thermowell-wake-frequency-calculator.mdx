@@ -1,0 +1,98 @@
+---
+title: Thermowell Wake Frequency Calculator (Screening Check)
+description: Screen a thermowell for flow-induced vibration by comparing vortex shedding frequency with the natural frequency against the 0.8 and in-line limits.
+category: engineering
+intro: "Fluid flowing past a thermowell sheds vortices that push the well from side to side and back and forth. This thermowell wake frequency calculator compares that shedding frequency with the natural frequency of the well as a cantilever and reports the frequency ratio.\n\nInstrument and piping engineers use it as a quick first screen when choosing an [immersion length](https://www.instrumentationblog.in/thermowell-u-length-wake-frequency/), before running the full ASME PTC 19.3 TW check on the final design."
+keywords: [thermowell wake frequency calculator, thermowell calculation, wake frequency calculation, thermowell natural frequency, ASME PTC 19.3 frequency ratio, thermowell vibration, strouhal frequency thermowell]
+published: 2026-12-29
+updated: 2026-12-29
+variables:
+  - { id: V, label: Fluid velocity, family: velocity, unit: ms, imperialUnit: fts, default: 4, min: 0 }
+  - { id: B, label: Tip outside diameter, family: length, unit: mm, imperialUnit: in, default: 19, min: 0, help: 'For a tapered well use the tip diameter; the uniform tip model gives a lower natural frequency than the taper.' }
+  - { id: d, label: Bore diameter, family: length, unit: mm, imperialUnit: in, default: 6.6, min: 0 }
+  - { id: L, label: Unsupported length, family: length, unit: mm, imperialUnit: in, default: 250, min: 0 }
+  - { id: E, label: Elastic modulus (GPa), default: 193, min: 0, help: '193 GPa for 316 stainless steel at room temperature. Use the value at the process temperature when known.' }
+  - { id: rho, label: Thermowell material density, family: density, unit: kgm3, default: 8000, min: 0 }
+  - { id: Ns, label: Strouhal number, default: 0.22, min: 0 }
+  - { id: fs, label: Vortex shedding (wake) frequency, family: frequency, unit: Hz, decimals: 1 }
+  - { id: fn, label: Natural frequency (uniform cantilever), family: frequency, unit: Hz, decimals: 1 }
+  - { id: r, label: Frequency ratio fs ÷ fn (limit 0.8), decimals: 3 }
+  - { id: ri, label: In-line ratio 2 fs ÷ fn (limit 0.8), decimals: 3 }
+  - { id: Vmax, label: Velocity at which fs ÷ fn reaches 0.8, family: velocity, unit: ms, imperialUnit: fts, decimals: 2 }
+equations:
+  - fs = Ns * V / B
+  - fn = 1.8751^2 / (2 * pi * L^2) * sqrt(E * 1e9 * (B^2 + d^2) / (16 * rho))
+  - r = fs / fn
+  - ri = 2 * fs / fn
+  - Vmax = 0.8 * fn * B / Ns
+chart: { x: L, y: r, from: 100, to: 600 }
+faq:
+  - q: Should I use this result to approve a thermowell?
+    a: "No. It is a screening check of the frequency criterion only. The full ASME PTC 19.3 TW evaluation adds correction factors to the natural frequency and checks dynamic stress, static stress and pressure, which this calculator does not."
+  - q: Does a velocity collar or support fix a failing ratio?
+    a: "A support near the tip shortens the effective unsupported length, and the natural frequency rises with 1 ÷ L², so it can. The cheaper first options are a shorter well or a larger tip diameter, both visible in the table above."
+related: [engineering/vortex-shedding-frequency, engineering/reynolds-number, engineering/beam-deflection, engineering/pipe-flow-velocity, engineering/pt100-resistance]
+---
+
+## The 1974 rule against the 2010 standard
+
+The frequency check comes in two generations, the 1974 edition of ASME PTC 19.3 and the TW-2010 standard that replaced its thermowell method. Emerson's white paper on thermowell calculations sets out the differences:
+
+| Item | PTC 19.3 (1974) | PTC 19.3 TW-2010 |
+|---|---|---|
+| Strouhal number | Fixed at 0.22 | Varies with Reynolds number; 0.22 allowed as a conservative value |
+| Natural frequency | Simple formula with loosely defined terms | Cantilever beam with corrections for added fluid mass, sensor mass, tapered profile and mounting compliance |
+| Frequency limit | fs ÷ fn not above 0.8 | fs < 0.8 f<sub>n,c</sub>; in-line resonance checked as 2 fs < 0.8 f<sub>n,c</sub> when the Scruton number is below 2.5 |
+| Further criteria | Not part of this comparison | Dynamic stress, static stress and hydrostatic pressure limits |
+
+The change was driven by failures. Emerson cites the Monju reactor leak in 1995: the well was designed to the 1974 rules, yet it failed through in-line resonance, which that edition did not consider. TW-2010 was released in July 2010; the [ASME PTC 19.3 TW-2016 overview](https://www.instrumentationblog.in/thermowell-design-standard-asme-ptc-19-3-tw-2016/) covers the later edition. This calculator reproduces the frequency part of both, with a simplified natural frequency.
+
+## Shedding frequency and natural frequency in two lines
+
+<p class="formula">f<sub>s</sub> = N<sub>s</sub> V ÷ B &nbsp;&nbsp;&nbsp; f<sub>n</sub> = (1.8751² ÷ 2π L²) √(E I ÷ m)</p>
+
+N<sub>s</sub> is the Strouhal number, V the fluid velocity and B the tip diameter. The second equation is the first bending mode of a uniform cantilever: 1.8751 is the first root of cos x cosh x = −1 (computed here as 1.87510). For a tube of outside diameter B and bore d, I = π(B⁴ − d⁴) ÷ 64 and m = ρ π(B² − d²) ÷ 4, which simplifies to
+
+<p class="formula">f<sub>n</sub> = (1.8751² ÷ 2π L²) √(E (B² + d²) ÷ 16 ρ)</p>
+
+so the natural frequency falls with the square of the unsupported length and does not depend on how thick the wall is beyond the B² + d² term.
+
+## A 250 mm well in 4 m/s flow
+
+Take a 316 stainless steel well (E = 193 GPa and ρ = 8000 kg/m³, the AZoM values for 316 grades) with a 19 mm tip, 6.6 mm bore and 250 mm unsupported length, at 4 m/s.
+
+1. Shedding frequency: 0.22 × 4 ÷ 0.019 = **46.3 Hz**
+2. Natural frequency: 1.8751² ÷ (2π × 0.25²) × √(193e9 × (0.019² + 0.0066²) ÷ (16 × 8000)) = **221.1 Hz**
+3. Ratio: 46.3 ÷ 221.1 = **0.209**, well under 0.8
+4. In-line ratio: 2 × 46.3 ÷ 221.1 = **0.419**, also under 0.8
+5. Velocity at which the ratio would reach 0.8: **15.3 m/s**
+
+WIKA's white paper runs a similar well (19 mm tip, 25 mm root, 6.6 mm bore, 250 mm insertion, 316L, 4 m/s) through its TW-2016 calculator and reports f<sub>s</sub> = 46 Hz, f<sub>n,c</sub> = 289 Hz and a ratio of 0.16. The shedding frequency matches; the natural frequency here is 23% lower because the uniform model ignores the stiffer 25 mm root. Ignoring the taper errs on the safe side, but the added fluid mass and mounting compliance that the standard also applies push the other way.
+
+![Line chart of vortex shedding frequency against fluid velocity from 0 to 24 m/s for a 19 mm tip, a straight line rising from 0, crossing a horizontal line at 0.4 fn = 88 Hz and then 0.8 fn = 177 Hz, with the 4 m/s example marked at 46.3 Hz](/charts/thermowell-shedding-frequency-vs-velocity.svg)
+
+The figure shows the margin as velocity rises: the shedding line crosses the in-line limit at 7.6 m/s and the transverse limit at 15.3 m/s, both far above the 4 m/s design point.
+
+## Length is the lever
+
+Frequency ratio fs ÷ fn for the same 19 mm by 6.6 mm section (✗ above 0.8; "in-line" where 2 fs ÷ fn reaches 0.8):
+
+| Unsupported length | f<sub>n</sub> | 1 m/s | 2 m/s | 4 m/s | 8 m/s |
+|---|---|---|---|---|---|
+| 150 mm | 614 Hz | 0.02 | 0.04 | 0.08 | 0.15 |
+| 200 mm | 346 Hz | 0.03 | 0.07 | 0.13 | 0.27 |
+| 250 mm | 221 Hz | 0.05 | 0.10 | 0.21 | 0.42 (in-line) |
+| 300 mm | 154 Hz | 0.08 | 0.15 | 0.30 | 0.60 (in-line) |
+| 400 mm | 86 Hz | 0.13 | 0.27 | 0.54 (in-line) | 1.07 ✗ |
+| 500 mm | 55 Hz | 0.21 | 0.42 (in-line) | 0.84 ✗ | 1.68 ✗ |
+
+![Line chart of the velocity at which the frequency ratio reaches 0.8 against unsupported length from 150 to 600 mm for tip diameters of 16, 19 and 22 mm; all three curves fall steeply, from over 40 m/s at 150 mm to under 10 m/s at 600 mm, with the example marked at 15.3 m/s](/charts/thermowell-maximum-velocity-vs-length.svg)
+
+Doubling the length cuts the allowed velocity to a quarter, while a bigger tip helps only in proportion. For the 19 mm tip the limit drops from 15.3 m/s at 250 mm to 6.0 m/s at 400 mm and 3.8 m/s at 500 mm, which is why long wells in fast steam or gas lines are the classic failure case.
+
+## What this screen does not tell you
+
+- **Margin policy.** ABB's note says the standard demands a 20% margin, which is the 0.8 limit, and that many engineers ask for 25 to 30%.
+- **Low-velocity exemption.** Emerson lists conditions under which TW-2010 waives the frequency check, starting with velocity below 0.64 m/s, plus wall, length, diameter and material limits that must all hold.
+- **Stress and pressure.** A ratio that passes still needs the dynamic stress, static stress and pressure checks of the full standard.
+- **Passing through in-line resonance.** Emerson lists five conditions that must all hold for a well to be allowed to operate through it, the first being that the process fluid is a gas, and another that the peak stress at resonance stays below the fatigue limit.

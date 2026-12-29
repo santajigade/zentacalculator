@@ -1,0 +1,100 @@
+---
+title: Ultrasonic Flow Meter Calculator (Transit Time Method)
+description: Calculate flow velocity, volumetric flow and speed of sound from the upstream and downstream transit times of an ultrasonic flow meter path.
+category: engineering
+intro: "A transit-time meter sends sound pulses diagonally across a pipe, with and against the flow, and the small difference between the two travel times gives the velocity. This ultrasonic flow meter calculator turns the two transit times, pipe diameter and path angle into path velocity, mean velocity, flow rate and the speed of sound in the liquid.\n\nInstrument engineers use it to check a meter reading by hand, understand [how ultrasonic flow meters work](https://www.instrumentationblog.in/how-ultrasonic-flow-meter-works/) and judge whether a small line gives a measurable time difference."
+keywords: [ultrasonic flow meter calculator, transit time flow meter calculation, transit time ultrasonic flow formula, ultrasonic flow velocity calculation, time of flight flow meter, clamp on ultrasonic flow calculation]
+published: 2026-12-29
+updated: 2026-12-29
+variables:
+  - { id: D, label: Pipe inside diameter, family: length, unit: mm, imperialUnit: in, default: 200, min: 0 }
+  - { id: th, label: Path angle to the pipe axis, family: angle, unit: deg, default: 45, min: 1, max: 89 }
+  - { id: tu, label: Upstream transit time (against the flow), family: seconds, unit: us, default: 191.07, min: 0 }
+  - { id: td, label: Downstream transit time (with the flow), family: seconds, unit: us, default: 190.7, min: 0 }
+  - { id: k, label: Profile correction factor, default: 0.933, min: 0, help: 'Area mean velocity divided by path mean velocity. About 0.93 for a fully developed turbulent profile (1/7 power law), 0.75 for laminar flow.' }
+  - { id: L, label: Acoustic path length in the liquid, family: length, unit: mm, imperialUnit: in, decimals: 2 }
+  - { id: dt, label: Time difference, family: seconds, unit: ns, decimals: 1 }
+  - { id: c, label: Speed of sound in the liquid, family: velocity, unit: ms, imperialUnit: fts, decimals: 1 }
+  - { id: vp, label: Path mean velocity, family: velocity, unit: ms, imperialUnit: fts, decimals: 4 }
+  - { id: v, label: Mean flow velocity, family: velocity, unit: ms, imperialUnit: fts, decimals: 4 }
+  - { id: Q, label: Volumetric flow rate, family: flow, unit: m3h, imperialUnit: gpm, decimals: 2 }
+equations:
+  - L = D / sin(th)
+  - dt = tu - td
+  - c = L / 2 * (1 / td + 1 / tu)
+  - vp = L / (2 * cos(th)) * (tu - td) / (tu * td)
+  - v = k * vp
+  - Q = v * pi / 4 * D^2
+faq:
+  - q: Why does the meter need the angle?
+    a: "Only the part of the velocity along the sound path changes the travel time, and that part is v cos θ. The angle also sets how long the path is for a given diameter, so a wrong angle shifts both the path length and the projection."
+related: [engineering/magnetic-flow-meter-sizing-calculator, engineering/pipe-flow-velocity, engineering/reynolds-number, physics/speed-of-sound, engineering/ultrasonic-level, physics/doppler-effect]
+---
+
+## Two travel times, one velocity
+
+A pulse going downstream rides with the flow, so it arrives sooner than one going upstream along the same path. If the sound speed in the liquid is c and the path makes an angle θ with the pipe axis, the two times over a path of length L are t<sub>down</sub> = L ÷ (c + v cos θ) and t<sub>up</sub> = L ÷ (c − v cos θ). Taking the reciprocals and subtracting removes c completely:
+
+<p class="formula">v<sub>path</sub> = L ÷ (2 cos θ) × (t<sub>up</sub> − t<sub>down</sub>) ÷ (t<sub>up</sub> × t<sub>down</sub>)</p>
+
+This is the same equation given in a 2025 arXiv paper on transit-time metering (its eq. 2). Adding the reciprocals instead removes the velocity and returns the speed of sound, a free diagnostic:
+
+<p class="formula">c = L ÷ 2 × (1 ÷ t<sub>down</sub> + 1 ÷ t<sub>up</sub>) &nbsp;&nbsp; L = D ÷ sin θ &nbsp;&nbsp; Q = k × v<sub>path</sub> × π D² ÷ 4</p>
+
+Because c cancels, a change of liquid temperature, and so of sound speed, does not enter the velocity equation. Doppler meters work on reflections instead, as set out in [transit time versus Doppler meters](https://www.instrumentationblog.in/transit-time-vs-doppler-ultrasonic-flow-meter/).
+
+## Reading 191.07 and 190.7 µs on a 200 mm line
+
+A single diametral path at 45° on a 200 mm bore reports t<sub>up</sub> = 191.07 µs and t<sub>down</sub> = 190.7 µs.
+
+1. Path length: L = 0.2 ÷ sin 45° = **282.84 mm**, with an axial offset of 200.00 mm between the transducers
+2. Time difference: 191.07 − 190.7 = **370 ns**
+3. Speed of sound: 0.28284 ÷ 2 × (1 ÷ 190.7 µs + 1 ÷ 191.07 µs) = **1481.7 m/s**, which matches water at 20 °C (1482 m/s in the Engineering ToolBox table)
+4. Path velocity: 0.28284 ÷ (2 × cos 45°) × 3.70e-07 ÷ (191.07 × 190.7 × 10⁻¹²) = **2.0309 m/s**
+5. Mean velocity: 0.933 × 2.0309 = **1.8948 m/s**
+6. Flow: 1.8948 × π ÷ 4 × 0.2² = 0.05953 m³/s = **214.3 m³/h**
+
+The whole flow rate rests on a difference of 370 ns between two times near 191 µs, about 0.19% of either reading.
+
+## Why the profile factor is not 1
+
+A diametral path averages the velocity along a line through the centre, where the liquid moves fastest, while the flow rate needs the average over the whole cross section. The paper defines the flow profile correction factor exactly that way, as area mean velocity over chord mean velocity. For a laminar parabolic profile the line average along a diameter is 2/3 of the centre velocity and the area average is 1/2, so k = **0.75**. For turbulent flow the power-law profile u = u<sub>max</sub>(1 − r/R)<sup>1/n</sup> gives the values below (computed here from that profile; real meters calibrate this against Reynolds number):
+
+| Profile exponent | Line mean ÷ u<sub>max</sub> | Area mean ÷ u<sub>max</sub> | k | Error if k = 1 is used |
+|---|---|---|---|---|
+| 1/5 | 0.8333 | 0.7576 | 0.9091 | 10.0% |
+| 1/6 | 0.8571 | 0.7912 | 0.9231 | 8.3% |
+| 1/7 | 0.8750 | 0.8167 | 0.9333 | 7.1% |
+| 1/8 | 0.8889 | 0.8366 | 0.9412 | 6.2% |
+| 1/9 | 0.9000 | 0.8526 | 0.9474 | 5.6% |
+| 1/10 | 0.9091 | 0.8658 | 0.9524 | 5.0% |
+
+The default k = 0.933 is the 1/7 power law. Using it on a laminar flow overstates the flow by 24%, so a viscous oil at low velocity needs its own factor.
+
+## Nanoseconds decide the low end
+
+![Line chart of upstream minus downstream transit time in nanoseconds against mean flow velocity from 0 to 5 m/s for water, with straight lines for pipe diameters of 50, 100, 200 and 500 mm; the 500 mm line reaches about 2,440 ns at 5 m/s while the 50 mm line stays near the bottom, and the 200 mm example is marked at 370 ns](/charts/ultrasonic-transit-time-difference-vs-velocity.svg)
+
+At a fixed angle the time difference grows with diameter and velocity in proportion, roughly 2 D v cot θ ÷ c². The steep 500 mm line is easy to measure; the 50 mm line is the problem. At 0.1 m/s in a 50 mm water line the meter has to resolve **4.9 ns**, A path that crosses the pipe more than once lengthens L and multiplies Δt by the number of crossings.
+
+The liquid matters even more, because Δt falls with the square of the sound speed. Same pipe, angle and a 2 m/s path velocity, using sound speeds from the Engineering ToolBox:
+
+| Liquid | Sound speed (m/s) | t<sub>down</sub> | t<sub>up</sub> | Δt |
+|---|---|---|---|---|
+| Water, 0 °C | 1,402 | 201.54 µs | 201.95 µs | 407 ns |
+| Water, 20 °C | 1,482 | 190.67 µs | 191.03 µs | 364 ns |
+| Sea water 3.5%, 20 °C | 1,522 | 185.66 µs | 186.01 µs | 345 ns |
+| Lubricating oil, 25 °C | 1,461 | 193.41 µs | 193.78 µs | 375 ns |
+| Kerosene | 1,324 | 213.40 µs | 213.86 µs | 456 ns |
+| Ethanol, 20 °C | 1,159 | 243.74 µs | 244.34 µs | 596 ns |
+| Methanol, 20 °C | 1,116 | 253.12 µs | 253.76 µs | 642 ns |
+| Glycerol, 25 °C | 1,920 | 147.21 µs | 147.42 µs | 217 ns |
+
+Glycerol gives only 1/1.68 of the water time difference; in practice its viscosity also pushes the flow toward the laminar factor above.
+
+## Where the transit-time method fits
+
+- **Full pipes.** The equations assume the whole path is liquid of one sound speed; a part-full pipe changes the path and needs its own correction, which is the subject of the arXiv paper.
+- **Use the c reading as a check.** If the computed sound speed drifts far from the liquid's known value, suspect a wrong diameter, angle or wall setting before suspecting the flow.
+- **Know which k the meter uses.** Compare like with like when checking a meter reading by hand, and expect a change of profile after bends; the [ultrasonic flow meter troubleshooting notes](https://www.instrumentationblog.in/ultrasonic-flow-meter-troubleshooting/) cover installation effects.
+- **Small lines, low flows.** Estimate Δt with this calculator first; if it is only a few nanoseconds, plan a multi-traverse mount or a different meter type.

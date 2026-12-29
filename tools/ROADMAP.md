@@ -20,7 +20,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] PID tuning: Cohen–Coon / IMC lambda (ib)
 - [x] First-order process time constant & dead time
 - [x] Sensor response time (63.2%, T90)
-- [ ] Thermowell wake frequency (ASME PTC 19.3 TW simplified) (ib)
+- [x] Thermowell wake frequency (ASME PTC 19.3 TW simplified) (ib)
 
 ## Engineering — Flow
 - [ ] Orifice plate bore sizing (β from flow & DP) (ib)
@@ -28,7 +28,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] V-cone flow (ib)
 - [x] Rotameter density correction (ib)
 - [x] Magmeter velocity & minimum conductivity (magnetic-flow-meter-sizing-calculator)
-- [ ] Ultrasonic transit-time flow (ib)
+- [x] Ultrasonic transit-time flow (ib)
 - [x] Vortex shedding frequency (Strouhal)
 - [x] Gas flow through orifice (expansibility factor) (orifice-expansibility-factor-calculator)
 - [ ] Steam flow (saturated steam density table)

@@ -1,0 +1,307 @@
+---
+title: Molar Mass Calculator (From a Chemical Formula)
+description: Find the molar mass of a compound in g/mol from its formula, using 2024 IUPAC standard atomic weights, plus the mass of any number of moles.
+category: chemistry
+intro: "Molar mass is the mass of one mole of a substance, found by adding up the atomic weights of every atom in its formula. This molar mass calculator takes up to five elements with their atom counts and returns the molar mass in g/mol, the mass of the amount you need and the mass share of the first element.\n\nStudents check homework with it, and lab staff use it before weighing out a reagent or turning grams into moles."
+keywords: [molar mass calculator, molar mass of a compound, molecular weight calculator, g/mol calculator, formula mass, how to calculate molar mass, molar mass of glucose]
+published: 2026-12-30
+updated: 2026-12-30
+variables:
+  - id: E1
+    label: Element 1
+    default: 12.011
+    options:
+      - { label: '(none)', value: 0 }
+      - { label: 'H, hydrogen (1.008)', value: 1.008 }
+      - { label: 'He, helium (4.0026)', value: 4.0026 }
+      - { label: 'Li, lithium (6.94)', value: 6.94 }
+      - { label: 'B, boron (10.81)', value: 10.81 }
+      - { label: 'C, carbon (12.011)', value: 12.011 }
+      - { label: 'N, nitrogen (14.007)', value: 14.007 }
+      - { label: 'O, oxygen (15.999)', value: 15.999 }
+      - { label: 'F, fluorine (18.998)', value: 18.998 }
+      - { label: 'Na, sodium (22.99)', value: 22.99 }
+      - { label: 'Mg, magnesium (24.305)', value: 24.305 }
+      - { label: 'Al, aluminium (26.982)', value: 26.982 }
+      - { label: 'Si, silicon (28.085)', value: 28.085 }
+      - { label: 'P, phosphorus (30.974)', value: 30.974 }
+      - { label: 'S, sulfur (32.06)', value: 32.06 }
+      - { label: 'Cl, chlorine (35.45)', value: 35.45 }
+      - { label: 'Ar, argon (39.95)', value: 39.95 }
+      - { label: 'K, potassium (39.098)', value: 39.098 }
+      - { label: 'Ca, calcium (40.078)', value: 40.078 }
+      - { label: 'Ti, titanium (47.867)', value: 47.867 }
+      - { label: 'Cr, chromium (51.996)', value: 51.996 }
+      - { label: 'Mn, manganese (54.938)', value: 54.938 }
+      - { label: 'Fe, iron (55.845)', value: 55.845 }
+      - { label: 'Co, cobalt (58.933)', value: 58.933 }
+      - { label: 'Ni, nickel (58.693)', value: 58.693 }
+      - { label: 'Cu, copper (63.546)', value: 63.546 }
+      - { label: 'Zn, zinc (65.38)', value: 65.38 }
+      - { label: 'Br, bromine (79.904)', value: 79.904 }
+      - { label: 'Ag, silver (107.87)', value: 107.87 }
+      - { label: 'Sn, tin (118.71)', value: 118.71 }
+      - { label: 'I, iodine (126.9)', value: 126.9 }
+      - { label: 'Ba, barium (137.33)', value: 137.33 }
+      - { label: 'Pt, platinum (195.08)', value: 195.08 }
+      - { label: 'Au, gold (196.97)', value: 196.97 }
+      - { label: 'Hg, mercury (200.59)', value: 200.59 }
+      - { label: 'Pb, lead (207.2)', value: 207.2 }
+  - { id: n1, label: Atoms of element 1 in the formula, default: 6, min: 0 }
+  - id: E2
+    label: Element 2
+    default: 1.008
+    options:
+      - { label: '(none)', value: 0 }
+      - { label: 'H, hydrogen (1.008)', value: 1.008 }
+      - { label: 'He, helium (4.0026)', value: 4.0026 }
+      - { label: 'Li, lithium (6.94)', value: 6.94 }
+      - { label: 'B, boron (10.81)', value: 10.81 }
+      - { label: 'C, carbon (12.011)', value: 12.011 }
+      - { label: 'N, nitrogen (14.007)', value: 14.007 }
+      - { label: 'O, oxygen (15.999)', value: 15.999 }
+      - { label: 'F, fluorine (18.998)', value: 18.998 }
+      - { label: 'Na, sodium (22.99)', value: 22.99 }
+      - { label: 'Mg, magnesium (24.305)', value: 24.305 }
+      - { label: 'Al, aluminium (26.982)', value: 26.982 }
+      - { label: 'Si, silicon (28.085)', value: 28.085 }
+      - { label: 'P, phosphorus (30.974)', value: 30.974 }
+      - { label: 'S, sulfur (32.06)', value: 32.06 }
+      - { label: 'Cl, chlorine (35.45)', value: 35.45 }
+      - { label: 'Ar, argon (39.95)', value: 39.95 }
+      - { label: 'K, potassium (39.098)', value: 39.098 }
+      - { label: 'Ca, calcium (40.078)', value: 40.078 }
+      - { label: 'Ti, titanium (47.867)', value: 47.867 }
+      - { label: 'Cr, chromium (51.996)', value: 51.996 }
+      - { label: 'Mn, manganese (54.938)', value: 54.938 }
+      - { label: 'Fe, iron (55.845)', value: 55.845 }
+      - { label: 'Co, cobalt (58.933)', value: 58.933 }
+      - { label: 'Ni, nickel (58.693)', value: 58.693 }
+      - { label: 'Cu, copper (63.546)', value: 63.546 }
+      - { label: 'Zn, zinc (65.38)', value: 65.38 }
+      - { label: 'Br, bromine (79.904)', value: 79.904 }
+      - { label: 'Ag, silver (107.87)', value: 107.87 }
+      - { label: 'Sn, tin (118.71)', value: 118.71 }
+      - { label: 'I, iodine (126.9)', value: 126.9 }
+      - { label: 'Ba, barium (137.33)', value: 137.33 }
+      - { label: 'Pt, platinum (195.08)', value: 195.08 }
+      - { label: 'Au, gold (196.97)', value: 196.97 }
+      - { label: 'Hg, mercury (200.59)', value: 200.59 }
+      - { label: 'Pb, lead (207.2)', value: 207.2 }
+  - { id: n2, label: Atoms of element 2 in the formula, default: 12, min: 0 }
+  - id: E3
+    label: Element 3
+    default: 15.999
+    options:
+      - { label: '(none)', value: 0 }
+      - { label: 'H, hydrogen (1.008)', value: 1.008 }
+      - { label: 'He, helium (4.0026)', value: 4.0026 }
+      - { label: 'Li, lithium (6.94)', value: 6.94 }
+      - { label: 'B, boron (10.81)', value: 10.81 }
+      - { label: 'C, carbon (12.011)', value: 12.011 }
+      - { label: 'N, nitrogen (14.007)', value: 14.007 }
+      - { label: 'O, oxygen (15.999)', value: 15.999 }
+      - { label: 'F, fluorine (18.998)', value: 18.998 }
+      - { label: 'Na, sodium (22.99)', value: 22.99 }
+      - { label: 'Mg, magnesium (24.305)', value: 24.305 }
+      - { label: 'Al, aluminium (26.982)', value: 26.982 }
+      - { label: 'Si, silicon (28.085)', value: 28.085 }
+      - { label: 'P, phosphorus (30.974)', value: 30.974 }
+      - { label: 'S, sulfur (32.06)', value: 32.06 }
+      - { label: 'Cl, chlorine (35.45)', value: 35.45 }
+      - { label: 'Ar, argon (39.95)', value: 39.95 }
+      - { label: 'K, potassium (39.098)', value: 39.098 }
+      - { label: 'Ca, calcium (40.078)', value: 40.078 }
+      - { label: 'Ti, titanium (47.867)', value: 47.867 }
+      - { label: 'Cr, chromium (51.996)', value: 51.996 }
+      - { label: 'Mn, manganese (54.938)', value: 54.938 }
+      - { label: 'Fe, iron (55.845)', value: 55.845 }
+      - { label: 'Co, cobalt (58.933)', value: 58.933 }
+      - { label: 'Ni, nickel (58.693)', value: 58.693 }
+      - { label: 'Cu, copper (63.546)', value: 63.546 }
+      - { label: 'Zn, zinc (65.38)', value: 65.38 }
+      - { label: 'Br, bromine (79.904)', value: 79.904 }
+      - { label: 'Ag, silver (107.87)', value: 107.87 }
+      - { label: 'Sn, tin (118.71)', value: 118.71 }
+      - { label: 'I, iodine (126.9)', value: 126.9 }
+      - { label: 'Ba, barium (137.33)', value: 137.33 }
+      - { label: 'Pt, platinum (195.08)', value: 195.08 }
+      - { label: 'Au, gold (196.97)', value: 196.97 }
+      - { label: 'Hg, mercury (200.59)', value: 200.59 }
+      - { label: 'Pb, lead (207.2)', value: 207.2 }
+  - { id: n3, label: Atoms of element 3 in the formula, default: 6, min: 0 }
+  - id: E4
+    label: Element 4
+    default: 0
+    options:
+      - { label: '(none)', value: 0 }
+      - { label: 'H, hydrogen (1.008)', value: 1.008 }
+      - { label: 'He, helium (4.0026)', value: 4.0026 }
+      - { label: 'Li, lithium (6.94)', value: 6.94 }
+      - { label: 'B, boron (10.81)', value: 10.81 }
+      - { label: 'C, carbon (12.011)', value: 12.011 }
+      - { label: 'N, nitrogen (14.007)', value: 14.007 }
+      - { label: 'O, oxygen (15.999)', value: 15.999 }
+      - { label: 'F, fluorine (18.998)', value: 18.998 }
+      - { label: 'Na, sodium (22.99)', value: 22.99 }
+      - { label: 'Mg, magnesium (24.305)', value: 24.305 }
+      - { label: 'Al, aluminium (26.982)', value: 26.982 }
+      - { label: 'Si, silicon (28.085)', value: 28.085 }
+      - { label: 'P, phosphorus (30.974)', value: 30.974 }
+      - { label: 'S, sulfur (32.06)', value: 32.06 }
+      - { label: 'Cl, chlorine (35.45)', value: 35.45 }
+      - { label: 'Ar, argon (39.95)', value: 39.95 }
+      - { label: 'K, potassium (39.098)', value: 39.098 }
+      - { label: 'Ca, calcium (40.078)', value: 40.078 }
+      - { label: 'Ti, titanium (47.867)', value: 47.867 }
+      - { label: 'Cr, chromium (51.996)', value: 51.996 }
+      - { label: 'Mn, manganese (54.938)', value: 54.938 }
+      - { label: 'Fe, iron (55.845)', value: 55.845 }
+      - { label: 'Co, cobalt (58.933)', value: 58.933 }
+      - { label: 'Ni, nickel (58.693)', value: 58.693 }
+      - { label: 'Cu, copper (63.546)', value: 63.546 }
+      - { label: 'Zn, zinc (65.38)', value: 65.38 }
+      - { label: 'Br, bromine (79.904)', value: 79.904 }
+      - { label: 'Ag, silver (107.87)', value: 107.87 }
+      - { label: 'Sn, tin (118.71)', value: 118.71 }
+      - { label: 'I, iodine (126.9)', value: 126.9 }
+      - { label: 'Ba, barium (137.33)', value: 137.33 }
+      - { label: 'Pt, platinum (195.08)', value: 195.08 }
+      - { label: 'Au, gold (196.97)', value: 196.97 }
+      - { label: 'Hg, mercury (200.59)', value: 200.59 }
+      - { label: 'Pb, lead (207.2)', value: 207.2 }
+  - { id: n4, label: Atoms of element 4 in the formula, default: 0, min: 0 }
+  - id: E5
+    label: Element 5
+    default: 0
+    options:
+      - { label: '(none)', value: 0 }
+      - { label: 'H, hydrogen (1.008)', value: 1.008 }
+      - { label: 'He, helium (4.0026)', value: 4.0026 }
+      - { label: 'Li, lithium (6.94)', value: 6.94 }
+      - { label: 'B, boron (10.81)', value: 10.81 }
+      - { label: 'C, carbon (12.011)', value: 12.011 }
+      - { label: 'N, nitrogen (14.007)', value: 14.007 }
+      - { label: 'O, oxygen (15.999)', value: 15.999 }
+      - { label: 'F, fluorine (18.998)', value: 18.998 }
+      - { label: 'Na, sodium (22.99)', value: 22.99 }
+      - { label: 'Mg, magnesium (24.305)', value: 24.305 }
+      - { label: 'Al, aluminium (26.982)', value: 26.982 }
+      - { label: 'Si, silicon (28.085)', value: 28.085 }
+      - { label: 'P, phosphorus (30.974)', value: 30.974 }
+      - { label: 'S, sulfur (32.06)', value: 32.06 }
+      - { label: 'Cl, chlorine (35.45)', value: 35.45 }
+      - { label: 'Ar, argon (39.95)', value: 39.95 }
+      - { label: 'K, potassium (39.098)', value: 39.098 }
+      - { label: 'Ca, calcium (40.078)', value: 40.078 }
+      - { label: 'Ti, titanium (47.867)', value: 47.867 }
+      - { label: 'Cr, chromium (51.996)', value: 51.996 }
+      - { label: 'Mn, manganese (54.938)', value: 54.938 }
+      - { label: 'Fe, iron (55.845)', value: 55.845 }
+      - { label: 'Co, cobalt (58.933)', value: 58.933 }
+      - { label: 'Ni, nickel (58.693)', value: 58.693 }
+      - { label: 'Cu, copper (63.546)', value: 63.546 }
+      - { label: 'Zn, zinc (65.38)', value: 65.38 }
+      - { label: 'Br, bromine (79.904)', value: 79.904 }
+      - { label: 'Ag, silver (107.87)', value: 107.87 }
+      - { label: 'Sn, tin (118.71)', value: 118.71 }
+      - { label: 'I, iodine (126.9)', value: 126.9 }
+      - { label: 'Ba, barium (137.33)', value: 137.33 }
+      - { label: 'Pt, platinum (195.08)', value: 195.08 }
+      - { label: 'Au, gold (196.97)', value: 196.97 }
+      - { label: 'Hg, mercury (200.59)', value: 200.59 }
+      - { label: 'Pb, lead (207.2)', value: 207.2 }
+  - { id: n5, label: Atoms of element 5 in the formula, default: 0, min: 0 }
+  - { id: N, label: Amount of substance, suffix: mol, default: 0.5, min: 0 }
+  - { id: M, label: Molar mass, suffix: g/mol, decimals: 3 }
+  - { id: m, label: Mass of that amount, suffix: g, decimals: 3 }
+  - { id: p1, label: Mass share of element 1, family: percent, unit: '%', decimals: 2 }
+equations:
+  - M = n1 * E1 + n2 * E2 + n3 * E3 + n4 * E4 + n5 * E5
+  - m = M * N
+  - p1 = n1 * E1 / M
+faq:
+  - q: Is molar mass the same as molecular weight?
+    a: "The numbers are the same. Molecular weight (relative molecular mass) is a pure ratio to one twelfth of a carbon-12 atom, while molar mass carries the unit g/mol. Water is 18.015 either way."
+  - q: My formula has more than five elements. What now?
+    a: "Work it out in two parts. Enter the first five elements, note the molar mass, then enter the rest with element 1 set to none and add the two results."
+related: [chemistry/moles, chemistry/molarity, chemistry/percent-composition, chemistry/empirical-formula-calculator, chemistry/solution-preparation, chemistry/mass-percent]
+---
+
+## Molar masses of 20 common compounds
+
+Every value below is computed from the same atomic weights the calculator uses. The last column names the element that carries the most mass and its share, which is often not the element with the most atoms.
+
+| Compound | Formula | Molar mass (g/mol) | Heaviest share |
+|---|---|---|---|
+| Methane | CH₄ | 16.043 | C 74.9% |
+| Ammonia | NH₃ | 17.031 | N 82.2% |
+| Water | H₂O | 18.015 | O 88.8% |
+| Hydrochloric acid (HCl) | HCl | 36.458 | Cl 97.2% |
+| Sodium hydroxide | NaOH | 39.997 | Na 57.5% |
+| Carbon dioxide | CO₂ | 44.009 | O 72.7% |
+| Ethanol | C₂H₅OH | 46.069 | C 52.1% |
+| Sodium chloride | NaCl | 58.440 | Cl 60.7% |
+| Nitric acid | HNO₃ | 63.012 | O 76.2% |
+| Potassium chloride | KCl | 74.548 | K 52.4% |
+| Sodium bicarbonate | NaHCO₃ | 84.006 | O 57.1% |
+| Phosphoric acid | H₃PO₄ | 97.994 | O 65.3% |
+| Sulfuric acid | H₂SO₄ | 98.072 | O 65.3% |
+| Calcium carbonate | CaCO₃ | 100.086 | O 48.0% |
+| Potassium permanganate | KMnO₄ | 158.032 | O 40.5% |
+| Iron(III) oxide | Fe₂O₃ | 159.687 | Fe 69.9% |
+| Silver nitrate | AgNO₃ | 169.874 | Ag 63.5% |
+| Glucose | C₆H₁₂O₆ | 180.156 | O 53.3% |
+| Copper(II) sulfate pentahydrate | CuSO₄·₅H₂O | 249.677 | O 57.7% |
+| Sucrose | C₁₂H₂₂O₁₁ | 342.297 | O 51.4% |
+
+Water and ammonia are mostly oxygen and nitrogen by mass, even though hydrogen supplies two thirds or more of their atoms. In the copper sulfate hydrate, the five waters of crystallisation lift the molar mass from 159.602 g/mol for the anhydrous salt to 249.677 g/mol, so weighing the wrong form is a 56% error.
+
+## Add up the atomic weights
+
+<p class="formula">M = Σ (n<sub>i</sub> × A<sub>r,i</sub>) g/mol &nbsp;&nbsp;&nbsp; m = M × n &nbsp;&nbsp;&nbsp; share of element i = n<sub>i</sub> A<sub>r,i</sub> ÷ M</p>
+
+n<sub>i</sub> is the number of atoms of element i in the formula and A<sub>r,i</sub> its standard atomic weight. The calculator uses the 2024 abridged standard atomic weights published by CIAAW, the IUPAC commission responsible for them. For a group in brackets multiply its atoms by the subscript first: Ca(OH)₂ has 1 Ca, 2 O and 2 H. For a hydrate add the water atoms to the totals.
+
+## Glucose, C₆H₁₂O₆, slot by slot
+
+The calculator opens on glucose and asks for 0.5 mol.
+
+1. Carbon: 6 × 12.011 = **72.066 g/mol**
+2. Hydrogen: 12 × 1.008 = **12.096 g/mol**
+3. Oxygen: 6 × 15.999 = **95.994 g/mol**
+4. Molar mass: 72.066 + 12.096 + 95.994 = **180.156 g/mol**
+5. Mass of 0.5 mol: 180.156 × 0.5 = **90.078 g**
+6. Carbon share: 72.066 ÷ 180.156 = **40.00%**
+
+Hydrogen is 50% of the atoms in glucose but only 6.71% of its mass. To get 1 mol of glucose into a flask you weigh 180.16 g; for a 0.1 mol/L solution in 250 mL you need 0.025 mol, or 4.50 g.
+
+## Each CH₂ adds 14.027 g/mol
+
+![Line chart of molar mass in g/mol against carbon number from 1 to 20 for alkanes and alcohols; both are straight parallel lines rising by 14.027 g/mol per carbon, the alcohol line 15.999 g/mol above the alkane line, with ethanol marked at 46.069 g/mol](/charts/molar-mass-homologous-series.svg)
+
+In a homologous series each extra carbon brings two hydrogens, so the molar mass grows in equal steps of 12.011 + 2 × 1.008 = 14.027 g/mol. The chart shows the alkanes C<sub>n</sub>H<sub>2n+2</sub> and the alcohols C<sub>n</sub>H<sub>2n+1</sub>OH as parallel lines; the gap between them is one oxygen atom. A quick check follows from it: eicosane, C₂₀H₄₂, should be methane plus 19 steps, 16.043 + 19 × 14.027 = 282.556 g/mol.
+
+![Line chart of hydrogen as a percent of alkane molar mass against carbon number from 1 to 20, falling from 25.13% for methane toward a horizontal limit of 14.37%](/charts/alkane-hydrogen-mass-percent.svg)
+
+The second chart turns the same numbers into a mass share. Hydrogen is 25.13% of methane but drops quickly as the chain grows, settling toward 14.37%, the share in a pure CH₂ chain. That is why the hydrogen content of a long hydrocarbon fuel barely changes from one chain length to the next.
+
+## How precise is the answer?
+
+CIAAW abridges standard atomic weights to five significant figures unless natural isotope variation or measurement limits prevent it, so most values carry an uncertainty in the last digit. Adding the stated uncertainties of every atom gives a worst-case spread on the result:
+
+| Compound | Molar mass (g/mol) | Worst-case uncertainty | Main contributor |
+|---|---|---|---|
+| Glucose, C₆H₁₂O₆ | 180.156 | ± 0.0204 | C ± 0.002 per atom |
+| Zinc sulfate, ZnSO₄ | 161.436 | ± 0.044 | Zn and S ± 0.02 each |
+| Lead(II) nitrate, Pb(NO₃)₂ | 331.208 | ± 1.108 | Pb ± 1.1 |
+
+Lead stands out: its isotope mix varies so much between ore bodies that its abridged value is 207.2 ± 1.1, so any lead compound is known to only about four figures. For everyday lab work three decimals in g/mol are more than the balance can use; for lead, report one decimal at most.
+
+## Before you weigh anything
+
+- **Count bracketed groups and hydrate waters.** Mg(NO₃)₂ has 6 oxygens, and the ·5H₂O of a hydrate belongs in the total.
+- **Use the form on the bottle.** Anhydrous and hydrated salts differ, as the copper sulfate row above shows.
+- **Keep the charge out of it.** An ion such as SO₄²⁻ has the molar mass of its atoms; the missing or extra electrons are negligible.
+- **Round at the end.** Carry the full molar mass through a calculation and round the final mass to what your balance reads.
+- **Need moles from grams?** Divide the mass by the molar mass, or use the moles calculator linked below.

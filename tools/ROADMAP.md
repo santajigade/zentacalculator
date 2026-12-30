@@ -149,7 +149,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [ ] Substation battery sizing (IEEE 485 simplified) (ib)
 - [x] Solar string sizing (Voc, Vmp vs inverter)
 - [x] Solar inverter sizing
-- [ ] Energy consumption kWh (plant) (ib)
+- [x] Energy consumption kWh (plant) (ib) (exists: everyday-life/electricity-cost)
 - [x] Maximum demand & load factor
 - [ ] Electricity bill with demand charges (India HT tariff)
 - [x] Lighting: lumens & lux (room) 
@@ -237,7 +237,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 
 ## Chemistry
 - [x] Mass ↔ moles ↔ volume (STP) (exists: chemistry/moles)
-- [ ] Molar mass from formula
+- [x] Molar mass from formula
 - [x] Empirical formula
 - [x] Limiting reagent
 - [x] Theoretical yield

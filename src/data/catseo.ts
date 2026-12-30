@@ -121,7 +121,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     h1: 'Chemistry calculators',
     intro: 'Free online chemistry calculators for students and lab work. Calculate **molarity**, **moles** and **dilutions**, find **pH** and **buffer** pH, apply the **gas laws**, check **percent yield** and **titrations**, and work with **colligative properties** and **electrochemistry** — with formulas and worked examples.',
     groups: [
-      { name: 'Concentration & solutions', ids: ['molarity', 'molality', 'moles', 'dilution', 'mass-percent', 'ppm', 'percent-composition', 'empirical-formula-calculator', 'normality', 'solution-preparation', 'brix-specific-gravity'] },
+      { name: 'Concentration & solutions', ids: ['molarity', 'molality', 'moles', 'dilution', 'mass-percent', 'ppm', 'percent-composition', 'empirical-formula-calculator', 'molar-mass-calculator', 'normality', 'solution-preparation', 'brix-specific-gravity'] },
       { name: 'Stoichiometry & reaction yield', ids: ['limiting-reagent', 'theoretical-yield'] },
       { name: 'Vapour pressure, gas solubility & water chemistry', ids: ['raoults-law', 'water-vapor-pressure-calculator', 'henrys-law', 'water-hardness', 'dissolved-oxygen-saturation', 'tds-conductivity', 'conductivity-cell-constant', 'chlorine-dose'] },
       { name: 'Acids, bases & analysis', ids: ['ph', 'pka', 'weak-acid-ph', 'henderson-hasselbalch', 'titration', 'beer-lambert'] },

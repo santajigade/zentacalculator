@@ -49,7 +49,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Bubbler (purge) level (ib)
 - [x] Interface level by DP (ib)
 - [x] Capacitance level probe (capacitance-level-probe-calculator)
-- [ ] Radar level: dielectric constant & reflection
+- [x] Radar level: dielectric constant & reflection
 - [x] Spherical tank volume (ib)
 - [x] Horizontal tank with dished/hemispherical heads
 - [x] Cone-bottom tank volume
@@ -295,7 +295,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Rounding (in significant-figures)
 - [x] Modulo
 - [ ] Roman numerals
-- [ ] Derivative (power rule, numeric)
+- [x] Derivative (power rule, numeric)
 - [ ] Definite integral (numeric)
 - [ ] Limits / series sums
 - [x] Interpolation (linear) (very useful for engineers)

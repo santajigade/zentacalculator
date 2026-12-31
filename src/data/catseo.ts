@@ -20,7 +20,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Process control & PID tuning', ids: ['ziegler-nichols-pid-tuning', 'lambda-tuning', 'fopdt-step-test'] },
       { name: 'Flow measurement', ids: ['orifice-flow', 'restriction-orifice-calculator', 'venturi-flow', 'pitot-tube-velocity', 'weir-flow', 'mass-flow-rate', 'gas-flow-correction', 'pipe-flow-velocity', 'reynolds-number', 'rotameter-correction', 'vortex-shedding-frequency', 'flow-nozzle-calculator', 'parshall-flume-calculator', 'mmscfd-converter', 'magnetic-flow-meter-sizing-calculator', 'gas-line-sizing-calculator', 'orifice-expansibility-factor-calculator', 'ultrasonic-flow-meter-calculator'] },
       { name: 'Pipe & open-channel hydraulics', ids: ['hazen-williams', 'minor-losses', 'manning-equation'] },
-      { name: 'Pressure, level & tanks', ids: ['hydrostatic-pressure', 'dp-level-range', 'ultrasonic-level', 'vertical-tank-volume', 'horizontal-tank-volume', 'spherical-tank-volume', 'absolute-gauge-pressure', 'manometer', 'barlow-formula', 'darcy-weisbach-head-loss', 'water-hammer', 'api-gravity', 'cone-bottom-tank-volume', 'tank-drain-time', 'interface-level', 'bubbler-level', 'dished-end-tank-volume-calculator', 'capacitance-level-probe-calculator'] },
+      { name: 'Pressure, level & tanks', ids: ['hydrostatic-pressure', 'dp-level-range', 'ultrasonic-level', 'vertical-tank-volume', 'horizontal-tank-volume', 'spherical-tank-volume', 'absolute-gauge-pressure', 'manometer', 'barlow-formula', 'darcy-weisbach-head-loss', 'water-hammer', 'api-gravity', 'cone-bottom-tank-volume', 'tank-drain-time', 'interface-level', 'bubbler-level', 'dished-end-tank-volume-calculator', 'capacitance-level-probe-calculator', 'radar-level-dielectric-constant-calculator'] },
       { name: 'Pressure vessels & testing', ids: ['pressure-vessel-thickness', 'hydrostatic-test-pressure'] },
       { name: 'Valves, pumps & heat', ids: ['control-valve-kv-cv', 'gas-control-valve-sizing-calculator', 'valve-authority', 'pump-power', 'npsh-available', 'pump-affinity-laws', 'pressure-to-head', 'fan-affinity-laws', 'compressor-power', 'heat-duty', 'thermal-expansion', 'air-receiver-size', 'compressed-air-leak', 'steam-consumption', 'cavitation-index-calculator', 'pump-operating-point-calculator', 'relief-valve-sizing-calculator'] },
       { name: 'Boilers & combustion', ids: ['boiler-efficiency'] },
@@ -147,6 +147,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Triangles & trigonometry', ids: ['pythagorean-theorem', 'right-triangle-trig', 'law-of-cosines', 'law-of-sines', 'sss-triangle', 'slope', 'angle-converter', 'inverse-trig', 'unit-circle'] },
       { name: 'Coordinate geometry, vectors & interpolation', ids: ['distance-midpoint', 'vector', 'complex-number', 'linear-interpolation', 'circle-three-points'] },
       { name: 'Algebra & numbers', ids: ['quadratic-equation', 'cubic-equation', 'exponent', 'square-root', 'logarithm', 'factorial', 'gcf-lcm', 'lcm-multiple-numbers-calculator', 'arithmetic-sequence', 'geometric-sequence', 'modulo', 'scientific-notation', 'significant-figures'] },
+      { name: 'Calculus', ids: ['power-rule-calculator'] },
       { name: 'Systems of linear equations', ids: ['system-of-equations', 'system-of-3-equations', 'matrix-determinant'] },
     ],
     faq: [

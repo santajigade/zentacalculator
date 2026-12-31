@@ -1,0 +1,107 @@
+---
+title: Radar Level Dielectric Constant Calculator (Echo Strength)
+description: Find how much radar signal a liquid surface reflects from its dielectric constant, the echo loss in dB and the pulse travel time to the surface.
+category: engineering
+intro: "Radar level transmitters see a product only because its surface reflects part of the microwave pulse. This radar level dielectric constant calculator gives the reflection coefficient, the share of power reflected, the echo loss in dB and the two way travel time, from the dielectric constants on either side of the surface.\n\nInstrument engineers use it when choosing between [non contact and guided wave radar](https://www.instrumentationblog.in/radar-level-selection-non-contact-vs-guided-wave/) for a low dielectric product, and when checking an oil and water interface."
+keywords: [radar level dielectric constant calculator, dielectric constant radar level, radar reflection coefficient, guided wave radar dielectric, radar echo strength, minimum dielectric constant radar, radar interface measurement]
+published: 2026-12-31
+updated: 2026-12-31
+chart: { x: e2, y: R, from: 1.2, to: 20 }
+variables:
+  - { id: e1, label: Dielectric constant above the surface (vapour or upper liquid), default: 1, min: 1, help: 'Air, vapour and vacuum are close to 1. For an interface, enter the upper liquid.' }
+  - { id: e2, label: Dielectric constant of the product below the surface, default: 2, min: 1 }
+  - { id: d, label: Distance from the reference point to the surface, family: length, unit: m, imperialUnit: ft, default: 5, min: 0 }
+  - { id: G, label: Reflection coefficient (amplitude), decimals: 4 }
+  - { id: R, label: Reflected power, family: percent, unit: '%', decimals: 2 }
+  - { id: Ld, label: Echo loss at the surface, suffix: dB, decimals: 1 }
+  - { id: v, label: Pulse speed in the upper medium, family: velocity, unit: ms, decimals: 0 }
+  - { id: t, label: Two way travel time to the surface, family: seconds, unit: ns, decimals: 2 }
+equations:
+  - G = (sqrt(e2) - sqrt(e1)) / (sqrt(e2) + sqrt(e1))
+  - R = G^2
+  - Ld = -10 * log10(R)
+  - v = 299792458 / sqrt(e1)
+  - t = 2 * d / v
+faq:
+  - q: Can radar measure a product with a dielectric constant below 1.5?
+    a: "Sometimes. Emerson notes that a dielectric constant below 1.5 is often challenging to measure. From air, εr 1.5 reflects only 1.02% of the power, so the echo is about 18 dB weaker than from water. Guided wave radar on a coaxial probe or a high sensitivity transmitter is the usual answer."
+  - q: Why does the travel time not depend on the product?
+    a: "The pulse runs through the medium above the surface, so only that dielectric constant sets its speed. The product dielectric constant decides how much comes back, not when."
+related: [engineering/ultrasonic-level, engineering/interface-level, engineering/capacitance-level-probe-calculator, engineering/dp-level-range, engineering/horizontal-tank-volume, engineering/vertical-tank-volume]
+---
+
+## Water shouts, oil whispers
+
+The table compares surfaces seen from air or vapour (εr 1). The last column is the echo against a water surface, which is the strongest echo a radar normally meets in process plants.
+
+| Product εr | Reflection coefficient | Reflected power | Echo loss | Against water |
+|---|---|---|---|---|
+| 1.4 | 0.0839 | 0.70% | 21.5 dB | 19.6 dB |
+| 1.5 | 0.1010 | 1.02% | 19.9 dB | 18.0 dB |
+| 1.8 | 0.1459 | 2.13% | 16.7 dB | 14.8 dB |
+| 2 | 0.1716 | 2.94% | 15.3 dB | 13.4 dB |
+| 2.5 | 0.2251 | 5.07% | 13.0 dB | 11.0 dB |
+| 3 | 0.2679 | 7.18% | 11.4 dB | 9.5 dB |
+| 4 | 0.3333 | 11.11% | 9.5 dB | 7.6 dB |
+| 6 | 0.4202 | 17.66% | 7.5 dB | 5.6 dB |
+| 10 | 0.5195 | 26.99% | 5.7 dB | 3.7 dB |
+| 20 | 0.6345 | 40.26% | 4.0 dB | 2.0 dB |
+| 40 | 0.7269 | 52.85% | 2.8 dB | 0.8 dB |
+| 80 | 0.7989 | 63.82% | 2.0 dB | 0.0 dB |
+
+Emerson puts oil at about 2 and water at around 80. Between those two values the reflected power changes from 2.94% to 63.8%, a factor of 22. That gap is why a radar that tracks water easily can lose a light hydrocarbon in foam or turbulence.
+
+![Line chart of reflected radar power in percent against product dielectric constant on a log scale from 1 to 100, rising steeply from zero at 1, through 2.94% for oil at 2, to 63.8% for water at 80](/charts/radar-reflected-power-vs-dielectric.svg)
+
+The curve rises fastest at the low end. Going from εr 1.5 to 3 multiplies the reflected power by 7.0, while going from 40 to 80 adds only 11.0 percentage points.
+
+## The Fresnel step behind every echo
+
+For a pulse hitting a flat boundary straight on, between two non magnetic, low loss media, the reflected share follows from the square roots of the dielectric constants:
+
+<p class="formula">Γ = (√ε<sub>2</sub> − √ε<sub>1</sub>) ÷ (√ε<sub>2</sub> + √ε<sub>1</sub>) &nbsp;&nbsp;&nbsp; R = Γ² &nbsp;&nbsp;&nbsp; echo loss = −10 log<sub>10</sub> R dB</p>
+
+<p class="formula">v = c ÷ √ε<sub>1</sub> &nbsp;&nbsp;&nbsp; t = 2d ÷ v</p>
+
+ε<sub>1</sub> is the medium the pulse travels through, ε<sub>2</sub> the medium below the surface, c = 299,792,458 m/s and d the distance to the surface. With ε<sub>2</sub> equal to ε<sub>1</sub> there is no step and no echo, which matches Emerson's remark that vacuum, at εr 1, gives no reflection at all. Real echoes are weaker still, because beam spread, foam, waves and probe buildup take their share; this calculator gives the best case at the surface itself.
+
+## Oil 5 m below the flange
+
+The defaults describe a tank of oil with εr 2 under air, 5 m from the reference point.
+
+1. Square roots: √2 = 1.4142 and √1 = 1.0000
+2. Reflection coefficient: (1.4142 − 1.0000) ÷ (1.4142 + 1.0000) = **0.1716**
+3. Reflected power: 0.1716² = **2.94%**, so about 97% of the pulse goes on into the oil
+4. Echo loss: −10 log<sub>10</sub>(0.02944) = **15.3 dB**
+5. Pulse speed in air: 299,792,458 ÷ √1 = **299,792,458 m/s**
+6. Travel time: 2 × 5 ÷ 299,792,458 = **33.36 ns**
+
+The 2.94% agrees with Emerson's interface note, which says that for oil with a dielectric of 2 less than 5% of the signal is reflected. Compared with water the oil echo is 13.4 dB down.
+
+## Oil on water: the interface echo wins
+
+On a [guided wave radar](https://www.instrumentationblog.in/guided-wave-radar-level-transmitter/) the 97% that passes the oil surface carries on down the probe and meets the water. Ignoring absorption in the oil, the interface echo is (1 − R<sub>surface</sub>)² × R<sub>oil to water</sub>, because the pulse crosses the oil surface twice.
+
+![Line chart of echo power against the dielectric constant of the upper oil layer from 1.5 to 8; the surface echo rises from about 1% to 23% while the interface echo with water below falls from about 56% to 16%, with values 2.94% and 49.8% marked at εr 2](/charts/radar-oil-water-surface-interface-echo.svg)
+
+At εr 2 the interface returns 49.8% against 2.94% for the surface, so the lower echo is the stronger one. As the upper liquid gets more polar the two lines move toward each other. That is the reason behind the two rules in Emerson's note: the upper product must have a lower dielectric constant than the lower one, and the difference between them must be large, more than 6 to 10 depending on the transmitter model.
+
+The upper layer also slows the pulse. The transmitter turns time into thickness with the εr you configure, which is why the note says the upper product value must be known and should be constant. For a 1.0 m oil layer configured at εr 2.0:
+
+| Actual oil εr | Time through the layer and back | Thickness reported | Error |
+|---|---|---|---|
+| 1.8 | 8.95 ns | 949 mm | −51 mm |
+| 1.9 | 9.20 ns | 975 mm | −25 mm |
+| 2 | 9.43 ns | 1000 mm | 0 mm |
+| 2.2 | 9.90 ns | 1049 mm | +49 mm |
+| 2.5 | 10.55 ns | 1118 mm | +118 mm |
+
+A 10% error in εr gives about a 5% error in layer thickness, because thickness scales with the square root.
+
+## Before you pick a radar for a difficult product
+
+- **Get εr at process temperature.** Use a supplier value or a lab test, not a guess from the product name.
+- **Run the calculator for the worst case.** Use the lowest εr the product reaches, then add margin for foam, turbulence and buildup.
+- **Below about 1.5, plan for guided wave radar** on a coaxial probe or a high sensitivity unit, as covered in our notes on [dielectric constant in level measurement](https://www.instrumentationblog.in/dielectric-constant-level-measurement/).
+- **For an interface, check both rules:** upper εr lower than the lower εr, with a wide gap, and a known, steady upper εr.
+- **Check the echo curve after start up,** with the vessel at low and high level.

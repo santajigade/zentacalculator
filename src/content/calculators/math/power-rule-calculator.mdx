@@ -1,0 +1,90 @@
+---
+title: Power Rule Calculator (Derivative of a x^n)
+description: Differentiate a x^n with the power rule, then get the slope, the second derivative and the tangent line at any point, with every step shown.
+category: math
+intro: "The power rule says the derivative of a xⁿ is n a xⁿ⁻¹. This power rule calculator applies it to any coefficient and exponent, then evaluates the function, the slope, the second derivative and the tangent line at the point you choose.\n\nStudents use it to check calculus homework, roots and negative powers included. Engineers use it for a quick slope of a power law fit without opening a full algebra package."
+keywords: [power rule calculator, power rule derivative, derivative of x^n, derivative calculator, power rule for derivatives, tangent line calculator, slope of a curve at a point]
+published: 2026-12-31
+updated: 2026-12-31
+chart: { x: x, y: d, from: 0, to: 3 }
+variables:
+  - { id: a, label: Coefficient a, default: 3 }
+  - { id: n, label: Exponent n, default: 4, help: 'Any real number. Roots are fractional powers (√x is n = 0.5) and 1/x² is n = −2.' }
+  - { id: x, label: Point x, default: 2, help: 'For a fractional exponent use x greater than 0; for a negative exponent x must not be 0.' }
+  - { id: k, label: Coefficient of the derivative (n × a), decimals: 6 }
+  - { id: m, label: Exponent of the derivative (n − 1), decimals: 6 }
+  - { id: y, label: Function value f(x), decimals: 6 }
+  - { id: d, label: Slope f '(x), decimals: 6 }
+  - { id: d2, label: Second derivative f ''(x), decimals: 6 }
+  - { id: b, label: Tangent line intercept, decimals: 6 }
+equations:
+  - k = n * a
+  - m = n - 1
+  - y = a * x^n
+  - d = n * a * x^(n - 1)
+  - d2 = n * (n - 1) * a * x^(n - 2)
+  - b = y - d * x
+faq:
+  - q: Does the power rule work for negative and fractional exponents?
+    a: "Yes, for any real exponent, as long as xⁿ is defined at the point. A fractional power of a negative x is not a real number, and a negative power is undefined at x = 0."
+  - q: How do I differentiate a polynomial with this?
+    a: "Take one term at a time and add the results, because the derivative of a sum is the sum of the derivatives. For 3x⁴ + 2x² at x = 2 that is 96 + 8 = 104."
+related: [math/slope, math/exponent, math/quadratic-equation, math/cubic-equation, math/logarithm, math/square-root]
+---
+
+## What does the power rule say?
+
+<p class="formula">d/dx (a xⁿ) = n a xⁿ⁻¹ &nbsp;&nbsp;&nbsp; second derivative: n (n − 1) a xⁿ⁻² &nbsp;&nbsp;&nbsp; tangent: y = f '(x₀) x + [f(x₀) − f '(x₀) x₀]</p>
+
+Bring the exponent down as a multiplier, then lower the exponent by one. The coefficient a just rides along. The rule covers far more than whole powers once roots and reciprocals are rewritten as powers. Each line of the table is evaluated at x = 4:
+
+| Function | Derivative | Value at x = 4 | Slope at x = 4 |
+|---|---|---|---|
+| 5 (a constant) | 0 | 5 | 0 |
+| x | 1 | 4 | 1 |
+| x² | 2x | 16 | 8 |
+| x³ | 3x² | 64 | 48 |
+| √x = x<sup>1/2</sup> | (1/2) x<sup>−1/2</sup> | 2 | 0.25 |
+| 1/x = x<sup>−1</sup> | −x<sup>−2</sup> | 0.25 | −0.0625 |
+| 1/x² = x<sup>−2</sup> | −2x<sup>−3</sup> | 0.0625 | −0.03125 |
+| 5x<sup>2.5</sup> | 12.5x<sup>1.5</sup> | 160 | 100 |
+
+The constant line shows the special case n = 0: x⁰ is 1, and n × a = 0, so a flat function has zero slope. The reciprocals have negative slopes, which is right, since 1/x falls as x grows.
+
+## What is the slope of 3x⁴ at x = 2?
+
+These are the calculator defaults.
+
+1. Derivative: 4 × 3 x⁴⁻¹ = **12x³**
+2. Function value: 3 × 2⁴ = 3 × 16 = **48**
+3. Slope: 12 × 2³ = 12 × 8 = **96**
+4. Second derivative: 4 × 3 × 3 × 2² = **144**, positive, so the curve bends upward here
+5. Tangent intercept: 48 − 96 × 2 = **−144**, giving the tangent line y = 96x − 144
+
+![Line chart of f(x) = 3x⁴ from x = 0 to 3 with its tangent line y = 96x − 144 drawn from x = 1.5 to 3, touching the curve at the point (2, 48)](/charts/power-rule-tangent-line-3x4.svg)
+
+The tangent touches the curve at (2, 48) and lies below it on both sides. That is what the positive second derivative means: the curve is convex, so a straight line through one point underestimates it everywhere else nearby. Near x = 2 the tangent is a good shortcut; at x = 2.1 it gives 57.6 against the true 58.3443.
+
+## Why does the answer have to be 96?
+
+The derivative is the limit of secant slopes as the step h shrinks. Computing them for 3x⁴ at x = 2:
+
+| Step h | Forward secant | Error | Central secant | Error |
+|---|---|---|---|---|
+| 1 | 195.0000 | 99.0000 | 120.0000 | 24.000000 |
+| 0.5 | 138.3750 | 42.3750 | 102.0000 | 6.000000 |
+| 0.1 | 103.4430 | 7.4430 | 96.2400 | 0.240000 |
+| 0.01 | 96.7224 | 0.7224 | 96.0024 | 0.002400 |
+| 0.001 | 96.0720 | 0.0720 | 96.0000 | 0.000024 |
+
+![Line chart of secant slope against step size h from 0 to 1 for 3x⁴ at x = 2; the forward secant falls from 195 at h = 1 toward 96 and the central secant stays much closer, both meeting the dashed line at 96 as h goes to 0](/charts/power-rule-difference-quotient-limit.svg)
+
+Both columns home in on 96, the value the power rule gives in one line. The forward secant error shrinks in proportion to h, while the central secant error shrinks with h², so at h = 0.01 it is already off by only 0.0024. That is why numerical software prefers central differences when a formula is not available.
+
+## Where people go wrong with the power rule
+
+- **Leaving roots as roots.** Write √x as x<sup>1/2</sup> and 1/x³ as x<sup>−3</sup> before differentiating.
+- **Lowering the exponent the wrong way.** x<sup>−2</sup> becomes −2x<sup>−3</sup>, not −2x<sup>−1</sup>: one less than −2 is −3.
+- **Using it on eˣ or 2ˣ.** The variable is in the exponent there, so the exponential rule applies instead.
+- **Using it on a product or quotient directly.** Expand first, or use the product or quotient rule; x² × x³ is x⁵, whose derivative is 5x⁴, not 2x × 3x².
+- **Forgetting the chain rule.** (3x + 1)⁴ is not 4(3x + 1)³ but 12(3x + 1)³, because the inside has slope 3.

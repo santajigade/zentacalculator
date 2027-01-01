@@ -1,0 +1,87 @@
+---
+title: Transmitter Turndown Accuracy Calculator (Re-ranging Error)
+description: "See how re-ranging a pressure transmitter to a smaller span inflates its error: turndown, temperature effect, stability drift and total error in % of span."
+category: engineering
+intro: "A pressure transmitter ranged well below its upper range limit keeps its reference accuracy but not its other specifications. This transmitter turndown accuracy calculator scales the URL based temperature and stability terms to the calibrated span and combines them into one probable error.\n\nInstrument engineers use it before re-ranging a spare transmitter, choosing a sensor range or explaining why a low range DP reading drifts. The defaults follow a published coplanar DP transmitter [accuracy specification](https://www.instrumentationblog.in/pressure-transmitter-accuracy-specifications/)."
+keywords: [transmitter turndown accuracy calculator, pressure transmitter turndown, transmitter re-ranging accuracy, total probable error transmitter, rangedown accuracy, percent of URL to percent of span, dp transmitter accuracy]
+published: 2027-01-01
+updated: 2027-01-01
+chart: { x: span, y: rss, from: 5, to: 250 }
+variables:
+  - { id: url, label: Upper range limit (URL) of the sensor, family: pressure, unit: inH2O, imperialUnit: inH2O, default: 250, min: 0 }
+  - { id: span, label: Calibrated span, family: pressure, unit: inH2O, imperialUnit: inH2O, default: 50, min: 0 }
+  - { id: ref, label: Reference accuracy, family: percent, unit: '%', default: 0.04, min: 0, help: 'In % of span at this turndown, from the data sheet.' }
+  - { id: ta, label: Temperature effect URL part (% of URL), family: percent, unit: '%', default: 0.0125, min: 0 }
+  - { id: tb, label: Temperature effect span part (% of span), family: percent, unit: '%', default: 0.0625, min: 0 }
+  - { id: dt, label: Ambient temperature change, suffix: °C, default: 28, min: 0, help: 'The data sheet states the temperature effect per 28 °C (50 °F); it is scaled linearly here.' }
+  - { id: st, label: Long term stability (% of URL), family: percent, unit: '%', default: 0.2, min: 0 }
+  - { id: td, label: Turndown (URL ÷ span), decimals: 2 }
+  - { id: et, label: Temperature effect in % of span, family: percent, unit: '%', decimals: 3 }
+  - { id: es, label: Stability in % of span, family: percent, unit: '%', decimals: 3 }
+  - { id: rss, label: Probable error (root sum square), family: percent, unit: '%', decimals: 3 }
+  - { id: ws, label: Worst case error (straight sum), family: percent, unit: '%', decimals: 3 }
+  - { id: eu, label: Probable error in pressure units, family: pressure, unit: inH2O, imperialUnit: inH2O, decimals: 3 }
+equations:
+  - td = url / span
+  - et = (ta * td + tb) * dt / 28
+  - es = st * td
+  - rss = sqrt(ref^2 + et^2 + es^2)
+  - ws = ref + et + es
+  - eu = rss * span
+faq:
+  - q: Why does reference accuracy not grow with turndown in the defaults?
+    a: "Because the data sheet holds it at ±0.04% of span up to a stated turndown; beyond that a separate equation applies. Enter the reference accuracy your data sheet gives at the turndown you plan, and the rest scales automatically."
+  - q: Is the root sum square result the guaranteed accuracy?
+    a: "No. It is a probable error that assumes the three terms are independent and random. The straight sum is the worst case. Manufacturers' own total performance figures also include static pressure effects, which this calculator leaves out."
+related: [engineering/instrument-accuracy, engineering/turndown-ratio, engineering/calibration-error, engineering/dp-level-range, engineering/dp-flow-square-root, engineering/4-20ma-scaling]
+---
+
+## A 250 inH₂O cell ranged to 50 inH₂O
+
+A DP transmitter with a range 2 sensor (URL 250 inH₂O) is pulled from stores and calibrated 0 to 50 inH₂O for a low flow orifice. The data sheet used here, for the Rosemount 3051C ranges 2 to 4, gives reference accuracy ±0.04% of span, a temperature effect of ±(0.0125% URL + 0.0625% span) per 28 °C up to 5:1 rangedown and long term stability of ±0.2% of URL for 10 years.
+
+1. Turndown: 250 ÷ 50 = **5:1**
+2. Temperature effect for a 28 °C swing: 0.0125% × 5 + 0.0625% = **0.125% of span**
+3. Stability over 10 years: 0.2% × 5 = **1.00% of span**
+4. Probable error: √(0.04² + 0.125² + 1.00²) = **1.009% of span**
+5. Worst case: 0.04 + 0.125 + 1.00 = **1.165%**
+6. In pressure: 1.009% × 50 inH₂O = **0.504 inH₂O**
+
+Without the stability term, reference and temperature alone combine to 0.131% of span, close to the ±0.14% total performance Emerson quotes for ±28 °C changes from 1:1 to 5:1 rangedown, which also includes static pressure effect. The ten year drift is what turns a 0.13% instrument into a 1% one, and it is there only because the drift is a fixed slice of the URL.
+
+## Percent of URL becomes percent of span times turndown
+
+Any specification written as a share of the URL grows in proportion to turndown when it is expressed against the calibrated span. Terms written as a share of span do not.
+
+<p class="formula">TD = URL ÷ span &nbsp;&nbsp;&nbsp; E<sub>T</sub> = (a × TD + b) × ΔT ÷ 28 &nbsp;&nbsp;&nbsp; E<sub>S</sub> = s × TD</p>
+
+<p class="formula">E<sub>probable</sub> = √(E<sub>ref</sub>² + E<sub>T</sub>² + E<sub>S</sub>²) &nbsp;&nbsp;&nbsp; E<sub>worst</sub> = E<sub>ref</sub> + E<sub>T</sub> + E<sub>S</sub></p>
+
+a is the URL part and b the span part of the temperature effect, ΔT the ambient change in °C and s the stability in % of URL. All errors come out in % of calibrated span; multiply by the span for engineering units. The pressures are stored in pascals, so any pressure unit works as long as URL and span use the same one. The root sum square assumes independent, random errors, which is the usual way to combine data sheet terms into a total probable error.
+
+## What each step of turndown costs
+
+The table holds the sensor at 250 inH₂O and the same coefficients, switching the temperature coefficients to the published 5:1 to 150:1 set (0.025% URL + 0.125% span) above 5:1. Reference accuracy is held at 0.04% for simplicity; above 10:1 the real figure is larger, so these rows are optimistic.
+
+| Turndown | Span (inH₂O) | Temperature effect | 10 year stability | Probable error | Error (inH₂O) |
+|---|---|---|---|---|---|
+| 1:1 | 250.00 | 0.075% | 0.20% | 0.22% | 0.54 |
+| 2:1 | 125.00 | 0.088% | 0.40% | 0.41% | 0.51 |
+| 5:1 | 50.00 | 0.125% | 1.00% | 1.01% | 0.50 |
+| 10:1 | 25.00 | 0.375% | 2.00% | 2.04% | 0.51 |
+| 20:1 | 12.50 | 0.625% | 4.00% | 4.05% | 0.51 |
+| 50:1 | 5.00 | 1.375% | 10.00% | 10.09% | 0.50 |
+| 100:1 | 2.50 | 2.625% | 20.00% | 20.17% | 0.50 |
+| 150:1 | 1.67 | 3.875% | 30.00% | 30.25% | 0.50 |
+
+![Line chart of probable error in percent of span against turndown from 1 to 100 for a 250 inH₂O transmitter; with 10 year stability the error climbs almost in a straight line to about 20% at 100:1, without stability it stays below 2.6%; the 5:1 default is marked at 1.01%](/charts/transmitter-error-percent-span-vs-turndown.svg)
+
+Look at the last column as well as the percentages. The absolute error in inH₂O falls only slowly as the span shrinks, because the URL terms stay the same size in pressure. At 150:1, the maximum the data sheet's 1.67 inH₂O minimum span allows, the probable error is larger than a quarter of the span when ten years of drift are counted. At 10:1 it is already 2.04%.
+
+## Before you re-range a transmitter
+
+- **Pick the sensor range from the process, not from stores.** A sensor whose URL is two to five times the span keeps URL based terms small.
+- **Shorten the calibration interval at high turndown.** The stability term scales with time as well as with turndown, so a yearly check at 20:1 sees far less drift than the ten year figure.
+- **Use the reference accuracy equation for your turndown.** Past the data sheet limit, accuracy is no longer a flat percent of span.
+- **Check the temperature swing at the installation.** An outdoor transmitter may see more than 28 °C; enter the real range.
+- **Recompute after re-ranging.** A span change of 2:1 doubles every URL based term in % of span, even though the instrument is unchanged.

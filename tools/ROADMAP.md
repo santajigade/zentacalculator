@@ -10,7 +10,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Thermocouple mV ↔ °C (Type K, J, T, NIST polynomials) (ib) (Type K done: thermocouple-mv-to-temperature-calculator; J and T still open)
 - [ ] Pt1000 / Ni1000 / Cu10 resistance tables
 - [x] HART loop minimum resistance check (ib) (exists: loop-resistance)
-- [ ] Transmitter re-ranging / turndown accuracy
+- [x] Transmitter re-ranging / turndown accuracy
 - [x] Calibration error & as-found / as-left tolerance (ib)
 - [x] 5-point calibration table generator (ib)
 - [x] Analog input raw counts ↔ engineering units (PLC) (ib)
@@ -127,7 +127,7 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 
 ## Engineering — Safety & reliability
 - [ ] Risk graph / LOPA (simplified) (ib)
-- [ ] 1oo2 / 2oo3 PFDavg (ib)
+- [x] 1oo2 / 2oo3 PFDavg (ib)
 - [x] Safe failure fraction (SFF) (ib)
 - [x] Proof test coverage effect
 - [x] MTTF ↔ FIT ↔ failure rate converter (FIT table in availability-mtbf; life-test FIT: acceleration-factor)
@@ -330,3 +330,25 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Control chart limits (X-bar, R)
 - [x] Six sigma DPMO / sigma level
 - [x] Measurement uncertainty (RSS combination)
+
+## Added 2027-01-01 (not yet on the site)
+- [ ] AWG wire gauge to mm² and resistance per length
+- [ ] Cable pulling tension and sidewall pressure
+- [ ] Op amp slew rate and full power bandwidth
+- [ ] RLC circuit Q factor and bandwidth
+- [ ] Rectifier filter capacitor ripple voltage
+- [ ] Power supply hold-up time capacitor
+- [ ] Cantilever beam natural frequency
+- [ ] Euler column buckling load
+- [ ] Shaft torsion shear stress and angle of twist
+- [ ] Thermocouple cold junction compensation
+- [ ] Orifice plate permanent pressure loss
+- [ ] Pipe wall thickness (ASME B31.3 internal pressure)
+- [ ] Mass moment of inertia (common solids)
+- [ ] Lensmaker's equation
+- [ ] Heat index
+- [ ] Rydberg equation (hydrogen spectral lines)
+- [ ] One way ANOVA
+- [ ] Paired t test
+- [ ] Spearman rank correlation
+- [ ] Parabola vertex, focus and directrix

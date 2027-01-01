@@ -1,0 +1,108 @@
+---
+title: 1oo2 and 2oo3 PFDavg Calculator (Redundant SIF Voting)
+description: PFDavg, risk reduction and SIL for 1oo1, 1oo2, 2oo2 and 2oo3 voting from the dangerous undetected failure rate, proof test interval and beta factor.
+category: engineering
+intro: "Redundant sensors or valves only help a safety function as much as their common cause failures allow. This 1oo2 and 2oo3 PFDavg calculator applies the simplified IEC 61508-6 equations to four voting architectures, with the beta factor for common cause failures included.\n\nSafety engineers use it in early [SIL verification](https://www.instrumentationblog.in/sil-verification/) to see which [voting architecture](https://www.instrumentationblog.in/voting-architectures-safety-systems/) reaches the target before a full reliability model is built."
+keywords: [1oo2 pfdavg calculator, 2oo3 pfdavg calculator, pfdavg calculation 1oo2, 2oo3 voting pfd, beta factor common cause, sil verification calculator, iec 61508 pfdavg formula]
+published: 2027-01-01
+updated: 2027-01-01
+chart: { x: b, y: P12, from: 0, to: 15 }
+variables:
+  - { id: lam, label: Dangerous undetected failure rate per channel (λDU), suffix: FIT, default: 500, min: 0, help: '1 FIT = 1 failure per 10⁹ hours.' }
+  - { id: TI, label: Proof test interval, suffix: years, default: 1, min: 0 }
+  - { id: b, label: Common cause beta factor (β), family: percent, unit: '%', default: 5, min: 0, max: 100 }
+  - { id: P11, label: PFDavg 1oo1, decimals: 8 }
+  - { id: P12, label: PFDavg 1oo2, decimals: 8 }
+  - { id: P22, label: PFDavg 2oo2, decimals: 8 }
+  - { id: P23, label: PFDavg 2oo3, decimals: 8 }
+  - { id: R12, label: Risk reduction factor 1oo2, decimals: 0 }
+  - { id: R23, label: Risk reduction factor 2oo3, decimals: 0 }
+  - { id: S12, label: SIL by PFDavg 1oo2, decimals: 0 }
+  - { id: S23, label: SIL by PFDavg 2oo3, decimals: 0 }
+  - { id: c12, label: Common cause share of the 1oo2 PFDavg, family: percent, unit: '%', decimals: 1 }
+equations:
+  - P11 = lam * 1e-9 * TI * 8760 / 2
+  - P12 = ((1 - b) * lam * 1e-9 * TI * 8760)^2 / 3 + b * lam * 1e-9 * TI * 8760 / 2
+  - P22 = lam * 1e-9 * TI * 8760
+  - P23 = ((1 - b) * lam * 1e-9 * TI * 8760)^2 + b * lam * 1e-9 * TI * 8760 / 2
+  - R12 = 1 / P12
+  - R23 = 1 / P23
+  - S12 = max(0, min(4, floor(log10(R12))))
+  - S23 = max(0, min(4, floor(log10(R23))))
+  - c12 = (b * lam * 1e-9 * TI * 8760 / 2) / P12
+faq:
+  - q: Why is 2oo3 worse than 1oo2 in this calculator?
+    a: "For safety alone it is. Two of three channels must fail dangerously before 2oo3 is lost, and there are three pairs that can do it, against one pair in 1oo2. What 2oo3 buys is fewer spurious trips: one false signal cannot shut the plant down, while in 1oo2 it can."
+  - q: Does this cover diagnostics, repair time and partial tests?
+    a: "No. It assumes dangerous detected failures are zero or repaired instantly, a mean repair time of zero and a perfect proof test. The full IEC 61508-6 equations add terms for λDD, MTTR and MRT; use the [PFDavg calculation formula](https://www.instrumentationblog.in/pfdavg-calculation-formula/) for those."
+related: [engineering/pfd-avg, engineering/proof-test-coverage, engineering/safe-failure-fraction, engineering/availability-mtbf, engineering/weibull-reliability]
+---
+
+## Four architectures from the same transmitter
+
+Every row uses the same channel: λDU = 500 FIT, a proof test each year and a beta factor of 5%.
+
+| Architecture | Trips when | PFDavg | Risk reduction | SIL by PFDavg |
+|---|---|---|---|---|
+| 1oo1 | Single channel | 2.19 × 10⁻³ | 457 | SIL 2 |
+| 1oo2 | Either of two trips | 1.15 × 10⁻⁴ | 8,675 | SIL 3 |
+| 2oo2 | Both of two must trip | 4.38 × 10⁻³ | 228 | SIL 2 |
+| 2oo3 | Any two of three trip | 1.27 × 10⁻⁴ | 7,886 | SIL 3 |
+
+Adding a second transmitter in 1oo2 cuts the PFDavg by a factor of 19, one whole SIL band. Putting the same two transmitters in 2oo2 doubles it instead, because either failing blocks the trip. The SIL bands are the low demand ones from IEC 61508: SIL 2 needs a PFDavg from 10⁻³ to 10⁻², SIL 3 from 10⁻⁴ to 10⁻³.
+
+## The beta term swallows the redundancy
+
+Without common cause failures the 1oo2 pair would reach 6.39 × 10⁻⁶, deep inside SIL 4. With β = 5% it reaches only 1.15 × 10⁻⁴, and 95.0% of that comes from the single common cause term.
+
+![Line chart of PFDavg in units of 10⁻⁴ against beta factor from 0 to 15%; both the 1oo2 and 2oo3 lines rise almost straight, 1oo2 from 0.06 to 3.33 and 2oo3 from 0.19 to 3.42, with 1oo2 at β 5% marked at 1.15](/charts/pfdavg-1oo2-2oo3-vs-beta-factor.svg)
+
+Both lines are nearly straight and nearly on top of each other once β passes a few percent: the PFDavg is then roughly β × λDU × TI ÷ 2, whatever the voting. Moving from β = 5% to 10% takes the 1oo2 result from 1.15 × 10⁻⁴ to 2.24 × 10⁻⁴ and cuts the risk reduction from 8,675 to 4,461, almost half. The 61508 Association's training notes warn that the most conservative β values are often used without proper evaluation, so a defensible β from the IEC 61508-6 Annex D checklist is worth more than a third transmitter.
+
+## Simplified IEC 61508-6 equations
+
+IEC 61508-6 Annex B gives PFDavg for each architecture from the channel and group equivalent down times. With no dangerous detected failures, no repair time and a perfect proof test every τ hours, those down times become τ/2 and τ/3, and the equations reduce to:
+
+<p class="formula">1oo1: λ<sub>DU</sub>τ ÷ 2 &nbsp;&nbsp;&nbsp; 2oo2: λ<sub>DU</sub>τ</p>
+
+<p class="formula">1oo2: [(1 − β)λ<sub>DU</sub>τ]² ÷ 3 + βλ<sub>DU</sub>τ ÷ 2 &nbsp;&nbsp;&nbsp; 2oo3: [(1 − β)λ<sub>DU</sub>τ]² + βλ<sub>DU</sub>τ ÷ 2</p>
+
+λ<sub>DU</sub> is the dangerous undetected failure rate of one channel per hour (FIT × 10⁻⁹), τ the proof test interval in hours (years × 8,760) and β the fraction of those failures that hit all channels at once. The first term of each redundant equation is the chance that independent failures pile up between tests; the second is the common cause failure acting like a single channel. For more than two channels, IEC 61508-6 Table D.5 scales β with multiplication factors, which this calculator does not apply.
+
+## 500 FIT, yearly proof tests, β of 5%
+
+1. λ<sub>DU</sub>τ = 500 × 10⁻⁹ × 1 × 8,760 = **0.00438**
+2. Independent part of 1oo2: (0.95 × 0.00438)² ÷ 3 = 5.771 × 10⁻⁶
+3. Common cause part: 0.05 × 0.00438 ÷ 2 = 1.095 × 10⁻⁴
+4. PFDavg 1oo2 = **1.153 × 10⁻⁴**, risk reduction **8,675**, SIL 3
+5. PFDavg 2oo3 = 1.731 × 10⁻⁵ + 1.095 × 10⁻⁴ = **1.268 × 10⁻⁴**, risk reduction **7,886**, SIL 3
+6. Common cause share of 1oo2: 1.095 × 10⁻⁴ ÷ 1.153 × 10⁻⁴ = **95.0%**
+
+For comparison the single transmitter gives 2.190 × 10⁻³ and SIL 2.
+
+## Stretching the proof test interval
+
+The independent terms grow with τ², the common cause term with τ, so longer intervals push the redundant architectures up faster than the single channel on a log scale.
+
+![Line chart of PFDavg on a log scale from 10⁻⁵ to 10⁻¹ against proof test interval from 0.25 to 5 years for 1oo1, 2oo2, 2oo3 and 1oo2, with dashed SIL boundaries; 1oo2 and 2oo3 stay inside the SIL 3 band over the whole 5 year range](/charts/pfdavg-architectures-vs-proof-test-interval.svg)
+
+| Proof test interval (years) | 1oo1 | 1oo2 | 2oo3 | Independent share of 1oo2 |
+|---|---|---|---|---|
+| 0.5 | 1.10 × 10⁻³ | 5.62 × 10⁻⁵ | 5.91 × 10⁻⁵ | 2.6% |
+| 1 | 2.19 × 10⁻³ | 1.15 × 10⁻⁴ | 1.27 × 10⁻⁴ | 5.0% |
+| 2 | 4.38 × 10⁻³ | 2.42 × 10⁻⁴ | 2.88 × 10⁻⁴ | 9.5% |
+| 3 | 6.57 × 10⁻³ | 3.80 × 10⁻⁴ | 4.84 × 10⁻⁴ | 13.7% |
+| 5 | 1.10 × 10⁻² | 6.92 × 10⁻⁴ | 9.80 × 10⁻⁴ | 20.9% |
+
+At five years the 1oo2 pair sits at 6.92 × 10⁻⁴, still SIL 3, while the single transmitter has fallen to 1.10 × 10⁻². The independent share rises with the interval, so the benefit of redundancy is largest on short intervals and small β.
+
+## Which voting for which SIL target
+
+| Target | Usually enough at these inputs | What to watch |
+|---|---|---|
+| SIL 1 | 1oo1 | Proof test interval and test coverage |
+| SIL 2 | 1oo1 with short intervals, or 1oo2 | Beta factor and SFF limits on hardware fault tolerance |
+| SIL 3 | 1oo2 or 2oo3 | β dominates; diverse technology and separate impulse lines pay off |
+| SIL 3 with few spurious trips | 2oo3 | Three channels cost more, and β needs Annex D scaling |
+
+PFDavg is one of three SIL checks. The architectural constraints (hardware fault tolerance and [safe failure fraction](/engineering/safe-failure-fraction/)) and systematic capability must also be met before a voting choice is final.

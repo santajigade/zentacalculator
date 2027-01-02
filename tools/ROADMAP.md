@@ -332,9 +332,9 @@ Subcategory = the `groups` entry in `src/data/catseo.ts` the calculator should b
 - [x] Measurement uncertainty (RSS combination)
 
 ## Added 2027-01-01 (not yet on the site)
-- [ ] AWG wire gauge to mm² and resistance per length
+- [x] AWG wire gauge to mm² and resistance per length
 - [ ] Cable pulling tension and sidewall pressure
-- [ ] Op amp slew rate and full power bandwidth
+- [x] Op amp slew rate and full power bandwidth
 - [ ] RLC circuit Q factor and bandwidth
 - [ ] Rectifier filter capacitor ripple voltage
 - [ ] Power supply hold-up time capacitor

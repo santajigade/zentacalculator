@@ -1,0 +1,84 @@
+---
+title: AWG Wire Gauge Calculator (AWG to mm², Diameter, Ω/km)
+description: Convert any AWG wire gauge from 0000 to 40 to diameter in mm and inches, area in mm² and circular mils, and copper resistance per km and per 1000 ft.
+category: electrical
+intro: "American wire gauge numbers run backwards and do not map neatly onto metric cable sizes. This AWG wire gauge calculator turns any gauge from 0000 to 40 into diameter, cross-section in mm² and circular mils, and copper resistance per kilometre and per 1,000 feet, straight from the defining formula.\n\nElectricians, panel builders and instrument engineers use it to match North American wire to metric terminals and to check resistance for [cable sizing](https://www.instrumentationblog.in/cable-size-for-load-current/)."
+keywords: [awg wire gauge calculator, awg to mm2, awg to mm, awg wire size chart, awg to circular mils, wire gauge resistance per km, american wire gauge calculator]
+published: 2027-01-02
+updated: 2027-01-02
+chart: { x: n, y: A, from: -3, to: 40 }
+variables:
+  - { id: n, label: AWG number, default: 12, min: -3, max: 46, help: 'Enter 0 for 1/0, -1 for 2/0 (00), -2 for 3/0 (000) and -3 for 4/0 (0000).' }
+  - { id: rho, label: Conductor resistivity at 20 °C, suffix: Ω·m, default: 1.724e-08, min: 0, help: 'Annealed copper 1.724e-8. Change it for other metals.' }
+  - { id: d, label: Diameter, family: length, unit: mm, imperialUnit: in, decimals: 4 }
+  - { id: A, label: Cross-section area, family: area, unit: mm2, decimals: 4 }
+  - { id: cmil, label: Area in circular mils, suffix: cmil, decimals: 0 }
+  - { id: rkm, label: Resistance per km, suffix: Ω/km, decimals: 3 }
+  - { id: rkf, label: Resistance per 1000 ft, suffix: Ω/1000 ft, decimals: 3 }
+equations:
+  - d = 0.000127 * 92^((36 - n) / 39)
+  - A = pi / 4 * d^2
+  - cmil = (d / 0.0000254)^2
+  - rkm = rho / A * 1000
+  - rkf = rho / A * 304.8
+faq:
+  - q: Why does my resistance differ from a published table?
+    a: "Tables differ in the resistivity and temperature they assume. The UCSB handout uses pure copper at 1.678 × 10⁻⁸ Ω·m and 20 °C, while RF Cafe quotes values at 25 °C. This calculator uses annealed copper at 20 °C; enter another resistivity to match a table."
+related: [electrical/wire-resistance, electrical/cable-voltage-drop, electrical/busbar-size, electrical/skin-depth, electrical/earth-conductor-size]
+---
+
+## One ratio builds every gauge
+AWG is not a list of unrelated sizes. It is a geometric series pinned at two ends: 36 AWG is 0.005 in (0.127 mm) and 0000 is 0.46 in. There are 39 steps between them, so each gauge is the 39th root of 92 times the next smaller one, about 1.1229322. ASTM B258 sets that ratio.
+<p class="formula">d<sub>n</sub> = 0.127 mm × 92<sup>(36 − n)/39</sup> &nbsp;&nbsp;&nbsp; A = π d² ÷ 4 &nbsp;&nbsp;&nbsp; R′ = ρ ÷ A</p>
+The ought sizes continue the count below zero: 0 (1/0) is n = 0, 00 is n = −1, 000 is n = −2 and 0000 is n = −3. Circular mils are the diameter in thousandths of an inch, squared. Resistance per length uses ρ in Ω·m and A in m², giving Ω/m, then scaled to a kilometre or 1,000 ft.
+## Shop rules of thumb against the exact series
+A few shortcuts follow from the fixed ratio. Here is how close each one is to the exact series.
+| Step | Rule of thumb | Exact factor | Error of the rule |
+|---|---|---|---|
+| 3 gauges larger | area doubles | 2.0050 | 0.25% |
+| 6 gauges larger | diameter doubles | 2.0050 | 0.25% |
+| 6 gauges larger | area four times | 4.0202 | 0.50% |
+| 10 gauges larger | area ten times | 10.1641 | 1.64% |
+| 1 gauge larger | area up about 26% | 1.2610 | 0.08% |
+
+RF Cafe's version, that 3 sizes double or halve the area, is off by only 0.25%. The ten-gauge shortcut is worse, 10.164 rather than 10, so a 10 AWG conductor has 10.16 times the area of a 20 AWG one. For a quick estimate either is fine; for a resistance budget use the formula.
+## 12 AWG copper, step by step
+1. Diameter: 0.127 × 92<sup>(36 − 12)/39</sup> = 0.127 × 16.1616 = **2.0525 mm** (0.0808 in)
+2. Area: π × 2.0525² ÷ 4 = **3.3088 mm²**
+3. Circular mils: (80.81 mil)² = **6,530 cmil**
+4. Resistance per km: 1.724e-08 Ω·m ÷ 3.3088e-06 m² × 1,000 = **5.210 Ω/km**
+5. Per 1,000 ft: 1.724e-08 ÷ 3.3088e-06 × 304.8 = **1.588 Ω/1000 ft**
+So 12 AWG sits between the metric 2.5 mm² and 4 mm² steps that the [wire resistance calculator](/electrical/wire-resistance/) tabulates. A 30 m two-wire run (60 m of conductor) adds 0.313 Ω at 20 °C.
+## AWG 0000 to 40 in metric and imperial units
+| AWG | Diameter (mm) | Diameter (mil) | Area (mm²) | Area (cmil) | Ω/km at 20 °C | Ω/1000 ft |
+|---|---|---|---|---|---|---|
+| 0000 (4/0) | 11.684 | 460.0 | 107.2 | 211,600 | 0.1608 | 0.04901 |
+| 000 (3/0) | 10.405 | 409.6 | 85.03 | 167,806 | 0.2028 | 0.0618 |
+| 00 (2/0) | 9.266 | 364.8 | 67.43 | 133,077 | 0.2557 | 0.07793 |
+| 0 (1/0) | 8.251 | 324.9 | 53.48 | 105,535 | 0.3224 | 0.09827 |
+| 2 | 6.544 | 257.6 | 33.63 | 66,371 | 0.5126 | 0.1562 |
+| 4 | 5.189 | 204.3 | 21.15 | 41,741 | 0.8151 | 0.2484 |
+| 6 | 4.115 | 162.0 | 13.3 | 26,251 | 1.296 | 0.395 |
+| 8 | 3.264 | 128.5 | 8.366 | 16,510 | 2.061 | 0.6281 |
+| 10 | 2.588 | 101.9 | 5.261 | 10,383 | 3.277 | 0.9988 |
+| 12 | 2.053 | 80.8 | 3.309 | 6,530 | 5.21 | 1.588 |
+| 14 | 1.628 | 64.1 | 2.081 | 4,107 | 8.285 | 2.525 |
+| 16 | 1.291 | 50.8 | 1.309 | 2,583 | 13.17 | 4.015 |
+| 18 | 1.024 | 40.3 | 0.823 | 1,624 | 20.95 | 6.385 |
+| 20 | 0.812 | 32.0 | 0.5176 | 1,022 | 33.31 | 10.15 |
+| 22 | 0.644 | 25.3 | 0.3255 | 642 | 52.96 | 16.14 |
+| 24 | 0.511 | 20.1 | 0.2047 | 404 | 84.21 | 25.67 |
+| 26 | 0.405 | 15.9 | 0.1288 | 254 | 133.9 | 40.81 |
+| 28 | 0.321 | 12.6 | 0.08098 | 160 | 212.9 | 64.89 |
+| 30 | 0.255 | 10.0 | 0.05093 | 101 | 338.5 | 103.2 |
+| 36 | 0.127 | 5.0 | 0.01267 | 25 | 1361 | 414.8 |
+| 40 | 0.080 | 3.1 | 0.00501 | 10 | 3441 | 1049 |
+
+![Line chart on a log scale of copper cross-section in mm² and resistance in Ω/km against AWG number from 0000 to 40; area falls and resistance rises as straight lines in opposite directions, with 12 AWG marked at 3.309 mm² and 5.21 Ω/km](/charts/awg-area-and-resistance-per-km-vs-gauge.svg)
+On a log scale both lines are straight and mirror each other: every gauge step multiplies the area by the same factor and the resistance by its inverse. Across the full range from 0000 to 40 the area changes by a factor of 21,400.
+## Mistakes that give the wrong wire
+- **Reading a bigger number as a bigger wire.** 14 AWG is thinner than 12 AWG. Gauge numbers count drawing steps, so they fall as the wire grows.
+- **Typing 00 as 0.** 2/0 is n = −1, not 0. The difference is one full step, about 26% of area.
+- **Comparing diameter with mm².** A 2.5 mm² wire is not 2.5 mm across. Convert to area before matching an AWG size to a metric one.
+- **Using one-way length for loop resistance.** A two-wire circuit carries current out and back, so double the route length before multiplying by Ω/km.
+- **Treating the Ω/km column as the ampacity.** Resistance sets voltage drop and heating, but the current a wire may carry also depends on insulation, installation and grouping, which a local wiring code defines.

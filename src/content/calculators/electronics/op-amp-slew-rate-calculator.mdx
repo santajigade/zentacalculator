@@ -1,0 +1,66 @@
+---
+title: Op Amp Slew Rate Calculator (Full Power Bandwidth)
+description: Find the full power bandwidth from an op amp's slew rate, the slew rate a sine needs, and the largest undistorted peak at your signal frequency.
+category: electronics
+intro: "An op amp can only move its output so fast, and a large fast sine asks for more speed than a small slow one. This op amp slew rate calculator gives the full power bandwidth for your output swing, the slew rate your signal needs and the largest peak that stays undistorted.\n\nCircuit designers and students use it when picking an [op amp](https://www.instrumentationblog.in/operational-amplifier-op-amp-basics/) for audio, drivers or sensor outputs, before a triangle-shaped output shows up on the scope."
+keywords: [op amp slew rate calculator, full power bandwidth calculator, slew rate formula, slew rate sine wave, fpbw op amp, required slew rate, slew rate distortion]
+published: 2027-01-02
+updated: 2027-01-02
+chart: { x: vp, y: fp, from: 0.5, to: 15 }
+variables:
+  - { id: sr, label: Op amp slew rate, suffix: V/µs, default: 0.5, min: 0 }
+  - { id: vp, label: Output peak voltage (Vp), family: voltage, unit: V, default: 10, min: 0 }
+  - { id: f, label: Signal frequency, family: frequency, unit: kHz, default: 20, min: 0 }
+  - { id: fp, label: Full power bandwidth, family: frequency, unit: kHz, decimals: 3 }
+  - { id: req, label: Slew rate the signal needs, suffix: V/µs, decimals: 4 }
+  - { id: vmax, label: Largest undistorted peak at this frequency, family: voltage, unit: V, decimals: 3 }
+  - { id: m, label: Slew rate margin (available ÷ needed), decimals: 3 }
+equations:
+  - fp = sr * 1e6 / (2 * pi * vp)
+  - req = 2 * pi * f * vp / 1e6
+  - vmax = sr * 1e6 / (2 * pi * f)
+  - m = sr / req
+faq:
+  - q: Is full power bandwidth the same as the gain bandwidth product?
+    a: "No. Gain bandwidth is a small signal limit set by the open loop gain; full power bandwidth is a large signal limit set by slew rate. Check both: TI's application note sizes the gain bandwidth separately from the slew rate for the same signal."
+  - q: Does a square wave have a slew rate requirement?
+    a: "Its edges are, in principle, infinitely steep, so the output edge simply ramps at the op amp's slew rate. A 10 V step on a 0.5 V/µs part takes about 20 µs, which is what to compare with the pulse width."
+related: [electronics/op-amp-gain, electronics/instrumentation-amplifier-gain, electronics/rc-filter, electronics/snr, electronics/adc-resolution]
+---
+
+## Where a sine is steepest
+A sine V<sub>p</sub> sin(2πft) changes fastest where it crosses zero, and the slope there is 2πfV<sub>p</sub>. Analog Devices' MT-045 tutorial defines slew rate as the maximum rate of change of voltage at the output, so an op amp reproduces the sine only if its slew rate is at least that slope.
+<p class="formula">SR<sub>needed</sub> = 2π f V<sub>p</sub> &nbsp;&nbsp;&nbsp; FPBW = SR ÷ (2π V<sub>p</sub>) &nbsp;&nbsp;&nbsp; V<sub>p,max</sub> = SR ÷ (2π f)</p>
+All three are the same equation solved for a different unknown. SR is in V/s (the calculator multiplies V/µs by 10⁶), f in Hz and V<sub>p</sub> in volts. The full power bandwidth is the highest frequency at which the full rated swing comes out without slew limiting. MT-045's own check: a 1 V peak at 1 MHz needs 6.28 V/µs.
+The key point is that V<sub>p</sub> sits in the denominator. Halve the swing and the same amplifier handles twice the frequency, which is why a part that looks slow on paper is often fine at small signal levels.
+## A 0.5 V/µs amplifier asked for 10 V at 20 kHz
+1. Slope the signal needs: 2π × 20,000 × 10 = 1,256,637 V/s = **1.2566 V/µs**
+2. Full power bandwidth at 10 V peak: 0.5 × 10⁶ ÷ (2π × 10) = **7,957.7 Hz** (7.958 kHz)
+3. Largest clean peak at 20 kHz: 0.5 × 10⁶ ÷ (2π × 20,000) = **3.979 V**
+4. Margin: 0.5 ÷ 1.2566 = **0.398**, well below 1
+The amplifier is 2.51 times too slow. It can deliver the full 10 V peak only up to about 8.0 kHz, or a 20 kHz sine only up to 3.98 V peak.
+![Line chart of output voltage against time over 100 µs for a 10 V peak, 20 kHz sine; the ideal sine reaches ±10 V while the slew limited output is a triangle with straight ramps that peaks at about 6.4 V and lags the input](/charts/op-amp-slew-rate-limited-sine-20-khz.svg)
+The simulation steps the output toward the input no faster than 0.5 V/µs. After the first cycle the output settles into straight ramps, a triangle of about 6.4 V peak that lags the sine. This matches TI's description in SLOA332: when the slew rate is too low, the sine becomes triangular with a reduced amplitude. The harmonics of that triangle are the distortion a listener or an ADC sees.
+## How bandwidth shrinks with swing
+| Slew rate | 1 V peak | 5 V peak | 10 V peak | 13 V peak |
+|---|---|---|---|---|
+| 0.5 V/µs | 79.6 kHz | 15.9 kHz | 8.0 kHz | 6.1 kHz |
+| 2 V/µs | 318.3 kHz | 63.7 kHz | 31.8 kHz | 24.5 kHz |
+| 13 V/µs | 2,069.0 kHz | 413.8 kHz | 206.9 kHz | 159.2 kHz |
+| 20 V/µs | 3,183.1 kHz | 636.6 kHz | 318.3 kHz | 244.9 kHz |
+| 50 V/µs | 7,957.7 kHz | 1,591.5 kHz | 795.8 kHz | 612.1 kHz |
+
+![Line chart on a log scale of full power bandwidth against output peak from 0.5 to 15 V for slew rates of 0.5, 2, 13 and 50 V/µs, with a dashed line at 20 kHz; the 0.5 V/µs line crosses below 20 kHz above about 3.98 V peak, and the point at 10 V is marked at 7,958 Hz](/charts/op-amp-full-power-bandwidth-vs-peak-voltage.svg)
+Each line falls as 1/V<sub>p</sub>, so on a log scale every factor of 10 in slew rate moves the curve up by one decade of bandwidth. Read across the dashed 20 kHz line: 0.5 V/µs covers audio only to 3.98 V peak, 2 V/µs to 15.9 V, and 13 V/µs clears the whole chart.
+## Why the data sheet slew rate is a ceiling
+MT-045 advises choosing an op amp with a slew rate in excess of the computed figure, because real op amps show rising distortion before they reach the slew limit. It also notes that slew rate and full power bandwidth depend somewhat on supply voltage and on the load, particularly a capacitive one. A margin of two or more over the needed value is a sensible starting point when distortion matters; at a margin near 1 the calculator's result is the edge of clipping, not a design.
+## Slew rate common signals need
+| Signal | Minimum slew rate | With a 2× margin |
+|---|---|---|
+| Audio line output, 20 kHz at 10 V peak | 1.257 V/µs | 2.513 V/µs |
+| Audio at 2 V peak | 0.251 V/µs | 0.503 V/µs |
+| Ultrasonic driver, 100 kHz at 5 V peak | 3.142 V/µs | 6.283 V/µs |
+| 1 MHz at 1 V peak | 6.283 V/µs | 12.566 V/µs |
+| Sensor signal, 1 kHz at 10 V peak | 0.063 V/µs | 0.126 V/µs |
+
+A slow sensor output at 1 kHz is comfortable for almost any op amp, even at 10 V. Full swing audio is where parts slower than about 2 V/µs run out, and anything in the hundreds of kilohertz at several volts calls for a fast amplifier chosen with the margin above.

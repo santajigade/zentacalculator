@@ -51,7 +51,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
       { name: 'Energy, demand & metering', ids: ['load-factor', 'energy-meter-constant'] },
       { name: 'Motors & drives', ids: ['three-phase-motor-power', 'motor-starting-current', 'induction-motor-slip', 'voltage-unbalance', 'braking-resistor', 'motor-starting-voltage-dip', 'soft-starter-current', 'motor-winding-resistance-unbalance'] },
       { name: 'Transformers & fault level', ids: ['transformer-size', 'transformer-current', 'transformer-short-circuit', 'transformer-turns-ratio', 'transformer-efficiency', 'autotransformer', 'per-unit', 'ct-burden', 'arc-flash-incident-energy-calculator'] },
-      { name: 'Cables, busbars, earthing & power quality', ids: ['cable-voltage-drop', 'wire-resistance', 'busbar-size', 'skin-depth', 'earth-fault-loop-impedance', 'earth-conductor-size', 'earthing-resistance', 'thd', 'neutral-current-harmonics', 'star-delta-transformation', 'breaker-size-calculator'] },
+      { name: 'Cables, busbars, earthing & power quality', ids: ['cable-voltage-drop', 'wire-resistance', 'busbar-size', 'skin-depth', 'earth-fault-loop-impedance', 'earth-conductor-size', 'earthing-resistance', 'thd', 'neutral-current-harmonics', 'star-delta-transformation', 'breaker-size-calculator', 'awg-wire-gauge-calculator'] },
       { name: 'Solar PV', ids: ['solar-string-sizing', 'solar-inverter-size-calculator'] },
       { name: 'Transmission lines & insulation testing', ids: ['ferranti-effect', 'polarization-index'] },
       { name: 'Lighting', ids: ['lumen-method'] },
@@ -76,7 +76,7 @@ export const CAT_SEO: Record<string, CatSEO> = {
     groups: [
       { name: 'Resistors & basic circuits', ids: ['led-resistor', 'voltage-divider', 'current-divider', 'resistor-color-code', 'zener-resistor', 'transistor-base-resistor', 'wheatstone-bridge'] },
       { name: 'Capacitors, inductors & AC', ids: ['capacitor-energy', 'capacitors-series-parallel', 'inductor-energy', 'rl-time-constant', 'reactance', 'resonant-frequency', 'rc-filter', 'lc-filter', 'capacitor-lifetime', 'air-core-inductor', 'inductor-al-value', 'decoupling-capacitor'] },
-      { name: 'Timing, amplifiers & signals', ids: ['555-timer', 'op-amp-gain', 'instrumentation-amplifier-gain', 'pwm-duty-cycle', 'adc-resolution', 'snr', 'dbm-to-watts', 'rc-phase-shift-oscillator', 'crystal-load-capacitance', 'uart-baud-rate-error', 'i2c-pull-up-resistor', 'thermocouple-amplifier-gain-calculator', 'rs485-bias-resistor-calculator'] },
+      { name: 'Timing, amplifiers & signals', ids: ['555-timer', 'op-amp-gain', 'instrumentation-amplifier-gain', 'pwm-duty-cycle', 'adc-resolution', 'snr', 'dbm-to-watts', 'rc-phase-shift-oscillator', 'crystal-load-capacitance', 'uart-baud-rate-error', 'i2c-pull-up-resistor', 'thermocouple-amplifier-gain-calculator', 'rs485-bias-resistor-calculator', 'op-amp-slew-rate-calculator'] },
       { name: 'Op-amp circuits, active filters & comparators', ids: ['summing-amplifier', 'differential-amplifier', 'op-amp-integrator', 'sallen-key-low-pass', 'schmitt-trigger'] },
       { name: 'Power electronics & PCB', ids: ['buck-converter', 'boost-converter', 'mosfet-power-loss', 'heat-sink', 'pcb-trace-width', 'microstrip-impedance', 'battery-charge-time', 'lm317', 'buck-boost-converter', 'flyback-transformer', 'peukerts-law', 'rc-snubber', 'fuse-i2t-calculator']
       },
